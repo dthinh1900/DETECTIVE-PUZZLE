@@ -6,8 +6,7 @@ using TMPro;
 
 public class StatementPanel : MonoBehaviour
 {
-    [Header("Dữ liệu nghi phạm")]
-    [SerializeField] private TextAsset characterListJson;
+    // Danh sách nhân vật được tải theo ChapterConfig qua CharacterDataRepository.
 
     [Header("Danh sách nút nghi phạm")]
     [SerializeField] private Transform characterContent;
@@ -52,20 +51,14 @@ public class StatementPanel : MonoBehaviour
     // Đọc danh sách nghi phạm từ JSON
     private void LoadCharacters()
     {
-        if (characterListJson == null)
-        {
-            Debug.LogError("[HỒ SƠ] Chưa gán file JSON!");
-            return;
-        }
-
-        CaseCharacterListData data =
-            JsonUtility.FromJson<CaseCharacterListData>(
-                characterListJson.text
-            );
+        CaseCharacterListData data = CharacterDataRepository.Load(currentChapterId);
 
         if (data == null || data.characters == null)
         {
-            Debug.LogError("[HỒ SƠ] Không đọc được danh sách nghi phạm!");
+            Debug.LogError(
+                "[HỒ SƠ] Không tải được Characters.json của Chapter " + currentChapterId +
+                " theo ChapterConfig."
+            );
             return;
         }
 
@@ -77,17 +70,22 @@ public class StatementPanel : MonoBehaviour
                 string.IsNullOrWhiteSpace(character.characterId) ||
                 string.IsNullOrWhiteSpace(character.characterName))
             {
-                Debug.LogWarning(
-                    "[HỒ SƠ] Có dữ liệu nghi phạm không hợp lệ!"
-                );
+                Debug.LogWarning("[HỒ SƠ] Có dữ liệu nghi phạm không hợp lệ!");
                 continue;
             }
+
+            // Trạng thái sống/chết lấy từ phiên chơi hiện tại, không sửa JSON gốc.
+            character.isDead = GameSessionData.IsCharacterDead(
+                currentChapterId,
+                character.characterId
+            );
 
             characters.Add(character);
         }
 
         Debug.Log(
-            "[HỒ SƠ] Đã tải " + characters.Count + " nghi phạm."
+            "[HỒ SƠ] Đã tải " + characters.Count +
+            " nghi phạm từ ChapterConfig của Chapter " + currentChapterId + "."
         );
     }
 

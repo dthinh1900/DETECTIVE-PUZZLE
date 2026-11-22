@@ -13,6 +13,8 @@ public class StoryDetailController : MonoBehaviour
     public class DialogueLine
     {
         public string speaker;
+        // Chapter mới có thể khai báo Character ID thay vì nhúng tên hiển thị vào Dialogue.
+        public string speakerCharacterId;
         public string text;
 
         // -1: giu Background hien tai.
@@ -170,7 +172,7 @@ public class StoryDetailController : MonoBehaviour
         foreach (BranchStoryData branch in chapterData.branches)
         {
             if (branch != null &&
-                branch.branchId == selectedBranchId)
+                string.Equals(branch.branchId, selectedBranchId, StringComparison.OrdinalIgnoreCase))
             {
                 selectedBranch = branch;
                 break;
@@ -335,13 +337,19 @@ public class StoryDetailController : MonoBehaviour
             return;
 
         if (dialogueText != null)
-            dialogueText.text = line.text;
+        {
+            string speakerName = !string.IsNullOrWhiteSpace(line.speakerCharacterId)
+                ? CharacterDataRepository.GetDisplayName(GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1, line.speakerCharacterId)
+                : line.speaker;
+            dialogueText.text = (string.IsNullOrWhiteSpace(speakerName) ? string.Empty : "<b>" + speakerName + "</b>\n\n") + line.text;
+        }
 
         if (line.backgroundIndex >= 0)
             ChangeBackground(line.backgroundIndex);
 
-        Sprite portrait =
-            GetCharacterPortrait(line.speaker);
+        Sprite portrait = !string.IsNullOrWhiteSpace(line.speakerCharacterId)
+            ? CharacterDataRepository.LoadPortrait(GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1, line.speakerCharacterId)
+            : GetCharacterPortrait(line.speaker);
 
         if (characterImage != null)
         {
@@ -361,34 +369,24 @@ public class StoryDetailController : MonoBehaviour
 
     private Sprite GetCharacterPortrait(string speaker)
     {
+        if (speaker == "ChatGPT") return chatGPTPortrait;
+        int chapterId = GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1;
+        string characterId = CharacterDataRepository.GetCharacterIdByName(chapterId, speaker);
+        Sprite portrait = CharacterDataRepository.LoadPortrait(chapterId, characterId);
+        if (portrait != null) return portrait;
+
+        // Fallback tương thích với ảnh đã gán trong Inspector ở Chương 1.
         switch (speaker)
         {
-            case "ChatGPT":
-                return chatGPTPortrait;
-
-            case "Giang":
-                return giangPortrait;
-
+            case "Giang": return giangPortrait;
             case "Bảo":
-            case "Bao":
-                return baoPortrait;
-
-            case "Chi":
-                return chiPortrait;
-
+            case "Bao": return baoPortrait;
+            case "Chi": return chiPortrait;
             case "Dũng":
-            case "Dung":
-                return dungPortrait;
-
+            case "Dung": return dungPortrait;
             case "Hải":
-            case "Hai":
-                return haiPortrait;
-
-            case "Người dẫn chuyện":
-                return null;
-
-            default:
-                return null;
+            case "Hai": return haiPortrait;
+            default: return null;
         }
     }
 
@@ -536,6 +534,8 @@ public class StoryDetailController : MonoBehaviour
 
             GameSessionData.UpsertStoryStatement(
                 chapterId,
+                currentStory.caseNumber,
+                branchId,
                 update.characterId,
                 update.question,
                 update.answer

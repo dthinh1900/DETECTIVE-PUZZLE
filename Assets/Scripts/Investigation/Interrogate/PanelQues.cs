@@ -1,5 +1,6 @@
 ﻿
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -39,9 +40,7 @@ public class PanelQues : MonoBehaviour
     [SerializeField] private TMP_Text questionCountText;
     [SerializeField] private TMP_Text answerText;
 
-    [Header("Dữ liệu câu hỏi")]
-    [SerializeField] private TextAsset questionJson;
-
+    // Questions được tải theo questionsResourcePath trong ChapterConfig.
     [Header("Cài đặt")]
     [SerializeField] private int questionLimit = 3;
 
@@ -64,16 +63,21 @@ public class PanelQues : MonoBehaviour
     // Đọc JSON câu hỏi
     private void LoadQuestionData()
     {
-        if (questionJson == null)
+        int chapterId = GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 0;
+        ChapterDefinition config = ChapterDefinition.Load(chapterId, true);
+        if (config == null) return;
+        questionLimit = Mathf.Max(1, config.questionsPerCharacterLimit);
+
+        TextAsset selectedQuestionJson = string.IsNullOrWhiteSpace(config.questionsResourcePath)
+            ? null
+            : Resources.Load<TextAsset>(config.questionsResourcePath);
+        if (selectedQuestionJson == null)
         {
-            Debug.LogError("[PANEL QUES] Chưa gán Question JSON!");
+            Debug.LogError("[PANEL QUES] Không tìm thấy Questions JSON cho Chapter " + chapterId);
             return;
         }
 
-        questionData =
-            JsonUtility.FromJson<InterrogateData>(
-                questionJson.text
-            );
+        questionData = JsonUtility.FromJson<InterrogateData>(selectedQuestionJson.text);
 
         if (questionData == null ||
             questionData.characters == null)
@@ -82,11 +86,39 @@ public class PanelQues : MonoBehaviour
             return;
         }
 
+        HashSet<string> questionCharacterIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (CharacterQuestions character in questionData.characters)
+        {
+            if (character == null || string.IsNullOrWhiteSpace(character.characterId) ||
+                !questionCharacterIds.Add(character.characterId.Trim()))
+            {
+                Debug.LogError("[PANEL QUES] Questions.json có characterId rỗng hoặc trùng.");
+                questionData = null;
+                return;
+            }
+        }
+
+        List<string> configuredCharacterIds = CharacterDataRepository.GetCharacterIds(chapterId);
+        if (configuredCharacterIds.Count == 0 || configuredCharacterIds.Count != questionCharacterIds.Count)
+        {
+            Debug.LogError("[PANEL QUES] Số nhân vật trong Questions.json không khớp Characters.json của Chapter " + chapterId + ".");
+            questionData = null;
+            return;
+        }
+        foreach (string characterId in configuredCharacterIds)
+        {
+            if (!questionCharacterIds.Contains(characterId))
+            {
+                Debug.LogError("[PANEL QUES] Thiếu câu hỏi cho Character ID " + characterId + ".");
+                questionData = null;
+                return;
+            }
+        }
+
         askedCounts = new int[questionData.characters.Length];
 
         // Khôi phục câu hỏi đã hỏi và ghép các câu hỏi mới do Story bổ sung.
         // Việc ghép chỉ diễn ra trong bộ nhớ runtime; Questions.json không bị sửa.
-        int chapterId = GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 0;
         for (int characterIndex = 0; characterIndex < questionData.characters.Length; characterIndex++)
         {
             CharacterQuestions character = questionData.characters[characterIndex];

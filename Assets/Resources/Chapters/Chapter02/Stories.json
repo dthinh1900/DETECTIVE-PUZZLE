@@ -1,0 +1,17 @@
+{
+  "chapterId": "CH02",
+  "branches": [
+    {
+      "branchId": "BR01",
+      "stories": []
+    },
+    {
+      "branchId": "BR02",
+      "stories": []
+    },
+    {
+      "branchId": "BR03",
+      "stories": []
+    }
+  ]
+}

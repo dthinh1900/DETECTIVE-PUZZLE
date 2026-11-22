@@ -15,9 +15,6 @@ public class EvidenceSpawner : MonoBehaviour
     [Header("Ảnh vật chứng - cần gán đủ ID của các Case")]
     [SerializeField] private EvidenceSprite[] evidenceSprites;
 
-    private const int CORRECT_COUNT = 3;
-    private const int DECOY_COUNT = 9;
-    private const int TOTAL_COUNT = 12;
     private readonly List<GameObject> spawnedObjects = new List<GameObject>();
     private static readonly Dictionary<string, Sprite> SpriteCache = new Dictionary<string, Sprite>();
 
@@ -32,12 +29,23 @@ public class EvidenceSpawner : MonoBehaviour
                 SpriteCache[entry.itemId] = entry.sprite;
     }
 
-    public static Sprite FindSprite(string id)
+    public static Sprite FindSprite(string id) => FindSprite(id, null);
+
+    public static Sprite FindSprite(string id, string resourcePath)
     {
+        if (!string.IsNullOrWhiteSpace(resourcePath))
+        {
+            Sprite loaded = Resources.Load<Sprite>(resourcePath.Trim());
+            if (loaded != null) return loaded;
+        }
         if (string.IsNullOrEmpty(id)) return null;
         if (SpriteCache.TryGetValue(id, out Sprite sprite) && sprite != null) return sprite;
         EvidenceSpawner[] spawners = FindObjectsByType<EvidenceSpawner>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-        foreach (EvidenceSpawner spawner in spawners) { spawner.RegisterSprites(); if (SpriteCache.TryGetValue(id, out sprite)) return sprite; }
+        foreach (EvidenceSpawner spawner in spawners)
+        {
+            spawner.RegisterSprites();
+            if (SpriteCache.TryGetValue(id, out sprite)) return sprite;
+        }
         return null;
     }
 
@@ -86,10 +94,19 @@ public class EvidenceSpawner : MonoBehaviour
             return;
         }
 
-        List<RectTransform> points = FindSpawnPoints(evidenceGroup);
-        if (points.Count != TOTAL_COUNT)
+        ChapterDefinition config = ChapterDefinition.Load(GameManager.Instance.SelectedChapter, true);
+        if (config == null) return;
+        int totalCount = config.spawnCount;
+        if (totalCount <= 0 || config.spawnCorrectCount + config.spawnDecoyCount != totalCount)
         {
-            Debug.LogError($"[SPAWNER] EvidenceGroup {evidenceGroup.name} phải có đúng 12 SpawnPoint, hiện có {points.Count}.");
+            Debug.LogError("[SPAWNER] Cấu hình spawn count trong ChapterConfig không hợp lệ.");
+            return;
+        }
+
+        List<RectTransform> points = FindSpawnPoints(evidenceGroup);
+        if (points.Count != totalCount)
+        {
+            Debug.LogError($"[SPAWNER] EvidenceGroup {evidenceGroup.name} cần {totalCount} SpawnPoint theo ChapterConfig, hiện có {points.Count}.");
             return;
         }
 
@@ -98,10 +115,10 @@ public class EvidenceSpawner : MonoBehaviour
         if (saved == null)
         {
             List<string> ids = SelectEvidenceIds(chapter, branch);
-            if (ids == null || ids.Count != TOTAL_COUNT) return;
+            if (ids == null || ids.Count != totalCount) return;
             Shuffle(ids);
             saved = new List<SpawnedEvidenceSaveData>();
-            for (int i = 0; i < TOTAL_COUNT; i++)
+            for (int i = 0; i < totalCount; i++)
             {
                 RectTransform p = points[i];
                 saved.Add(new SpawnedEvidenceSaveData
@@ -119,14 +136,15 @@ public class EvidenceSpawner : MonoBehaviour
             GameSessionData.SaveSpawnedEvidence(caseNumber, saved);
         }
 
-        if (saved.Count != TOTAL_COUNT) { Debug.LogError("[SPAWNER] Save của Case không có đúng 12 vật chứng."); return; }
+        if (saved.Count != totalCount) { Debug.LogError("[SPAWNER] Số Evidence trong Save không khớp ChapterConfig."); return; }
         Transform parent = points[0].parent != null ? points[0].parent : evidenceGroup;
 
         foreach (SpawnedEvidenceSaveData entry in saved)
         {
-            if (entry == null || string.IsNullOrEmpty(entry.evidenceId) || FindSprite(entry.evidenceId) == null)
+            CaseItemData item = chapter.items.Find(x => x != null && x.itemId == (entry != null ? entry.evidenceId : null));
+            if (entry == null || string.IsNullOrEmpty(entry.evidenceId) || item == null || FindSprite(item.itemId, item.imageResourcePath) == null)
             {
-                Debug.LogError("[SPAWNER] Thiếu ID hoặc Sprite: " + (entry == null ? "null" : entry.evidenceId));
+                Debug.LogError("[SPAWNER] Thiếu ID, dữ liệu hoặc Sprite: " + (entry == null ? "null" : entry.evidenceId));
                 ClearSpawnedObjects(); return;
             }
         }
@@ -134,10 +152,10 @@ public class EvidenceSpawner : MonoBehaviour
         ClearSpawnedObjects();
         foreach (SpawnedEvidenceSaveData entry in saved)
         {
-            if (entry.spawnPointIndex < 0 || entry.spawnPointIndex >= TOTAL_COUNT) { Debug.LogError("[SPAWNER] SpawnPointIndex không hợp lệ."); ClearSpawnedObjects(); return; }
+            if (entry.spawnPointIndex < 0 || entry.spawnPointIndex >= totalCount) { Debug.LogError("[SPAWNER] SpawnPointIndex không hợp lệ."); ClearSpawnedObjects(); return; }
             SpawnOne(chapter, branch, entry, parent, controller, caseNumber);
         }
-        Debug.Log($"[SPAWNER] Đã khôi phục/sinh 12 vật chứng cho Case {caseNumber}, Branch {branch.branchId}.");
+        Debug.Log($"[SPAWNER] Đã khôi phục/sinh {totalCount} vật chứng cho Case {caseNumber}, Branch {branch.branchId}.");
     }
 
     private List<RectTransform> FindSpawnPoints(Transform group)
@@ -169,23 +187,55 @@ public class EvidenceSpawner : MonoBehaviour
 
     private List<string> SelectEvidenceIds(ChapterData chapter, CaseBranchData branch)
     {
-        if (chapter.items == null || chapter.items.Count != 20 || branch.correctEvidence == null || branch.correctEvidence.Count != 5) return null;
+        int chapterId = GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1;
+        ChapterDefinition config = ChapterDefinition.Load(chapterId, true);
+        if (config == null || chapter.items == null || chapter.items.Count != config.evidencePoolCount ||
+            branch.correctEvidence == null || branch.correctEvidence.Count != config.correctEvidencePoolCount)
+            return null;
+
         List<string> correct = new List<string>();
         foreach (CorrectEvidenceData item in branch.correctEvidence)
         {
-            if (item == null || string.IsNullOrEmpty(item.itemId) || correct.Contains(item.itemId)) { Debug.LogError("[SPAWNER] Danh sách vật chứng đúng không hợp lệ."); return null; }
+            if (item == null || string.IsNullOrWhiteSpace(item.itemId) || correct.Contains(item.itemId))
+            {
+                Debug.LogError("[SPAWNER] Danh sách vật chứng đúng không hợp lệ.");
+                return null;
+            }
             correct.Add(item.itemId);
         }
-        if (!chapter.items.Exists(x => x != null && x.itemId == branch.specialEvidenceId) || correct.Contains(branch.specialEvidenceId)) { Debug.LogError("[SPAWNER] Special Evidence phải là một vật chứng giả có trong JSON."); return null; }
+
+        if (!chapter.items.Exists(x => x != null && x.itemId == branch.specialEvidenceId) || correct.Contains(branch.specialEvidenceId))
+        {
+            Debug.LogError("[SPAWNER] Special Evidence phải nằm trong nhóm không phải Correct Evidence.");
+            return null;
+        }
+
         List<string> selected = new List<string>();
         Shuffle(correct);
-        for (int i = 0; i < CORRECT_COUNT; i++) selected.Add(correct[i]);
+        for (int i = 0; i < config.spawnCorrectCount && i < correct.Count; i++)
+            selected.Add(correct[i]);
+
         List<string> decoys = new List<string>();
         foreach (CaseItemData item in chapter.items)
-            if (item != null && !string.IsNullOrEmpty(item.itemId) && !correct.Contains(item.itemId)) decoys.Add(item.itemId);
-        if (decoys.Count != 15) { Debug.LogError("[SPAWNER] Không đủ 15 vật chứng giả."); return null; }
+        {
+            if (item != null && !string.IsNullOrEmpty(item.itemId) && !correct.Contains(item.itemId))
+                decoys.Add(item.itemId);
+        }
+
+        if (decoys.Count != config.evidencePoolCount - config.correctEvidencePoolCount)
+        {
+            Debug.LogError("[SPAWNER] Số lượng nhóm không phải Correct Evidence không khớp ChapterConfig.");
+            return null;
+        }
         Shuffle(decoys);
-        for (int i = 0; i < DECOY_COUNT; i++) selected.Add(decoys[i]);
+        for (int i = 0; i < config.spawnDecoyCount && i < decoys.Count; i++)
+            selected.Add(decoys[i]);
+
+        if (selected.Count != config.spawnCount)
+        {
+            Debug.LogError("[SPAWNER] Tổng số Evidence được chọn không khớp spawnCount.");
+            return null;
+        }
         return selected;
     }
 
@@ -202,7 +252,8 @@ public class EvidenceSpawner : MonoBehaviour
         rect.anchoredPosition = saved.anchoredPosition; rect.sizeDelta = saved.sizeDelta;
         rect.localScale = saved.localScale == Vector3.zero ? Vector3.one : saved.localScale;
         data.evidenceId = item.itemId; data.evidenceName = item.itemName; data.description = item.description;
-        data.evidenceImage = FindSprite(item.itemId); data.isCollected = GameSessionData.IsEvidenceCollected(caseNumber, item.itemId);
+        data.imageResourcePath = item.imageResourcePath;
+        data.evidenceImage = FindSprite(item.itemId, item.imageResourcePath); data.isCollected = GameSessionData.IsEvidenceCollected(caseNumber, item.itemId);
         data.isSpecialEvidence = item.itemId == branch.specialEvidenceId;
         data.SetupVisual();
         button.onClick.RemoveAllListeners();

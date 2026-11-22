@@ -68,9 +68,9 @@ public class CipherController : MonoBehaviour
 
     public void RefreshPanel()
     {
-        if (GameManager.Instance == null || GameManager.Instance.SelectedChapter != 1)
+        if (GameManager.Instance == null || ChapterDefinition.Load(GameManager.Instance.SelectedChapter, true) == null)
         {
-            ShowEmptyState("Hệ thống mật mã hiện chỉ được cấu hình cho Chapter 1.");
+            ShowEmptyState("Chapter hiện tại chưa có cấu hình mật mã hợp lệ.");
             return;
         }
 
@@ -80,7 +80,8 @@ public class CipherController : MonoBehaviour
             return;
         }
 
-        branchCiphers = CipherDataLoader.GetCiphersForBranch(CaseSessionData.SelectedBranchId);
+        int chapterId = GameManager.Instance.SelectedChapter;
+        branchCiphers = CipherDataLoader.GetCiphersForBranch(chapterId, CaseSessionData.SelectedBranchId);
         List<CipherEntryData> collected = new List<CipherEntryData>();
 
         foreach (CipherEntryData cipher in branchCiphers)
@@ -203,8 +204,8 @@ public class CipherController : MonoBehaviour
             ? "Mật mã " + (cipher.caseNumber + 1)
             : cipher.title;
 
-        if (GameSessionData.IsCharacterDead(1, cipher.targetCharacterId))
-            label += "\nMục tiêu: " + CipherDataLoader.GetCharacterDisplayName(cipher.targetCharacterId) + " - Đã bị sát hại";
+        if (GameSessionData.IsCharacterDead(GameManager.Instance.SelectedChapter, cipher.targetCharacterId))
+            label += "\nMục tiêu: " + CipherDataLoader.GetCharacterDisplayName(GameManager.Instance.SelectedChapter, cipher.targetCharacterId) + " - Đã bị sát hại";
         else if (GameSessionData.IsCipherSolved(cipher.cipherId))
             label += "\nĐã giải mã";
         else if (active)
@@ -222,7 +223,7 @@ public class CipherController : MonoBehaviour
             return;
         }
 
-        Sprite sprite = CipherDataLoader.LoadCipherImage(selectedCipher);
+        Sprite sprite = CipherDataLoader.LoadCipherImage(GameManager.Instance.SelectedChapter, selectedCipher);
         if (cipherPreviewImage != null)
         {
             cipherPreviewImage.sprite = sprite;
@@ -230,7 +231,7 @@ public class CipherController : MonoBehaviour
             cipherPreviewImage.gameObject.SetActive(sprite != null);
         }
 
-        bool targetDead = GameSessionData.IsCharacterDead(1, selectedCipher.targetCharacterId);
+        bool targetDead = GameSessionData.IsCharacterDead(GameManager.Instance.SelectedChapter, selectedCipher.targetCharacterId);
         bool solved = GameSessionData.IsCipherSolved(selectedCipher.cipherId);
         bool active = string.Equals(selectedCipher.cipherId, GameSessionData.ActiveCipherId,
             StringComparison.OrdinalIgnoreCase);
@@ -297,7 +298,7 @@ public class CipherController : MonoBehaviour
         if (!string.Equals(selectedCipher.cipherId, GameSessionData.ActiveCipherId,
                 StringComparison.OrdinalIgnoreCase) ||
             GameSessionData.IsCipherSolved(selectedCipher.cipherId) ||
-            GameSessionData.IsCharacterDead(1, selectedCipher.targetCharacterId))
+            GameSessionData.IsCharacterDead(GameManager.Instance.SelectedChapter, selectedCipher.targetCharacterId))
         {
             Debug.LogWarning("[CIPHER] Mật mã này không còn là mật mã hiện tại.");
             RefreshPanel();
@@ -327,7 +328,7 @@ public class CipherController : MonoBehaviour
         if (possibleAnswers.Count == 0)
         {
             Debug.LogError("[CIPHER] Chưa cấu hình answer/acceptedAnswers cho " +
-                selectedCipher.cipherId + " trong C1_Cipher.json.");
+                selectedCipher.cipherId + " trong Cipher JSON của Chapter hiện tại.");
             return;
         }
 

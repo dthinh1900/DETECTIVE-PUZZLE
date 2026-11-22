@@ -14,15 +14,25 @@ public class MainStoryData
 public class MainStoryBranchData
 {
     public string branchId;
-
-    // Kết quả cố định của từng Branch trong Chapter 1.
     public string killerCharacterId;
-    public string deadAfterCase1CharacterId;
-    public string deadAfterCase2CharacterId;
-    public string deadAfterCase3CharacterId;
-    public string deadAfterCase4CharacterId;
+
+    // Danh sách ID nhân vật chết theo thứ tự sau từng Case.
+    // Đây là cấu trúc mở, thay cho việc chỉ có bốn trường deadAfterCase cố định.
+    public List<string> deathOrder;
 
     public List<MainStoryCaseData> cases;
+
+    public string GetDeadCharacterAfterCase(int caseNumber)
+    {
+        if (caseNumber < 1) return null;
+        if (deathOrder == null || caseNumber > deathOrder.Count) return null;
+        return deathOrder[caseNumber - 1];
+    }
+
+    public List<string> GetDeathOrder()
+    {
+        return deathOrder != null ? new List<string>(deathOrder) : new List<string>();
+    }
 }
 
 [Serializable]
@@ -39,5 +49,6 @@ public class MainStoryCaseData
 public class MainStoryDialogueData
 {
     public string speaker;
+    public string speakerCharacterId;
     public string text;
 }

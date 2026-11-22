@@ -1512,7 +1512,6 @@ MonoBehaviour:
   questionButtonPrefab: {fileID: 5810936004730424507, guid: 7374f030241a3f84eaffecd76130da54, type: 3}
   questionCountText: {fileID: 953070281}
   answerText: {fileID: 1340753261}
-  questionJson: {fileID: 4900000, guid: bbe328095951f2c4a87ee824de117e74, type: 3}
   questionLimit: 3
 --- !u!1 &707384841
 GameObject:
@@ -3297,7 +3296,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -299, y: 507.6}
+  m_AnchoredPosition: {x: -267, y: 507.6}
   m_SizeDelta: {x: -536.507, y: -1015.927}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1500577425
@@ -4144,8 +4143,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94bbe0958f2e66d44be883a11aee7f34, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ListCharacter
-  characterJsonChapter1: {fileID: 4900000, guid: 4e1d6a9db3fb7114d80b663ce7287e52, type: 3}
-  characterJsonChapter2: {fileID: 4900000, guid: d94a4e9fdf8b3c14ead649e23d4596fe, type: 3}
   characterContent: {fileID: 1813592418}
   characterButtonPrefab: {fileID: 3190526987608926282, guid: 8e7ccaa1cbe00cd4b90cebd4c47d61bb, type: 3}
   characterPortraits:

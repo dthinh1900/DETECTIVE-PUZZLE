@@ -37,16 +37,17 @@ public static class GameSaveManager
         {
             GameSaveData data = JsonUtility.FromJson<GameSaveData>(File.ReadAllText(SavePath, Encoding.UTF8));
             if (data == null || !data.hasSaveData) return null;
-            if (data.saveVersion != 3 && data.saveVersion != 4 && data.saveVersion != 5)
+            if (data.saveVersion != 3 && data.saveVersion != 4 &&
+                data.saveVersion != 5 && data.saveVersion != 6 && data.saveVersion != 7)
             {
                 Debug.LogWarning("[SAVE] Save không tương thích với cấu trúc hiện tại. Hãy bắt đầu New Game.");
                 return null;
             }
 
-            // Save Version 3 không có dữ liệu mật mã; Version 3/4 cũng chưa lưu giới hạn thời gian.
-            // GameManager sẽ dùng defaultTimerSeconds làm mức ban đầu khi Continue các Save cũ.
-            if (data.saveVersion == 3 || data.saveVersion == 4)
-                data.saveVersion = 5;
+            // Các Save Version 3-6 được nâng cấu trúc lên Version 7 khi đọc.
+            // Những trường mới (imageResourcePath) là tùy chọn nên Save cũ vẫn đọc được.
+            if (data.saveVersion >= 3 && data.saveVersion <= 6)
+                data.saveVersion = 7;
 
             Normalize(data);
             return data;
@@ -87,6 +88,8 @@ public static class GameSaveManager
         if (d.collectedCipherIds == null) d.collectedCipherIds = new System.Collections.Generic.List<string>();
         if (d.solvedCipherIds == null) d.solvedCipherIds = new System.Collections.Generic.List<string>();
         if (d.deadCharacters == null) d.deadCharacters = new System.Collections.Generic.List<CharacterDeathSaveData>();
+        if (d.completedTimelineCases == null) d.completedTimelineCases = new System.Collections.Generic.List<int>();
+        if (d.timelineStatementChanges == null) d.timelineStatementChanges = new System.Collections.Generic.List<TimelineStatementChangeSaveData>();
         if (d.viewingCaseNumber < 1 || d.viewingCaseNumber > d.currentCaseNumber)
             d.viewingCaseNumber = d.currentCaseNumber;
         foreach (CaseSaveData c in d.cases)

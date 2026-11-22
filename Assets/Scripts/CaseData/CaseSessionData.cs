@@ -1,65 +1,69 @@
 ﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public static class CaseSessionData
 {
-    // CaseSessionData.CurrentCaseNumber là Case cao nhất mà cốt truyện đã mở tới.
-    // Nó KHÔNG thay đổi khi người chơi quay lại xem một Case cũ.
+    // CurrentCaseNumber là Case tiến trình cao nhất đã mở; ViewingCaseNumber là hiện trường đang xem.
     public static int CurrentCaseNumber { get; private set; }
-
-    // Case đang được xem trong màn Explore. Có thể nhỏ hơn CurrentCaseNumber.
     public static int ViewingCaseNumber { get; private set; }
-
     public static string SelectedBranchId { get; private set; }
-
-    // Kết quả cốt truyện Chapter 1, xác định theo Branch và giữ nguyên suốt phiên chơi.
     public static string SelectedKillerCharacterId { get; private set; }
-    public static string DeadAfterCase1CharacterId { get; private set; }
-    public static string DeadAfterCase2CharacterId { get; private set; }
-    public static string DeadAfterCase3CharacterId { get; private set; }
-    public static string DeadAfterCase4CharacterId { get; private set; }
 
+    // Danh sách nạn nhân theo thứ tự sau mỗi Case, lấy từ MainStory JSON của Chapter.
+    private static readonly List<string> deathOrder = new List<string>();
     public static ChapterData CurrentChapter { get; private set; }
     public static CaseBranchData CurrentBranch { get; private set; }
-
-    // Dữ liệu JSON/Branch của hiện trường đang xem trong Explore.
     public static ChapterData ViewingChapter { get; private set; }
     public static CaseBranchData ViewingBranch { get; private set; }
-
     public static bool IsSessionStarted { get; private set; }
 
-    // Random Branch một lần khi mở Intro Chapter 1 (hoặc khi bắt đầu phiên ở Chapter khác).
+    public static int InvestigationCaseCount
+    {
+        get
+        {
+            int chapterId = GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1;
+            ChapterDefinition config = ChapterDefinition.Load(chapterId);
+            return config != null ? Mathf.Max(0, config.investigationCaseCount) : 0;
+        }
+    }
+
     public static void StartNewSession(ChapterData chapter, int caseNumber = 1)
     {
-        if (!IsValidChapter(chapter) || caseNumber < 1 || caseNumber > 4)
+        int chapterId = GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1;
+        ChapterDefinition config = ChapterDefinition.Load(chapterId, true);
+        if (config == null || !IsValidChapter(chapter, chapterId) || caseNumber < 1 || caseNumber > config.investigationCaseCount)
         {
             Debug.LogError("[SESSION] Chapter/Case không hợp lệ.");
             return;
         }
 
+        if (chapter.branches == null || chapter.branches.Count == 0)
+        {
+            Debug.LogError("[SESSION] Chapter không có Branch.");
+            return;
+        }
+
         int index = UnityEngine.Random.Range(0, chapter.branches.Count);
         CaseBranchData branch = chapter.branches[index];
-        if (branch == null || string.IsNullOrWhiteSpace(branch.branchId))
-            return;
-
+        if (branch == null || string.IsNullOrWhiteSpace(branch.branchId)) return;
         StartNewSession(chapter, caseNumber, branch.branchId);
     }
 
-    // Branch của Chapter 1 được random trước hội thoại Intro; không random lại khi bấm Bắt đầu điều tra.
     public static void StartNewSession(ChapterData chapter, int caseNumber, string selectedBranchId)
     {
         ClearSession();
-
-        if (!IsValidChapter(chapter) || caseNumber < 1 || caseNumber > 4 ||
-            string.IsNullOrWhiteSpace(selectedBranchId))
+        int chapterId = GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1;
+        ChapterDefinition config = ChapterDefinition.Load(chapterId, true);
+        if (config == null || !IsValidChapter(chapter, chapterId) || caseNumber < 1 ||
+            caseNumber > config.investigationCaseCount || string.IsNullOrWhiteSpace(selectedBranchId))
         {
             Debug.LogError("[SESSION] Chapter/Case/Branch không hợp lệ.");
             return;
         }
 
-        CaseBranchData branch = chapter.branches.Find(
-            b => b != null && string.Equals(b.branchId, selectedBranchId, StringComparison.OrdinalIgnoreCase));
-
+        CaseBranchData branch = chapter.branches.Find(b => b != null &&
+            string.Equals(b.branchId, selectedBranchId, StringComparison.OrdinalIgnoreCase));
         if (branch == null)
         {
             Debug.LogError("[SESSION] Không tìm thấy Branch đã chọn: " + selectedBranchId);
@@ -68,137 +72,125 @@ public static class CaseSessionData
 
         SetCurrent(chapter, branch, caseNumber);
         GameSessionData.ClearCharacterDeaths();
-
-        if (!ConfigureBranchFate(branch.branchId, null))
+        if (!ConfigureBranchFate(chapterId, branch.branchId, null))
         {
             ClearSession();
             return;
         }
 
-        Debug.Log($"[SESSION] New Game | Branch {SelectedBranchId} | Killer {SelectedKillerCharacterId} | Case {CurrentCaseNumber}");
+        Debug.Log("[SESSION] New Game | Chapter " + chapterId + " | Branch " + SelectedBranchId +
+            " | Killer " + SelectedKillerCharacterId + " | Case " + CurrentCaseNumber);
     }
 
     public static string GetDeadCharacterAfterCase(int completedCaseNumber)
     {
-        switch (completedCaseNumber)
-        {
-            case 1: return DeadAfterCase1CharacterId;
-            case 2: return DeadAfterCase2CharacterId;
-            case 3: return DeadAfterCase3CharacterId;
-            case 4: return DeadAfterCase4CharacterId;
-            default: return null;
-        }
+        if (completedCaseNumber < 1 || completedCaseNumber > deathOrder.Count) return null;
+        return deathOrder[completedCaseNumber - 1];
     }
 
-    // Chỉ dùng khi cốt truyện thực sự mở sang Case kế tiếp.
+    public static List<string> GetDeathOrder() => new List<string>(deathOrder);
+
     public static bool LoadNextCase(ChapterData nextChapter, int nextCaseNumber)
     {
         if (!IsSessionStarted || nextChapter == null || nextChapter.branches == null ||
-            nextCaseNumber != CurrentCaseNumber + 1 || nextCaseNumber > 4)
+            nextCaseNumber != CurrentCaseNumber + 1 || nextCaseNumber > InvestigationCaseCount ||
+            !IsValidChapter(nextChapter, GetCurrentChapterId()))
             return false;
 
-        CaseBranchData branch = nextChapter.branches.Find(
-            b => b != null && b.branchId == SelectedBranchId
-        );
-
+        CaseBranchData branch = nextChapter.branches.Find(b => b != null &&
+            string.Equals(b.branchId, SelectedBranchId, StringComparison.OrdinalIgnoreCase));
         if (branch == null)
         {
             Debug.LogError("[SESSION] Không tìm thấy Branch " + SelectedBranchId + " ở Case " + nextCaseNumber);
             return false;
         }
-
         SetCurrent(nextChapter, branch, nextCaseNumber);
         return true;
     }
 
-    public static bool RestoreSession(
-        ChapterData chapter,
-        string branchId,
-        int caseNumber,
-        string savedKillerCharacterId = null)
+    public static bool RestoreSession(ChapterData chapter, string branchId, int caseNumber, string savedKillerCharacterId = null)
     {
-        if (!IsValidChapter(chapter) || string.IsNullOrEmpty(branchId) || caseNumber < 1 || caseNumber > 4)
+        int chapterId = GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1;
+        ChapterDefinition config = ChapterDefinition.Load(chapterId, true);
+        if (config == null || !IsValidChapter(chapter, chapterId) || string.IsNullOrWhiteSpace(branchId) ||
+            caseNumber < 1 || caseNumber > config.investigationCaseCount)
             return false;
 
-        CaseBranchData branch = chapter.branches.Find(b => b != null && b.branchId == branchId);
+        CaseBranchData branch = chapter.branches.Find(b => b != null &&
+            string.Equals(b.branchId, branchId, StringComparison.OrdinalIgnoreCase));
         if (branch == null) return false;
-
         SetCurrent(chapter, branch, caseNumber);
-
-        if (!ConfigureBranchFate(branchId, savedKillerCharacterId))
+        if (!ConfigureBranchFate(chapterId, branchId, savedKillerCharacterId))
         {
             ClearSession();
             return false;
         }
-
-        Debug.Log($"[SESSION] Restore | Branch {branchId} | Killer {SelectedKillerCharacterId} | Progress Case {caseNumber}");
+        Debug.Log("[SESSION] Restore | Chapter " + chapterId + " | Branch " + branchId +
+            " | Killer " + SelectedKillerCharacterId + " | Case " + CurrentCaseNumber);
         return true;
     }
 
-    private static bool ConfigureBranchFate(string branchId, string savedKillerCharacterId)
+    private static bool ConfigureBranchFate(int chapterId, string branchId, string savedKillerCharacterId)
     {
         SelectedKillerCharacterId = null;
-        DeadAfterCase1CharacterId = null;
-        DeadAfterCase2CharacterId = null;
-        DeadAfterCase3CharacterId = null;
-        DeadAfterCase4CharacterId = null;
+        deathOrder.Clear();
 
-        if (GameManager.Instance == null || GameManager.Instance.SelectedChapter != 1)
-            return true;
-
-        MainStoryBranchData fate = MainStoryLoader.GetBranchConfiguration(branchId);
-        if (!MainStoryLoader.IsValidBranchFate(fate))
+        MainStoryBranchData fate = MainStoryLoader.GetBranchConfiguration(chapterId, branchId);
+        if (!MainStoryLoader.IsValidBranchFateForChapterPublic(fate, chapterId))
         {
-            Debug.LogError("[SESSION] Cấu hình hung thủ/thứ tự sát hại không hợp lệ cho Branch " + branchId);
+            Debug.LogError("[SESSION] Cấu hình hung thủ/thứ tự sát hại không hợp lệ cho Chapter " + chapterId + ", Branch " + branchId);
             return false;
         }
 
         SelectedKillerCharacterId = fate.killerCharacterId.Trim();
-        DeadAfterCase1CharacterId = fate.deadAfterCase1CharacterId.Trim();
-        DeadAfterCase2CharacterId = fate.deadAfterCase2CharacterId.Trim();
-        DeadAfterCase3CharacterId = fate.deadAfterCase3CharacterId.Trim();
-        DeadAfterCase4CharacterId = fate.deadAfterCase4CharacterId.Trim();
-
+        deathOrder.AddRange(fate.GetDeathOrder());
         if (!string.IsNullOrWhiteSpace(savedKillerCharacterId) &&
             !string.Equals(savedKillerCharacterId.Trim(), SelectedKillerCharacterId, StringComparison.OrdinalIgnoreCase))
         {
-            Debug.LogWarning("[SESSION] Hung thủ trong Save không khớp Branch. Đã khôi phục theo cấu hình cố định của Branch " + branchId);
+            Debug.LogWarning("[SESSION] Hung thủ trong Save khác cấu hình JSON. Giữ hung thủ cố định của Branch " + branchId + ".");
         }
-
         return true;
     }
 
-    // Chuyển hiện trường trong Explore mà KHÔNG làm thay đổi tiến trình cốt truyện.
-    // Chỉ cho phép xem những Case đã được mở (caseNumber <= CurrentCaseNumber).
     public static bool SetViewingCase(ChapterData chapter, int caseNumber)
     {
-        if (!IsSessionStarted || caseNumber < 1 || caseNumber > CurrentCaseNumber || !IsValidChapter(chapter))
+        if (!IsSessionStarted || caseNumber < 1 || caseNumber > CurrentCaseNumber ||
+            !IsValidChapter(chapter, GetCurrentChapterId()))
         {
             Debug.LogWarning("[SESSION] Case chưa mở khóa hoặc dữ liệu hiện trường không hợp lệ: " + caseNumber);
             return false;
         }
 
-        CaseBranchData branch = chapter.branches.Find(
-            b => b != null && b.branchId == SelectedBranchId
-        );
-
+        CaseBranchData branch = chapter.branches.Find(b => b != null &&
+            string.Equals(b.branchId, SelectedBranchId, StringComparison.OrdinalIgnoreCase));
         if (branch == null)
         {
             Debug.LogError("[SESSION] Case " + caseNumber + " không có Branch " + SelectedBranchId);
             return false;
         }
-
         ViewingCaseNumber = caseNumber;
         ViewingChapter = chapter;
         ViewingBranch = branch;
-        Debug.Log("[SESSION] Đang xem hiện trường Case " + caseNumber + " | Branch " + SelectedBranchId);
         return true;
     }
 
-    private static bool IsValidChapter(ChapterData chapter)
+    private static bool IsValidChapter(ChapterData chapter, int chapterId)
     {
-        return chapter != null && chapter.items != null && chapter.items.Count == 20 &&
-               chapter.branches != null && chapter.branches.Count == 3;
+        ChapterDefinition config = ChapterDefinition.Load(chapterId, true);
+        if (config == null || chapter == null || chapter.items == null || chapter.branches == null) return false;
+        if (chapter.items.Count != config.evidencePoolCount || chapter.branches.Count != config.branchCount) return false;
+        HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (CaseBranchData branch in chapter.branches)
+        {
+            if (branch == null || string.IsNullOrWhiteSpace(branch.branchId) || !seen.Add(branch.branchId.Trim())) return false;
+            if (config.branchIds != null && !config.ContainsBranch(branch.branchId)) return false;
+        }
+        if (config.branchIds != null)
+        {
+            foreach (string expectedBranchId in config.branchIds)
+                if (!seen.Contains(expectedBranchId)) return false;
+        }
+        return true;
     }
 
     private static void SetCurrent(ChapterData chapter, CaseBranchData branch, int caseNumber)
@@ -207,13 +199,13 @@ public static class CaseSessionData
         CurrentBranch = branch;
         SelectedBranchId = branch.branchId;
         CurrentCaseNumber = caseNumber;
-
-        // Khi New Game hoặc cốt truyện mở Case mới, mặc định hiện trường đang xem là Case mới.
         ViewingCaseNumber = caseNumber;
         ViewingChapter = chapter;
         ViewingBranch = branch;
         IsSessionStarted = true;
     }
+
+    private static int GetCurrentChapterId() => GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1;
 
     public static void ClearSession()
     {
@@ -223,10 +215,7 @@ public static class CaseSessionData
         ViewingBranch = null;
         SelectedBranchId = null;
         SelectedKillerCharacterId = null;
-        DeadAfterCase1CharacterId = null;
-        DeadAfterCase2CharacterId = null;
-        DeadAfterCase3CharacterId = null;
-        DeadAfterCase4CharacterId = null;
+        deathOrder.Clear();
         CurrentCaseNumber = 0;
         ViewingCaseNumber = 0;
         IsSessionStarted = false;
@@ -240,16 +229,14 @@ public static class CaseSessionData
 
     public static string GetEvidenceDetail(string itemId)
     {
-        if (CurrentChapter == null || CurrentChapter.items == null || CurrentBranch == null) return "";
+        if (CurrentChapter == null || CurrentChapter.items == null || CurrentBranch == null) return string.Empty;
         CaseItemData item = CurrentChapter.items.Find(x => x != null && x.itemId == itemId);
-        if (item == null) return "";
-
+        if (item == null) return string.Empty;
         if (IsCorrectEvidence(itemId))
         {
             CorrectEvidenceData correct = CurrentBranch.correctEvidence.Find(x => x != null && x.itemId == itemId);
-            return correct != null ? correct.killerInfo : "";
+            return correct != null ? correct.killerInfo : string.Empty;
         }
-
         return item.decoyDetail;
     }
 }

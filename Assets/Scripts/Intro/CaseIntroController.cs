@@ -13,6 +13,7 @@ public class CaseIntroController : MonoBehaviour
     public class IntroDialogueLine
     {
         public string speaker;
+        public string speakerCharacterId;
         public string text;
         public int backgroundIndex = -1;
     }
@@ -27,14 +28,7 @@ public class CaseIntroController : MonoBehaviour
         public string chapterName;
         public string summary;
     }
-    [Header("Chapter Intro JSON")]
-    [SerializeField] private TextAsset introChapter1;
-    [SerializeField] private TextAsset introChapter2;
-
-    [Header("Chapter Summary JSON")]
-    [SerializeField] private TextAsset summaryChapter1;
-    [SerializeField] private TextAsset summaryChapter2;
-
+    // Intro và Summary được tải hoàn toàn theo đường dẫn trong ChapterConfig.
     [Header("Background")]
     [SerializeField] private Image backgroundImage;
     [SerializeField] private Sprite[] backgrounds;
@@ -103,10 +97,13 @@ public class CaseIntroController : MonoBehaviour
         if (dialogueGroup != null)
             dialogueGroupOriginalPosition = dialogueGroup.anchoredPosition;
 
-        // Chapter 1: tự random Branch ngay khi mở Intro.
+        // Tự random Branch ngay khi mở Intro của mọi Chapter có cấu hình playable.
         // Branch và hung thủ được lưu trước hội thoại để mật mã Intro lấy đúng dữ liệu.
         // Nếu phiên chơi đã được khởi tạo (ví dụ quay lại/reload Intro), giữ nguyên Branch cũ.
-        if (selectedChapter == 1 && !CaseSessionData.IsSessionStarted)
+        ChapterDefinition selectedConfig = ChapterDefinition.Load(selectedChapter, true);
+        if (selectedConfig == null) return;
+
+        if (!CaseSessionData.IsSessionStarted)
         {
             ChapterDataLoader loader = GameManager.Instance.GetComponent<ChapterDataLoader>();
             if (loader == null)
@@ -115,10 +112,16 @@ public class CaseIntroController : MonoBehaviour
                 return;
             }
 
-            ChapterData chapter = loader.LoadCase(1, 1);
+            if (!loader.ValidateAllCasesForChapter(selectedChapter))
+            {
+                Debug.LogError("[INTRO] Dữ liệu Chapter " + selectedChapter + " chưa vượt qua kiểm tra toàn bộ Case/Branch. Chưa random Branch.");
+                return;
+            }
+
+            ChapterData chapter = loader.LoadCase(selectedChapter, 1);
             if (chapter == null)
             {
-                Debug.LogError("[INTRO] Không tải được dữ liệu Chapter 1 - Case 1 để random Branch.");
+                Debug.LogError("[INTRO] Không tải được dữ liệu Chapter " + selectedChapter + " - Case 1 để random Branch.");
                 return;
             }
 
@@ -126,7 +129,7 @@ public class CaseIntroController : MonoBehaviour
             if (!CaseSessionData.IsSessionStarted ||
                 string.IsNullOrWhiteSpace(CaseSessionData.SelectedBranchId))
             {
-                Debug.LogError("[INTRO] Không thể random và khởi tạo Branch cho Chapter 1.");
+                Debug.LogError("[INTRO] Không thể random và khởi tạo Branch cho Chapter " + selectedChapter + ".");
                 return;
             }
 
@@ -135,17 +138,14 @@ public class CaseIntroController : MonoBehaviour
                 " | Hung thủ: " + CaseSessionData.SelectedKillerCharacterId);
         }
 
-        if (selectedChapter == 1 &&
-            (!CaseSessionData.IsSessionStarted ||
-             CaseSessionData.CurrentCaseNumber != 1 ||
-             string.IsNullOrWhiteSpace(CaseSessionData.SelectedBranchId)))
+        if (!CaseSessionData.IsSessionStarted || CaseSessionData.CurrentCaseNumber != 1 ||
+            string.IsNullOrWhiteSpace(CaseSessionData.SelectedBranchId))
         {
-            Debug.LogError("[INTRO] Trạng thái Branch Chapter 1 không hợp lệ.");
+            Debug.LogError("[INTRO] Trạng thái Branch của Chapter hiện tại không hợp lệ.");
             return;
         }
 
         // Sau khi random (hoặc khôi phục) Branch, bắt đầu hội thoại Intro ngay.
-        // Các Chapter khác tiếp tục dùng luồng Intro hiện tại.
         BeginIntroDialogue();
     }
 
@@ -168,23 +168,16 @@ public class CaseIntroController : MonoBehaviour
 
 
         // Chapter 1
-        if (selectedChapter == 1)
-        {
-            selectedIntroJson = introChapter1;
-        }
-
-        // Chapter 2
-        else if (selectedChapter == 2)
-        {
-            selectedIntroJson = introChapter2;
-        }
+        ChapterDefinition config = ChapterDefinition.Load(selectedChapter, true);
+        if (config != null && !string.IsNullOrWhiteSpace(config.introDialogueResourcePath))
+            selectedIntroJson = Resources.Load<TextAsset>(config.introDialogueResourcePath);
 
         if (selectedIntroJson == null)
         {
             Debug.LogError(
                 "Chưa gán Intro JSON cho Chapter "
                 + selectedChapter
-                + " trong Inspector!"
+                + " theo introDialogueResourcePath trong ChapterConfig!"
             );
 
             return;
@@ -218,26 +211,17 @@ public class CaseIntroController : MonoBehaviour
     private void LoadSummaryData()
     {
         TextAsset selectedSummaryJson = null;
+        ChapterDefinition config = ChapterDefinition.Load(selectedChapter, true);
+        if (config != null && !string.IsNullOrWhiteSpace(config.introSummaryResourcePath))
+            selectedSummaryJson = Resources.Load<TextAsset>(config.introSummaryResourcePath);
 
-
-        // Chapter 1
-        if (selectedChapter == 1)
-        {
-            selectedSummaryJson = summaryChapter1;
-        }
-
-        // Chapter 2
-        else if (selectedChapter == 2)
-        {
-            selectedSummaryJson = summaryChapter2;
-        }
 
         if (selectedSummaryJson == null)
         {
             Debug.LogError(
                 "Chưa gán Summary JSON cho Chapter "
                 + selectedChapter
-                + " trong Inspector!"
+                + " theo introSummaryResourcePath trong ChapterConfig!"
             );
 
             return;
@@ -322,6 +306,19 @@ public class CaseIntroController : MonoBehaviour
             backgrounds[index];
     }
 
+    private Sprite GetLegacyPortrait(string speaker)
+    {
+        switch (speaker)
+        {
+            case "Giang": return giangPortrait;
+            case "Bảo": case "Bao": return baoPortrait;
+            case "Chi": return chiPortrait;
+            case "Dũng": case "Dung": return dungPortrait;
+            case "Hải": case "Hai": return haiPortrait;
+            default: return null;
+        }
+    }
+
     public void OnNextDialogue()
     {
         if (dialogueData == null ||
@@ -381,75 +378,16 @@ public class CaseIntroController : MonoBehaviour
         }
 
         Sprite portrait = null;
-
-
-        switch (line.speaker)
+        if (string.Equals(line.speaker, "ChatGPT", StringComparison.OrdinalIgnoreCase))
+            portrait = chatGPTPortrait;
+        else if (!string.Equals(line.speaker, "Người dẫn chuyện", StringComparison.OrdinalIgnoreCase))
         {
-            case "ChatGPT":
-
-                portrait = chatGPTPortrait;
-
-                break;
-
-
-            case "Giang":
-
-                portrait = giangPortrait;
-
-                break;
-
-
-            case "Bảo":
-
-            case "Bao":
-
-                portrait = baoPortrait;
-
-                break;
-
-
-            case "Chi":
-
-                portrait = chiPortrait;
-
-                break;
-
-
-            case "Dũng":
-
-            case "Dung":
-
-                portrait = dungPortrait;
-
-                break;
-
-
-            case "Hải":
-
-            case "Hai":
-
-                portrait = haiPortrait;
-
-                break;
-
-
-            case "Người dẫn chuyện":
-
-                portrait = null;
-
-                break;
-
-
-            default:
-
-                Debug.LogWarning(
-                    "Không tìm thấy Portrait cho speaker: "
-                    + line.speaker
-                );
-
-                portrait = null;
-
-                break;
+            string characterId = !string.IsNullOrWhiteSpace(line.speakerCharacterId)
+                ? line.speakerCharacterId
+                : CharacterDataRepository.GetCharacterIdByName(selectedChapter, line.speaker);
+            portrait = CharacterDataRepository.LoadPortrait(selectedChapter, characterId);
+            if (portrait == null && string.IsNullOrWhiteSpace(line.speakerCharacterId))
+                portrait = GetLegacyPortrait(line.speaker);
         }
 
         if (characterImage != null)
@@ -471,8 +409,8 @@ public class CaseIntroController : MonoBehaviour
 
     private void ShowIntroCipherRewardPanel()
     {
-        // Chapter 2 chưa có cấu hình mật mã; giữ nguyên luồng Intro hiện tại.
-        if (selectedChapter != 1)
+        ChapterDefinition config = ChapterDefinition.Load(selectedChapter, true);
+        if (config == null || string.IsNullOrWhiteSpace(config.cipherResourcePath))
         {
             ShowCaseSummary();
             return;
@@ -484,7 +422,7 @@ public class CaseIntroController : MonoBehaviour
             return;
         }
 
-        CipherEntryData cipher = CipherDataLoader.GetIntroCipher(CaseSessionData.SelectedBranchId);
+        CipherEntryData cipher = CipherDataLoader.GetIntroCipher(selectedChapter, CaseSessionData.SelectedBranchId);
 
         if (cipher == null)
         {
@@ -501,7 +439,7 @@ public class CaseIntroController : MonoBehaviour
         if (caseSummaryPanel != null)
             caseSummaryPanel.SetActive(false);
 
-        Sprite sprite = CipherDataLoader.LoadCipherImage(cipher);
+        Sprite sprite = CipherDataLoader.LoadCipherImage(selectedChapter, cipher);
         if (introCipherRewardImage != null)
         {
             introCipherRewardImage.sprite = sprite;
@@ -566,6 +504,14 @@ public class CaseIntroController : MonoBehaviour
                 + "\n\n"
                 + summaryData.summary;
         }
+
+        // Ghi nhận Intro sau khi phần tóm tắt được đưa ra cho người chơi.
+        // Timeline sẽ dùng chính dữ liệu tóm tắt này, không tự viết lại nội dung.
+        GameSessionData.MarkIntroTimelineCompleted(
+            selectedChapter,
+            summaryData.chapterName,
+            summaryData.summary
+        );
     }
 
     public void OnSkipDialogue()
@@ -602,27 +548,14 @@ public class CaseIntroController : MonoBehaviour
             return;
         }
 
-        if (chapterNumber == 1)
+        // Branch đã được random và lưu ngay khi mở Intro của Chapter hiện tại.
+        // Tuyệt đối không random lại khi người chơi bấm Bắt đầu điều tra.
+        if (!CaseSessionData.IsSessionStarted ||
+            CaseSessionData.CurrentCaseNumber != caseNumber ||
+            string.IsNullOrWhiteSpace(CaseSessionData.SelectedBranchId))
         {
-            // Chapter 1 đã random và lưu Branch ngay khi mở Intro.
-            // Tuyệt đối không random lại khi bấm nút bắt đầu điều tra.
-            if (!CaseSessionData.IsSessionStarted ||
-                CaseSessionData.CurrentCaseNumber != 1 ||
-                string.IsNullOrWhiteSpace(CaseSessionData.SelectedBranchId))
-            {
-                Debug.LogError("[INTRO] Không tìm thấy Branch đã random khi mở Intro Chapter 1.");
-                return;
-            }
-        }
-        else
-        {
-            // Chapter khác giữ nguyên cơ chế hiện có.
-            CaseSessionData.StartNewSession(chapter, caseNumber);
-            if (!CaseSessionData.IsSessionStarted)
-            {
-                Debug.LogError("Không thể khởi tạo phiên chơi.");
-                return;
-            }
+            Debug.LogError("[INTRO] Không tìm thấy Branch đã được khởi tạo khi mở Intro Chapter " + chapterNumber + ".");
+            return;
         }
 
         GameManager.Instance.StartNewTimer();

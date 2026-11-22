@@ -1,0 +1,164 @@
+{
+  "chapterId": 1,
+  "branches": [
+    {
+      "branchId": "BR01",
+      "suspectCharacterIds": [
+        "BAO",
+        "CHI",
+        "DUNG",
+        "GIANG",
+        "HAI"
+      ],
+      "evidenceOptionIds": [],
+      "correctEvidenceIds": [
+        "A001",
+        "A002",
+        "A003",
+        "A004",
+        "A005",
+        "B001",
+        "B006",
+        "B011",
+        "B016",
+        "B020",
+        "C004",
+        "C009",
+        "C014",
+        "C018",
+        "C019",
+        "D002",
+        "D005",
+        "D008",
+        "D011",
+        "D014"
+      ],
+      "motiveOptions": [
+        {
+          "optionId": "MOTIVE_TEST_01_A",
+          "title": "Lợi ích vật chất",
+          "description": "Động cơ giả dùng để kiểm tra lựa chọn động cơ."
+        },
+        {
+          "optionId": "MOTIVE_TEST_01_B",
+          "title": "Che giấu bí mật",
+          "description": "Động cơ giả dùng để kiểm tra lựa chọn động cơ."
+        },
+        {
+          "optionId": "MOTIVE_TEST_01_C",
+          "title": "Trả thù cá nhân",
+          "description": "Động cơ giả dùng để kiểm tra lựa chọn động cơ."
+        }
+      ],
+      "correctMotiveIds": [
+        "MOTIVE_TEST_01_B"
+      ]
+    },
+    {
+      "branchId": "BR02",
+      "suspectCharacterIds": [
+        "BAO",
+        "CHI",
+        "DUNG",
+        "GIANG",
+        "HAI"
+      ],
+      "evidenceOptionIds": [],
+      "correctEvidenceIds": [
+        "A006",
+        "A007",
+        "A008",
+        "A009",
+        "A010",
+        "B002",
+        "B007",
+        "B012",
+        "B017",
+        "B018",
+        "C005",
+        "C010",
+        "C015",
+        "C016",
+        "C017",
+        "D003",
+        "D006",
+        "D009",
+        "D012",
+        "D015"
+      ],
+      "motiveOptions": [
+        {
+          "optionId": "MOTIVE_TEST_02_A",
+          "title": "Áp lực tài chính",
+          "description": "Động cơ giả dùng để kiểm tra lựa chọn động cơ."
+        },
+        {
+          "optionId": "MOTIVE_TEST_02_B",
+          "title": "Bảo vệ bí mật",
+          "description": "Động cơ giả dùng để kiểm tra lựa chọn động cơ."
+        },
+        {
+          "optionId": "MOTIVE_TEST_02_C",
+          "title": "Ghen tuông",
+          "description": "Động cơ giả dùng để kiểm tra lựa chọn động cơ."
+        }
+      ],
+      "correctMotiveIds": [
+        "MOTIVE_TEST_02_B"
+      ]
+    },
+    {
+      "branchId": "BR03",
+      "suspectCharacterIds": [
+        "BAO",
+        "CHI",
+        "DUNG",
+        "GIANG",
+        "HAI"
+      ],
+      "evidenceOptionIds": [],
+      "correctEvidenceIds": [
+        "A011",
+        "A012",
+        "A013",
+        "A014",
+        "A015",
+        "B003",
+        "B008",
+        "B013",
+        "B019",
+        "B020",
+        "C001",
+        "C007",
+        "C012",
+        "C018",
+        "C019",
+        "D001",
+        "D004",
+        "D007",
+        "D010",
+        "D013"
+      ],
+      "motiveOptions": [
+        {
+          "optionId": "MOTIVE_TEST_03_A",
+          "title": "Tranh giành tài sản",
+          "description": "Động cơ giả dùng để kiểm tra lựa chọn động cơ."
+        },
+        {
+          "optionId": "MOTIVE_TEST_03_B",
+          "title": "Che giấu dấu vết",
+          "description": "Động cơ giả dùng để kiểm tra lựa chọn động cơ."
+        },
+        {
+          "optionId": "MOTIVE_TEST_03_C",
+          "title": "Thù hận trong quá khứ",
+          "description": "Động cơ giả dùng để kiểm tra lựa chọn động cơ."
+        }
+      ],
+      "correctMotiveIds": [
+        "MOTIVE_TEST_03_B"
+      ]
+    }
+  ]
+}

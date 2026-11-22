@@ -126,13 +126,13 @@ public class GameManager : MonoBehaviour
         if (newGameSelectionPending) return;
         if (gameLost || gameWon || !CaseSessionData.IsSessionStarted || CaseSessionData.CurrentCaseNumber < 1) return;
         string activeScene = SceneManager.GetActiveScene().name;
-        if (activeScene == "Investigation" || activeScene == "Story" ||
+        if (activeScene == "CaseIntro" || activeScene == "Investigation" || activeScene == "Story" ||
             activeScene == "MainStory" || activeScene == "Deduction")
             lastGameplayScene = activeScene;
         string targetScene = sceneOverride;
         if (string.IsNullOrEmpty(targetScene))
             targetScene = (activeScene == "MainMenu" || activeScene == "ChapterSelect" || activeScene == "CaseIntro") ? lastGameplayScene : activeScene;
-        if (targetScene != "Investigation" && targetScene != "Story" &&
+        if (targetScene != "CaseIntro" && targetScene != "Investigation" && targetScene != "Story" &&
             targetScene != "MainStory" && targetScene != "Deduction")
             targetScene = "Investigation";
 
@@ -192,19 +192,23 @@ public class GameManager : MonoBehaviour
                 return false;
         }
 
+        // Xác định Scene khôi phục TRƯỚC khi quyết định có chạy Timer hay không.
+        // Intro là phần thiết lập cốt truyện, chưa tính thời gian suy luận.
+        lastGameplayScene = string.IsNullOrEmpty(data.currentSceneName) ? "Investigation" : data.currentSceneName;
+        if (lastGameplayScene != "CaseIntro" && lastGameplayScene != "Investigation" && lastGameplayScene != "Story" &&
+            lastGameplayScene != "MainStory" && lastGameplayScene != "Deduction")
+            lastGameplayScene = "Investigation";
+
         // Save cũ (Version 3/4) chưa có mức thời gian tối đa; dùng lại cấu hình mặc định.
         maxTimerPerStageSeconds = data.maxTimerPerStageSeconds > 0f
             ? data.maxTimerPerStageSeconds
             : Mathf.Max(0f, defaultTimerSeconds);
         remainingTime = Mathf.Clamp(data.remainingTime, 0f, maxTimerPerStageSeconds);
-        timerRunning = remainingTime > 0f;
+        // Continue trong Intro vẫn giữ remainingTime/maxTimer nhưng không chạy Timer.
+        timerRunning = remainingTime > 0f && !string.Equals(lastGameplayScene, "CaseIntro", StringComparison.OrdinalIgnoreCase);
         timeUpHandled = remainingTime <= 0f;
         storyDialogueIndex = Mathf.Max(0, data.storyDialogueIndex);
         finalChancePending = data.finalChancePending;
-        lastGameplayScene = string.IsNullOrEmpty(data.currentSceneName) ? "Investigation" : data.currentSceneName;
-        if (lastGameplayScene != "Investigation" && lastGameplayScene != "Story" &&
-            lastGameplayScene != "MainStory" && lastGameplayScene != "Deduction")
-            lastGameplayScene = "Investigation";
         SceneManager.LoadScene(lastGameplayScene);
         return true;
     }
@@ -270,6 +274,23 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene("Deduction");
     }
 
+    // Người chơi chọn đúng hung thủ + vật chứng + động cơ ở màn Deduction cuối.
+    // Scene Deduction sẽ tự hiển thị Panel_Win sau khi hàm này được gọi.
+    public void WinImmediatelyFromFinalDeduction()
+    {
+        if (gameLost || gameWon) return;
+        gameWon = true;
+        cipherVictoryPending = false;
+        timerRunning = false;
+        timeUpHandled = true;
+        finalChancePending = false;
+        storyDialogueIndex = 0;
+        resumeTimerAfterCipherWrongAnswer = false;
+        GameSaveManager.DeleteSave();
+        OnTimerUpdated?.Invoke(remainingTime);
+        Debug.Log("[GAME WIN] Người chơi đưa ra kết luận cuối cùng chính xác.");
+    }
+
     // Kết thúc ván ngay khi người chơi đưa ra suy luận sai.
     // Không trừ thêm thời gian; dừng timer và xóa Save để không thể Continue ván đã thua.
     public void LoseImmediately()
@@ -293,9 +314,11 @@ public class GameManager : MonoBehaviour
     // Giữ nguyên dữ liệu Case 4, chỉ mở thêm một lượt điều tra cuối cùng.
     public void BeginFinalChanceInvestigation()
     {
-        if (!CaseSessionData.IsSessionStarted || CaseSessionData.CurrentCaseNumber != 4)
+        ChapterDefinition config = ChapterDefinition.Load(selectedChapter, true);
+        if (config == null || !CaseSessionData.IsSessionStarted || CaseSessionData.CurrentCaseNumber != config.investigationCaseCount)
         {
-            Debug.LogError("[FINAL CHANCE] Chỉ có thể bắt đầu sau khi hoàn thành Vụ án 4.");
+            Debug.LogError("[FINAL CHANCE] Chỉ có thể bắt đầu sau khi hoàn thành toàn bộ " +
+                (config != null ? config.investigationCaseCount : 0) + " vụ án của Chapter.");
             return;
         }
 

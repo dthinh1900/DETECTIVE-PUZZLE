@@ -9,6 +9,7 @@ public class CollectedEvidenceInfo
     public string evidenceId;
     public string evidenceName;
     public string description;
+    public string imageResourcePath;
     public Sprite evidenceImage;
 }
 
@@ -33,8 +34,19 @@ public static class GameSessionData
     private static readonly HashSet<string> collectedCipherIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
     private static readonly HashSet<string> solvedCipherIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
+    // Tiến trình Timeline được lưu độc lập với dữ liệu hiển thị.
+    private static readonly HashSet<int> completedTimelineCases = new HashSet<int>();
+    private static readonly List<TimelineStatementChangeSaveData> timelineStatementChanges =
+        new List<TimelineStatementChangeSaveData>();
+    private static bool introTimelineCompleted;
+    private static string introTimelineTitle;
+    private static string introTimelineSummary;
+
     public static string PendingSpecialEvidenceId { get; private set; }
     public static string ActiveCipherId { get; private set; }
+    public static bool IntroTimelineCompleted => introTimelineCompleted;
+    public static string IntroTimelineTitle => introTimelineTitle;
+    public static string IntroTimelineSummary => introTimelineSummary;
 
     // ---------------- Cipher progress ----------------
     public static bool IsCipherCollected(string cipherId)
@@ -194,14 +206,189 @@ public static class GameSessionData
         if (GameManager.Instance != null) AddStatement(GameManager.Instance.SelectedChapter, characterId, question, answer);
     }
 
-    // Lưu lớp ghi đè riêng. Không thay đổi collectedStatements hay JSON gốc.
+    // Lưu lớp ghi đè riêng. Không thay đổi JSON gốc.
+    // Overload cũ được giữ để tương thích; mặc định lấy Case/Branch hiện tại.
     public static void UpsertStoryStatement(int chapterId, string characterId, string question, string answer)
     {
-        if (chapterId <= 0 || string.IsNullOrWhiteSpace(characterId) || string.IsNullOrWhiteSpace(question) || string.IsNullOrWhiteSpace(answer)) return;
-        StatementInfo old = storyStatementOverrides.Find(s => s.chapterId == chapterId && string.Equals(s.characterId, characterId, StringComparison.OrdinalIgnoreCase) && string.Equals(s.question, question, StringComparison.OrdinalIgnoreCase));
-        if (old != null) old.answer = answer;
-        else storyStatementOverrides.Add(new StatementInfo { chapterId = chapterId, characterId = characterId, question = question, answer = answer });
+        UpsertStoryStatement(
+            chapterId,
+            CaseSessionData.CurrentCaseNumber,
+            CaseSessionData.SelectedBranchId,
+            characterId,
+            question,
+            answer
+        );
+    }
+
+    public static void UpsertStoryStatement(
+        int chapterId,
+        int caseNumber,
+        string branchId,
+        string characterId,
+        string question,
+        string answer)
+    {
+        if (chapterId <= 0 || string.IsNullOrWhiteSpace(characterId) ||
+            string.IsNullOrWhiteSpace(question) || string.IsNullOrWhiteSpace(answer))
+            return;
+
+        StatementInfo previousOverride = storyStatementOverrides.Find(s =>
+            s.chapterId == chapterId &&
+            string.Equals(s.characterId, characterId, StringComparison.OrdinalIgnoreCase) &&
+            string.Equals(s.question, question, StringComparison.OrdinalIgnoreCase));
+
+        StatementInfo previouslyHeard = collectedStatements.Find(s =>
+            s.chapterId == chapterId &&
+            string.Equals(s.characterId, characterId, StringComparison.OrdinalIgnoreCase) &&
+            string.Equals(s.question, question, StringComparison.OrdinalIgnoreCase));
+
+        // Chỉ ghi vào Timeline nếu người chơi đã thực sự hỏi và nghe lời khai trước đó.
+        // Nếu Story cập nhật trước lần hỏi đầu tiên, Timeline không tiết lộ sự thay đổi này.
+        if (IsQuestionAsked(chapterId, characterId, question) && previouslyHeard != null)
+        {
+            string previousAnswer = previousOverride != null
+                ? previousOverride.answer
+                : previouslyHeard.answer;
+
+            if (!string.IsNullOrWhiteSpace(previousAnswer) &&
+                !string.Equals(previousAnswer.Trim(), answer.Trim(), StringComparison.Ordinal))
+            {
+                AddTimelineStatementChange(
+                    chapterId, caseNumber, branchId, characterId, question,
+                    previousAnswer, answer
+                );
+            }
+        }
+
+        if (previousOverride != null)
+            previousOverride.answer = answer;
+        else
+            storyStatementOverrides.Add(new StatementInfo
+            {
+                chapterId = chapterId,
+                characterId = characterId,
+                question = question,
+                answer = answer
+            });
+
         AutoSave();
+    }
+
+    private static void AddTimelineStatementChange(
+        int chapterId, int caseNumber, string branchId, string characterId,
+        string question, string previousAnswer, string updatedAnswer)
+    {
+        ChapterDefinition config = ChapterDefinition.Load(chapterId);
+        if (config == null || caseNumber < 1 || caseNumber > config.investigationCaseCount)
+            return;
+
+        bool alreadyExists = timelineStatementChanges.Exists(x =>
+            x != null && x.chapterId == chapterId && x.caseNumber == caseNumber &&
+            string.Equals(x.branchId, branchId, StringComparison.OrdinalIgnoreCase) &&
+            string.Equals(x.characterId, characterId, StringComparison.OrdinalIgnoreCase) &&
+            string.Equals(x.question, question, StringComparison.OrdinalIgnoreCase) &&
+            string.Equals(x.previousAnswer, previousAnswer, StringComparison.Ordinal) &&
+            string.Equals(x.updatedAnswer, updatedAnswer, StringComparison.Ordinal));
+
+        if (alreadyExists)
+            return;
+
+        timelineStatementChanges.Add(new TimelineStatementChangeSaveData
+        {
+            chapterId = chapterId,
+            caseNumber = caseNumber,
+            branchId = branchId,
+            characterId = characterId,
+            question = question,
+            previousAnswer = previousAnswer,
+            updatedAnswer = updatedAnswer
+        });
+
+        Debug.Log("[TIMELINE] Ghi nhận lời khai thay đổi sau khi người chơi đã hỏi: " + characterId);
+    }
+
+    public static List<TimelineStatementChangeSaveData> GetTimelineStatementChanges(int chapterId, int caseNumber)
+    {
+        return GetTimelineStatementChanges(chapterId, caseNumber, null);
+    }
+
+    public static List<TimelineStatementChangeSaveData> GetTimelineStatementChanges(
+        int chapterId, int caseNumber, string branchId)
+    {
+        List<TimelineStatementChangeSaveData> result = new List<TimelineStatementChangeSaveData>();
+        foreach (TimelineStatementChangeSaveData item in timelineStatementChanges)
+        {
+            if (item == null || item.chapterId != chapterId || item.caseNumber != caseNumber)
+                continue;
+
+            if (!string.IsNullOrWhiteSpace(branchId) &&
+                !string.Equals(item.branchId, branchId, StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            result.Add(CloneTimelineStatementChange(item));
+        }
+        return result;
+    }
+
+    private static TimelineStatementChangeSaveData CloneTimelineStatementChange(TimelineStatementChangeSaveData source)
+    {
+        return new TimelineStatementChangeSaveData
+        {
+            chapterId = source.chapterId,
+            caseNumber = source.caseNumber,
+            branchId = source.branchId,
+            characterId = source.characterId,
+            question = source.question,
+            previousAnswer = source.previousAnswer,
+            updatedAnswer = source.updatedAnswer
+        };
+    }
+
+    // ---------------- Timeline progress ----------------
+    public static void MarkIntroTimelineCompleted(int chapterId, string title, string summary)
+    {
+        if (chapterId <= 0)
+            return;
+
+        bool changed = !introTimelineCompleted ||
+            !string.Equals(introTimelineTitle, title, StringComparison.Ordinal) ||
+            !string.Equals(introTimelineSummary, summary, StringComparison.Ordinal);
+
+        introTimelineCompleted = true;
+        introTimelineTitle = title;
+        introTimelineSummary = summary;
+
+        if (changed)
+        {
+            Debug.Log("[TIMELINE] Đã ghi nhận phần Intro Chapter " + chapterId + ".");
+            AutoSave();
+        }
+    }
+
+    public static bool IsTimelineCaseCompleted(int chapterId, int caseNumber)
+    {
+        ChapterDefinition config = ChapterDefinition.Load(chapterId);
+        return config != null && caseNumber >= 1 && caseNumber <= config.investigationCaseCount && completedTimelineCases.Contains(caseNumber);
+    }
+
+    public static bool MarkTimelineCaseCompleted(int chapterId, int caseNumber)
+    {
+        ChapterDefinition config = ChapterDefinition.Load(chapterId);
+        if (config == null || caseNumber < 1 || caseNumber > config.investigationCaseCount)
+            return false;
+
+        bool added = completedTimelineCases.Add(caseNumber);
+        if (added)
+        {
+            Debug.Log("[TIMELINE] Đã ghi nhận MainStory Case " + caseNumber + " hoàn thành.");
+            AutoSave();
+        }
+        return added;
+    }
+
+    public static List<int> GetCompletedTimelineCases()
+    {
+        return new List<int>(completedTimelineCases);
     }
 
     // Thứ tự ưu tiên: đáp án Story cập nhật > lời khai đã hỏi > JSON gốc.
@@ -291,6 +478,7 @@ public static class GameSessionData
             evidenceId = evidence.evidenceId,
             evidenceName = evidence.evidenceName,
             description = evidence.description,
+            imageResourcePath = evidence.imageResourcePath,
             evidenceImage = evidence.evidenceImage
         });
         AutoSave();
@@ -321,10 +509,19 @@ public static class GameSessionData
     public static void ClearCollectedEvidence() { collectedEvidence.Clear(); PendingSpecialEvidenceId = null; }
 
     // ---------------- Spawned evidence and exact layout ----------------
-    public static bool HasSavedSpawnedEvidence(int caseNumber) => spawnedByCase.ContainsKey(caseNumber) && spawnedByCase[caseNumber] != null && spawnedByCase[caseNumber].Count == 12;
+    private static int GetExpectedSpawnCount(int chapterId = 0)
+    {
+        if (chapterId <= 0 && GameManager.Instance != null) chapterId = GameManager.Instance.SelectedChapter;
+        ChapterDefinition config = ChapterDefinition.Load(chapterId);
+        return config != null ? Mathf.Max(0, config.spawnCount) : 0;
+    }
+
+    public static bool HasSavedSpawnedEvidence(int caseNumber) => spawnedByCase.ContainsKey(caseNumber) &&
+        spawnedByCase[caseNumber] != null && spawnedByCase[caseNumber].Count == GetExpectedSpawnCount();
     public static void SaveSpawnedEvidence(int caseNumber, List<SpawnedEvidenceSaveData> entries)
     {
-        if (caseNumber < 1 || entries == null || entries.Count != 12) { Debug.LogError("[SAVE] Danh sách vật chứng phải có 12 phần tử."); return; }
+        int expected = GetExpectedSpawnCount();
+        if (caseNumber < 1 || entries == null || entries.Count != expected) { Debug.LogError("[SAVE] Danh sách vật chứng phải có " + expected + " phần tử theo ChapterConfig."); return; }
         if (HasSavedSpawnedEvidence(caseNumber)) return;
         spawnedByCase[caseNumber] = CloneSpawnData(entries);
         AutoSave();
@@ -336,7 +533,7 @@ public static class GameSessionData
     // Giữ tương thích với code cũ.
     public static void SaveSpawnedEvidenceIds(int caseNumber, List<string> ids)
     {
-        if (ids == null || ids.Count != 12) return;
+        if (ids == null || ids.Count != GetExpectedSpawnCount()) return;
         List<SpawnedEvidenceSaveData> entries = new List<SpawnedEvidenceSaveData>();
         for (int i = 0; i < ids.Count; i++) entries.Add(new SpawnedEvidenceSaveData { evidenceId = ids[i], spawnPointIndex = i, localScale = Vector3.one });
         SaveSpawnedEvidence(caseNumber, entries);
@@ -377,7 +574,7 @@ public static class GameSessionData
             data.cases.Add(new CaseSaveData { caseNumber = pair.Key, spawnedEvidence = CloneSpawnData(pair.Value) });
         data.collectedEvidence.Clear();
         foreach (CollectedEvidenceInfo e in collectedEvidence.Values)
-            data.collectedEvidence.Add(new CollectedEvidenceSaveData { caseNumber = e.caseNumber, evidenceId = e.evidenceId, evidenceName = e.evidenceName, description = e.description });
+            data.collectedEvidence.Add(new CollectedEvidenceSaveData { caseNumber = e.caseNumber, evidenceId = e.evidenceId, evidenceName = e.evidenceName, description = e.description, imageResourcePath = e.imageResourcePath });
         data.statements.Clear();
         foreach (StatementInfo s in collectedStatements)
             data.statements.Add(new StatementSaveData { chapterId = s.chapterId, characterId = s.characterId, question = s.question, answer = s.answer });
@@ -391,50 +588,73 @@ public static class GameSessionData
         data.collectedCipherIds = GetCollectedCipherIds();
         data.solvedCipherIds = GetSolvedCipherIds();
         data.activeCipherId = ActiveCipherId;
+        data.introTimelineCompleted = introTimelineCompleted;
+        data.introTimelineTitle = introTimelineTitle;
+        data.introTimelineSummary = introTimelineSummary;
+        data.completedTimelineCases = GetCompletedTimelineCases();
+        data.timelineStatementChanges = new List<TimelineStatementChangeSaveData>();
+        foreach (TimelineStatementChangeSaveData change in timelineStatementChanges)
+            if (change != null) data.timelineStatementChanges.Add(CloneTimelineStatementChange(change));
     }
 
     public static void RestoreFromSave(GameSaveData data)
     {
         collectedStatements.Clear(); storyStatementOverrides.Clear(); askedQuestionKeys.Clear(); completedStoryKeys.Clear(); collectedEvidence.Clear(); spawnedByCase.Clear(); deadCharacters.Clear();
+        completedTimelineCases.Clear();
+        timelineStatementChanges.Clear();
+        introTimelineCompleted = false;
+        introTimelineTitle = null;
+        introTimelineSummary = null;
         ClearCipherProgress();
         PendingSpecialEvidenceId = data.pendingSpecialEvidenceId;
 
-        if (data.chapterId == 1 && CaseSessionData.IsSessionStarted)
+        ChapterDefinition chapterConfig = ChapterDefinition.Load(data.chapterId);
+        int caseCount = chapterConfig != null ? chapterConfig.investigationCaseCount : 0;
+
+        if (data.introTimelineCompleted || CaseSessionData.IsSessionStarted)
         {
-            // Chapter 1 có thứ tự sát hại khác nhau theo Branch.
-            // Dùng số người đã chết trong Save làm tiến độ, rồi ánh xạ lại ID theo Branch hiện tại.
-            int savedDeathCount = 0;
-            if (data.deadCharacters != null)
-            {
-                foreach (CharacterDeathSaveData death in data.deadCharacters)
-                {
-                    if (death != null && death.chapterId == 1)
-                        savedDeathCount++;
-                }
-            }
-
-            // CurrentCaseNumber chỉ tăng sau khi người chơi rời EndPanel của Case trước.
-            int progressDeathCount = 0;
-            if (data.currentCaseNumber >= 2) progressDeathCount = 1;
-            if (data.currentCaseNumber >= 3) progressDeathCount = 2;
-            if (data.currentCaseNumber >= 4) progressDeathCount = 3;
-            if (data.finalChancePending) progressDeathCount = 4;
-
-            int deathsToRestore = Mathf.Clamp(Math.Max(savedDeathCount, progressDeathCount), 0, 4);
-            for (int completedCase = 1; completedCase <= deathsToRestore; completedCase++)
-            {
-                string characterId = CaseSessionData.GetDeadCharacterAfterCase(completedCase);
-                AddCharacterDeathWithoutSave(1, characterId);
-            }
+            // Tương thích Save cũ: có phiên chơi nhưng chưa lưu cờ Intro Timeline thì vẫn khôi phục Intro đã xem.
+            introTimelineCompleted = true;
+            introTimelineTitle = data.introTimelineTitle;
+            introTimelineSummary = data.introTimelineSummary;
         }
-        else if (data.deadCharacters != null)
+
+        if (data.completedTimelineCases != null)
+        {
+            foreach (int caseNumber in data.completedTimelineCases)
+                if (caseNumber >= 1 && caseNumber <= caseCount) completedTimelineCases.Add(caseNumber);
+        }
+
+        // Khôi phục Timeline cho Save cũ dựa trên Case đã mở.
+        for (int completedCase = 1; completedCase <= caseCount; completedCase++)
+        {
+            if (data.currentCaseNumber > completedCase || data.finalChancePending)
+                completedTimelineCases.Add(completedCase);
+        }
+
+        if (data.timelineStatementChanges != null)
+        {
+            foreach (TimelineStatementChangeSaveData change in data.timelineStatementChanges)
+                if (change != null) timelineStatementChanges.Add(CloneTimelineStatementChange(change));
+        }
+
+        // Khôi phục danh sách nạn nhân theo deathOrder của Branch; số lượng Case không còn khóa cứng là 4.
+        int savedDeathCount = 0;
+        if (data.deadCharacters != null)
         {
             foreach (CharacterDeathSaveData death in data.deadCharacters)
-            {
-                if (death != null)
-                    AddCharacterDeathWithoutSave(death.chapterId, death.characterId);
-            }
+                if (death != null && death.chapterId == data.chapterId) savedDeathCount++;
         }
+
+        int progressDeathCount = Mathf.Clamp(data.currentCaseNumber - 1, 0, caseCount);
+        if (data.finalChancePending) progressDeathCount = caseCount;
+        int deathsToRestore = Mathf.Clamp(Math.Max(savedDeathCount, progressDeathCount), 0, caseCount);
+        for (int completedCase = 1; completedCase <= deathsToRestore; completedCase++)
+        {
+            string characterId = CaseSessionData.GetDeadCharacterAfterCase(completedCase);
+            AddCharacterDeathWithoutSave(data.chapterId, characterId);
+        }
+
         if (data.statements != null) foreach (StatementSaveData s in data.statements) if (s != null) collectedStatements.Add(new StatementInfo { chapterId = s.chapterId, characterId = s.characterId, question = s.question, answer = s.answer });
         if (data.storyStatementOverrides != null) foreach (StatementSaveData s in data.storyStatementOverrides) if (s != null) storyStatementOverrides.Add(new StatementInfo { chapterId = s.chapterId, characterId = s.characterId, question = s.question, answer = s.answer });
         if (data.askedQuestionKeys != null) foreach (string key in data.askedQuestionKeys) if (!string.IsNullOrEmpty(key)) askedQuestionKeys.Add(key);
@@ -462,14 +682,39 @@ public static class GameSessionData
                 }
             }
         }
-        if (data.cases != null) foreach (CaseSaveData c in data.cases) if (c != null && c.spawnedEvidence != null && c.spawnedEvidence.Count == 12) spawnedByCase[c.caseNumber] = CloneSpawnData(c.spawnedEvidence);
-        if (data.collectedEvidence != null) foreach (CollectedEvidenceSaveData e in data.collectedEvidence) if (e != null && !string.IsNullOrEmpty(e.evidenceId))
-                    collectedEvidence[EvidenceKey(e.caseNumber, e.evidenceId)] = new CollectedEvidenceInfo { caseNumber = e.caseNumber, evidenceId = e.evidenceId, evidenceName = e.evidenceName, description = e.description, evidenceImage = null };
+        int expectedSpawnCount = GetExpectedSpawnCount(data.chapterId);
+        if (data.cases != null)
+            foreach (CaseSaveData c in data.cases)
+                if (c != null && c.spawnedEvidence != null && c.spawnedEvidence.Count == expectedSpawnCount)
+                    spawnedByCase[c.caseNumber] = CloneSpawnData(c.spawnedEvidence);
+        if (data.collectedEvidence != null)
+            foreach (CollectedEvidenceSaveData e in data.collectedEvidence)
+                if (e != null && !string.IsNullOrEmpty(e.evidenceId))
+                    collectedEvidence[EvidenceKey(e.caseNumber, e.evidenceId)] = new CollectedEvidenceInfo
+                    {
+                        caseNumber = e.caseNumber,
+                        evidenceId = e.evidenceId,
+                        evidenceName = e.evidenceName,
+                        description = e.description,
+                        imageResourcePath = e.imageResourcePath,
+                        evidenceImage = null
+                    };
     }
 
     public static void ClearAllSessionData()
     {
-        ClearStatements(); ClearCollectedEvidence(); ClearSavedSpawnedEvidence(); completedStoryKeys.Clear(); ClearCharacterDeaths(); ClearCipherProgress(); PendingSpecialEvidenceId = null;
+        ClearStatements();
+        ClearCollectedEvidence();
+        ClearSavedSpawnedEvidence();
+        completedStoryKeys.Clear();
+        ClearCharacterDeaths();
+        ClearCipherProgress();
+        completedTimelineCases.Clear();
+        timelineStatementChanges.Clear();
+        introTimelineCompleted = false;
+        introTimelineTitle = null;
+        introTimelineSummary = null;
+        PendingSpecialEvidenceId = null;
     }
 
     private static void AutoSave()

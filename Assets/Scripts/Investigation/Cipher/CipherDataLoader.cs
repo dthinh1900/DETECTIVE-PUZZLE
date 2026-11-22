@@ -4,169 +4,135 @@ using UnityEngine;
 
 public static class CipherDataLoader
 {
-    private const string CHAPTER1_RESOURCE_PATH = "CipherData/C1_Cipher";
-    private static CipherChapterData cachedChapter1;
-    private static string cachedJsonText;
+    private static readonly Dictionary<int, CipherChapterData> Cache = new Dictionary<int, CipherChapterData>();
+    private static readonly Dictionary<int, string> CacheText = new Dictionary<int, string>();
 
-    public static CipherChapterData LoadChapter1Data(bool forceReload = false)
+    public static CipherChapterData LoadChapterData(int chapterId, bool forceReload = false)
     {
-        TextAsset json = Resources.Load<TextAsset>(CHAPTER1_RESOURCE_PATH);
+        ChapterDefinition config = ChapterDefinition.Load(chapterId, true);
+        if (config == null || string.IsNullOrWhiteSpace(config.cipherResourcePath)) return null;
+        TextAsset json = Resources.Load<TextAsset>(config.cipherResourcePath);
         if (json == null)
         {
-            Debug.LogError("[CIPHER] Không tìm thấy Resources/" + CHAPTER1_RESOURCE_PATH + ".json");
+            Debug.LogError("[CIPHER] Không tìm thấy Resources/" + config.cipherResourcePath + ".json");
             return null;
         }
-
-        if (!forceReload && cachedChapter1 != null && cachedJsonText == json.text)
-            return cachedChapter1;
+        if (!forceReload && Cache.TryGetValue(chapterId, out CipherChapterData cached) &&
+            CacheText.TryGetValue(chapterId, out string cachedText) && cachedText == json.text) return cached;
 
         CipherChapterData data = JsonUtility.FromJson<CipherChapterData>(json.text);
-        if (data == null || data.chapterId != 1 || data.branches == null || data.branches.Count != 3)
+        if (data == null || data.chapterId != chapterId || data.branches == null || data.branches.Count != config.branchCount)
         {
-            Debug.LogError("[CIPHER] C1_Cipher.json không đúng cấu trúc hoặc phải có đúng 3 Branch.");
-            cachedChapter1 = null;
-            cachedJsonText = null;
+            Debug.LogError("[CIPHER] Cipher JSON Chapter " + chapterId + " không hợp lệ hoặc số Branch không khớp ChapterConfig.");
             return null;
         }
 
-        string[] requiredBranches = { "BR01", "BR02", "BR03" };
-        HashSet<string> allCipherIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-
-        foreach (string branchId in requiredBranches)
+        HashSet<string> branchSeen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        HashSet<string> cipherSeen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (CipherBranchData branch in data.branches)
         {
-            CipherBranchData branch = data.branches.Find(b => b != null &&
-                string.Equals(b.branchId, branchId, StringComparison.OrdinalIgnoreCase));
-
-            MainStoryBranchData fate = MainStoryLoader.GetBranchConfiguration(branchId);
-            if (branch == null || branch.ciphers == null || branch.ciphers.Count != 4 ||
-                !MainStoryLoader.IsValidBranchFate(fate))
+            if (branch == null || string.IsNullOrWhiteSpace(branch.branchId) || !branchSeen.Add(branch.branchId.Trim()) ||
+                (config.branchIds != null && !config.ContainsBranch(branch.branchId)))
             {
-                Debug.LogError("[CIPHER] Branch " + branchId + " phải có đủ 4 mật mã và cấu hình tử vong hợp lệ.");
+                Debug.LogError("[CIPHER] Branch ID thiếu, trùng hoặc không có trong ChapterConfig.");
                 return null;
             }
-
-            string[] expectedTargets =
+            MainStoryBranchData fate = MainStoryLoader.GetBranchConfiguration(chapterId, branch.branchId);
+            if (!MainStoryLoader.IsValidBranchFateForChapterPublic(fate, chapterId))
             {
-                fate.deadAfterCase1CharacterId,
-                fate.deadAfterCase2CharacterId,
-                fate.deadAfterCase3CharacterId,
-                fate.deadAfterCase4CharacterId
-            };
-
-            for (int receiveAfterCase = 0; receiveAfterCase <= 3; receiveAfterCase++)
+                Debug.LogError("[CIPHER] Chưa có cấu hình tử vong hợp lệ cho " + branch.branchId);
+                return null;
+            }
+            List<string> deathOrder = fate.GetDeathOrder();
+            if (branch.ciphers == null || branch.ciphers.Count != deathOrder.Count)
             {
-                CipherEntryData cipher = branch.ciphers.Find(c => c != null && c.caseNumber == receiveAfterCase);
-                if (cipher == null ||
-                    string.IsNullOrWhiteSpace(cipher.cipherId) ||
-                    string.IsNullOrWhiteSpace(cipher.targetCharacterId) ||
-                    string.IsNullOrWhiteSpace(cipher.imageResourcePath))
+                Debug.LogError("[CIPHER] Số mật mã phải bằng số mục tiêu không phải hung thủ trong " + branch.branchId);
+                return null;
+            }
+            foreach (CipherEntryData cipher in branch.ciphers)
+            {
+                if (cipher == null || string.IsNullOrWhiteSpace(cipher.cipherId) ||
+                    string.IsNullOrWhiteSpace(cipher.targetCharacterId) || string.IsNullOrWhiteSpace(cipher.imageResourcePath) ||
+                    !cipherSeen.Add(cipher.cipherId.Trim()))
                 {
-                    Debug.LogError("[CIPHER] Branch " + branchId + " thiếu mật mã ở thứ tự " + receiveAfterCase + ".");
+                    Debug.LogError("[CIPHER] Mật mã thiếu trường bắt buộc hoặc cipherId trùng trong " + branch.branchId);
                     return null;
                 }
-
-                if (!allCipherIds.Add(cipher.cipherId.Trim()))
+                if (cipher.caseNumber < 0 || cipher.caseNumber >= deathOrder.Count ||
+                    !string.Equals(cipher.targetCharacterId, deathOrder[cipher.caseNumber], StringComparison.OrdinalIgnoreCase))
                 {
-                    Debug.LogError("[CIPHER] cipherId bị trùng: " + cipher.cipherId);
+                    Debug.LogError("[CIPHER] Mục tiêu mật mã " + cipher.cipherId + " không khớp deathOrder của " + branch.branchId);
                     return null;
                 }
-
-                if (!string.Equals(cipher.targetCharacterId.Trim(), expectedTargets[receiveAfterCase],
-                    StringComparison.OrdinalIgnoreCase))
+                if (string.Equals(cipher.targetCharacterId, fate.killerCharacterId, StringComparison.OrdinalIgnoreCase))
                 {
-                    Debug.LogError("[CIPHER] Mục tiêu " + cipher.cipherId +
-                        " không khớp thứ tự sát hại của " + branchId + ". Mong đợi: " +
-                        expectedTargets[receiveAfterCase]);
-                    return null;
-                }
-
-                if (string.Equals(cipher.targetCharacterId.Trim(), fate.killerCharacterId,
-                    StringComparison.OrdinalIgnoreCase))
-                {
-                    Debug.LogError("[CIPHER] Không được tạo mật mã hướng đến hung thủ: " + branchId);
+                    Debug.LogError("[CIPHER] Không được tạo mật mã nhắm đến hung thủ: " + branch.branchId);
                     return null;
                 }
             }
         }
 
-        cachedChapter1 = data;
-        cachedJsonText = json.text;
-        return cachedChapter1;
+        foreach (string branchId in config.branchIds ?? new string[0])
+            if (!branchSeen.Contains(branchId)) { Debug.LogError("[CIPHER] Thiếu Branch " + branchId); return null; }
+
+        Cache[chapterId] = data;
+        CacheText[chapterId] = json.text;
+        return data;
     }
 
-    public static CipherEntryData GetIntroCipher(string branchId)
+    public static CipherChapterData LoadChapter1Data(bool forceReload = false) => LoadChapterData(1, forceReload);
+
+    public static CipherEntryData GetIntroCipher(int chapterId, string branchId)
     {
-        CipherBranchData branch = GetBranch(branchId);
-        return branch != null && branch.ciphers != null
-            ? branch.ciphers.Find(c => c != null && c.caseNumber == 0)
-            : null;
+        CipherBranchData branch = GetBranch(chapterId, branchId);
+        return branch?.ciphers?.Find(c => c != null && c.caseNumber == 0);
     }
+    public static CipherEntryData GetIntroCipher(string branchId) => GetIntroCipher(1, branchId);
 
-    // Sau MainStory Case 1, 2, 3 lần lượt nhận mật mã 1, 2, 3.
-    // Không có mật mã thưởng sau Case 4.
-    public static CipherEntryData GetStoryCipher(string branchId, int completedCaseNumber)
+    // Sau MainStory Case N, nhận bản ghi có caseNumber == N. ChapterConfig quyết định có phát hay không.
+    public static CipherEntryData GetStoryCipher(int chapterId, string branchId, int completedCaseNumber)
     {
-        if (string.IsNullOrWhiteSpace(branchId) || completedCaseNumber < 1 || completedCaseNumber > 3)
-            return null;
-
-        CipherBranchData branch = GetBranch(branchId);
-        return branch != null && branch.ciphers != null
-            ? branch.ciphers.Find(c => c != null && c.caseNumber == completedCaseNumber)
-            : null;
+        ChapterDefinition config = ChapterDefinition.Load(chapterId, true);
+        if (config == null || !config.HasCipherRewardAfterCase(completedCaseNumber)) return null;
+        CipherBranchData branch = GetBranch(chapterId, branchId);
+        return branch?.ciphers?.Find(c => c != null && c.caseNumber == completedCaseNumber);
     }
+    public static CipherEntryData GetStoryCipher(string branchId, int completedCaseNumber) => GetStoryCipher(1, branchId, completedCaseNumber);
 
-    public static List<CipherEntryData> GetCiphersForBranch(string branchId)
+    public static List<CipherEntryData> GetCiphersForBranch(int chapterId, string branchId)
     {
-        List<CipherEntryData> result = new List<CipherEntryData>();
-        CipherBranchData branch = GetBranch(branchId);
-        if (branch == null || branch.ciphers == null)
-            return result;
-
-        result.AddRange(branch.ciphers.FindAll(c => c != null));
+        CipherBranchData branch = GetBranch(chapterId, branchId);
+        List<CipherEntryData> result = branch?.ciphers != null ? new List<CipherEntryData>(branch.ciphers) : new List<CipherEntryData>();
+        result.RemoveAll(c => c == null);
         result.Sort((a, b) => a.caseNumber.CompareTo(b.caseNumber));
         return result;
     }
+    public static List<CipherEntryData> GetCiphersForBranch(string branchId) => GetCiphersForBranch(1, branchId);
 
-    public static Sprite LoadCipherImage(CipherEntryData cipher)
+    public static Sprite LoadCipherImage(int chapterId, CipherEntryData cipher)
     {
-        if (cipher == null || string.IsNullOrWhiteSpace(cipher.imageResourcePath))
-            return null;
-
+        if (cipher == null || string.IsNullOrWhiteSpace(cipher.imageResourcePath)) return null;
         Sprite sprite = Resources.Load<Sprite>(cipher.imageResourcePath.Trim());
-        if (sprite == null)
-        {
-            Debug.LogWarning("[CIPHER] Không tìm thấy Sprite tại Resources/" +
-                             cipher.imageResourcePath + " (đường dẫn trong C1_Cipher.json).");
-        }
+        if (sprite == null) Debug.LogWarning("[CIPHER] Không tìm thấy Sprite tại Resources/" + cipher.imageResourcePath);
         return sprite;
     }
-
-    public static string GetCharacterDisplayName(string characterId)
+    public static Sprite LoadCipherImage(CipherEntryData cipher)
     {
-        if (string.IsNullOrWhiteSpace(characterId))
-            return "Chưa xác định";
-
-        switch (characterId.Trim().ToUpperInvariant())
-        {
-            case "BAO": return "Bảo";
-            case "CHI": return "Chi";
-            case "DUNG": return "Dũng";
-            case "GIANG": return "Giang";
-            case "HAI": return "Hải";
-            default: return characterId;
-        }
+        int chapterId = GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1;
+        return LoadCipherImage(chapterId, cipher);
     }
 
-    private static CipherBranchData GetBranch(string branchId)
+    public static string GetCharacterDisplayName(int chapterId, string characterId) => CharacterDataRepository.GetDisplayName(chapterId, characterId);
+    public static string GetCharacterDisplayName(string characterId)
     {
-        if (string.IsNullOrWhiteSpace(branchId))
-            return null;
+        int chapterId = GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1;
+        return GetCharacterDisplayName(chapterId, characterId);
+    }
 
-        CipherChapterData data = LoadChapter1Data();
-        if (data == null || data.branches == null)
-            return null;
-
-        return data.branches.Find(b => b != null &&
-            string.Equals(b.branchId, branchId, StringComparison.OrdinalIgnoreCase));
+    private static CipherBranchData GetBranch(int chapterId, string branchId)
+    {
+        if (string.IsNullOrWhiteSpace(branchId)) return null;
+        CipherChapterData data = LoadChapterData(chapterId);
+        return data?.branches?.Find(b => b != null && string.Equals(b.branchId, branchId, StringComparison.OrdinalIgnoreCase));
     }
 }

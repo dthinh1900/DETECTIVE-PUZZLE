@@ -1,5 +1,4 @@
-﻿
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -19,50 +18,59 @@ public class CaseFileController : MonoBehaviour
 
     private void Start()
     {
-        // Gắn sự kiện cho các nút Tab
-        btnEvidence.onClick.AddListener(ShowEvidence);
-        btnStatements.onClick.AddListener(ShowStatements);
-        btnCipher.onClick.AddListener(ShowCipher);
-        btnTimeline.onClick.AddListener(ShowTimeline);
+        if (btnEvidence != null) btnEvidence.onClick.AddListener(ShowEvidence);
+        if (btnStatements != null) btnStatements.onClick.AddListener(ShowStatements);
+        if (btnCipher != null) btnCipher.onClick.AddListener(ShowCipher);
+        if (btnTimeline != null) btnTimeline.onClick.AddListener(ShowTimeline);
 
-        // Mặc định mở Tab Vật chứng
         ShowEvidence();
     }
 
-    // Hiển thị Tab Vật chứng
     public void ShowEvidence()
     {
         ShowPanel(panelEvidence);
     }
 
-    // Hiển thị Tab Lời khai
     public void ShowStatements()
     {
         ShowPanel(panelStatements);
     }
 
-    // Hiển thị Tab Mật mã
     public void ShowCipher()
     {
         ShowPanel(panelCipher);
     }
 
-    // Hiển thị Tab Timeline
     public void ShowTimeline()
     {
+        if (panelTimeline == null)
+        {
+            Debug.LogError("[TIMELINE] Chưa gán Panel_Timeline trong CaseFileController.");
+            return;
+        }
+
         ShowPanel(panelTimeline);
+
+        // TimelineController phải được gắn sẵn trên Panel_Timeline trong Scene.
+        // Không tự AddComponent và không tự tạo giao diện khi chạy game.
+        TimelineController timeline = panelTimeline.GetComponent<TimelineController>();
+        if (timeline == null)
+        {
+            Debug.LogError("[TIMELINE] Panel_Timeline chưa được gắn TimelineController.", panelTimeline);
+            return;
+        }
+
+        timeline.RefreshTimeline();
     }
 
-    // Chỉ hiển thị một Panel tại một thời điểm
     private void ShowPanel(GameObject selectedPanel)
     {
-        panelEvidence.SetActive(selectedPanel == panelEvidence);
-        panelStatements.SetActive(selectedPanel == panelStatements);
-        panelCipher.SetActive(selectedPanel == panelCipher);
-        panelTimeline.SetActive(selectedPanel == panelTimeline);
+        if (panelEvidence != null) panelEvidence.SetActive(selectedPanel == panelEvidence);
+        if (panelStatements != null) panelStatements.SetActive(selectedPanel == panelStatements);
+        if (panelCipher != null) panelCipher.SetActive(selectedPanel == panelCipher);
+        if (panelTimeline != null) panelTimeline.SetActive(selectedPanel == panelTimeline);
     }
 
-    // Quay lại màn hình điều tra
     public void OnBack()
     {
         SceneManager.LoadScene("Investigation");

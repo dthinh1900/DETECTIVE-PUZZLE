@@ -5,7 +5,7 @@ using UnityEngine;
 [Serializable]
 public class GameSaveData
 {
-    public int saveVersion = 5;
+    public int saveVersion = 7;
     public int chapterId;
     public string selectedBranchId;
     public string selectedKillerCharacterId;
@@ -33,6 +33,25 @@ public class GameSaveData
     public List<string> collectedCipherIds = new List<string>();
     public List<string> solvedCipherIds = new List<string>();
     public string activeCipherId;
+
+    // Tiến trình Timeline Chapter 1.
+    public bool introTimelineCompleted;
+    public string introTimelineTitle;
+    public string introTimelineSummary;
+    public List<int> completedTimelineCases = new List<int>();
+    public List<TimelineStatementChangeSaveData> timelineStatementChanges = new List<TimelineStatementChangeSaveData>();
+}
+
+[Serializable]
+public class TimelineStatementChangeSaveData
+{
+    public int chapterId;
+    public int caseNumber;
+    public string branchId;
+    public string characterId;
+    public string question;
+    public string previousAnswer;
+    public string updatedAnswer;
 }
 
 [Serializable]
@@ -70,6 +89,7 @@ public class CollectedEvidenceSaveData
     public string evidenceId;
     public string evidenceName;
     public string description;
+    public string imageResourcePath;
 }
 
 [Serializable]

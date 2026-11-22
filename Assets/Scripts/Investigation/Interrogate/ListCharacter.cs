@@ -7,10 +7,7 @@ using TMPro;
 
 public class ListCharacter : MonoBehaviour
 {
-    [Header("JSON nhân vật theo chương")]
-    [SerializeField] private TextAsset characterJsonChapter1;
-    [SerializeField] private TextAsset characterJsonChapter2;
-
+    // Characters được tải theo ChapterConfig thông qua CharacterDataRepository.
     [Header("Danh sách nút nhân vật")]
     [SerializeField] private Transform characterContent;
     [SerializeField] private Button characterButtonPrefab;
@@ -46,57 +43,22 @@ public class ListCharacter : MonoBehaviour
     // Chọn JSON theo chương
     private void LoadCharacterData(int chapterId)
     {
-        TextAsset selectedJson = null;
+        characterListData = CharacterDataRepository.Load(chapterId);
 
-        if (chapterId == 1)
-            selectedJson = characterJsonChapter1;
-        else if (chapterId == 2)
-            selectedJson = characterJsonChapter2;
-        else
+        if (characterListData == null || characterListData.characters == null)
         {
-            Debug.LogError(
-                "[LIST CHARACTER] Chương không hợp lệ: " + chapterId
-            );
+            Debug.LogError("[LIST CHARACTER] Không tải được Characters.json của Chapter " + chapterId);
             return;
         }
 
-        if (selectedJson == null)
-        {
-            Debug.LogError(
-                "[LIST CHARACTER] Chưa gán JSON cho chương " + chapterId
-            );
-            return;
-        }
-
-        characterListData =
-            JsonUtility.FromJson<CaseCharacterListData>(
-                selectedJson.text
-            );
-
-        if (characterListData == null ||
-            characterListData.characters == null)
-        {
-            Debug.LogError("[LIST CHARACTER] JSON không hợp lệ!");
-            return;
-        }
-
-        // isDead trong CharactersC1.json là trạng thái gốc.
-        // Trạng thái của lượt chơi hiện tại được lấy từ GameSessionData.
         foreach (CaseCharacterInfo character in characterListData.characters)
         {
-            if (character != null &&
-                GameSessionData.IsCharacterDead(chapterId, character.characterId))
-            {
-                character.isDead = true;
-            }
+            if (character == null) continue;
+            character.isDead = GameSessionData.IsCharacterDead(chapterId, character.characterId);
         }
 
-        Debug.Log(
-            "[LIST CHARACTER] Đã tải " +
-            characterListData.characters.Length +
-            " nhân vật của chương " +
-            chapterId
-        );
+        Debug.Log("[LIST CHARACTER] Đã tải " + characterListData.characters.Length +
+            " nhân vật từ dữ liệu Chapter " + chapterId + ".");
     }
 
     // Tạo nút nhân vật
@@ -194,10 +156,9 @@ public class ListCharacter : MonoBehaviour
             return;
         }
 
-        Sprite portrait = GetCharacterPortrait(
-            currentChapterId,
-            character.characterId
-        );
+        Sprite portrait = CharacterDataRepository.LoadPortrait(currentChapterId, character.characterId);
+        if (portrait == null)
+            portrait = GetCharacterPortrait(currentChapterId, character.characterId);
 
         if (portrait == null)
         {

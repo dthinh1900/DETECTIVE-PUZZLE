@@ -1,0 +1,31 @@
+{
+  "chapterId": 2,
+  "chapterName": "DETECTIVE PUZZLE - CHƯƠNG 02",
+  "isPlayable": false,
+  "investigationCaseCount": 0,
+  "finalStoryCaseNumber": 0,
+  "branchCount": 3,
+  "evidencePoolCount": 0,
+  "correctEvidencePoolCount": 0,
+  "spawnCorrectCount": 0,
+  "spawnDecoyCount": 0,
+  "spawnCount": 0,
+  "maxCollectedEvidencePerCase": 4,
+  "questionsPerCharacterLimit": 3,
+  "caseResourcePathPattern": "Chapters/Chapter02/Cases/C2_Vuan{1}",
+  "charactersResourcePath": "Chapters/Chapter02/Characters",
+  "questionsResourcePath": "Chapters/Chapter02/Questions",
+  "storyResourcePath": "Chapters/Chapter02/Stories",
+  "mainStoryResourcePath": "",
+  "cipherResourcePath": "",
+  "deductionResourcePath": "",
+  "introDialogueResourcePath": "Chapters/Chapter02/IntroDialogue",
+  "introSummaryResourcePath": "Chapters/Chapter02/IntroSummary",
+  "timelineIntroResourcePath": "",
+  "branchIds": [
+    "BR01",
+    "BR02",
+    "BR03"
+  ],
+  "cipherRewardAfterCases": []
+}

@@ -1,0 +1,64 @@
+{
+  "characters": [
+    {
+      "characterId": "BAO",
+      "questions": []
+    },
+    {
+      "characterId": "CHI",
+      "questions": []
+    },
+    {
+      "characterId": "DUNG",
+      "questions": []
+    },
+    {
+      "characterId": "GIANG",
+      "questions": []
+    },
+    {
+      "characterId": "HAI",
+      "questions": []
+    },
+    {
+      "characterId": "ANH",
+      "questions": []
+    },
+    {
+      "characterId": "BINH",
+      "questions": []
+    },
+    {
+      "characterId": "CUONG",
+      "questions": []
+    },
+    {
+      "characterId": "DUC",
+      "questions": []
+    },
+    {
+      "characterId": "HUNG",
+      "questions": []
+    },
+    {
+      "characterId": "LAN",
+      "questions": []
+    },
+    {
+      "characterId": "LINH",
+      "questions": []
+    },
+    {
+      "characterId": "MINH",
+      "questions": []
+    },
+    {
+      "characterId": "NAM",
+      "questions": []
+    },
+    {
+      "characterId": "PHUONG",
+      "questions": []
+    }
+  ]
+}

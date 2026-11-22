@@ -7,6 +7,8 @@ public class EvidenceItemData : MonoBehaviour
     public string evidenceId;
     public string evidenceName;
     [TextArea(3, 6)] public string description;
+    [Tooltip("Resources path tùy chọn của Sprite vật chứng. Để trống thì dùng Sprite map cũ trong Inspector.")]
+    public string imageResourcePath;
     [Header("Hình ảnh vật chứng")]
     public Sprite evidenceImage;
     [SerializeField] private Image displayImage;

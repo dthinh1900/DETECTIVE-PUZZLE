@@ -7,7 +7,6 @@ public class ExploreController : MonoBehaviour
 {
     [Header("Sinh vật phẩm")]
     [SerializeField] private EvidenceSpawner evidenceSpawner;
-    private const int MAX_EVIDENCE = 4;
     private const string STORY_SCENE_NAME = "Story";
 
     [System.Serializable]
@@ -23,7 +22,7 @@ public class ExploreController : MonoBehaviour
         public GameObject evidenceGroup;
     }
 
-    [Header("Bốn hiện trường: Element 0-3 tương ứng Case 1-4")]
+    [Header("Các hiện trường: Element 0 tương ứng Case 1, Element 1 tương ứng Case 2...")]
     public LocationData[] locations;
     [Header("Background")]
     public Image backgroundImage;
@@ -56,9 +55,12 @@ public class ExploreController : MonoBehaviour
             return;
         }
 
-        if (locations == null || locations.Length != 4)
+        ChapterDefinition chapterConfig = ChapterDefinition.Load(GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 0, true);
+        if (chapterConfig == null) return;
+        if (locations == null || locations.Length < chapterConfig.investigationCaseCount)
         {
-            Debug.LogError("[EXPLORE] Locations phải có đúng 4 phần tử, tương ứng Case 1-4.");
+            Debug.LogError("[EXPLORE] Cần tối thiểu " + chapterConfig.investigationCaseCount +
+                " LocationData trong Inspector cho Chapter " + chapterConfig.chapterId + ". Hiện có " + (locations == null ? 0 : locations.Length) + ".");
             return;
         }
 
@@ -157,7 +159,8 @@ public class ExploreController : MonoBehaviour
     // Nút trong danh sách gọi hàm này với index 0, 1, 2 hoặc 3.
     public void SelectLocation(int index)
     {
-        if (index < 0 || index >= 4)
+        ChapterDefinition config = ChapterDefinition.Load(GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 0, true);
+        if (config == null || index < 0 || index >= config.investigationCaseCount || index >= (locations != null ? locations.Length : 0))
             return;
 
         int caseNumber = index + 1;
@@ -175,7 +178,9 @@ public class ExploreController : MonoBehaviour
 
     private void LoadAndShowCase(int caseNumber)
     {
-        if (caseNumber < 1 || caseNumber > CaseSessionData.CurrentCaseNumber || caseNumber > locations.Length)
+        ChapterDefinition config = ChapterDefinition.Load(GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 0, true);
+        if (config == null || caseNumber < 1 || caseNumber > CaseSessionData.CurrentCaseNumber ||
+            caseNumber > config.investigationCaseCount || caseNumber > locations.Length)
             return;
 
         LocationData location = locations[caseNumber - 1];
@@ -237,13 +242,21 @@ public class ExploreController : MonoBehaviour
         return GameSessionData.GetCollectedEvidenceCount(CaseSessionData.ViewingCaseNumber);
     }
 
+    private int GetMaxEvidencePerCase()
+    {
+        int chapterId = GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 0;
+        ChapterDefinition config = ChapterDefinition.Load(chapterId);
+        return config != null ? Mathf.Max(0, config.maxCollectedEvidencePerCase) : 0;
+    }
+
     private void UpdateEvidenceCount()
     {
         if (evidenceCountText == null)
             return;
 
         evidenceCountText.gameObject.SetActive(true);
-        evidenceCountText.text = $"Đã thu thập: {GetCollectedEvidenceCount()}/{MAX_EVIDENCE}";
+        int maxEvidence = GetMaxEvidencePerCase();
+        evidenceCountText.text = $"Đã thu thập: {GetCollectedEvidenceCount()}/{maxEvidence}";
     }
 
     public void ToggleLocationList()
@@ -284,7 +297,7 @@ public class ExploreController : MonoBehaviour
 
         if (collectButton != null)
         {
-            bool canCollect = GetCollectedEvidenceCount() < MAX_EVIDENCE;
+            bool canCollect = GetCollectedEvidenceCount() < GetMaxEvidencePerCase();
             collectButton.gameObject.SetActive(canCollect);
             collectButton.interactable = canCollect;
         }
@@ -302,9 +315,9 @@ public class ExploreController : MonoBehaviour
             return;
 
         int caseNumber = CaseSessionData.ViewingCaseNumber;
-        if (GetCollectedEvidenceCount() >= MAX_EVIDENCE)
+        if (GetCollectedEvidenceCount() >= GetMaxEvidencePerCase())
         {
-            Debug.LogWarning("[EXPLORE] Đã đạt giới hạn 4 vật chứng của Case này.");
+            Debug.LogWarning("[EXPLORE] Đã đạt giới hạn vật chứng của Case này theo ChapterConfig.");
             UpdateEvidenceCount();
             CloseEvidenceDetail();
             return;
@@ -326,6 +339,21 @@ public class ExploreController : MonoBehaviour
         UpdateEvidenceCount();
         CloseEvidenceDetail();
         GameManager.Instance?.SaveGame();
+
+        // Timeline tự đọc từ danh sách Evidence đã lưu và chỉ lọc Correct/Special.
+        // Vật chứng giả không tạo mục Timeline.
+        if (GameManager.Instance != null && CaseSessionData.ViewingBranch != null)
+        {
+            bool isCorrectEvidence = CaseSessionData.ViewingBranch.correctEvidence != null &&
+                CaseSessionData.ViewingBranch.correctEvidence.Exists(x =>
+                    x != null && string.Equals(x.itemId, item.evidenceId, System.StringComparison.OrdinalIgnoreCase));
+
+            if (isSpecial || isCorrectEvidence)
+            {
+                Debug.Log("[TIMELINE] Evidence quan trọng đã thu thập: " +
+                    item.evidenceId + (isSpecial ? " (SPECIAL)" : " (CORRECT)"));
+            }
+        }
 
         if (isSpecial)
         {

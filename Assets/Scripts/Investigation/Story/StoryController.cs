@@ -15,9 +15,6 @@ public class StoryController : MonoBehaviour
     [SerializeField] private Transform storyContent;
     [SerializeField] private Button storyItemPrefab;
 
-    [Header("Chapter 01 JSON")]
-    [SerializeField] private TextAsset chapter1StoryJson;
-
     [Header("Icon Story dac biet")]
     [SerializeField] private Sprite questionMarkSprite;
 
@@ -68,84 +65,50 @@ public class StoryController : MonoBehaviour
 
     private bool LoadChapterData()
     {
-        if (GameManager.Instance == null)
-        {
-            Debug.LogError(
-                "StoryController: Khong tim thay GameManager."
-            );
-            return false;
-        }
-
-        if (GameManager.Instance.SelectedChapter != 1)
-        {
-            Debug.LogError(
-                "StoryController hien tai chi ho tro Chapter 01."
-            );
-            return false;
-        }
-
-        if (!CaseSessionData.IsSessionStarted ||
+        if (GameManager.Instance == null || !CaseSessionData.IsSessionStarted ||
             string.IsNullOrWhiteSpace(CaseSessionData.SelectedBranchId))
         {
-            Debug.LogError(
-                "StoryController: Chua co Branch duoc chon trong phien choi."
-            );
+            Debug.LogError("StoryController: Chưa có phiên chơi hoặc Branch hợp lệ.");
             return false;
         }
 
-        if (chapter1StoryJson == null)
+        int chapterId = GameManager.Instance.SelectedChapter;
+        ChapterDefinition config = ChapterDefinition.Load(chapterId, true);
+        if (config == null || string.IsNullOrWhiteSpace(config.storyResourcePath)) return false;
+
+        TextAsset json = Resources.Load<TextAsset>(config.storyResourcePath);
+        if (json == null)
         {
-            Debug.LogError(
-                "StoryController: Chua gan Chapter01Story.json."
-            );
+            Debug.LogError("StoryController: Không tìm thấy Story JSON tại " + config.storyResourcePath);
             return false;
         }
 
-        chapterData =
-            JsonUtility.FromJson<
-                StoryDetailController.ChapterStoryData
-            >(chapter1StoryJson.text);
-
-        if (chapterData == null ||
-            chapterData.branches == null)
+        chapterData = JsonUtility.FromJson<StoryDetailController.ChapterStoryData>(json.text);
+        if (chapterData == null || chapterData.branches == null)
         {
-            Debug.LogError(
-                "Chapter01Story.json khong hop le hoac thieu branches."
-            );
+            Debug.LogError("Story JSON Chapter " + chapterId + " không hợp lệ hoặc thiếu branches.");
             return false;
         }
 
-        selectedBranch = null;
-
-        foreach (
-            StoryDetailController.BranchStoryData branch
-            in chapterData.branches
-        )
-        {
-            if (branch != null &&
-                branch.branchId == CaseSessionData.SelectedBranchId)
-            {
-                selectedBranch = branch;
-                break;
-            }
-        }
-
+        selectedBranch = chapterData.branches == null
+            ? null
+            : Array.Find(
+                chapterData.branches,
+                branch => branch != null &&
+                string.Equals(
+                    branch.branchId,
+                    CaseSessionData.SelectedBranchId,
+                    StringComparison.OrdinalIgnoreCase
+                )
+            );
         if (selectedBranch == null)
         {
-            Debug.LogError(
-                "Khong tim thay Story cua Branch: " +
-                CaseSessionData.SelectedBranchId
-            );
+            Debug.LogError("Không tìm thấy Story của Branch: " + CaseSessionData.SelectedBranchId);
             return false;
         }
 
-
-
-        Debug.Log(
-            "Da tai " + selectedBranch.stories.Length +
-            " Story cua " + selectedBranch.branchId
-        );
-
+        Debug.Log("[STORY] Đã tải " + (selectedBranch.stories != null ? selectedBranch.stories.Length : 0) +
+            " Story của Chapter " + chapterId + ", Branch " + selectedBranch.branchId);
         return true;
     }
 
@@ -176,6 +139,12 @@ public class StoryController : MonoBehaviour
         )
         {
             if (story == null)
+                continue;
+
+            // Story đặc biệt chưa xuất hiện trong danh sách cho đến khi nhặt được Special Evidence tương ứng.
+            if (string.Equals(story.storyType, "special", StringComparison.OrdinalIgnoreCase) &&
+                (string.IsNullOrWhiteSpace(story.requiredEvidenceId) ||
+                 !GameSessionData.IsEvidenceCollectedInAnyCase(story.requiredEvidenceId)))
                 continue;
 
             Button item = Instantiate(

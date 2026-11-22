@@ -41,8 +41,10 @@ public class MainStory : MonoBehaviour
             return;
         }
 
+        ChapterDefinition chapterConfig = ChapterDefinition.Load(GameManager.Instance.SelectedChapter, true);
+        if (chapterConfig == null) return;
         int currentCase = isFinalChanceDialogue
-            ? 5
+            ? chapterConfig.finalStoryCaseNumber
             : CaseSessionData.CurrentCaseNumber;
         string selectedBranch = CaseSessionData.SelectedBranchId;
 
@@ -109,8 +111,10 @@ public class MainStory : MonoBehaviour
         MainStoryDialogueData dialogue = currentCaseData.dialogues[dialogueIndex];
         if (dialogueText != null)
         {
-            dialogueText.text = "<b>" + ResolveSpeakerName(dialogue.speaker) + "</b>\n\n" +
-                                dialogue.text;
+            string speakerName = !string.IsNullOrWhiteSpace(dialogue.speakerCharacterId)
+                ? CharacterDataRepository.GetDisplayName(GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1, dialogue.speakerCharacterId)
+                : ResolveSpeakerName(dialogue.speaker);
+            dialogueText.text = "<b>" + speakerName + "</b>\n\n" + dialogue.text;
         }
     }
 
@@ -119,13 +123,8 @@ public class MainStory : MonoBehaviour
         if (speaker != "@KILLER")
             return speaker;
 
-        switch (CaseSessionData.SelectedKillerCharacterId)
-        {
-            case "BAO": return "Bảo";
-            case "CHI": return "Chi";
-            case "DUNG": return "Dũng";
-            default: return "Hung thủ";
-        }
+        int chapterId = GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1;
+        return CharacterDataRepository.GetDisplayName(chapterId, CaseSessionData.SelectedKillerCharacterId);
     }
 
     // Gắn vào nút Next Dialogue.
@@ -201,7 +200,9 @@ public class MainStory : MonoBehaviour
         }
 
         int currentCase = CaseSessionData.CurrentCaseNumber;
-        if (currentCase >= 4)
+        ChapterDefinition config = ChapterDefinition.Load(GameManager.Instance.SelectedChapter, true);
+        if (config == null) return;
+        if (currentCase >= config.investigationCaseCount)
         {
             ShowEndPanel();
             return;
@@ -260,16 +261,18 @@ public class MainStory : MonoBehaviour
         }
 
         int currentCase = CaseSessionData.CurrentCaseNumber;
+        ChapterDefinition config = ChapterDefinition.Load(GameManager.Instance.SelectedChapter, true);
+        if (config == null) return;
         Debug.Log("[MAIN STORY] Quay lại Investigation sau Case " + currentCase);
 
-        if (currentCase < 4)
+        if (currentCase < config.investigationCaseCount)
         {
             isTransitioning = false;
             StartNextInvestigation();
             return;
         }
 
-        if (currentCase == 4)
+        if (currentCase == config.investigationCaseCount)
         {
             if (GameManager.Instance == null)
             {
@@ -307,6 +310,15 @@ public class MainStory : MonoBehaviour
 
         endPanel.SetActive(true);
 
+        // Timeline chỉ ghi nhận MainStory sau khi EndPanel thực sự xuất hiện.
+        // Không ghi nhận ở Intro hoặc hội thoại Cơ hội cuối cùng.
+        if (!isFinalChanceDialogue && currentCaseData != null && CaseSessionData.IsSessionStarted && GameManager.Instance != null)
+        {
+            GameSessionData.MarkTimelineCaseCompleted(
+                GameManager.Instance.SelectedChapter, CaseSessionData.CurrentCaseNumber
+            );
+        }
+
         // Chỉ ghi nhận cái chết khi EndPanel của Case 1-4 thực sự được bật.
         // Trong hội thoại, nhân vật vẫn được xem là còn sống.
         RegisterCharacterDeathForCompletedCase();
@@ -315,38 +327,31 @@ public class MainStory : MonoBehaviour
 
     private void ShowCipherRewardForCompletedCase()
     {
-        if (isFinalChanceDialogue || GameManager.Instance == null ||
-            GameManager.Instance.SelectedChapter != 1 ||
-            !CaseSessionData.IsSessionStarted)
+        if (isFinalChanceDialogue || GameManager.Instance == null || !CaseSessionData.IsSessionStarted)
             return;
 
+        int chapterId = GameManager.Instance.SelectedChapter;
+        ChapterDefinition config = ChapterDefinition.Load(chapterId, true);
+        if (config == null) return;
         int completedCase = CaseSessionData.CurrentCaseNumber;
 
-        // Chỉ có 4 mật mã trong mỗi lượt: Intro, sau Case 1, sau Case 2, sau Case 3.
-        // Sau MainStory Case 4 không phát thêm mật mã vì mục tiêu cuối cùng đã là nạn nhân thứ tư.
-        if (completedCase == 4)
+        if (!config.HasCipherRewardAfterCase(completedCase))
         {
-            if (rewardCipherImage != null)
-                rewardCipherImage.gameObject.SetActive(false);
-
+            if (rewardCipherImage != null) rewardCipherImage.gameObject.SetActive(false);
             if (caseSummaryText != null)
-                caseSummaryText.text = "VỤ ÁN 04 ĐÃ KHÉP LẠI.\n\nHãy tiếp tục để bước vào lượt điều tra cuối cùng.";
-
+                caseSummaryText.text = "VỤ ÁN ĐÃ KHÉP LẠI.\n\nHãy tiếp tục để chuyển sang giai đoạn tiếp theo.";
             return;
         }
 
-        if (completedCase < 1 || completedCase > 3)
-            return;
-
         CipherEntryData cipher = CipherDataLoader.GetStoryCipher(
-            CaseSessionData.SelectedBranchId, completedCase);
+            chapterId, CaseSessionData.SelectedBranchId, completedCase);
 
         if (cipher == null)
         {
             Debug.LogError("[MAIN STORY CIPHER] Không tìm thấy mật mã cho Branch " +
                            CaseSessionData.SelectedBranchId + " sau Case " + completedCase);
             if (caseSummaryText != null)
-                caseSummaryText.text = "Không thể tải dữ liệu mật mã. Vui lòng kiểm tra C1_Cipher.json.";
+                caseSummaryText.text = "Không thể tải dữ liệu mật mã. Vui lòng kiểm tra Cipher JSON của Chapter.";
             if (rewardCipherImage != null)
                 rewardCipherImage.gameObject.SetActive(false);
             return;
@@ -379,10 +384,7 @@ public class MainStory : MonoBehaviour
 
     private void RegisterCharacterDeathForCompletedCase()
     {
-        if (!CaseSessionData.IsSessionStarted ||
-            isFinalChanceDialogue ||
-            GameManager.Instance == null ||
-            GameManager.Instance.SelectedChapter != 1)
+        if (!CaseSessionData.IsSessionStarted || isFinalChanceDialogue || GameManager.Instance == null)
             return;
 
         int completedCase = CaseSessionData.CurrentCaseNumber;
@@ -390,13 +392,14 @@ public class MainStory : MonoBehaviour
 
         if (string.IsNullOrWhiteSpace(deadCharacterId))
         {
-            if (completedCase >= 1 && completedCase <= 4)
+            ChapterDefinition config = ChapterDefinition.Load(GameManager.Instance.SelectedChapter);
+            if (config != null && completedCase >= 1 && completedCase <= config.investigationCaseCount)
                 Debug.LogWarning("[MAIN STORY] Không tìm thấy nhân vật cần ghi nhận đã chết sau Case " + completedCase);
             return;
         }
 
         // Chỉ ghi nhận sau khi EndPanel xuất hiện; nhân vật vẫn sống trong hội thoại.
-        bool newlyMarked = GameSessionData.MarkCharacterDead(1, deadCharacterId);
+        bool newlyMarked = GameSessionData.MarkCharacterDead(GameManager.Instance.SelectedChapter, deadCharacterId);
         if (newlyMarked)
         {
             Debug.Log("[MAIN STORY] EndPanel xuất hiện sau Case " +

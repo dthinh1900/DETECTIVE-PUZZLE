@@ -178,23 +178,24 @@ public class InterrogateController : MonoBehaviour
         string characterId,
         bool isDead)
     {
-        Sprite selectedPortrait = null;
+        Sprite selectedPortrait = CharacterDataRepository.LoadPortrait(currentChapterId, characterId);
 
-        foreach (CharacterPortrait portrait in characterPortraits)
-        {
-            if (portrait == null)
-                continue;
-
-            if (portrait.chapterId == currentChapterId &&
-                string.Equals(
-                    portrait.characterId,
-                    characterId,
-                    StringComparison.OrdinalIgnoreCase))
+        if (selectedPortrait == null)
+            foreach (CharacterPortrait portrait in characterPortraits)
             {
-                selectedPortrait = portrait.portrait;
-                break;
+                if (portrait == null)
+                    continue;
+
+                if (portrait.chapterId == currentChapterId &&
+                    string.Equals(
+                        portrait.characterId,
+                        characterId,
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    selectedPortrait = portrait.portrait;
+                    break;
+                }
             }
-        }
 
         characterImage.sprite = selectedPortrait;
         characterImage.preserveAspect = true;
