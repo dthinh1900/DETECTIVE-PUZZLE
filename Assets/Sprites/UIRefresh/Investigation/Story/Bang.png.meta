@@ -1,0 +1,284 @@
+fileFormatVersion: 2
+guid: 0cd84807a0e7dbb47b4cb76aa1476333
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4616926237635292242
+    second: Bang_0
+  - first:
+      213: -1097421992513990583
+    second: Bang_1
+  - first:
+      213: -7307287247805295037
+    second: Bang_2
+  - first:
+      213: -8797043978379850059
+    second: Bang_3
+  - first:
+      213: 9189744409838653748
+    second: Bang_4
+  - first:
+      213: -9069623093726745796
+    second: Bang_5
+  - first:
+      213: -830101012169036029
+    second: Bang_6
+  - first:
+      213: 3200853232468666268
+    second: Bang_7
+  - first:
+      213: 6604139502459916102
+    second: Bang_8
+  - first:
+      213: 4799458686691859790
+    second: Bang_9
+  - first:
+      213: -2030728350012769313
+    second: Bang_10
+  - first:
+      213: 6569257798264836241
+    second: Bang_11
+  - first:
+      213: 794826130885121814
+    second: Bang_12
+  - first:
+      213: 4982252531634061631
+    second: Bang_13
+  - first:
+      213: 4123223479685377693
+    second: Bang_14
+  - first:
+      213: 3784303461064696527
+    second: Bang_15
+  - first:
+      213: -1752389552512017189
+    second: Bang_16
+  - first:
+      213: -4079613985380519430
+    second: Bang_17
+  - first:
+      213: 4982861979506231420
+    second: Bang_18
+  - first:
+      213: 6402914055279651711
+    second: Bang_19
+  - first:
+      213: 2779706073130612117
+    second: Bang_20
+  - first:
+      213: 3087596844737851396
+    second: Bang_21
+  - first:
+      213: 2684634413205114960
+    second: Bang_22
+  - first:
+      213: -5611301010075432420
+    second: Bang_23
+  - first:
+      213: 3452722597501965411
+    second: Bang_24
+  - first:
+      213: 1505447871007148792
+    second: Bang_25
+  - first:
+      213: -6353322797199542031
+    second: Bang_26
+  - first:
+      213: -2718989359396698517
+    second: Bang_27
+  - first:
+      213: 1318666284163986640
+    second: Bang_28
+  - first:
+      213: -4315501086462559780
+    second: Bang_29
+  - first:
+      213: 3828012792148720785
+    second: Bang_30
+  - first:
+      213: 8969285937850236089
+    second: Bang_31
+  - first:
+      213: -3306746621502567813
+    second: Bang_32
+  - first:
+      213: 6567790034710324934
+    second: Bang_33
+  - first:
+      213: 6141624821798086774
+    second: Bang_34
+  - first:
+      213: 5969163649755456208
+    second: Bang_35
+  - first:
+      213: 6851854906039415484
+    second: Bang_36
+  - first:
+      213: -2587289565879062187
+    second: Bang_37
+  - first:
+      213: 6983487702691783686
+    second: Bang_38
+  - first:
+      213: 7533293894552689642
+    second: Bang_39
+  - first:
+      213: 8649525200144541855
+    second: Bang_40
+  - first:
+      213: 4224707588572747713
+    second: Bang_41
+  - first:
+      213: -6207433062211321040
+    second: Bang_42
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Bang_0
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 128
+        width: 1334
+        height: 820
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea351936c026defb0800000000000000
+      internalID: -4616926237635292242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 88ddadb612408a443832d49e35cf5b0a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":1448.0,"y":1086.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Bang_0: -4616926237635292242
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

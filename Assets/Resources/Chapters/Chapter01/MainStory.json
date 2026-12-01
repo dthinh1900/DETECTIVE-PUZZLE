@@ -10,15 +10,20 @@
       "dialogues": [
         {
           "speaker": "Người dẫn chuyện",
-          "text": "Vụ án đầu tiên đã tạm khép lại. Tuy nhiên, những gì nhóm điều tra tìm thấy vẫn chưa giải thích được toàn bộ sự việc."
+          "text": "Vụ án đầu tiên đã tạm khép lại. Tuy nhiên, những gì nhóm điều tra tìm thấy vẫn chưa giải thích được toàn bộ sự việc.",
+          "backgroundId": "BG_Story1"
         },
         {
           "speaker": "Giang",
-          "text": "Có một chi tiết trong hồ sơ khiến tôi thấy không ổn. Chúng ta cần xem xét nó trong bối cảnh rộng hơn."
+          "text": "Có một chi tiết trong hồ sơ khiến tôi thấy không ổn. Chúng ta cần xem xét nó trong bối cảnh rộng hơn.",
+          "speakerCharacterId": "GIANG",
+          "backgroundId": "BG_Story1"
         },
         {
           "speaker": "Bảo",
-          "text": "Nếu manh mối này liên quan đến một vụ việc khác thì sao? Có lẽ chúng ta mới chỉ nhìn thấy phần đầu của câu chuyện."
+          "text": "Nếu manh mối này liên quan đến một vụ việc khác thì sao? Có lẽ chúng ta mới chỉ nhìn thấy phần đầu của câu chuyện.",
+          "speakerCharacterId": "BAO",
+          "backgroundId": "BG_Story1"
         }
       ]
     },
@@ -30,15 +35,20 @@
       "dialogues": [
         {
           "speaker": "Người dẫn chuyện",
-          "text": "Không lâu sau, một vụ việc khác được báo cáo. Những dấu hiệu ban đầu khiến nhóm điều tra liên tưởng đến hồ sơ trước đó."
+          "text": "Không lâu sau, một vụ việc khác được báo cáo. Những dấu hiệu ban đầu khiến nhóm điều tra liên tưởng đến hồ sơ trước đó.",
+          "backgroundId": "BG_Story1"
         },
         {
           "speaker": "Chi",
-          "text": "Các chi tiết không hoàn toàn giống nhau, nhưng có một điểm chung mà chúng ta không thể bỏ qua."
+          "text": "Các chi tiết không hoàn toàn giống nhau, nhưng có một điểm chung mà chúng ta không thể bỏ qua.",
+          "speakerCharacterId": "CHI",
+          "backgroundId": "BG_Story1"
         },
         {
           "speaker": "Dũng",
-          "text": "Vậy chúng ta cần kiểm tra từng giả thuyết. Đừng vội kết luận khi chưa có đủ căn cứ."
+          "text": "Vậy chúng ta cần kiểm tra từng giả thuyết. Đừng vội kết luận khi chưa có đủ căn cứ.",
+          "speakerCharacterId": "DUNG",
+          "backgroundId": "BG_Story1"
         }
       ]
     },
@@ -50,19 +60,23 @@
       "dialogues": [
         {
           "speaker": "Người dẫn chuyện",
-          "text": "Bốn vụ án đã khép lại, nhưng tất cả những manh mối tìm được đều dẫn về cùng một sự thật. Giờ đây, nhóm điều tra phải đặt toàn bộ chứng cứ cạnh nhau để tìm ra lời giải cuối cùng."
+          "text": "Bốn vụ án đã khép lại, nhưng tất cả những manh mối tìm được đều dẫn về cùng một sự thật. Giờ đây, nhóm điều tra phải đặt toàn bộ chứng cứ cạnh nhau để tìm ra lời giải cuối cùng.",
+          "backgroundId": "BG_Story1"
         },
         {
           "speaker": "Người dẫn chuyện",
-          "text": "Chúng ta không còn vụ án nào tiếp theo để mở rộng điều tra. Mọi chi tiết quan trọng đều đã nằm trong hồ sơ, và chúng ta phải tự mình xâu chuỗi chúng lại."
+          "text": "Chúng ta không còn vụ án nào tiếp theo để mở rộng điều tra. Mọi chi tiết quan trọng đều đã nằm trong hồ sơ, và chúng ta phải tự mình xâu chuỗi chúng lại.",
+          "backgroundId": "BG_Story1"
         },
         {
           "speaker": "@KILLER",
-          "text": "Đây là cơ hội cuối cùng. Hãy kiểm tra thật kỹ chứng cứ và lời khai trước khi lựa chọn nghi phạm. Một kết luận sai có thể khiến sự thật mãi mãi bị chôn vùi."
+          "text": "Đây là cơ hội cuối cùng. Hãy kiểm tra thật kỹ chứng cứ và lời khai trước khi lựa chọn nghi phạm. Một kết luận sai có thể khiến sự thật mãi mãi bị chôn vùi.",
+          "backgroundId": "BG_Story1"
         },
         {
           "speaker": "Người dẫn chuyện",
-          "text": "Đã đến lúc đưa ra suy luận cuối cùng. Sau quyết định này, mọi chuyện sẽ được định đoạt."
+          "text": "Đã đến lúc đưa ra suy luận cuối cùng. Sau quyết định này, mọi chuyện sẽ được định đoạt.",
+          "backgroundId": "BG_Story1"
         }
       ]
     }
@@ -79,15 +93,20 @@
           "dialogues": [
             {
               "speaker": "Người dẫn chuyện",
-              "text": "Dữ liệu điện thoại cho thấy nạn nhân đã nhận một cuộc gọi vào thời điểm bất thường. Cuộc gọi chỉ kéo dài vài giây nhưng đủ để mở ra hướng điều tra mới."
+              "text": "Dữ liệu điện thoại cho thấy nạn nhân đã nhận một cuộc gọi vào thời điểm bất thường. Cuộc gọi chỉ kéo dài vài giây nhưng đủ để mở ra hướng điều tra mới.",
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Dũng",
-              "text": "Số điện thoại này đã được lưu dưới một cái tên giả. Có người rõ ràng không muốn danh tính của mình bị phát hiện."
+              "text": "Số điện thoại này đã được lưu dưới một cái tên giả. Có người rõ ràng không muốn danh tính của mình bị phát hiện.",
+              "speakerCharacterId": "DUNG",
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Bảo",
-              "text": "Nếu xác định được người đứng sau cuộc gọi, chúng ta có thể tìm ra lý do cuộc hẹn bị che giấu."
+              "text": "Nếu xác định được người đứng sau cuộc gọi, chúng ta có thể tìm ra lý do cuộc hẹn bị che giấu.",
+              "speakerCharacterId": "BAO",
+              "backgroundId": "BG_Story1"
             }
           ]
         },
@@ -99,15 +118,20 @@
           "dialogues": [
             {
               "speaker": "Người dẫn chuyện",
-              "text": "Cuộc gọi lúc nửa đêm không phải một sự trùng hợp. Người thực hiện cuộc gọi có liên quan trực tiếp đến chuỗi sự kiện."
+              "text": "Cuộc gọi lúc nửa đêm không phải một sự trùng hợp. Người thực hiện cuộc gọi có liên quan trực tiếp đến chuỗi sự kiện.",
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Chi",
-              "text": "Lời khai của người này mâu thuẫn với thời gian trong nhật ký cuộc gọi. Chúng ta đã có cơ sở để đặt câu hỏi."
+              "text": "Lời khai của người này mâu thuẫn với thời gian trong nhật ký cuộc gọi. Chúng ta đã có cơ sở để đặt câu hỏi.",
+              "speakerCharacterId": "CHI",
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Bảo",
-              "text": "Hãy ghép tất cả chứng cứ lại. Chỉ cần một mắt xích sai lệch, toàn bộ câu chuyện có thể bị hiểu nhầm."
+              "text": "Hãy ghép tất cả chứng cứ lại. Chỉ cần một mắt xích sai lệch, toàn bộ câu chuyện có thể bị hiểu nhầm.",
+              "speakerCharacterId": "BAO",
+              "backgroundId": "BG_Story1"
             }
           ]
         }
@@ -131,15 +155,20 @@
           "dialogues": [
             {
               "speaker": "Người dẫn chuyện",
-              "text": "Trong thiết bị lưu trữ, nhóm điều tra tìm thấy một tệp âm thanh đã bị xóa. Phần dữ liệu khôi phục được chứa những câu nói rời rạc nhưng đáng chú ý."
+              "text": "Trong thiết bị lưu trữ, nhóm điều tra tìm thấy một tệp âm thanh đã bị xóa. Phần dữ liệu khôi phục được chứa những câu nói rời rạc nhưng đáng chú ý.",
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Dũng",
-              "text": "Âm thanh bị cắt đúng đoạn quan trọng nhất. Người xóa nó có thể đã biết chính xác mình cần che giấu điều gì."
+              "text": "Âm thanh bị cắt đúng đoạn quan trọng nhất. Người xóa nó có thể đã biết chính xác mình cần che giấu điều gì.",
+              "speakerCharacterId": "DUNG",
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Chi",
-              "text": "Chúng ta cần xác định ai có quyền truy cập thiết bị và ai là người cuối cùng ở cạnh nạn nhân."
+              "text": "Chúng ta cần xác định ai có quyền truy cập thiết bị và ai là người cuối cùng ở cạnh nạn nhân.",
+              "speakerCharacterId": "CHI",
+              "backgroundId": "BG_Story1"
             }
           ]
         },
@@ -151,15 +180,20 @@
           "dialogues": [
             {
               "speaker": "Người dẫn chuyện",
-              "text": "Phần âm thanh còn thiếu đã được khôi phục. Những lời nói trong đó khiến giả thuyết ban đầu của nhóm điều tra phải thay đổi."
+              "text": "Phần âm thanh còn thiếu đã được khôi phục. Những lời nói trong đó khiến giả thuyết ban đầu của nhóm điều tra phải thay đổi.",
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Hải",
-              "text": "Cuộc tranh cãi không chỉ liên quan đến tiền bạc. Có vẻ nạn nhân đã phát hiện một việc mà người kia muốn giữ kín."
+              "text": "Cuộc tranh cãi không chỉ liên quan đến tiền bạc. Có vẻ nạn nhân đã phát hiện một việc mà người kia muốn giữ kín.",
+              "speakerCharacterId": "HAI",
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Dũng",
-              "text": "Chúng ta không thể dựa vào một đoạn ghi âm duy nhất. Hãy kiểm tra nó với các vật chứng và lời khai còn lại."
+              "text": "Chúng ta không thể dựa vào một đoạn ghi âm duy nhất. Hãy kiểm tra nó với các vật chứng và lời khai còn lại.",
+              "speakerCharacterId": "DUNG",
+              "backgroundId": "BG_Story1"
             }
           ]
         }
@@ -183,15 +217,20 @@
           "dialogues": [
             {
               "speaker": "Người dẫn chuyện",
-              "text": "Kết quả đối chiếu cho thấy chiếc chìa khóa tìm được không thuộc bộ chìa khóa chính thức. Sự tồn tại của nó đặt ra câu hỏi về một lối ra vào khác."
+              "text": "Kết quả đối chiếu cho thấy chiếc chìa khóa tìm được không thuộc bộ chìa khóa chính thức. Sự tồn tại của nó đặt ra câu hỏi về một lối ra vào khác.",
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Giang",
-              "text": "Nếu có chìa khóa thứ hai, lời khai rằng căn phòng luôn bị khóa có thể không còn đáng tin."
+              "text": "Nếu có chìa khóa thứ hai, lời khai rằng căn phòng luôn bị khóa có thể không còn đáng tin.",
+              "speakerCharacterId": "GIANG",
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Dũng",
-              "text": "Chúng ta cần tìm xem chiếc chìa khóa này được tạo ra khi nào và ai có thể đã sử dụng nó."
+              "text": "Chúng ta cần tìm xem chiếc chìa khóa này được tạo ra khi nào và ai có thể đã sử dụng nó.",
+              "speakerCharacterId": "DUNG",
+              "backgroundId": "BG_Story1"
             }
           ]
         },
@@ -203,15 +242,20 @@
           "dialogues": [
             {
               "speaker": "Người dẫn chuyện",
-              "text": "Cuộc kiểm tra cuối cùng xác nhận chiếc chìa khóa có thể mở một cánh cửa phụ. Điều đó giải thích vì sao không có dấu hiệu cạy phá tại hiện trường."
+              "text": "Cuộc kiểm tra cuối cùng xác nhận chiếc chìa khóa có thể mở một cánh cửa phụ. Điều đó giải thích vì sao không có dấu hiệu cạy phá tại hiện trường.",
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Chi",
-              "text": "Có người đã ra vào mà không cần sử dụng cửa chính. Vì vậy, thời gian xuất hiện của họ đã bị bỏ sót."
+              "text": "Có người đã ra vào mà không cần sử dụng cửa chính. Vì vậy, thời gian xuất hiện của họ đã bị bỏ sót.",
+              "speakerCharacterId": "CHI",
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Dũng",
-              "text": "Chúng ta đã tìm được mắt xích còn thiếu. Bây giờ hãy đối chiếu toàn bộ chứng cứ trước khi đưa ra kết luận."
+              "text": "Chúng ta đã tìm được mắt xích còn thiếu. Bây giờ hãy đối chiếu toàn bộ chứng cứ trước khi đưa ra kết luận.",
+              "speakerCharacterId": "DUNG",
+              "backgroundId": "BG_Story1"
             }
           ]
         }

@@ -331,7 +331,7 @@ public class StoryController : MonoBehaviour
             return;
         }
 
-        storyDetailController.OpenStory(story, null);
+        storyDetailController.OpenStory(story);
     }
 
     private void TryOpenPendingSpecialStory()

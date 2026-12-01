@@ -15,7 +15,9 @@ public class CaseIntroController : MonoBehaviour
         public string speaker;
         public string speakerCharacterId;
         public string text;
+        // Chỉ giữ để đọc JSON cũ; cơ chế mới không sử dụng backgroundIndex.
         public int backgroundIndex = -1;
+        public string backgroundId;
     }
     [Serializable]
     public class IntroDialogueData
@@ -29,9 +31,13 @@ public class CaseIntroController : MonoBehaviour
         public string summary;
     }
     // Intro và Summary được tải hoàn toàn theo đường dẫn trong ChapterConfig.
-    [Header("Background")]
+    [Header("Background - dùng GameImageLibrary")]
     [SerializeField] private Image backgroundImage;
-    [SerializeField] private Sprite[] backgrounds;
+
+    /*
+     * CƠ CHẾ ẢNH CŨ ĐÃ TẠM KHÓA ĐỂ KIỂM THỬ THƯ VIỆN ẢNH MỚI.
+     * [SerializeField] private Sprite[] backgrounds;
+     */
 
     [Header("Dialogue UI")]
     [SerializeField] private GameObject dialoguePanel;
@@ -39,18 +45,22 @@ public class CaseIntroController : MonoBehaviour
     [SerializeField] private TMP_Text dialogueText;
     [SerializeField] private Button nextDialogueButton;
 
-    [Header("Character Portraits")]
-    [SerializeField] private Sprite chatGPTPortrait;
-    [SerializeField] private Sprite giangPortrait;
-    [SerializeField] private Sprite baoPortrait;
-    [SerializeField] private Sprite chiPortrait;
-    [SerializeField] private Sprite dungPortrait;
-    [SerializeField] private Sprite haiPortrait;
+    /*
+     * CƠ CHẾ ẢNH NHÂN VẬT CŨ ĐÃ TẠM KHÓA.
+     * Ảnh ChatGPT và các nhân vật đều lấy từ GameImageLibrary.
+     *
+     * [Header("Character Portraits")]
+     * [SerializeField] private Sprite chatGPTPortrait;
+     * [SerializeField] private Sprite giangPortrait;
+     * [SerializeField] private Sprite baoPortrait;
+     * [SerializeField] private Sprite chiPortrait;
+     * [SerializeField] private Sprite dungPortrait;
+     * [SerializeField] private Sprite haiPortrait;
+     */
 
     [Header("Intro Cipher Reward UI - xuất hiện sau hội thoại Intro")]
     [SerializeField] private GameObject introCipherRewardPanel;
     [SerializeField] private Image introCipherRewardImage;
-    [SerializeField] private TMP_Text introCipherRewardTitleText;
     [SerializeField] private TMP_Text introCipherRewardDescriptionText;
 
     [Header("Case Summary UI")]
@@ -251,73 +261,13 @@ public class CaseIntroController : MonoBehaviour
         );
     }
 
-    public void ChangeBackground(int index)
-    {
-        if (backgroundImage == null)
-        {
-            Debug.LogWarning(
-                "Chưa gán Background Image!"
-            );
-
-            return;
-        }
-
-        if (index < 0)
-        {
-            return;
-        }
-
-        if (backgrounds == null ||
-            backgrounds.Length == 0)
-        {
-            Debug.LogWarning(
-                "Chưa gán Backgrounds!"
-            );
-
-            return;
-        }
-
-        if (index >= backgrounds.Length)
-        {
-            Debug.LogWarning(
-                "Background Index "
-                + index
-                + " không tồn tại. "
-                + "Hiện chỉ có "
-                + backgrounds.Length
-                + " Background."
-            );
-
-            return;
-        }
-
-        if (backgrounds[index] == null)
-        {
-            Debug.LogWarning(
-                "Background tại Element "
-                + index
-                + " chưa được gán!"
-            );
-
-            return;
-        }
-
-        backgroundImage.sprite =
-            backgrounds[index];
-    }
-
-    private Sprite GetLegacyPortrait(string speaker)
-    {
-        switch (speaker)
-        {
-            case "Giang": return giangPortrait;
-            case "Bảo": case "Bao": return baoPortrait;
-            case "Chi": return chiPortrait;
-            case "Dũng": case "Dung": return dungPortrait;
-            case "Hải": case "Hai": return haiPortrait;
-            default: return null;
-        }
-    }
+    /*
+     * CƠ CHẾ ẢNH CŨ ĐÃ TẠM KHÓA ĐỂ KIỂM THỬ THƯ VIỆN MỚI.
+     * Không dùng backgrounds[] hoặc các Sprite Portrait kéo thả trong Inspector.
+     *
+     * public void ChangeBackground(int index) { ... }
+     * private Sprite GetLegacyPortrait(string speaker) { ... }
+     */
 
     public void OnNextDialogue()
     {
@@ -369,25 +319,52 @@ public class CaseIntroController : MonoBehaviour
             dialogueText.text = line.text;
         }
 
-        if (line.backgroundIndex >= 0)
+        // Background chỉ lấy từ ImageLibrary. Nếu dòng thoại không có backgroundId,
+        // giữ nguyên Background của dòng trước; tuyệt đối không dùng backgroundIndex cũ.
+        if (!string.IsNullOrWhiteSpace(line.backgroundId))
         {
-            ChangeBackground(
-                line.backgroundIndex
+            Sprite chapterBackground = GameImageLibrary.GetBackground(
+                selectedChapter,
+                line.backgroundId,
+                "Story"
             );
+
+            if (chapterBackground != null && backgroundImage != null)
+            {
+                backgroundImage.sprite = chapterBackground;
+            }
+            else
+            {
+                Debug.LogError(
+                    "[INTRO] Không tải được Background ID '" + line.backgroundId +
+                    "' trong ImageLibrary Chapter " + selectedChapter + "."
+                );
+            }
+
             PlayDialogueGroupAnimation();
         }
 
         Sprite portrait = null;
         if (string.Equals(line.speaker, "ChatGPT", StringComparison.OrdinalIgnoreCase))
-            portrait = chatGPTPortrait;
+        {
+            // ChatGPT dùng ảnh nhân vật PLAYER được ánh xạ trong ImageLibrary.
+            portrait = GameImageLibrary.GetCharacter(selectedChapter, "CHATGPT");
+        }
         else if (!string.Equals(line.speaker, "Người dẫn chuyện", StringComparison.OrdinalIgnoreCase))
         {
             string characterId = !string.IsNullOrWhiteSpace(line.speakerCharacterId)
                 ? line.speakerCharacterId
                 : CharacterDataRepository.GetCharacterIdByName(selectedChapter, line.speaker);
+
             portrait = CharacterDataRepository.LoadPortrait(selectedChapter, characterId);
-            if (portrait == null && string.IsNullOrWhiteSpace(line.speakerCharacterId))
-                portrait = GetLegacyPortrait(line.speaker);
+
+            if (portrait == null)
+            {
+                Debug.LogError(
+                    "[INTRO] Không tải được ảnh nhân vật '" + line.speaker +
+                    "' (ID: " + characterId + ") từ ImageLibrary Chapter " + selectedChapter + "."
+                );
+            }
         }
 
         if (characterImage != null)
@@ -447,8 +424,7 @@ public class CaseIntroController : MonoBehaviour
             introCipherRewardImage.gameObject.SetActive(sprite != null);
         }
 
-        if (introCipherRewardTitleText != null)
-            introCipherRewardTitleText.text = "ĐÃ NHẶT ĐƯỢC MẬT MÃ ĐẦU TIÊN!";
+        
 
         if (introCipherRewardDescriptionText != null)
             introCipherRewardDescriptionText.text = cipher.description;

@@ -1,4 +1,6 @@
-﻿using TMPro;
+﻿using System;
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -13,14 +15,24 @@ public class MainStory : MonoBehaviour
     [SerializeField] private MainStoryLoader storyLoader;
 
     [Header("TMP - Nội dung")]
-    [SerializeField] private TMP_Text caseTitleText;
     [SerializeField] private TMP_Text caseSummaryText;
     [SerializeField] private TMP_Text dialogueText;
+
+    [Header("Ảnh dùng GameImageLibrary")]
+    [SerializeField] private Image backgroundImage;
+    [SerializeField] private Image characterImage;
 
     [Header("Cipher Reward UI - thêm Image vào EndPanel và gán tại đây")]
     [SerializeField] private Image rewardCipherImage;
 
+    [Header("Ending Panels - tự tìm theo tên trong Scene")]
+    [SerializeField] private GameObject winPanel;
+    [SerializeField] private GameObject losePanel;
+
     private MainStoryCaseData currentCaseData;
+    private readonly List<MainStoryDialogueData> endingDialogues = new List<MainStoryDialogueData>();
+    private int endingDialogueIndex;
+    private bool isEndingMode;
     private int dialogueIndex;
     private bool isTransitioning;
     private bool isFinalChanceDialogue;
@@ -28,6 +40,17 @@ public class MainStory : MonoBehaviour
     private void Start()
     {
         isTransitioning = false;
+        winPanel = winPanel != null ? winPanel : FindSceneObject("Panel_Win");
+        losePanel = losePanel != null ? losePanel : FindSceneObject("Panel_Lose");
+        if (winPanel != null) winPanel.SetActive(false);
+        if (losePanel != null) losePanel.SetActive(false);
+
+        if (GameManager.Instance != null && GameManager.Instance.IsEndingPending)
+        {
+            StartEndingMode();
+            return;
+        }
+
         isFinalChanceDialogue = GameManager.Instance != null &&
                                 GameManager.Instance.IsFinalChancePending;
         dialogueIndex = GameManager.Instance != null
@@ -84,8 +107,7 @@ public class MainStory : MonoBehaviour
         if (endPanel != null)
             endPanel.SetActive(false);
 
-        if (caseTitleText != null)
-            caseTitleText.text = currentCaseData.title;
+        
 
         if (caseSummaryText != null)
             caseSummaryText.text = currentCaseData.summary;
@@ -104,17 +126,41 @@ public class MainStory : MonoBehaviour
     {
         if (currentCaseData == null || currentCaseData.dialogues == null)
             return;
-
         if (dialogueIndex < 0 || dialogueIndex >= currentCaseData.dialogues.Count)
             return;
+        DisplayDialogue(currentCaseData.dialogues[dialogueIndex]);
+    }
 
-        MainStoryDialogueData dialogue = currentCaseData.dialogues[dialogueIndex];
+    private void DisplayDialogue(MainStoryDialogueData dialogue)
+    {
+        if (dialogue == null) return;
+        int chapterId = GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1;
+        string characterId = !string.IsNullOrWhiteSpace(dialogue.speakerCharacterId)
+            ? dialogue.speakerCharacterId
+            : (dialogue.speaker == "@KILLER" ? CaseSessionData.SelectedKillerCharacterId : null);
+
         if (dialogueText != null)
         {
-            string speakerName = !string.IsNullOrWhiteSpace(dialogue.speakerCharacterId)
-                ? CharacterDataRepository.GetDisplayName(GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1, dialogue.speakerCharacterId)
+            string speakerName = !string.IsNullOrWhiteSpace(characterId)
+                ? CharacterDataRepository.GetDisplayName(chapterId, characterId)
                 : ResolveSpeakerName(dialogue.speaker);
             dialogueText.text = "<b>" + speakerName + "</b>\n\n" + dialogue.text;
+        }
+
+        if (backgroundImage != null && !string.IsNullOrWhiteSpace(dialogue.backgroundId))
+        {
+            Sprite bg = GameImageLibrary.GetBackground(chapterId, dialogue.backgroundId, "Story");
+            if (bg != null) backgroundImage.sprite = bg;
+            else Debug.LogError("[MAIN STORY] Không tìm thấy Background ID: " + dialogue.backgroundId);
+        }
+
+        if (characterImage != null)
+        {
+            Sprite portrait = !string.IsNullOrWhiteSpace(characterId)
+                ? GameImageLibrary.GetCharacter(chapterId, characterId)
+                : null;
+            characterImage.sprite = portrait;
+            characterImage.gameObject.SetActive(portrait != null);
         }
     }
 
@@ -132,6 +178,20 @@ public class MainStory : MonoBehaviour
     {
         if (isTransitioning)
             return;
+
+        if (isEndingMode)
+        {
+            if (endingDialogueIndex < endingDialogues.Count - 1)
+            {
+                endingDialogueIndex++;
+                ShowEndingDialogue();
+            }
+            else
+            {
+                FinishEndingMode();
+            }
+            return;
+        }
 
         if (currentCaseData == null || currentCaseData.dialogues == null ||
             currentCaseData.dialogues.Count == 0)
@@ -162,8 +222,182 @@ public class MainStory : MonoBehaviour
         if (isTransitioning)
             return;
 
+        if (isEndingMode)
+        {
+            FinishEndingMode();
+            return;
+        }
+
         GameManager.Instance?.SetStoryDialogueIndex(dialogueIndex);
         FinishMainStory();
+    }
+
+    private static GameObject FindSceneObject(string objectName)
+    {
+        GameObject[] allObjects = Resources.FindObjectsOfTypeAll<GameObject>();
+        foreach (GameObject item in allObjects)
+        {
+            if (item != null && item.scene.IsValid() && item.scene.isLoaded && item.name == objectName)
+                return item;
+        }
+        return null;
+    }
+
+    private void StartEndingMode()
+    {
+        isEndingMode = true;
+        isFinalChanceDialogue = false;
+        endingDialogueIndex = 0;
+        endingDialogues.Clear();
+
+        if (storyPanel != null) storyPanel.SetActive(true);
+        if (endPanel != null) endPanel.SetActive(false);
+        if (winPanel != null) winPanel.SetActive(false);
+        if (losePanel != null) losePanel.SetActive(false);
+        if (caseSummaryText != null) caseSummaryText.text = string.Empty;
+
+        int chapterId = GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1;
+        string resourcePath = "Chapters/Chapter" + chapterId.ToString("00") + "/EndingDialogue";
+        TextAsset json = Resources.Load<TextAsset>(resourcePath);
+        EndingDialogueData data = json != null ? JsonUtility.FromJson<EndingDialogueData>(json.text) : null;
+        string endingType = GameManager.Instance != null ? GameManager.Instance.EndingType : string.Empty;
+
+        if (data == null)
+        {
+            Debug.LogError("[ENDING] Không tải được Resources/" + resourcePath + ".json");
+        }
+        else if (data.chapterId != 0 && data.chapterId != chapterId)
+        {
+            Debug.LogError("[ENDING] chapterId trong EndingDialogue không khớp.");
+            data = null;
+        }
+
+        if (endingType.EndsWith("Lose", StringComparison.OrdinalIgnoreCase))
+        {
+            AddDialogues(data != null ? data.loseDialogues : null);
+        }
+        else
+        {
+            // Cipher: mở đầu bằng đoạn giăng bẫy/bắt hung thủ.
+            if (endingType == "CipherWin")
+                AddDialogues(data != null ? data.cipherTrapDialogues : null);
+
+            // Cả hai kiểu Win đều ghép lời giải thích theo deathOrder của Branch đang chơi.
+            List<string> deathOrder = CaseSessionData.GetDeathOrder();
+            // Khi giải Cipher trong Investigation, Case hiện tại vẫn đang diễn ra;
+            // chỉ giải thích các Case đã hoàn tất trước đó. Deduction chỉ xuất hiện sau Case cuối.
+            int completedCases = endingType == "CipherWin"
+                ? Mathf.Max(0, CaseSessionData.CurrentCaseNumber - 1)
+                : Mathf.Max(0, CaseSessionData.CurrentCaseNumber);
+            int casesToExplain = Mathf.Min(completedCases, deathOrder.Count);
+            for (int i = 0; i < casesToExplain; i++)
+            {
+                string targetId = deathOrder[i];
+                EndingCaseExplanationData explanation = data != null && data.caseExplanations != null
+                    ? data.caseExplanations.Find(x => x != null && string.Equals(x.targetId, targetId, StringComparison.OrdinalIgnoreCase))
+                    : null;
+
+                if (explanation != null)
+                    AddDialogues(explanation.dialogues);
+                else
+                    Debug.LogWarning("[ENDING] Thiếu phần giải thích mục tiêu " + targetId + " trong EndingDialogue.json");
+            }
+
+            // Deduction kết thúc bằng lời chốt hung thủ; Cipher đã có đoạn giăng bẫy riêng.
+            if (endingType == "DeductionWin")
+                AddDialogues(data != null ? data.deductionFinalDialogues : null);
+        }
+
+        if (endingDialogues.Count == 0)
+        {
+            endingDialogues.Add(new MainStoryDialogueData
+            {
+                speaker = "CHATGPT",
+                backgroundId = "BG_Story1",
+                text = "[NỘI DUNG HỘI THOẠI KẾT THÚC CHƯA ĐƯỢC ĐIỀN. Hãy bổ sung trong EndingDialogue.json.]"
+            });
+        }
+
+        ConfigureNextButton();
+        ShowEndingDialogue();
+        Debug.Log("[ENDING] " + endingType + " | Branch: " + CaseSessionData.SelectedBranchId +
+                  " | Số lời thoại: " + endingDialogues.Count + " | Case hiện tại: " + CaseSessionData.CurrentCaseNumber);
+    }
+
+    private void AddDialogues(List<MainStoryDialogueData> source)
+    {
+        if (source == null) return;
+        foreach (MainStoryDialogueData item in source)
+            if (item != null) endingDialogues.Add(item);
+    }
+
+    private void ShowEndingDialogue()
+    {
+        if (endingDialogueIndex < 0 || endingDialogueIndex >= endingDialogues.Count) return;
+        DisplayDialogue(endingDialogues[endingDialogueIndex]);
+    }
+
+    private void FinishEndingMode()
+    {
+        if (isTransitioning) return;
+        isTransitioning = true;
+        if (storyPanel != null) storyPanel.SetActive(false);
+        if (endPanel != null) endPanel.SetActive(false);
+
+        bool won = GameManager.Instance != null && GameManager.Instance.IsEndingWin;
+        if (winPanel != null) winPanel.SetActive(won);
+        if (losePanel != null) losePanel.SetActive(!won);
+        if (winPanel == null && won)
+            Debug.LogError("[ENDING] Không tìm thấy Panel_Win trong MainStory.");
+        if (losePanel == null && !won)
+            Debug.LogError("[ENDING] Không tìm thấy Panel_Lose trong MainStory.");
+
+        Debug.Log("[ENDING] Đã hoàn thành hội thoại. Hiển thị " + (won ? "Panel_Win" : "Panel_Lose"));
+    }
+
+    private void ConfigureNextButton()
+    {
+        if (winPanel == null) return;
+        Button next = FindButton(winPanel, "BTN_Next");
+        if (next == null) return;
+        int nextChapterId = (GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1) + 1;
+        ChapterDefinition nextConfig = ChapterDefinition.Load(nextChapterId);
+        next.interactable = nextConfig != null && nextConfig.isPlayable;
+    }
+
+    private static Button FindButton(GameObject panel, string buttonName)
+    {
+        if (panel == null) return null;
+        Button[] buttons = panel.GetComponentsInChildren<Button>(true);
+        foreach (Button button in buttons)
+            if (button != null && button.gameObject.name == buttonName) return button;
+        return null;
+    }
+
+    public void RetryCurrentChapter()
+    {
+        if (GameManager.Instance != null) GameManager.Instance.RestartCurrentChapter();
+    }
+
+    public void BackToMainMenu()
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
+
+    // Nút BTN_BackToInvestigation trên Panel_Win/Panel_Lose dùng để xem lại màn điều tra.
+    // Trạng thái game-over vẫn được giữ, đồng hồ không chạy lại và Save vẫn bị xóa.
+    public void BackToInvestigationFromEnding()
+    {
+        if (GameManager.Instance != null)
+            GameManager.Instance.ReturnToInvestigationAfterEnding();
+        else
+            SceneManager.LoadScene("Investigation");
+    }
+
+    public void StartNextChapter()
+    {
+        if (GameManager.Instance == null) return;
+        GameManager.Instance.StartChapterDirect(GameManager.Instance.SelectedChapter + 1);
     }
 
     private void FinishMainStory()

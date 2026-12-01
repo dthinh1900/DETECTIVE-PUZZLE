@@ -213,8 +213,14 @@ public class ExploreController : MonoBehaviour
 
         CloseEvidenceDetail();
 
-        if (backgroundImage != null && location.background != null)
-            backgroundImage.sprite = location.background;
+        if (backgroundImage != null)
+        {
+            int chapterId = GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1;
+            Sprite chapterBackground = GameImageLibrary.GetBackground(chapterId, "BG_Explore" + caseNumber, "Explore");
+            backgroundImage.sprite = chapterBackground;
+            if (chapterBackground == null)
+                Debug.LogError("[EXPLORE] Không tìm thấy Background BG_Explore" + caseNumber + " trong ImageLibrary của Chapter " + chapterId + ".");
+        }
 
         if (currentLocationText != null)
         {

@@ -356,12 +356,29 @@ public class CipherController : MonoBehaviour
             return;
         }
 
-        Debug.Log("[CIPHER] Đáp án chính xác. Kết thúc thắng game ngay: " + selectedCipher.cipherId);
+        Debug.Log("[CIPHER] Đáp án chính xác: " + selectedCipher.cipherId);
 
-        if (GameManager.Instance != null)
-            GameManager.Instance.WinImmediatelyFromCipher();
-        else
+        if (GameManager.Instance == null)
+        {
+            Debug.LogError("[CIPHER] Không tìm thấy GameManager để xử lý kết quả mật mã.");
             SceneManager.LoadScene("Deduction");
+            return;
+        }
+
+        // caseNumber trong Cipher JSON bắt đầu từ 0: 0 và 1 là hai lượt đầu.
+        // Hai lượt đầu: 20% bắt được hung thủ, 80% hung thủ sát hại mục tiêu.
+        // Từ lượt thứ ba (caseNumber >= 2): chắc chắn bắt được hung thủ.
+        bool isEarlyTurn = selectedCipher.caseNumber <= 1;
+        bool caughtKiller = !isEarlyTurn || UnityEngine.Random.value < 0.2f;
+
+        if (caughtKiller)
+        {
+            GameManager.Instance.WinImmediatelyFromCipher();
+        }
+        else
+        {
+            GameManager.Instance.LoseFromCipher(selectedCipher.targetCharacterId);
+        }
     }
 
     private void HandleWrongAnswer()

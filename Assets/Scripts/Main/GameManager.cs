@@ -19,6 +19,9 @@ public class GameManager : MonoBehaviour
     private bool gameLost;
     private bool gameWon;
     private bool cipherVictoryPending;
+    private bool cipherDefeatPending;
+    private bool endingPending;
+    private string endingType = string.Empty;
     private bool resumeTimerAfterCipherWrongAnswer;
     // Đang ở màn chọn Chapter sau khi người chơi bấm Chơi mới.
     // Tạm ngăn autosave ghi đè Save cũ trước khi Chapter mới thực sự bắt đầu.
@@ -32,6 +35,10 @@ public class GameManager : MonoBehaviour
     public int StoryDialogueIndex => storyDialogueIndex;
     public bool IsFinalChancePending => finalChancePending;
     public bool IsCipherVictoryPending => cipherVictoryPending;
+    public bool IsCipherDefeatPending => cipherDefeatPending;
+    public bool IsEndingPending => endingPending;
+    public bool IsEndingWin => endingPending && (endingType == "DeductionWin" || endingType == "CipherWin");
+    public string EndingType => endingType;
     public event Action<float> OnTimerUpdated;
     public event Action OnTimeUp;
 
@@ -253,7 +260,7 @@ public class GameManager : MonoBehaviour
         SaveGame("Investigation");
     }
 
-    // Giải đúng bất kỳ mật mã hiện tại nào sẽ kết thúc game ngay bằng chiến thắng.
+    // Giải đúng Cipher và bắt được hung thủ sẽ trao huy hiệu rồi chuyển MainStory chạy Ending Cipher.
     public void WinImmediatelyFromCipher()
     {
         if (gameLost || gameWon)
@@ -261,6 +268,7 @@ public class GameManager : MonoBehaviour
 
         gameWon = true;
         cipherVictoryPending = true;
+        cipherDefeatPending = false;
         timerRunning = false;
         timeUpHandled = true;
         finalChancePending = false;
@@ -270,17 +278,58 @@ public class GameManager : MonoBehaviour
         OnTimerUpdated?.Invoke(remainingTime);
         GameSaveManager.DeleteSave();
 
-        Debug.Log("[GAME WIN] Người chơi giải đúng mật mã. Chuyển đến Panel_Win.");
-        SceneManager.LoadScene("Deduction");
+        AwardBranchBadgeIfFirstWin();
+        BeginEnding("CipherWin");
+    }
+
+    // Suy luận sai ở các lượt thông thường: chỉ giảm một nửa thời gian còn lại.
+    // Không kết thúc ván và không tự bật Lose Panel.
+    public void ApplyWrongDeductionPenalty()
+    {
+        if (gameLost || gameWon) return;
+
+        float previousTime = remainingTime;
+        remainingTime = Mathf.Max(0f, remainingTime * 0.5f);
+        OnTimerUpdated?.Invoke(remainingTime);
+        SaveGame("Deduction");
+
+        Debug.Log("[DEDUCTION] Suy luận sai. Thời gian còn lại giảm từ " +
+            previousTime.ToString("F1") + "s xuống " + remainingTime.ToString("F1") + "s.");
+    }
+
+    // Gọi khi giải đúng mật mã nhưng xác suất không bắt được hung thủ.
+    // Mục tiêu của mật mã được ghi nhận là nạn nhân trước khi hiện Lose Panel.
+    public void LoseFromCipher(string targetCharacterId)
+    {
+        if (gameLost || gameWon) return;
+
+        if (!string.IsNullOrWhiteSpace(targetCharacterId))
+            GameSessionData.MarkCharacterDead(selectedChapter, targetCharacterId);
+
+        gameLost = true;
+        gameWon = false;
+        cipherVictoryPending = false;
+        cipherDefeatPending = true;
+        timerRunning = false;
+        timeUpHandled = true;
+        finalChancePending = false;
+        storyDialogueIndex = 0;
+        resumeTimerAfterCipherWrongAnswer = false;
+        GameSaveManager.DeleteSave();
+        OnTimerUpdated?.Invoke(remainingTime);
+
+        Debug.Log("[GAME OVER] Hung thủ đã sát hại mục tiêu thành công: " + targetCharacterId);
+        BeginEnding("CipherLose");
     }
 
     // Người chơi chọn đúng hung thủ + vật chứng + động cơ ở màn Deduction cuối.
-    // Scene Deduction sẽ tự hiển thị Panel_Win sau khi hàm này được gọi.
+    // Trao huy hiệu ngay và chuyển MainStory chạy Ending Deduction.
     public void WinImmediatelyFromFinalDeduction()
     {
         if (gameLost || gameWon) return;
         gameWon = true;
         cipherVictoryPending = false;
+        cipherDefeatPending = false;
         timerRunning = false;
         timeUpHandled = true;
         finalChancePending = false;
@@ -288,11 +337,12 @@ public class GameManager : MonoBehaviour
         resumeTimerAfterCipherWrongAnswer = false;
         GameSaveManager.DeleteSave();
         OnTimerUpdated?.Invoke(remainingTime);
-        Debug.Log("[GAME WIN] Người chơi đưa ra kết luận cuối cùng chính xác.");
+        AwardBranchBadgeIfFirstWin();
+        BeginEnding("DeductionWin");
     }
 
     // Kết thúc ván ngay khi người chơi đưa ra suy luận sai.
-    // Không trừ thêm thời gian; dừng timer và xóa Save để không thể Continue ván đã thua.
+    // MainStory chạy hội thoại Lose rồi mới hiển thị Panel_Lose.
     public void LoseImmediately()
     {
         if (gameLost) return;
@@ -300,6 +350,7 @@ public class GameManager : MonoBehaviour
         gameLost = true;
         gameWon = false;
         cipherVictoryPending = false;
+        cipherDefeatPending = false;
         timerRunning = false;
         timeUpHandled = true;
         finalChancePending = false;
@@ -308,6 +359,43 @@ public class GameManager : MonoBehaviour
         GameSaveManager.DeleteSave();
         OnTimerUpdated?.Invoke(remainingTime);
         Debug.Log("[GAME OVER] Người chơi đã thua do suy luận sai. Save đã bị xóa.");
+        BeginEnding("DeductionLose");
+    }
+
+    private void AwardBranchBadgeIfFirstWin()
+    {
+        if (CaseSessionData.IsSessionStarted)
+            CollectionProgress.AwardBadge(selectedChapter, CaseSessionData.SelectedBranchId);
+        else
+            Debug.LogWarning("[COLLECTION] Không thể xác định Branch để trao huy hiệu.");
+    }
+
+    private void BeginEnding(string resultType)
+    {
+        endingType = resultType;
+        endingPending = true;
+        timerRunning = false;
+        finalChancePending = false;
+        storyDialogueIndex = 0;
+        resumeTimerAfterCipherWrongAnswer = false;
+        Debug.Log("[ENDING] Bắt đầu luồng kết thúc: " + endingType + ". Chuyển sang MainStory.");
+        SceneManager.LoadScene("MainStory");
+    }
+
+    public void ReturnToInvestigationAfterEnding()
+    {
+        if (!endingPending)
+        {
+            SceneManager.LoadScene("Investigation");
+            return;
+        }
+
+        // Chỉ đóng giao diện kết thúc để người chơi xem lại dữ liệu điều tra.
+        // gameWon/gameLost vẫn giữ true nên không thể tiếp tục chơi hoặc tạo Save mới.
+        endingPending = false;
+        endingType = string.Empty;
+        timerRunning = false;
+        SceneManager.LoadScene("Investigation");
     }
 
     // Được gọi khi người chơi bấm nút ở EndPanel sau Vụ án 4.
@@ -332,7 +420,7 @@ public class GameManager : MonoBehaviour
     // Được gọi sau khi hội thoại số 5 kết thúc, ngay trước khi vào Deduction.
     public void CompleteFinalChance()
     {
-        finalChancePending = false;
+        // Giữ cờ true để DeductionController nhận biết đây là lượt suy luận cuối.
         timerRunning = false;
         SaveGame("Deduction");
         OnTimerUpdated?.Invoke(remainingTime);
@@ -359,6 +447,9 @@ public class GameManager : MonoBehaviour
         gameLost = false;
         gameWon = false;
         cipherVictoryPending = false;
+        cipherDefeatPending = false;
+        endingPending = false;
+        endingType = string.Empty;
         resumeTimerAfterCipherWrongAnswer = false;
         selectedChapter = chapter;
         GameSaveManager.DeleteSave();
@@ -372,6 +463,27 @@ public class GameManager : MonoBehaviour
         storyDialogueIndex = 0;
         finalChancePending = false;
         lastGameplayScene = "Investigation";
+    }
+
+    // Chơi lại Chapter hiện tại từ đầu; CaseIntro sẽ random Branch mới.
+    public void RestartCurrentChapter()
+    {
+        int chapter = selectedChapter;
+        BeginNewGame(chapter);
+        SceneManager.LoadScene("CaseIntro");
+    }
+
+    // Mở thẳng Chapter được chỉ định, không quay về màn ChapterSelect.
+    public void StartChapterDirect(int chapter)
+    {
+        if (ChapterDefinition.Load(chapter, true) == null)
+        {
+            Debug.LogError("[CHAPTER] Chapter " + chapter + " chưa có cấu hình hợp lệ.");
+            return;
+        }
+
+        BeginNewGame(chapter);
+        SceneManager.LoadScene("CaseIntro");
     }
 
     private void OnApplicationPause(bool paused) { if (paused) SaveGame(); }

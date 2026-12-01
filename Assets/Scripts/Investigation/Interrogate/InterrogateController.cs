@@ -9,14 +9,6 @@ using TMPro;
 
 public class InterrogateController : MonoBehaviour
 {
-    [Serializable]
-    private class CharacterPortrait
-    {
-        public int chapterId;
-        public string characterId;
-        public Sprite portrait;
-    }
-
     [Header("Các hệ thống")]
     [SerializeField] private ListCharacter listCharacter;
     [SerializeField] private PanelQues panelQues;
@@ -34,11 +26,6 @@ public class InterrogateController : MonoBehaviour
     [SerializeField] private Button btnCloseLC;
     [SerializeField] private Button btnOpenQues;
     [SerializeField] private Button btnCloseQues;
-
-    [Header("Ảnh nhân vật theo chương")]
-    [SerializeField]
-    private List<CharacterPortrait> characterPortraits =
-        new List<CharacterPortrait>();
 
     [Header("Nội dung mặc định")]
     [SerializeField]
@@ -86,12 +73,16 @@ public class InterrogateController : MonoBehaviour
         listCharacterPanel.gameObject.SetActive(true);
         questionPanel.gameObject.SetActive(true);
 
-        isListOpen = true;
+        // Cả hai panel đều đóng khi mới vào Scene
+        isListOpen = false;
         isQuestionOpen = false;
+
+        // Đưa cả hai panel về vị trí đóng
+        listCharacterPanel.anchoredPosition =
+            GetListClosedPosition();
 
         questionPanel.anchoredPosition =
             GetQuestionClosedPosition();
-
         UpdateCharacterListButtons();
 
         // Đăng ký sự kiện trước khi tạo danh sách
@@ -178,25 +169,12 @@ public class InterrogateController : MonoBehaviour
         string characterId,
         bool isDead)
     {
-        Sprite selectedPortrait = CharacterDataRepository.LoadPortrait(currentChapterId, characterId);
+        // Màn hình Thẩm vấn sử dụng riêng INTER_### từ ImageLibrary.
+        // Không dùng CHAR_### hoặc Sprite gắn thủ công trong Inspector.
+        Sprite selectedPortrait =
+            GameImageLibrary.GetInterrogateCharacter(currentChapterId, characterId);
 
-        if (selectedPortrait == null)
-            foreach (CharacterPortrait portrait in characterPortraits)
-            {
-                if (portrait == null)
-                    continue;
-
-                if (portrait.chapterId == currentChapterId &&
-                    string.Equals(
-                        portrait.characterId,
-                        characterId,
-                        StringComparison.OrdinalIgnoreCase))
-                {
-                    selectedPortrait = portrait.portrait;
-                    break;
-                }
-            }
-
+        // Gán cả khi null để không giữ lại ảnh cũ trên giao diện.
         characterImage.sprite = selectedPortrait;
         characterImage.preserveAspect = true;
 

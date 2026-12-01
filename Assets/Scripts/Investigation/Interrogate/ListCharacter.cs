@@ -12,19 +12,6 @@ public class ListCharacter : MonoBehaviour
     [SerializeField] private Transform characterContent;
     [SerializeField] private Button characterButtonPrefab;
 
-    [Header("Ảnh đại diện nhân vật")]
-    [SerializeField]
-    private List<CharacterPortrait> characterPortraits =
-        new List<CharacterPortrait>();
-
-    [Serializable]
-    private class CharacterPortrait
-    {
-        public int chapterId;
-        public string characterId;
-        public Sprite portrait;
-    }
-
     public event Action<CaseCharacterInfo> OnCharacterSelected;
 
     private CaseCharacterListData characterListData;
@@ -156,22 +143,24 @@ public class ListCharacter : MonoBehaviour
             return;
         }
 
-        Sprite portrait = CharacterDataRepository.LoadPortrait(currentChapterId, character.characterId);
-        if (portrait == null)
-            portrait = GetCharacterPortrait(currentChapterId, character.characterId);
+        // Nút nhân vật trong màn hình Thẩm vấn chỉ dùng INTER_###.
+        // Không lấy CHAR_### và không fallback sang Sprite Inspector cũ.
+        Sprite portrait =
+            GameImageLibrary.GetInterrogateCharacter(currentChapterId, character.characterId);
+
+        // Luôn gán sprite để ảnh Inspector cũ không còn xuất hiện nếu thiếu mapping.
+        portraitImage.sprite = portrait;
 
         if (portrait == null)
         {
             Debug.LogWarning(
-                "[LIST CHARACTER] Chưa gán ảnh cho nhân vật: "
+                "[LIST CHARACTER] Chưa có ảnh INTER cho nhân vật: "
                 + character.characterId
-                + " - Chương "
+                + " - Chapter "
                 + currentChapterId
             );
             return;
         }
-
-        portraitImage.sprite = portrait;
         portraitImage.preserveAspect = true;
 
         // Nhân vật đã mất: làm tối ảnh đại diện
@@ -184,24 +173,6 @@ public class ListCharacter : MonoBehaviour
         {
             portraitImage.color = Color.white;
         }
-    }
-
-    // Lấy ảnh theo chương và mã nhân vật
-    private Sprite GetCharacterPortrait(
-        int chapterId,
-        string characterId)
-    {
-        foreach (CharacterPortrait item in characterPortraits)
-        {
-            if (item != null &&
-                item.chapterId == chapterId &&
-                item.characterId == characterId)
-            {
-                return item.portrait;
-            }
-        }
-
-        return null;
     }
 
     // Tìm GameObject theo tên, kể cả khi nằm trong nhiều cấp con

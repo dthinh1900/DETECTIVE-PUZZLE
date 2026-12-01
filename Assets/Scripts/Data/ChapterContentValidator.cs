@@ -92,7 +92,11 @@ public static class ChapterContentValidator
         foreach (IntroLine line in introData.dialogues)
         {
             if (line == null || string.IsNullOrWhiteSpace(line.text)) return Fail("Intro có dòng thoại rỗng.");
-            if (!string.IsNullOrWhiteSpace(line.speakerCharacterId) && !characterIds.Contains(line.speakerCharacterId.Trim()))
+            // CHATGPT là ID dành riêng cho nhân vật người chơi/người kể chuyện,
+            // không thuộc dàn nhân vật điều tra trong Characters.json.
+            bool isReservedPlayer = string.Equals(line.speakerCharacterId, "CHATGPT", StringComparison.OrdinalIgnoreCase);
+            if (!string.IsNullOrWhiteSpace(line.speakerCharacterId) && !isReservedPlayer &&
+                !characterIds.Contains(line.speakerCharacterId.Trim()))
                 return Fail("Intro tham chiếu Character ID không tồn tại: " + line.speakerCharacterId);
         }
 
@@ -163,8 +167,18 @@ public static class ChapterContentValidator
                 if (story.dialogues == null || story.dialogues.Length == 0)
                     return Fail("Story " + story.storyId + " không có Dialogue.");
                 foreach (StoryDialogue line in story.dialogues)
-                    if (line != null && !string.IsNullOrWhiteSpace(line.speakerCharacterId) && !characterIds.Contains(line.speakerCharacterId.Trim()))
+                {
+                    bool isReservedPlayer = line != null &&
+                        string.Equals(line.speakerCharacterId, "CHATGPT", StringComparison.OrdinalIgnoreCase);
+
+                    if (line != null &&
+                        !string.IsNullOrWhiteSpace(line.speakerCharacterId) &&
+                        !isReservedPlayer &&
+                        !characterIds.Contains(line.speakerCharacterId.Trim()))
+                    {
                         return Fail("Story " + story.storyId + " tham chiếu speakerCharacterId không tồn tại: " + line.speakerCharacterId);
+                    }
+                }
             }
         }
         foreach (string expected in config.branchIds)

@@ -1,0 +1,283 @@
+fileFormatVersion: 2
+guid: d179822d558a46b4e85a066bfc5b3e7f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1681666085647285260
+    second: CT_DL_0
+  - first:
+      213: -5295451556673071815
+    second: CT_DL_1
+  - first:
+      213: 1159822254567880706
+    second: CT_DL_2
+  - first:
+      213: 4251798258754347630
+    second: CT_DL_3
+  - first:
+      213: 219302498058826441
+    second: CT_DL_4
+  - first:
+      213: -8719799059456661514
+    second: CT_DL_5
+  - first:
+      213: -2154104907804685797
+    second: CT_DL_6
+  - first:
+      213: 8283504390529259970
+    second: CT_DL_7
+  - first:
+      213: -1981262701590589797
+    second: CT_DL_8
+  - first:
+      213: -1394898446856436616
+    second: CT_DL_9
+  - first:
+      213: 5541277866812522927
+    second: CT_DL_10
+  - first:
+      213: -652819960599079739
+    second: CT_DL_11
+  - first:
+      213: 6086477593522443275
+    second: CT_DL_12
+  - first:
+      213: 4548799547884390867
+    second: CT_DL_13
+  - first:
+      213: -1428644227467540418
+    second: CT_DL_14
+  - first:
+      213: 1467892837521382689
+    second: CT_DL_15
+  - first:
+      213: 1142375320515467717
+    second: CT_DL_16
+  - first:
+      213: 8544744192855219463
+    second: CT_DL_17
+  - first:
+      213: 8243120566391408902
+    second: CT_DL_18
+  - first:
+      213: -1625745881490390398
+    second: CT_DL_19
+  - first:
+      213: -3864092573958184585
+    second: CT_DL_20
+  - first:
+      213: -8516526926614344880
+    second: CT_DL_21
+  - first:
+      213: 8298896869282416311
+    second: CT_DL_22
+  - first:
+      213: 9044979610860722593
+    second: CT_DL_23
+  - first:
+      213: 1816369837489015699
+    second: CT_DL_24
+  - first:
+      213: -5026160167506087781
+    second: CT_DL_25
+  - first:
+      213: 3234802319679712667
+    second: CT_DL_26
+  - first:
+      213: 5147228387450710683
+    second: CT_DL_27
+  - first:
+      213: 5833788187704381138
+    second: CT_DL_28
+  - first:
+      213: -808327021010966272
+    second: CT_DL_29
+  - first:
+      213: -55658556364530656
+    second: CT_DL_30
+  - first:
+      213: 4502006421394782514
+    second: CT_DL_31
+  - first:
+      213: -6716639419692890876
+    second: CT_DL_32
+  - first:
+      213: -7912264645782668388
+    second: CT_DL_33
+  - first:
+      213: -375096468541706895
+    second: CT_DL_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CT_DL_0
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 173
+        width: 909
+        height: 634
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0cf3d1256a765710800000000000000
+      internalID: 1681666085647285260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CT_DL_1
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 396
+        width: 677
+        height: 177
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0bb563bdd1f91384fbffa009fbf04f00
+      internalID: -5295451556673071815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a8bd8fe049f512e46991a7519f027f75
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":1672.0,"y":941.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      CT_DL_0: 1681666085647285260
+      CT_DL_1: -5295451556673071815
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,90 @@
+{
+  "chapterId": 2,
+  "caseExplanations": [
+    {
+      "targetId": "BAO",
+      "dialogues": [
+        {
+          "speaker": "CHATGPT",
+          "speakerCharacterId": "",
+          "backgroundId": "BG_Story2",
+          "text": "[CHƯA VIẾT NỘI DUNG] Đây là đoạn giải thích vụ án liên quan đến mục tiêu BAO. Hãy thay bằng lời giải thích chính thức. Đoạn này sẽ tự động được ghép theo deathOrder của nhánh."
+        }
+      ]
+    },
+    {
+      "targetId": "GIANG",
+      "dialogues": [
+        {
+          "speaker": "CHATGPT",
+          "speakerCharacterId": "",
+          "backgroundId": "BG_Story2",
+          "text": "[CHƯA VIẾT NỘI DUNG] Đây là đoạn giải thích vụ án liên quan đến mục tiêu GIANG. Hãy thay bằng lời giải thích chính thức. Đoạn này sẽ tự động được ghép theo deathOrder của nhánh."
+        }
+      ]
+    },
+    {
+      "targetId": "HAI",
+      "dialogues": [
+        {
+          "speaker": "CHATGPT",
+          "speakerCharacterId": "",
+          "backgroundId": "BG_Story1",
+          "text": "[CHƯA VIẾT NỘI DUNG] Đây là đoạn giải thích vụ án liên quan đến mục tiêu HAI. Hãy thay bằng lời giải thích chính thức. Đoạn này sẽ tự động được ghép theo deathOrder của nhánh."
+        }
+      ]
+    },
+    {
+      "targetId": "DUNG",
+      "dialogues": [
+        {
+          "speaker": "CHATGPT",
+          "speakerCharacterId": "",
+          "backgroundId": "BG_Story2",
+          "text": "[CHƯA VIẾT NỘI DUNG] Đây là đoạn giải thích vụ án liên quan đến mục tiêu DUNG. Hãy thay bằng lời giải thích chính thức. Đoạn này sẽ tự động được ghép theo deathOrder của nhánh."
+        }
+      ]
+    },
+    {
+      "targetId": "CHI",
+      "dialogues": [
+        {
+          "speaker": "CHATGPT",
+          "speakerCharacterId": "",
+          "backgroundId": "BG_Story2",
+          "text": "[CHƯA VIẾT NỘI DUNG] Đây là đoạn giải thích vụ án liên quan đến mục tiêu CHI. Hãy thay bằng lời giải thích chính thức. Đoạn này sẽ tự động được ghép theo deathOrder của nhánh."
+        }
+      ]
+    }
+  ],
+  "deductionFinalDialogues": [
+    {
+      "speaker": "CHATGPT",
+      "speakerCharacterId": "",
+      "backgroundId": "BG_Story2",
+      "text": "[CHƯA VIẾT NỘI DUNG] Đây là đoạn chốt hung thủ sau khi đã giải thích các vụ án. Có thể dùng speaker @KILLER để hiển thị tên và ảnh hung thủ."
+    }
+  ],
+  "cipherTrapDialogues": [
+    {
+      "speaker": "CHATGPT",
+      "speakerCharacterId": "",
+      "backgroundId": "BG_Story2",
+      "text": "[CHƯA VIẾT NỘI DUNG] Mở đầu kết thúc Cipher: đội điều tra đã giăng bẫy dựa trên manh mối mật mã và chuẩn bị bắt hung thủ."
+    },
+    {
+      "speaker": "@KILLER",
+      "speakerCharacterId": "",
+      "backgroundId": "BG_Story2",
+      "text": "[CHƯA VIẾT NỘI DUNG] Đoạn đối thoại khi hung thủ bị bắt trong cái bẫy."
+    }
+  ],
+  "loseDialogues": [
+    {
+      "speaker": "CHATGPT",
+      "speakerCharacterId": "",
+      "backgroundId": "BG_Story1",
+      "text": "[CHƯA VIẾT NỘI DUNG] Đây là đoạn hội thoại kết thúc khi người chơi thất bại. Sau đoạn này hệ thống sẽ hiện Panel_Lose."
+    }
+  ]
+}

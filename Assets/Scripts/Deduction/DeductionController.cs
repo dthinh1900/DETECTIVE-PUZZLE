@@ -27,6 +27,13 @@ public class DeductionController : MonoBehaviour
     [SerializeField] private Button backButton;
     [SerializeField] private Button submitButton;
 
+    [Header("Nút kết quả - gán trong Panel_Win / Panel_Lose")]
+    [SerializeField] private Button winRetryButton;
+    [SerializeField] private Button winBackToMenuButton;
+    [SerializeField] private Button chapter2Button;
+    [SerializeField] private Button loseRetryButton;
+    [SerializeField] private Button loseBackToMenuButton;
+
 
 
     private bool isGameOver;
@@ -53,19 +60,8 @@ public class DeductionController : MonoBehaviour
         isGameOver = false;
         ResolveSceneReferences();
 
-        if (winPanel != null) winPanel.SetActive(false);
-        if (losePanel != null) losePanel.SetActive(false);
+        // Win/Lose Panel đã được chuyển sang MainStory. Deduction chỉ còn xử lý lựa chọn suy luận.
         if (deductionChoicesPanel != null) deductionChoicesPanel.SetActive(true);
-
-        // Chiến thắng bằng mật mã: giữ nguyên luồng đã có, chỉ hiển thị Panel_Win.
-        if (GameManager.Instance != null && GameManager.Instance.IsCipherVictoryPending)
-        {
-            isGameOver = true;
-            if (deductionChoicesPanel != null) deductionChoicesPanel.SetActive(false);
-            if (winPanel != null) winPanel.SetActive(true);
-            else Debug.LogError("[DEDUCTION] Chưa gán Win Panel trong Inspector.");
-            return;
-        }
 
         if (GameManager.Instance == null || !CaseSessionData.IsSessionStarted)
         {
@@ -114,6 +110,19 @@ public class DeductionController : MonoBehaviour
 
         if (backButton == null) backButton = FindGameObject("BTN_BackToInvestigation")?.GetComponent<Button>();
         if (submitButton == null) submitButton = FindGameObject("BTN_Chot")?.GetComponent<Button>();
+
+        if (winPanel != null)
+        {
+            if (winRetryButton == null) winRetryButton = FindComponentInChildren<Button>(winPanel.transform, "BTN_Retry");
+            if (winBackToMenuButton == null) winBackToMenuButton = FindComponentInChildren<Button>(winPanel.transform, "BTN_BackToMenu");
+            if (chapter2Button == null) chapter2Button = FindComponentInChildren<Button>(winPanel.transform, "BTN_Chapter2");
+        }
+
+        if (losePanel != null)
+        {
+            if (loseRetryButton == null) loseRetryButton = FindComponentInChildren<Button>(losePanel.transform, "BTN_Retry");
+            if (loseBackToMenuButton == null) loseBackToMenuButton = FindComponentInChildren<Button>(losePanel.transform, "BTN_BackToMenu");
+        }
     }
 
     private static GameObject FindGameObject(string objectName)
@@ -137,6 +146,58 @@ public class DeductionController : MonoBehaviour
             if (found != null) return found;
         }
         return null;
+    }
+
+    private void BindResultButtonEvents()
+    {
+        EnsureButtonHasAction(winRetryButton, RetryCurrentChapter);
+        EnsureButtonHasAction(loseRetryButton, RetryCurrentChapter);
+        EnsureButtonHasAction(winBackToMenuButton, BackToMainMenu);
+        EnsureButtonHasAction(loseBackToMenuButton, BackToMainMenu);
+        EnsureButtonHasAction(chapter2Button, StartChapter2);
+    }
+
+    private void ShowWinPanel()
+    {
+        isGameOver = true;
+        if (deductionChoicesPanel != null) deductionChoicesPanel.SetActive(false);
+        if (losePanel != null) losePanel.SetActive(false);
+        if (winPanel != null) winPanel.SetActive(true);
+        else Debug.LogError("[DEDUCTION] Chưa gán Win Panel trong Inspector.");
+    }
+
+    private void ShowLosePanel()
+    {
+        isGameOver = true;
+        if (deductionChoicesPanel != null) deductionChoicesPanel.SetActive(false);
+        if (winPanel != null) winPanel.SetActive(false);
+        if (losePanel != null) losePanel.SetActive(true);
+        else Debug.LogError("[DEDUCTION] Chưa gán Lose Panel trong Inspector.");
+    }
+
+    public void RetryCurrentChapter()
+    {
+        if (GameManager.Instance == null)
+        {
+            Debug.LogError("[DEDUCTION] Không tìm thấy GameManager để chơi lại.");
+            return;
+        }
+        GameManager.Instance.RestartCurrentChapter();
+    }
+
+    public void BackToMainMenu()
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
+
+    public void StartChapter2()
+    {
+        if (GameManager.Instance == null)
+        {
+            Debug.LogError("[DEDUCTION] Không tìm thấy GameManager để mở Chapter 2.");
+            return;
+        }
+        GameManager.Instance.StartChapterDirect(2);
     }
 
     private void LoadDeductionData()
@@ -527,17 +588,21 @@ public class DeductionController : MonoBehaviour
         {
             isGameOver = true;
             if (GameManager.Instance != null) GameManager.Instance.WinImmediatelyFromFinalDeduction();
-            if (deductionChoicesPanel != null) deductionChoicesPanel.SetActive(false);
-            if (winPanel != null) winPanel.SetActive(true);
-            else Debug.LogError("[DEDUCTION] Chưa gán Win Panel trong Inspector.");
+            return;
+        }
+
+        // Ở các lượt thông thường, suy luận sai chỉ giảm 50% thời gian còn lại.
+        // Chỉ lượt cuối sau MainStory mới kết thúc game và hiện Lose Panel.
+        if (GameManager.Instance != null && !GameManager.Instance.IsFinalChancePending)
+        {
+            GameManager.Instance.ApplyWrongDeductionPenalty();
+            SetFeedback("Suy luận chưa chính xác. Thời gian còn lại đã giảm một nửa. Hãy thử lại.");
+            UpdateSubmitButton();
             return;
         }
 
         isGameOver = true;
         if (GameManager.Instance != null) GameManager.Instance.LoseImmediately();
-        if (deductionChoicesPanel != null) deductionChoicesPanel.SetActive(false);
-        if (losePanel != null) losePanel.SetActive(true);
-        else Debug.LogError("[DEDUCTION] Chưa gán Lose Panel trong Inspector.");
     }
 
     // Giữ tương thích với OnClick cũ của BTN_Chot trong Deduction.unity.

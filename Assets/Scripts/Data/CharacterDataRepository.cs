@@ -75,10 +75,15 @@ public static class CharacterDataRepository
         CaseCharacterInfo character = Get(chapterId, characterId);
         if (character == null) return null;
 
-        string path = character.portraitResourcePath;
-        if (string.IsNullOrWhiteSpace(path))
-            path = "CharacterPortraits/Chapter" + chapterId + "/" + character.characterId;
-        return Resources.Load<Sprite>(path);
+        // Ảnh mới lấy từ thư viện tập trung. characterId nghiệp vụ (BAO, CHI...) được giữ nguyên;
+        // imageId CHAR_001... được ánh xạ trong GameImages/C{chapter}/ImageLibrary.json.
+        Sprite librarySprite = GameImageLibrary.GetCharacter(chapterId, character.characterId);
+        if (librarySprite != null) return librarySprite;
+
+        // CƠ CHẾ ẢNH CŨ ĐÃ TẠM KHÓA ĐỂ KIỂM THỬ THƯ VIỆN MỚI.
+        // Không fallback sang portraitResourcePath / CharacterPortraits nữa.
+        // Nếu thiếu ảnh, bổ sung mapping trong Resources/GameImages/C{chapterId}/ImageLibrary.json.
+        return null;
     }
 
     public static string GetCharacterIdByName(int chapterId, string characterName)

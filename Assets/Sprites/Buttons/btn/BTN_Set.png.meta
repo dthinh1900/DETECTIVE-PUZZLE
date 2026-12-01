@@ -1,0 +1,283 @@
+fileFormatVersion: 2
+guid: bfe49752a15d9eb4786d9d32982e5484
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6697848921284611619
+    second: BTN_Set_0
+  - first:
+      213: -9173323011132877316
+    second: BTN_Set_1
+  - first:
+      213: 6983244089850216867
+    second: BTN_Set_2
+  - first:
+      213: 4917340321357173422
+    second: BTN_Set_3
+  - first:
+      213: 2327475556890576571
+    second: BTN_Set_4
+  - first:
+      213: 1436836652287100287
+    second: BTN_Set_5
+  - first:
+      213: -4178530134906117754
+    second: BTN_Set_6
+  - first:
+      213: 2457701252472515996
+    second: BTN_Set_7
+  - first:
+      213: -1746800626248006497
+    second: BTN_Set_8
+  - first:
+      213: 6565304665687074616
+    second: BTN_Set_9
+  - first:
+      213: 4196223173093543646
+    second: BTN_Set_10
+  - first:
+      213: -580600359827589505
+    second: BTN_Set_11
+  - first:
+      213: 4042054946371925163
+    second: BTN_Set_12
+  - first:
+      213: 8895797314645296688
+    second: BTN_Set_13
+  - first:
+      213: 1360386875745158523
+    second: BTN_Set_14
+  - first:
+      213: 752320317884530050
+    second: BTN_Set_15
+  - first:
+      213: 4674275679985578559
+    second: BTN_Set_16
+  - first:
+      213: 4285121261735393242
+    second: BTN_Set_17
+  - first:
+      213: 3517209910376583314
+    second: BTN_Set_18
+  - first:
+      213: 497601834035578662
+    second: BTN_Set_19
+  - first:
+      213: 6488188882106682424
+    second: BTN_Set_20
+  - first:
+      213: -6802723613175653056
+    second: BTN_Set_21
+  - first:
+      213: -1986997010109304434
+    second: BTN_Set_22
+  - first:
+      213: -2412181238346321665
+    second: BTN_Set_23
+  - first:
+      213: -2202183776421897423
+    second: BTN_Set_24
+  - first:
+      213: -1456144092464321253
+    second: BTN_Set_25
+  - first:
+      213: 5134350652031422011
+    second: BTN_Set_26
+  - first:
+      213: 4310874727476138650
+    second: BTN_Set_27
+  - first:
+      213: 6477881524498901115
+    second: BTN_Set_28
+  - first:
+      213: 7011372097483753587
+    second: BTN_Set_29
+  - first:
+      213: -986224377296628667
+    second: BTN_Set_30
+  - first:
+      213: -8834456472112530264
+    second: BTN_Set_31
+  - first:
+      213: 1555090109527857423
+    second: BTN_Set_32
+  - first:
+      213: 2782513517910078815
+    second: BTN_Set_33
+  - first:
+      213: 4077450197118437620
+    second: BTN_Set_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BTN_Set_0
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 250
+        width: 952
+        height: 275
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd1f89f84e57c03a0800000000000000
+      internalID: -6697848921284611619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BTN_Set_1
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 251
+        width: 952
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87959c8b1876393429635e589093ffd4
+      internalID: -9173323011132877316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b3098beb70bd2fb4ca42a8887927bd2d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":2103.0,"y":748.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      BTN_Set_0: -6697848921284611619
+      BTN_Set_1: -9173323011132877316
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

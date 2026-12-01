@@ -4,49 +4,21 @@ using UnityEngine.UI;
 
 public class EvidenceSpawner : MonoBehaviour
 {
-    [System.Serializable]
-    public class EvidenceSprite { public string itemId; public Sprite sprite; }
-
     [Header("Prefab")]
     [SerializeField] private GameObject evidencePrefab;
     [Header("Thiết lập cũ - giữ để tương thích Inspector")]
     [SerializeField] private Transform spawnPointsRoot;
     [SerializeField] private RectTransform[] spawnPoints;
-    [Header("Ảnh vật chứng - cần gán đủ ID của các Case")]
-    [SerializeField] private EvidenceSprite[] evidenceSprites;
-
     private readonly List<GameObject> spawnedObjects = new List<GameObject>();
-    private static readonly Dictionary<string, Sprite> SpriteCache = new Dictionary<string, Sprite>();
-
-    private void Awake() { RegisterSprites(); }
-    private void OnEnable() { RegisterSprites(); }
-
-    private void RegisterSprites()
-    {
-        if (evidenceSprites == null) return;
-        foreach (EvidenceSprite entry in evidenceSprites)
-            if (entry != null && !string.IsNullOrWhiteSpace(entry.itemId) && entry.sprite != null)
-                SpriteCache[entry.itemId] = entry.sprite;
-    }
 
     public static Sprite FindSprite(string id) => FindSprite(id, null);
 
+    // resourcePath được giữ lại để tương thích các script cũ, nhưng không còn được sử dụng.
+    // Tất cả Evidence bắt buộc phải được ánh xạ trong GameImages/C{chapter}/ImageLibrary.json.
     public static Sprite FindSprite(string id, string resourcePath)
     {
-        if (!string.IsNullOrWhiteSpace(resourcePath))
-        {
-            Sprite loaded = Resources.Load<Sprite>(resourcePath.Trim());
-            if (loaded != null) return loaded;
-        }
-        if (string.IsNullOrEmpty(id)) return null;
-        if (SpriteCache.TryGetValue(id, out Sprite sprite) && sprite != null) return sprite;
-        EvidenceSpawner[] spawners = FindObjectsByType<EvidenceSpawner>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-        foreach (EvidenceSpawner spawner in spawners)
-        {
-            spawner.RegisterSprites();
-            if (SpriteCache.TryGetValue(id, out sprite)) return sprite;
-        }
-        return null;
+        int chapterId = GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1;
+        return GameImageLibrary.GetEvidence(chapterId, id);
     }
 
     // Tương thích với cách gọi cũ.
@@ -142,7 +114,7 @@ public class EvidenceSpawner : MonoBehaviour
         foreach (SpawnedEvidenceSaveData entry in saved)
         {
             CaseItemData item = chapter.items.Find(x => x != null && x.itemId == (entry != null ? entry.evidenceId : null));
-            if (entry == null || string.IsNullOrEmpty(entry.evidenceId) || item == null || FindSprite(item.itemId, item.imageResourcePath) == null)
+            if (entry == null || string.IsNullOrEmpty(entry.evidenceId) || item == null || FindSprite(item.itemId) == null)
             {
                 Debug.LogError("[SPAWNER] Thiếu ID, dữ liệu hoặc Sprite: " + (entry == null ? "null" : entry.evidenceId));
                 ClearSpawnedObjects(); return;
@@ -252,8 +224,9 @@ public class EvidenceSpawner : MonoBehaviour
         rect.anchoredPosition = saved.anchoredPosition; rect.sizeDelta = saved.sizeDelta;
         rect.localScale = saved.localScale == Vector3.zero ? Vector3.one : saved.localScale;
         data.evidenceId = item.itemId; data.evidenceName = item.itemName; data.description = item.description;
-        data.imageResourcePath = item.imageResourcePath;
-        data.evidenceImage = FindSprite(item.itemId, item.imageResourcePath); data.isCollected = GameSessionData.IsEvidenceCollected(caseNumber, item.itemId);
+        data.imageResourcePath = null;
+        data.evidenceImage = FindSprite(item.itemId);
+        data.isCollected = GameSessionData.IsEvidenceCollected(caseNumber, item.itemId);
         data.isSpecialEvidence = item.itemId == branch.specialEvidenceId;
         data.SetupVisual();
         button.onClick.RemoveAllListeners();

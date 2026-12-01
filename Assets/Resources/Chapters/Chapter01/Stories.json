@@ -1,4 +1,4 @@
-﻿{
+{
   "chapterId": "CH01",
   "branches": [
     {
@@ -22,17 +22,21 @@
             {
               "speaker": "Người dẫn chuyện",
               "text": "Sau khi trở về nhà nghỉ, mọi người bắt đầu chuẩn bị cho buổi tối.",
-              "backgroundIndex": 0
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Bảo",
               "text": "Mọi người cứ nghỉ ngơi đi. Tôi sẽ kiểm tra lại đồ đạc.",
-              "backgroundIndex": -1
+              "backgroundIndex": -1,
+              "speakerCharacterId": "BAO"
             },
             {
               "speaker": "ChatGPT",
               "text": "Có điều gì đó không ổn. Mình cần quan sát kỹ hơn.",
-              "backgroundIndex": 1
+              "backgroundIndex": 1,
+              "backgroundId": "BG_Story2",
+              "speakerCharacterId": "CHATGPT"
             }
           ],
           "caseNumber": 1
@@ -60,12 +64,14 @@
             {
               "speaker": "Người dẫn chuyện",
               "text": "Điện thoại của mọi người đồng loạt nhận được một tin nhắn ẩn danh.",
-              "backgroundIndex": 0
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Giang",
               "text": "Tin nhắn này là sao? Ai gửi nó cho chúng ta?",
-              "backgroundIndex": -1
+              "backgroundIndex": -1,
+              "speakerCharacterId": "GIANG"
             }
           ],
           "caseNumber": 1
@@ -88,17 +94,21 @@
             {
               "speaker": "Người dẫn chuyện",
               "text": "Sau khi trở về nhà nghỉ, mọi người bắt đầu chuẩn bị cho buổi tối.",
-              "backgroundIndex": 0
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Bảo",
               "text": "Mọi người cứ nghỉ ngơi đi. Tôi sẽ kiểm tra lại đồ đạc.",
-              "backgroundIndex": -1
+              "backgroundIndex": -1,
+              "speakerCharacterId": "BAO"
             },
             {
               "speaker": "ChatGPT",
               "text": "Có điều gì đó không ổn. Mình cần quan sát kỹ hơn.",
-              "backgroundIndex": 1
+              "backgroundIndex": 1,
+              "backgroundId": "BG_Story2",
+              "speakerCharacterId": "CHATGPT"
             }
           ],
           "caseNumber": 2
@@ -126,12 +136,14 @@
             {
               "speaker": "Người dẫn chuyện",
               "text": "Điện thoại của mọi người đồng loạt nhận được một tin nhắn ẩn danh.",
-              "backgroundIndex": 0
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Giang",
               "text": "Tin nhắn này là sao? Ai gửi nó cho chúng ta?",
-              "backgroundIndex": -1
+              "backgroundIndex": -1,
+              "speakerCharacterId": "GIANG"
             }
           ],
           "caseNumber": 2
@@ -154,17 +166,21 @@
             {
               "speaker": "Người dẫn chuyện",
               "text": "Sau khi trở về nhà nghỉ, mọi người bắt đầu chuẩn bị cho buổi tối.",
-              "backgroundIndex": 0
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Bảo",
               "text": "Mọi người cứ nghỉ ngơi đi. Tôi sẽ kiểm tra lại đồ đạc.",
-              "backgroundIndex": -1
+              "backgroundIndex": -1,
+              "speakerCharacterId": "BAO"
             },
             {
               "speaker": "ChatGPT",
               "text": "Có điều gì đó không ổn. Mình cần quan sát kỹ hơn.",
-              "backgroundIndex": 1
+              "backgroundIndex": 1,
+              "backgroundId": "BG_Story2",
+              "speakerCharacterId": "CHATGPT"
             }
           ],
           "caseNumber": 3
@@ -192,12 +208,14 @@
             {
               "speaker": "Người dẫn chuyện",
               "text": "Điện thoại của mọi người đồng loạt nhận được một tin nhắn ẩn danh.",
-              "backgroundIndex": 0
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Giang",
               "text": "Tin nhắn này là sao? Ai gửi nó cho chúng ta?",
-              "backgroundIndex": -1
+              "backgroundIndex": -1,
+              "speakerCharacterId": "GIANG"
             }
           ],
           "caseNumber": 3
@@ -225,17 +243,21 @@
             {
               "speaker": "Người dẫn chuyện",
               "text": "Sau khi trở về nhà nghỉ, mọi người bắt đầu chuẩn bị cho buổi tối.",
-              "backgroundIndex": 0
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Bảo",
               "text": "Mọi người cứ nghỉ ngơi đi. Tôi sẽ kiểm tra lại đồ đạc.",
-              "backgroundIndex": -1
+              "backgroundIndex": -1,
+              "speakerCharacterId": "BAO"
             },
             {
               "speaker": "ChatGPT",
               "text": "Có điều gì đó không ổn. Mình cần quan sát kỹ hơn.",
-              "backgroundIndex": 1
+              "backgroundIndex": 1,
+              "backgroundId": "BG_Story2",
+              "speakerCharacterId": "CHATGPT"
             }
           ],
           "caseNumber": 1
@@ -263,12 +285,14 @@
             {
               "speaker": "Người dẫn chuyện",
               "text": "Điện thoại của mọi người đồng loạt nhận được một tin nhắn ẩn danh.",
-              "backgroundIndex": 0
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Giang",
               "text": "Tin nhắn này là sao? Ai gửi nó cho chúng ta?",
-              "backgroundIndex": -1
+              "backgroundIndex": -1,
+              "speakerCharacterId": "GIANG"
             }
           ],
           "caseNumber": 1
@@ -291,17 +315,21 @@
             {
               "speaker": "Người dẫn chuyện",
               "text": "Sau khi trở về nhà nghỉ, mọi người bắt đầu chuẩn bị cho buổi tối.",
-              "backgroundIndex": 0
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Bảo",
               "text": "Mọi người cứ nghỉ ngơi đi. Tôi sẽ kiểm tra lại đồ đạc.",
-              "backgroundIndex": -1
+              "backgroundIndex": -1,
+              "speakerCharacterId": "BAO"
             },
             {
               "speaker": "ChatGPT",
               "text": "Có điều gì đó không ổn. Mình cần quan sát kỹ hơn.",
-              "backgroundIndex": 1
+              "backgroundIndex": 1,
+              "backgroundId": "BG_Story2",
+              "speakerCharacterId": "CHATGPT"
             }
           ],
           "caseNumber": 2
@@ -329,12 +357,14 @@
             {
               "speaker": "Người dẫn chuyện",
               "text": "Điện thoại của mọi người đồng loạt nhận được một tin nhắn ẩn danh.",
-              "backgroundIndex": 0
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Giang",
               "text": "Tin nhắn này là sao? Ai gửi nó cho chúng ta?",
-              "backgroundIndex": -1
+              "backgroundIndex": -1,
+              "speakerCharacterId": "GIANG"
             }
           ],
           "caseNumber": 2
@@ -357,17 +387,21 @@
             {
               "speaker": "Người dẫn chuyện",
               "text": "Sau khi trở về nhà nghỉ, mọi người bắt đầu chuẩn bị cho buổi tối.",
-              "backgroundIndex": 0
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Bảo",
               "text": "Mọi người cứ nghỉ ngơi đi. Tôi sẽ kiểm tra lại đồ đạc.",
-              "backgroundIndex": -1
+              "backgroundIndex": -1,
+              "speakerCharacterId": "BAO"
             },
             {
               "speaker": "ChatGPT",
               "text": "Có điều gì đó không ổn. Mình cần quan sát kỹ hơn.",
-              "backgroundIndex": 1
+              "backgroundIndex": 1,
+              "backgroundId": "BG_Story2",
+              "speakerCharacterId": "CHATGPT"
             }
           ],
           "caseNumber": 3
@@ -395,12 +429,14 @@
             {
               "speaker": "Người dẫn chuyện",
               "text": "Điện thoại của mọi người đồng loạt nhận được một tin nhắn ẩn danh.",
-              "backgroundIndex": 0
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Giang",
               "text": "Tin nhắn này là sao? Ai gửi nó cho chúng ta?",
-              "backgroundIndex": -1
+              "backgroundIndex": -1,
+              "speakerCharacterId": "GIANG"
             }
           ],
           "caseNumber": 3
@@ -428,17 +464,21 @@
             {
               "speaker": "Người dẫn chuyện",
               "text": "Sau khi trở về nhà nghỉ, mọi người bắt đầu chuẩn bị cho buổi tối.",
-              "backgroundIndex": 0
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Bảo",
               "text": "Mọi người cứ nghỉ ngơi đi. Tôi sẽ kiểm tra lại đồ đạc.",
-              "backgroundIndex": -1
+              "backgroundIndex": -1,
+              "speakerCharacterId": "BAO"
             },
             {
               "speaker": "ChatGPT",
               "text": "Có điều gì đó không ổn. Mình cần quan sát kỹ hơn.",
-              "backgroundIndex": 1
+              "backgroundIndex": 1,
+              "backgroundId": "BG_Story2",
+              "speakerCharacterId": "CHATGPT"
             }
           ],
           "caseNumber": 1
@@ -466,12 +506,14 @@
             {
               "speaker": "Người dẫn chuyện",
               "text": "Điện thoại của mọi người đồng loạt nhận được một tin nhắn ẩn danh.",
-              "backgroundIndex": 0
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Giang",
               "text": "Tin nhắn này là sao? Ai gửi nó cho chúng ta?",
-              "backgroundIndex": -1
+              "backgroundIndex": -1,
+              "speakerCharacterId": "GIANG"
             }
           ],
           "caseNumber": 1
@@ -494,17 +536,21 @@
             {
               "speaker": "Người dẫn chuyện",
               "text": "Sau khi trở về nhà nghỉ, mọi người bắt đầu chuẩn bị cho buổi tối.",
-              "backgroundIndex": 0
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Bảo",
               "text": "Mọi người cứ nghỉ ngơi đi. Tôi sẽ kiểm tra lại đồ đạc.",
-              "backgroundIndex": -1
+              "backgroundIndex": -1,
+              "speakerCharacterId": "BAO"
             },
             {
               "speaker": "ChatGPT",
               "text": "Có điều gì đó không ổn. Mình cần quan sát kỹ hơn.",
-              "backgroundIndex": 1
+              "backgroundIndex": 1,
+              "backgroundId": "BG_Story2",
+              "speakerCharacterId": "CHATGPT"
             }
           ],
           "caseNumber": 2
@@ -532,12 +578,14 @@
             {
               "speaker": "Người dẫn chuyện",
               "text": "Điện thoại của mọi người đồng loạt nhận được một tin nhắn ẩn danh.",
-              "backgroundIndex": 0
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Giang",
               "text": "Tin nhắn này là sao? Ai gửi nó cho chúng ta?",
-              "backgroundIndex": -1
+              "backgroundIndex": -1,
+              "speakerCharacterId": "GIANG"
             }
           ],
           "caseNumber": 2
@@ -560,17 +608,21 @@
             {
               "speaker": "Người dẫn chuyện",
               "text": "Sau khi trở về nhà nghỉ, mọi người bắt đầu chuẩn bị cho buổi tối.",
-              "backgroundIndex": 0
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Bảo",
               "text": "Mọi người cứ nghỉ ngơi đi. Tôi sẽ kiểm tra lại đồ đạc.",
-              "backgroundIndex": -1
+              "backgroundIndex": -1,
+              "speakerCharacterId": "BAO"
             },
             {
               "speaker": "ChatGPT",
               "text": "Có điều gì đó không ổn. Mình cần quan sát kỹ hơn.",
-              "backgroundIndex": 1
+              "backgroundIndex": 1,
+              "backgroundId": "BG_Story2",
+              "speakerCharacterId": "CHATGPT"
             }
           ],
           "caseNumber": 3
@@ -598,12 +650,14 @@
             {
               "speaker": "Người dẫn chuyện",
               "text": "Điện thoại của mọi người đồng loạt nhận được một tin nhắn ẩn danh.",
-              "backgroundIndex": 0
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Story1"
             },
             {
               "speaker": "Giang",
               "text": "Tin nhắn này là sao? Ai gửi nó cho chúng ta?",
-              "backgroundIndex": -1
+              "backgroundIndex": -1,
+              "speakerCharacterId": "GIANG"
             }
           ],
           "caseNumber": 3

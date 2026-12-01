@@ -1,0 +1,505 @@
+{
+  "backgrounds": [
+    {
+      "id": "BG_Explore1",
+      "file": "BG_Explore1",
+      "group": "Explore"
+    },
+    {
+      "id": "BG_Explore2",
+      "file": "BG_Explore2",
+      "group": "Explore"
+    },
+    {
+      "id": "BG_Explore3",
+      "file": "BG_Explore3",
+      "group": "Explore"
+    },
+    {
+      "id": "BG_Explore4",
+      "file": "BG_Explore4",
+      "group": "Explore"
+    },
+    {
+      "id": "BG_Story1",
+      "file": "BG_Story1",
+      "group": "Story"
+    },
+    {
+      "id": "BG_Story2",
+      "file": "BG_Story2",
+      "group": "Story"
+    },
+    {
+      "id": "BG_Story3",
+      "file": "BG_Story3",
+      "group": "Story"
+    }
+  ],
+  "characters": [
+    {
+      "sourceId": "BAO",
+      "imageId": "CHAR_001",
+      "file": "CHAR_001"
+    },
+    {
+      "sourceId": "CHI",
+      "imageId": "CHAR_002",
+      "file": "CHAR_002"
+    },
+    {
+      "sourceId": "DUNG",
+      "imageId": "CHAR_003",
+      "file": "CHAR_003"
+    },
+    {
+      "sourceId": "GIANG",
+      "imageId": "CHAR_004",
+      "file": "CHAR_004"
+    },
+    {
+      "sourceId": "HAI",
+      "imageId": "CHAR_005",
+      "file": "CHAR_005"
+    },
+    {
+      "sourceId": "CHATGPT",
+      "imageId": "CHAR_006",
+      "file": "CHAR_006"
+    }
+  ],
+  "evidence": [
+    {
+      "sourceId": "A001",
+      "imageId": "EVD_001",
+      "file": "EVD_001"
+    },
+    {
+      "sourceId": "A002",
+      "imageId": "EVD_002",
+      "file": "EVD_002"
+    },
+    {
+      "sourceId": "A003",
+      "imageId": "EVD_003",
+      "file": "EVD_003"
+    },
+    {
+      "sourceId": "A004",
+      "imageId": "EVD_004",
+      "file": "EVD_004"
+    },
+    {
+      "sourceId": "A005",
+      "imageId": "EVD_005",
+      "file": "EVD_005"
+    },
+    {
+      "sourceId": "A006",
+      "imageId": "EVD_006",
+      "file": "EVD_006"
+    },
+    {
+      "sourceId": "A007",
+      "imageId": "EVD_007",
+      "file": "EVD_007"
+    },
+    {
+      "sourceId": "A008",
+      "imageId": "EVD_008",
+      "file": "EVD_008"
+    },
+    {
+      "sourceId": "A009",
+      "imageId": "EVD_009",
+      "file": "EVD_009"
+    },
+    {
+      "sourceId": "A010",
+      "imageId": "EVD_010",
+      "file": "EVD_010"
+    },
+    {
+      "sourceId": "A011",
+      "imageId": "EVD_011",
+      "file": "EVD_011"
+    },
+    {
+      "sourceId": "A012",
+      "imageId": "EVD_012",
+      "file": "EVD_012"
+    },
+    {
+      "sourceId": "A013",
+      "imageId": "EVD_013",
+      "file": "EVD_013"
+    },
+    {
+      "sourceId": "A014",
+      "imageId": "EVD_014",
+      "file": "EVD_014"
+    },
+    {
+      "sourceId": "A015",
+      "imageId": "EVD_015",
+      "file": "EVD_015"
+    },
+    {
+      "sourceId": "A016",
+      "imageId": "EVD_016",
+      "file": "EVD_016"
+    },
+    {
+      "sourceId": "A017",
+      "imageId": "EVD_017",
+      "file": "EVD_017"
+    },
+    {
+      "sourceId": "A018",
+      "imageId": "EVD_018",
+      "file": "EVD_018"
+    },
+    {
+      "sourceId": "A019",
+      "imageId": "EVD_019",
+      "file": "EVD_019"
+    },
+    {
+      "sourceId": "A020",
+      "imageId": "EVD_020",
+      "file": "EVD_020"
+    },
+    {
+      "sourceId": "B001",
+      "imageId": "EVD_021",
+      "file": "EVD_021"
+    },
+    {
+      "sourceId": "B002",
+      "imageId": "EVD_022",
+      "file": "EVD_022"
+    },
+    {
+      "sourceId": "B003",
+      "imageId": "EVD_023",
+      "file": "EVD_023"
+    },
+    {
+      "sourceId": "B004",
+      "imageId": "EVD_024",
+      "file": "EVD_024"
+    },
+    {
+      "sourceId": "B005",
+      "imageId": "EVD_025",
+      "file": "EVD_025"
+    },
+    {
+      "sourceId": "B006",
+      "imageId": "EVD_026",
+      "file": "EVD_026"
+    },
+    {
+      "sourceId": "B007",
+      "imageId": "EVD_027",
+      "file": "EVD_027"
+    },
+    {
+      "sourceId": "B008",
+      "imageId": "EVD_028",
+      "file": "EVD_028"
+    },
+    {
+      "sourceId": "B009",
+      "imageId": "EVD_029",
+      "file": "EVD_029"
+    },
+    {
+      "sourceId": "B010",
+      "imageId": "EVD_030",
+      "file": "EVD_030"
+    },
+    {
+      "sourceId": "B011",
+      "imageId": "EVD_031",
+      "file": "EVD_031"
+    },
+    {
+      "sourceId": "B012",
+      "imageId": "EVD_032",
+      "file": "EVD_032"
+    },
+    {
+      "sourceId": "B013",
+      "imageId": "EVD_033",
+      "file": "EVD_033"
+    },
+    {
+      "sourceId": "B014",
+      "imageId": "EVD_034",
+      "file": "EVD_034"
+    },
+    {
+      "sourceId": "B015",
+      "imageId": "EVD_035",
+      "file": "EVD_035"
+    },
+    {
+      "sourceId": "B016",
+      "imageId": "EVD_036",
+      "file": "EVD_036"
+    },
+    {
+      "sourceId": "B017",
+      "imageId": "EVD_037",
+      "file": "EVD_037"
+    },
+    {
+      "sourceId": "B018",
+      "imageId": "EVD_038",
+      "file": "EVD_038"
+    },
+    {
+      "sourceId": "B019",
+      "imageId": "EVD_039",
+      "file": "EVD_039"
+    },
+    {
+      "sourceId": "B020",
+      "imageId": "EVD_040",
+      "file": "EVD_040"
+    },
+    {
+      "sourceId": "C001",
+      "imageId": "EVD_041",
+      "file": "EVD_041"
+    },
+    {
+      "sourceId": "C002",
+      "imageId": "EVD_042",
+      "file": "EVD_042"
+    },
+    {
+      "sourceId": "C003",
+      "imageId": "EVD_043",
+      "file": "EVD_043"
+    },
+    {
+      "sourceId": "C004",
+      "imageId": "EVD_044",
+      "file": "EVD_044"
+    },
+    {
+      "sourceId": "C005",
+      "imageId": "EVD_045",
+      "file": "EVD_045"
+    },
+    {
+      "sourceId": "C006",
+      "imageId": "EVD_046",
+      "file": "EVD_046"
+    },
+    {
+      "sourceId": "C007",
+      "imageId": "EVD_047",
+      "file": "EVD_047"
+    },
+    {
+      "sourceId": "C008",
+      "imageId": "EVD_048",
+      "file": "EVD_048"
+    },
+    {
+      "sourceId": "C009",
+      "imageId": "EVD_049",
+      "file": "EVD_049"
+    },
+    {
+      "sourceId": "C010",
+      "imageId": "EVD_050",
+      "file": "EVD_050"
+    },
+    {
+      "sourceId": "C011",
+      "imageId": "EVD_051",
+      "file": "EVD_051"
+    },
+    {
+      "sourceId": "C012",
+      "imageId": "EVD_052",
+      "file": "EVD_052"
+    },
+    {
+      "sourceId": "C013",
+      "imageId": "EVD_053",
+      "file": "EVD_053"
+    },
+    {
+      "sourceId": "C014",
+      "imageId": "EVD_054",
+      "file": "EVD_054"
+    },
+    {
+      "sourceId": "C015",
+      "imageId": "EVD_055",
+      "file": "EVD_055"
+    },
+    {
+      "sourceId": "C016",
+      "imageId": "EVD_056",
+      "file": "EVD_056"
+    },
+    {
+      "sourceId": "C017",
+      "imageId": "EVD_057",
+      "file": "EVD_057"
+    },
+    {
+      "sourceId": "C018",
+      "imageId": "EVD_058",
+      "file": "EVD_058"
+    },
+    {
+      "sourceId": "C019",
+      "imageId": "EVD_059",
+      "file": "EVD_059"
+    },
+    {
+      "sourceId": "C020",
+      "imageId": "EVD_060",
+      "file": "EVD_060"
+    },
+    {
+      "sourceId": "D001",
+      "imageId": "EVD_061",
+      "file": "EVD_061"
+    },
+    {
+      "sourceId": "D002",
+      "imageId": "EVD_062",
+      "file": "EVD_062"
+    },
+    {
+      "sourceId": "D003",
+      "imageId": "EVD_063",
+      "file": "EVD_063"
+    },
+    {
+      "sourceId": "D004",
+      "imageId": "EVD_064",
+      "file": "EVD_064"
+    },
+    {
+      "sourceId": "D005",
+      "imageId": "EVD_065",
+      "file": "EVD_065"
+    },
+    {
+      "sourceId": "D006",
+      "imageId": "EVD_066",
+      "file": "EVD_066"
+    },
+    {
+      "sourceId": "D007",
+      "imageId": "EVD_067",
+      "file": "EVD_067"
+    },
+    {
+      "sourceId": "D008",
+      "imageId": "EVD_068",
+      "file": "EVD_068"
+    },
+    {
+      "sourceId": "D009",
+      "imageId": "EVD_069",
+      "file": "EVD_069"
+    },
+    {
+      "sourceId": "D010",
+      "imageId": "EVD_070",
+      "file": "EVD_070"
+    },
+    {
+      "sourceId": "D011",
+      "imageId": "EVD_071",
+      "file": "EVD_071"
+    },
+    {
+      "sourceId": "D012",
+      "imageId": "EVD_072",
+      "file": "EVD_072"
+    },
+    {
+      "sourceId": "D013",
+      "imageId": "EVD_073",
+      "file": "EVD_073"
+    },
+    {
+      "sourceId": "D014",
+      "imageId": "EVD_074",
+      "file": "EVD_074"
+    },
+    {
+      "sourceId": "D015",
+      "imageId": "EVD_075",
+      "file": "EVD_075"
+    },
+    {
+      "sourceId": "D016",
+      "imageId": "EVD_076",
+      "file": "EVD_076"
+    },
+    {
+      "sourceId": "D017",
+      "imageId": "EVD_077",
+      "file": "EVD_077"
+    },
+    {
+      "sourceId": "D018",
+      "imageId": "EVD_078",
+      "file": "EVD_078"
+    },
+    {
+      "sourceId": "D019",
+      "imageId": "EVD_079",
+      "file": "EVD_079"
+    },
+    {
+      "sourceId": "D020",
+      "imageId": "EVD_080",
+      "file": "EVD_080"
+    }
+  ],
+  "interrogateCharacters": [
+    {
+      "sourceId": "BAO",
+      "imageId": "INTER_001",
+      "file": "INTER_001"
+    },
+    {
+      "sourceId": "CHI",
+      "imageId": "INTER_002",
+      "file": "INTER_002"
+    },
+    {
+      "sourceId": "DUNG",
+      "imageId": "INTER_003",
+      "file": "INTER_003"
+    },
+    {
+      "sourceId": "GIANG",
+      "imageId": "INTER_004",
+      "file": "INTER_004"
+    },
+    {
+      "sourceId": "HAI",
+      "imageId": "INTER_005",
+      "file": "INTER_005"
+    },
+    {
+      "sourceId": "CHATGPT",
+      "imageId": "INTER_006",
+      "file": "INTER_006"
+    }
+  ]
+}

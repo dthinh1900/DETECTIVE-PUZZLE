@@ -3,7 +3,8 @@
     {
       "speaker": "ChatGPT",
       "text": "Bắt đầu chương 2",
-      "backgroundIndex": 0
+      "backgroundIndex": 0,
+      "backgroundId": "BG_Story1"
     },
     {
       "speaker": "ChatGPT",
@@ -13,7 +14,8 @@
     {
       "speaker": "ChatGPT",
       "text": "Ồ, có một chiếc xe đang tới! MÌnh đúng là quá may mắn mà! Làm ơn giúp tôi với...!",
-      "backgroundIndex": 1
+      "backgroundIndex": 1,
+      "backgroundId": "BG_Story2"
     }
   ]
 }
