@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -26,6 +26,20 @@ public class ChapterDefinition
     public int questionsPerCharacterLimit;
 
     public string caseResourcePathPattern;
+    public string[] evidenceVictimIds;
+    public string testBranchId;
+    public int EvidencePoolFileCount => evidenceVictimIds != null && evidenceVictimIds.Length > 0 ? evidenceVictimIds.Length : investigationCaseCount;
+
+    public string GetInvestigationResourcePath(int caseNumber, string branchId)
+    {
+        if (caseNumber < 1 || caseNumber > investigationCaseCount) return null;
+        if (evidenceVictimIds == null || evidenceVictimIds.Length == 0) return GetCaseResourcePath(caseNumber);
+        string victim = caseNumber == 1 ? evidenceVictimIds[0] :
+            MainStoryLoader.GetBranchConfiguration(chapterId, branchId)?.GetDeadCharacterAfterCase(caseNumber - 1);
+        int index = Array.FindIndex(evidenceVictimIds, id => string.Equals(id, victim, StringComparison.OrdinalIgnoreCase));
+        if (index < 0) { Debug.LogError("[CASE DATA] Không ánh xạ được nạn nhân: " + victim); return null; }
+        return GetCaseResourcePath(index + 1);
+    }
     public string charactersResourcePath;
     public string questionsResourcePath;
     public string storyResourcePath;

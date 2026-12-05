@@ -1,4 +1,4 @@
-﻿
+
 using System;
 using System.Collections.Generic;
 using TMPro;
@@ -11,6 +11,11 @@ public class PanelQues : MonoBehaviour
     public class QuestionInfo
     {
         public string questionText;
+        public string questionId;
+        public int caseNumber;
+        public string branchId;
+        public string requiredEvidenceId;
+        public string requiredStoryKey;
 
         [TextArea(2, 5)]
         public string answerText;
@@ -127,38 +132,34 @@ public class PanelQues : MonoBehaviour
             if (character.questions == null)
                 character.questions = new QuestionInfo[0];
 
-            System.Collections.Generic.List<StatementInfo> updates =
-                GameSessionData.GetStoryStatementOverrides(chapterId, character.characterId);
-
-            foreach (StatementInfo update in updates)
+            int currentCase = CaseSessionData.CurrentCaseNumber;
+            var history = GameSessionData.GetOriginalStatements(chapterId, character.characterId);
+            var visible = new List<QuestionInfo>();
+            foreach (StatementInfo old in history)
             {
-                bool exists = false;
-                foreach (QuestionInfo existing in character.questions)
+                visible.Add(new QuestionInfo { questionText = old.question, questionId = old.questionId,
+                    answerText = old.answer, caseNumber = old.caseNumber, asked = true });
+                if (chapterId != 1 || old.caseNumber == currentCase) askedCounts[characterIndex]++;
+            }
+            if (!GameSessionData.IsCharacterDead(chapterId, character.characterId))
+            {
+                foreach (QuestionInfo q in character.questions)
                 {
-                    if (existing != null && string.Equals(existing.questionText, update.question, StringComparison.OrdinalIgnoreCase))
-                    {
-                        exists = true;
-                        break;
-                    }
+                    if (q == null || (q.caseNumber > 0 && q.caseNumber != currentCase) ||
+                        (!string.IsNullOrEmpty(q.branchId) && q.branchId != CaseSessionData.SelectedBranchId)) continue;
+                    if (!string.IsNullOrEmpty(q.requiredEvidenceId) && !GameSessionData.GetCollectedEvidenceIds(currentCase).Contains(q.requiredEvidenceId)) continue;
+                    if (!string.IsNullOrEmpty(q.requiredStoryKey) && !GameSessionData.GetCompletedStoryKeys().Contains(q.requiredStoryKey)) continue;
+                    if (visible.Exists(x => !string.IsNullOrEmpty(q.questionId) ? string.Equals(x.questionId, q.questionId, StringComparison.OrdinalIgnoreCase) : (chapterId != 1 || x.caseNumber == currentCase) && string.Equals(x.questionText, q.questionText, StringComparison.OrdinalIgnoreCase))) continue;
+                    visible.Add(q);
                 }
-
-                if (!exists)
+                foreach (StatementInfo update in GameSessionData.GetStoryStatementOverrides(chapterId, character.characterId))
                 {
-                    System.Array.Resize(ref character.questions, character.questions.Length + 1);
-                    character.questions[character.questions.Length - 1] = new QuestionInfo
-                    {
-                        questionText = update.question,
-                        answerText = update.answer
-                    };
+                    if (chapterId == 1 && update.caseNumber != currentCase) continue;
+                    if (!visible.Exists(x => (chapterId != 1 || x.caseNumber == currentCase) && string.Equals(x.questionText, update.question, StringComparison.OrdinalIgnoreCase)))
+                        visible.Add(new QuestionInfo { questionText = update.question, answerText = update.answer, caseNumber = currentCase });
                 }
             }
-
-            foreach (QuestionInfo question in character.questions)
-            {
-                if (question == null) continue;
-                question.asked = GameSessionData.IsQuestionAsked(chapterId, character.characterId, question.questionText);
-                if (question.asked) askedCounts[characterIndex]++;
-            }
+            character.questions = visible.ToArray();
         }
 
         Debug.Log(
@@ -284,7 +285,7 @@ public class PanelQues : MonoBehaviour
                 button.GetComponentInChildren<TMP_Text>(true);
 
             if (buttonText != null)
-                buttonText.text = question.questionText;
+                buttonText.text = question.questionText + (question.asked ? " (Đã hỏi)" : "");
 
             // Nhân vật đã chết:
             // Chỉ câu hỏi từng được hỏi mới có thể bấm.
@@ -339,21 +340,16 @@ public class PanelQues : MonoBehaviour
 
         int chapterId = GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 0;
 
-        // Nếu đã hỏi: hiển thị đáp án hiệu lực (ưu tiên bản cập nhật từ Story).
-        if (question.asked || GameSessionData.IsQuestionAsked(chapterId, questionData.characters[characterIndex].characterId, question.questionText))
+        // Nếu đã hỏi: hiển thị đúng bản ghi người chơi từng nghe.
+        if (question.asked)
         {
             question.asked = true;
-            SetAnswerText(GameSessionData.GetEffectiveStatementAnswer(
-                chapterId,
-                questionData.characters[characterIndex].characterId,
-                question.questionText,
-                question.answerText
-            ));
+            SetAnswerText(question.answerText);
             return;
         }
 
         // Nhân vật đã mất: không được hỏi câu mới
-        if (selectedCharacterIsDead)
+        if (selectedCharacterIsDead || GameSessionData.IsCharacterDead(chapterId, questionData.characters[characterIndex].characterId))
             return;
 
         // Đã hết lượt hỏi mới
@@ -371,10 +367,10 @@ public class PanelQues : MonoBehaviour
         askedCounts[characterIndex]++;
 
         string characterId = questionData.characters[characterIndex].characterId;
-        GameSessionData.MarkQuestionAsked(chapterId, characterId, question.questionText);
+        // AddStatement lưu trạng thái và nội dung cùng nhau.
 
         string effectiveAnswer = GameSessionData.GetEffectiveStatementAnswer(
-            chapterId, characterId, question.questionText, question.answerText
+            chapterId, characterId, question.questionText, question.answerText, question.questionId
         );
 
         // Lưu đúng câu trả lời người chơi thực sự nhìn thấy.
@@ -382,8 +378,9 @@ public class PanelQues : MonoBehaviour
             chapterId,
             characterId,
             question.questionText,
-            effectiveAnswer
+            effectiveAnswer, question.questionId
         );
+        question.answerText = effectiveAnswer;
 
         Debug.Log(
             "[THẨM VẤN] Đã lưu: " +

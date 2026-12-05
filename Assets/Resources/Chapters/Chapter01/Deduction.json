@@ -12,46 +12,30 @@
       ],
       "evidenceOptionIds": [],
       "correctEvidenceIds": [
-        "A001",
-        "A002",
-        "A003",
-        "A004",
         "A005",
-        "B001",
-        "B006",
-        "B011",
-        "B016",
-        "B020",
-        "C004",
-        "C009",
-        "C014",
-        "C018",
-        "C019",
-        "D002",
-        "D005",
-        "D008",
-        "D011",
-        "D014"
+        "B005",
+        "C005",
+        "D005"
       ],
       "motiveOptions": [
         {
-          "optionId": "MOTIVE_GREED",
-          "title": "Lòng tham và lợi ích cá nhân",
-          "description": "Hung thủ muốn chiếm đoạt tài sản hoặc lợi ích vật chất."
+          "optionId": "MOTIVE_INJUSTICE",
+          "title": "Bất bình trước những bất công mà An phải chịu đựng.",
+          "description": "Không chấp nhận những bất công từng xảy ra với An."
         },
         {
-          "optionId": "MOTIVE_BLACKMAIL",
-          "title": "Che giấu bí mật bị phát hiện",
-          "description": "Hung thủ sợ bí mật cá nhân bị phanh phui."
+          "optionId": "MOTIVE_PRESSURE",
+          "title": "Căm hận những người đã đe dọa và gây áp lực lên mình.",
+          "description": "Hành động vì sự căm hận tích tụ sau những lần bị đe dọa."
         },
         {
-          "optionId": "MOTIVE_REVENGE",
-          "title": "Trả thù vì mâu thuẫn trong quá khứ",
-          "description": "Hung thủ hành động vì thù hận hoặc xung đột cũ."
+          "optionId": "MOTIVE_REGRET",
+          "title": "Ân hận vì những hành động trong quá khứ đối với An.",
+          "description": "Bị chi phối bởi sự day dứt về những hành động trong quá khứ."
         }
       ],
       "correctMotiveIds": [
-        "MOTIVE_BLACKMAIL"
+        "MOTIVE_INJUSTICE"
       ]
     },
     {
@@ -65,46 +49,30 @@
       ],
       "evidenceOptionIds": [],
       "correctEvidenceIds": [
-        "A006",
-        "A007",
-        "A008",
-        "A009",
-        "A010",
-        "B002",
-        "B007",
-        "B012",
-        "B017",
-        "B018",
+        "A005",
+        "B005",
         "C005",
-        "C010",
-        "C015",
-        "C016",
-        "C017",
-        "D003",
-        "D006",
-        "D009",
-        "D012",
-        "D015"
+        "D005"
       ],
       "motiveOptions": [
         {
-          "optionId": "MOTIVE_DEBT",
-          "title": "Áp lực nợ nần",
-          "description": "Hung thủ muốn thoát khỏi khoản nợ hoặc nghĩa vụ tài chính."
+          "optionId": "MOTIVE_INJUSTICE",
+          "title": "Bất bình trước những bất công mà An phải chịu đựng.",
+          "description": "Không chấp nhận những bất công từng xảy ra với An."
         },
         {
-          "optionId": "MOTIVE_SECRET",
-          "title": "Bảo vệ bí mật tài chính",
-          "description": "Hung thủ muốn ngăn người khác phát hiện giao dịch bị che giấu."
+          "optionId": "MOTIVE_PRESSURE",
+          "title": "Căm hận những người đã đe dọa và gây áp lực lên mình.",
+          "description": "Hành động vì sự căm hận tích tụ sau những lần bị đe dọa."
         },
         {
-          "optionId": "MOTIVE_JEALOUSY",
-          "title": "Ghen tuông và đố kỵ",
-          "description": "Hung thủ hành động do ghen ghét hoặc đố kỵ."
+          "optionId": "MOTIVE_REGRET",
+          "title": "Ân hận vì những hành động trong quá khứ đối với An.",
+          "description": "Bị chi phối bởi sự day dứt về những hành động trong quá khứ."
         }
       ],
       "correctMotiveIds": [
-        "MOTIVE_SECRET"
+        "MOTIVE_PRESSURE"
       ]
     },
     {
@@ -118,46 +86,30 @@
       ],
       "evidenceOptionIds": [],
       "correctEvidenceIds": [
-        "A011",
-        "A012",
-        "A013",
-        "A014",
-        "A015",
-        "B003",
-        "B008",
-        "B013",
-        "B019",
-        "B020",
-        "C001",
-        "C007",
-        "C012",
-        "C018",
-        "C019",
-        "D001",
-        "D004",
-        "D007",
-        "D010",
-        "D013"
+        "A005",
+        "B005",
+        "C005",
+        "D005"
       ],
       "motiveOptions": [
         {
-          "optionId": "MOTIVE_INHERITANCE",
-          "title": "Tranh giành quyền thừa kế",
-          "description": "Hung thủ muốn giành quyền kiểm soát tài sản hoặc di sản."
+          "optionId": "MOTIVE_INJUSTICE",
+          "title": "Bất bình trước những bất công mà An phải chịu đựng.",
+          "description": "Không chấp nhận những bất công từng xảy ra với An."
         },
         {
-          "optionId": "MOTIVE_COVERUP",
-          "title": "Che giấu dấu vết phạm tội",
-          "description": "Hung thủ muốn xóa bỏ chứng cứ và tránh bị phát hiện."
+          "optionId": "MOTIVE_PRESSURE",
+          "title": "Căm hận những người đã đe dọa và gây áp lực lên mình.",
+          "description": "Hành động vì sự căm hận tích tụ sau những lần bị đe dọa."
         },
         {
-          "optionId": "MOTIVE_REVENGE",
-          "title": "Trả thù cá nhân",
-          "description": "Hung thủ hành động vì mâu thuẫn và thù hằn."
+          "optionId": "MOTIVE_REGRET",
+          "title": "Ân hận vì những hành động trong quá khứ đối với An.",
+          "description": "Bị chi phối bởi sự day dứt về những hành động trong quá khứ."
         }
       ],
       "correctMotiveIds": [
-        "MOTIVE_COVERUP"
+        "MOTIVE_REGRET"
       ]
     }
   ]

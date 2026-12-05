@@ -11,6 +11,7 @@ public class CipherController : MonoBehaviour
 {
     [Header("Danh sách mật mã")]
     [SerializeField] private Transform cipherListContent;
+    [SerializeField] private GameObject cipherButtonPrefab;
 
     [Header("Chi tiết mật mã")]
     [SerializeField] private Image cipherPreviewImage;
@@ -26,7 +27,6 @@ public class CipherController : MonoBehaviour
     [SerializeField] private Button continueAfterWrongButton;
 
     [Header("Tuỳ chỉnh danh sách")]
-    [SerializeField] private float entryHeight = 82f;
     [SerializeField] private float entrySpacing = 8f;
 
     private List<CipherEntryData> branchCiphers = new List<CipherEntryData>();
@@ -113,7 +113,11 @@ public class CipherController : MonoBehaviour
         }
 
         for (int i = cipherListContent.childCount - 1; i >= 0; i--)
-            Destroy(cipherListContent.GetChild(i).gameObject);
+        {
+            GameObject oldEntry = cipherListContent.GetChild(i).gameObject;
+            oldEntry.SetActive(false);
+            Destroy(oldEntry);
+        }
 
         VerticalLayoutGroup layout = cipherListContent.GetComponent<VerticalLayoutGroup>();
         if (layout == null)
@@ -121,10 +125,10 @@ public class CipherController : MonoBehaviour
 
         layout.childAlignment = TextAnchor.UpperCenter;
         layout.spacing = entrySpacing;
-        layout.padding = new RectOffset(8, 8, 8, 8);
+        layout.padding = new RectOffset(8, 12, 8, 8);
         layout.childControlWidth = true;
         layout.childControlHeight = true;
-        layout.childForceExpandWidth = true;
+        layout.childForceExpandWidth = false;
         layout.childForceExpandHeight = false;
 
         ContentSizeFitter fitter = cipherListContent.GetComponent<ContentSizeFitter>();
@@ -152,66 +156,58 @@ public class CipherController : MonoBehaviour
             scroll.vertical = true;
         }
 
+        if (cipherButtonPrefab == null)
+        {
+            Debug.LogError("[CIPHER UI] Chưa gán Cipher Button Prefab trong Inspector.");
+            return;
+        }
+
         foreach (CipherEntryData cipher in collected)
             CreateCipherEntryButton(cipher);
     }
 
     private void CreateCipherEntryButton(CipherEntryData cipher)
     {
-        GameObject entry = new GameObject("CipherEntry_" + cipher.cipherId,
-            typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
-        entry.transform.SetParent(cipherListContent, false);
-
-        LayoutElement layout = entry.GetComponent<LayoutElement>();
-        layout.minHeight = entryHeight;
-        layout.preferredHeight = entryHeight;
-        layout.flexibleHeight = 0f;
-
-        Image background = entry.GetComponent<Image>();
-        bool active = cipher.cipherId == GameSessionData.ActiveCipherId;
-        background.color = active
-            ? new Color(0.88f, 0.72f, 0.25f, 0.95f)
-            : new Color(0.12f, 0.16f, 0.23f, 0.92f);
-
+        // Giao diện, sprite, font và kích thước do Prefab quyết định.
+        GameObject entry = Instantiate(cipherButtonPrefab, cipherListContent, false);
+        entry.name = "CipherEntry_" + cipher.cipherId;
         Button button = entry.GetComponent<Button>();
-        button.targetGraphic = background;
-        button.transition = Selectable.Transition.ColorTint;
+        TMP_Text title = FindEntryText(entry.transform, "Text_CipherTitle");
+        TMP_Text status = FindEntryText(entry.transform, "Text_CipherStatus");
+        if (button == null || title == null || status == null)
+        {
+            Debug.LogError("[CIPHER UI] CipherButton cần Button, Text_CipherTitle và Text_CipherStatus.");
+            entry.SetActive(false);
+            Destroy(entry);
+            return;
+        }
+
+        title.text = BuildEntryTitle(cipher);
+        status.text = BuildEntryStatus(cipher);
         button.onClick.AddListener(() => SelectCipher(cipher.cipherId));
-
-        GameObject labelObject = new GameObject("Label",
-            typeof(RectTransform), typeof(TextMeshProUGUI));
-        labelObject.transform.SetParent(entry.transform, false);
-
-        RectTransform labelRect = labelObject.GetComponent<RectTransform>();
-        labelRect.anchorMin = Vector2.zero;
-        labelRect.anchorMax = Vector2.one;
-        labelRect.offsetMin = new Vector2(12f, 5f);
-        labelRect.offsetMax = new Vector2(-12f, -5f);
-
-        TextMeshProUGUI label = labelObject.GetComponent<TextMeshProUGUI>();
-        label.font = TMP_Settings.defaultFontAsset;
-        label.fontSize = 20f;
-        label.color = active ? new Color(0.08f, 0.08f, 0.08f, 1f) : Color.white;
-        label.alignment = TextAlignmentOptions.MidlineLeft;
-        label.textWrappingMode = TextWrappingModes.Normal;
-        label.raycastTarget = false;
-        label.text = BuildEntryLabel(cipher, active);
+        entry.SetActive(true);
     }
 
-    private string BuildEntryLabel(CipherEntryData cipher, bool active)
+    private static TMP_Text FindEntryText(Transform entry, string childName)
     {
-        string label = string.IsNullOrWhiteSpace(cipher.title)
-            ? "Mật mã " + (cipher.caseNumber + 1)
-            : cipher.title;
+        Transform child = entry.Find(childName);
+        return child != null ? child.GetComponent<TMP_Text>() : null;
+    }
 
+    private static string BuildEntryTitle(CipherEntryData cipher)
+    {
+        return "MẬT MÃ " + (cipher.caseNumber + 1).ToString("00", CultureInfo.InvariantCulture);
+    }
+
+    private string BuildEntryStatus(CipherEntryData cipher)
+    {
         if (GameSessionData.IsCharacterDead(GameManager.Instance.SelectedChapter, cipher.targetCharacterId))
-            label += "\nMục tiêu: " + CipherDataLoader.GetCharacterDisplayName(GameManager.Instance.SelectedChapter, cipher.targetCharacterId) + " - Đã bị sát hại";
-        else if (GameSessionData.IsCipherSolved(cipher.cipherId))
-            label += "\nĐã giải mã";
-        else if (active)
-            label += "\nMật mã hiện tại";
-
-        return label;
+            return "Mục tiêu: " + CipherDataLoader.GetCharacterDisplayName(GameManager.Instance.SelectedChapter, cipher.targetCharacterId) + "\nĐã bị sát hại";
+        if (GameSessionData.IsCipherSolved(cipher.cipherId))
+            return "Đã giải mã";
+        if (string.Equals(cipher.cipherId, GameSessionData.ActiveCipherId, StringComparison.OrdinalIgnoreCase))
+            return "Mật mã hiện tại";
+        return "Đã lưu trong hồ sơ";
     }
 
     public void SelectCipher(string cipherId)
@@ -260,29 +256,32 @@ public class CipherController : MonoBehaviour
 
     private void RefreshEntryLabels()
     {
-        if (cipherListContent == null)
-            return;
+        if (cipherListContent == null) return;
 
         foreach (Transform child in cipherListContent)
         {
-            TextMeshProUGUI label = child.GetComponentInChildren<TextMeshProUGUI>();
-            if (label == null) continue;
-
+            if (!child.gameObject.activeSelf) continue;
             CipherEntryData cipher = branchCiphers.Find(c =>
                 c != null && child.name == "CipherEntry_" + c.cipherId);
             if (cipher == null) continue;
 
-            bool active = string.Equals(cipher.cipherId, GameSessionData.ActiveCipherId,
-                StringComparison.OrdinalIgnoreCase);
-            label.text = BuildEntryLabel(cipher, active);
+            TMP_Text title = FindEntryText(child, "Text_CipherTitle");
+            TMP_Text status = FindEntryText(child, "Text_CipherStatus");
+            if (title != null) title.text = BuildEntryTitle(cipher);
+            if (status != null) status.text = BuildEntryStatus(cipher);
 
-            Image bg = child.GetComponent<Image>();
-            if (bg != null)
-                bg.color = active
-                    ? new Color(0.88f, 0.72f, 0.25f, 0.95f)
-                    : new Color(0.12f, 0.16f, 0.23f, 0.92f);
-
-            label.color = active ? new Color(0.08f, 0.08f, 0.08f, 1f) : Color.white;
+            bool selected = selectedCipher != null &&
+                string.Equals(selectedCipher.cipherId, cipher.cipherId, StringComparison.OrdinalIgnoreCase);
+            Image background = child.GetComponent<Image>();
+            Image template = cipherButtonPrefab != null ? cipherButtonPrefab.GetComponent<Image>() : null;
+            if (background != null && template != null)
+            {
+                // Giữ màu gốc của Prefab, chỉ làm dịu nút không được chọn.
+                Color baseColor = template.color;
+                float brightness = selected ? 1f : 0.76f;
+                background.color = new Color(baseColor.r * brightness, baseColor.g * brightness,
+                    baseColor.b * brightness, baseColor.a);
+            }
         }
     }
 
@@ -356,16 +355,44 @@ public class CipherController : MonoBehaviour
             return;
         }
 
-        Debug.Log("[CIPHER] Đáp án chính xác. Kết thúc thắng game ngay: " + selectedCipher.cipherId);
+        Debug.Log("[CIPHER] Đáp án chính xác: " + selectedCipher.cipherId);
 
-        if (GameManager.Instance != null)
-            GameManager.Instance.WinImmediatelyFromCipher();
-        else
+        if (GameManager.Instance == null)
+        {
+            Debug.LogError("[CIPHER] Không tìm thấy GameManager để xử lý kết quả mật mã.");
             SceneManager.LoadScene("Deduction");
+            return;
+        }
+
+        // caseNumber trong Cipher JSON bắt đầu từ 0: 0 và 1 là hai lượt đầu.
+        // Hai lượt đầu: 20% bắt được hung thủ, 80% hung thủ sát hại mục tiêu.
+        // Từ lượt thứ ba (caseNumber >= 2): chắc chắn bắt được hung thủ.
+        bool isEarlyTurn = selectedCipher.caseNumber <= 1;
+        bool caughtKiller = !isEarlyTurn || UnityEngine.Random.value < 0.2f;
+
+        if (caughtKiller)
+        {
+            GameManager.Instance.WinImmediatelyFromCipher();
+        }
+        else
+        {
+            if (GameManager.Instance.SelectedChapter == 1)
+                GameManager.Instance.ContinueAfterCipherProtectionFailure();
+            else
+                GameManager.Instance.LoseFromCipher(selectedCipher.targetCharacterId);
+        }
     }
 
     private void HandleWrongAnswer()
     {
+        if (GameManager.Instance != null && GameManager.Instance.SelectedChapter == 1)
+        {
+            if (checkAnswerButton != null) checkAnswerButton.interactable = false;
+            if (answerArea != null) answerArea.SetActive(false);
+            GameManager.Instance.AdvanceAfterWrongCipher();
+            return;
+        }
+
         if (GameManager.Instance != null)
             GameManager.Instance.ApplyCipherWrongAnswerPenaltyAndPause();
         else

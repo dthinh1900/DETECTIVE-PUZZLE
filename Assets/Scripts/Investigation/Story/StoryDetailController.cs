@@ -20,6 +20,7 @@ public class StoryDetailController : MonoBehaviour
         // -1: giu Background hien tai.
         // 0, 1, 2...: doi Background.
         public int backgroundIndex = -1;
+        public string backgroundId;
     }
 
     [Serializable]
@@ -88,7 +89,6 @@ public class StoryDetailController : MonoBehaviour
 
     [Header("Background")]
     [SerializeField] private Image backgroundImage;
-    [SerializeField] private Sprite[] backgrounds;
 
     // =========================
     // DIALOGUE UI
@@ -99,18 +99,6 @@ public class StoryDetailController : MonoBehaviour
     [SerializeField] private TMP_Text dialogueText;
     [SerializeField] private Button nextDialogueButton;
     [SerializeField] private TMP_Text endText;
-
-    // =========================
-    // CHARACTER PORTRAITS
-    // =========================
-
-    [Header("Character Portraits")]
-    [SerializeField] private Sprite chatGPTPortrait;
-    [SerializeField] private Sprite giangPortrait;
-    [SerializeField] private Sprite baoPortrait;
-    [SerializeField] private Sprite chiPortrait;
-    [SerializeField] private Sprite dungPortrait;
-    [SerializeField] private Sprite haiPortrait;
 
     // =========================
     // RUNTIME DATA
@@ -193,8 +181,7 @@ public class StoryDetailController : MonoBehaviour
     // =========================
 
     public void OpenStory(
-        StoryData story,
-        Sprite[] storyBackgrounds)
+        StoryData story)
     {
         if (story == null)
         {
@@ -215,8 +202,9 @@ public class StoryDetailController : MonoBehaviour
 
         currentStory = story;
 
-        if (storyBackgrounds != null)
-            backgrounds = storyBackgrounds;
+        // Không giữ ảnh nền của Story trước khi mở một Story mới.
+        if (backgroundImage != null)
+            backgroundImage.sprite = null;
 
         dialogueIndex = 0;
         storyFinished = false;
@@ -247,8 +235,7 @@ public class StoryDetailController : MonoBehaviour
     // =========================
 
     public void OpenStory(
-        string storyId,
-        Sprite[] storyBackgrounds)
+        string storyId)
     {
         if (selectedBranch == null ||
             selectedBranch.stories == null)
@@ -279,7 +266,7 @@ public class StoryDetailController : MonoBehaviour
             return;
         }
 
-        OpenStory(foundStory, storyBackgrounds);
+        OpenStory(foundStory);
     }
 
     // =========================
@@ -287,8 +274,7 @@ public class StoryDetailController : MonoBehaviour
     // =========================
 
     public void OpenStory(
-        TextAsset dialogueJson,
-        Sprite[] storyBackgrounds)
+        TextAsset dialogueJson)
     {
         if (dialogueJson == null)
         {
@@ -313,7 +299,7 @@ public class StoryDetailController : MonoBehaviour
             return;
         }
 
-        OpenStory(legacyStory, storyBackgrounds);
+        OpenStory(legacyStory);
     }
 
     // =========================
@@ -338,18 +324,50 @@ public class StoryDetailController : MonoBehaviour
 
         if (dialogueText != null)
         {
-            string speakerName = !string.IsNullOrWhiteSpace(line.speakerCharacterId)
-                ? CharacterDataRepository.GetDisplayName(GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1, line.speakerCharacterId)
-                : line.speaker;
+            int speakerChapter = GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1;
+            string speakerId = ResolveCharacterId(speakerChapter, line);
+            string speakerName;
+
+            if (string.Equals(speakerId, "THINH", StringComparison.OrdinalIgnoreCase))
+                speakerName = "Thịnh";
+            else if (speakerChapter == 1 && string.Equals(speakerId, "SHADOW", StringComparison.OrdinalIgnoreCase))
+                speakerName = "Hung thủ";
+            else if (speakerChapter == 1 && string.Equals(speakerId, "MINH", StringComparison.OrdinalIgnoreCase))
+                speakerName = "Minh";
+            else if (speakerChapter == 1 && string.Equals(speakerId, "AN", StringComparison.OrdinalIgnoreCase))
+                speakerName = "An";
+            else
+                speakerName = !string.IsNullOrWhiteSpace(line.speakerCharacterId)
+                    ? CharacterDataRepository.GetDisplayName(speakerChapter, line.speakerCharacterId)
+                    : line.speaker;
             dialogueText.text = (string.IsNullOrWhiteSpace(speakerName) ? string.Empty : "<b>" + speakerName + "</b>\n\n") + line.text;
         }
 
-        if (line.backgroundIndex >= 0)
-            ChangeBackground(line.backgroundIndex);
+        int chapterId = GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1;
+        // ID ảnh là nguồn chính; index cũ chỉ được ánh xạ sang ID thư viện,
+        // không còn sử dụng mảng Sprite gán trong Inspector.
+        string backgroundId = !string.IsNullOrWhiteSpace(line.backgroundId)
+            ? line.backgroundId.Trim()
+            : (line.backgroundIndex >= 0 ? "BG_Story" + (line.backgroundIndex + 1) : null);
 
-        Sprite portrait = !string.IsNullOrWhiteSpace(line.speakerCharacterId)
-            ? CharacterDataRepository.LoadPortrait(GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1, line.speakerCharacterId)
-            : GetCharacterPortrait(line.speaker);
+        if (!string.IsNullOrWhiteSpace(backgroundId) && backgroundImage != null)
+        {
+            Sprite chapterBackground = GameImageLibrary.GetBackground(chapterId, backgroundId, "Story");
+            if (chapterBackground != null)
+                backgroundImage.sprite = chapterBackground;
+            else
+                Debug.LogError("[STORY] Không tải được Background ID '" + backgroundId +
+                    "' trong ImageLibrary Chapter " + chapterId + ".");
+        }
+
+        string characterId = ResolveCharacterId(chapterId, line);
+        Sprite portrait = !string.IsNullOrWhiteSpace(characterId)
+            ? GameImageLibrary.GetCharacter(chapterId, characterId)
+            : null;
+
+        if (!string.IsNullOrWhiteSpace(characterId) && portrait == null)
+            Debug.LogError("[STORY] Không tải được ảnh nhân vật '" + characterId +
+                "' trong ImageLibrary Chapter " + chapterId + ".");
 
         if (characterImage != null)
         {
@@ -367,58 +385,24 @@ public class StoryDetailController : MonoBehaviour
         }
     }
 
-    private Sprite GetCharacterPortrait(string speaker)
+    private string ResolveCharacterId(int chapterId, DialogueLine line)
     {
-        if (speaker == "ChatGPT") return chatGPTPortrait;
-        int chapterId = GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1;
-        string characterId = CharacterDataRepository.GetCharacterIdByName(chapterId, speaker);
-        Sprite portrait = CharacterDataRepository.LoadPortrait(chapterId, characterId);
-        if (portrait != null) return portrait;
-
-        // Fallback tương thích với ảnh đã gán trong Inspector ở Chương 1.
-        switch (speaker)
+        // Giữ nguyên ID của người chơi và các NPC.
+        if (!string.IsNullOrWhiteSpace(line.speakerCharacterId))
         {
-            case "Giang": return giangPortrait;
-            case "Bảo":
-            case "Bao": return baoPortrait;
-            case "Chi": return chiPortrait;
-            case "Dũng":
-            case "Dung": return dungPortrait;
-            case "Hải":
-            case "Hai": return haiPortrait;
-            default: return null;
-        }
-    }
-
-    private void ChangeBackground(int index)
-    {
-        if (backgroundImage == null)
-        {
-            Debug.LogWarning(
-                "Chua gan Background Image."
-            );
-            return;
+            return line.speakerCharacterId.Trim();
         }
 
-        if (backgrounds == null ||
-            index < 0 ||
-            index >= backgrounds.Length)
-        {
-            Debug.LogWarning(
-                "Background Index khong hop le: " + index
-            );
-            return;
-        }
+        // Tương thích JSON cũ chỉ có tên người nói.
+        string speaker = line.speaker?.Trim();
+        if (string.IsNullOrWhiteSpace(speaker) ||
+            string.Equals(speaker, "Người dẫn chuyện", StringComparison.OrdinalIgnoreCase))
+            return null;
 
-        if (backgrounds[index] == null)
-        {
-            Debug.LogWarning(
-                "Chua gan anh nen tai vi tri: " + index
-            );
-            return;
-        }
+        if (string.Equals(speaker, "Thịnh", StringComparison.OrdinalIgnoreCase))
+            return "THINH";
 
-        backgroundImage.sprite = backgrounds[index];
+        return CharacterDataRepository.GetCharacterIdByName(chapterId, speaker);
     }
 
     // =========================

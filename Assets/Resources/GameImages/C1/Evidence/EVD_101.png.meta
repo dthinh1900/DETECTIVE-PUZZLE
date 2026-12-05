@@ -1,0 +1,251 @@
+fileFormatVersion: 2
+guid: bee2033b12362504d82dc76479e356d2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2820216980733914583
+    second: EVD_101_0
+  - first:
+      213: -1010946392240903459
+    second: EVD_101_1
+  - first:
+      213: -2781172110656589260
+    second: EVD_101_2
+  - first:
+      213: -388680906406941673
+    second: EVD_101_3
+  - first:
+      213: -5806872658603518314
+    second: EVD_101_4
+  - first:
+      213: 3341312895057393760
+    second: EVD_101_5
+  - first:
+      213: 1584628241205270757
+    second: EVD_101_6
+  - first:
+      213: 1962474893707068412
+    second: EVD_101_7
+  - first:
+      213: 6635334288407087053
+    second: EVD_101_8
+  - first:
+      213: 2226953302911633664
+    second: EVD_101_9
+  - first:
+      213: -8347174696700956666
+    second: EVD_101_10
+  - first:
+      213: 5981231883071024006
+    second: EVD_101_11
+  - first:
+      213: 3829164477292859072
+    second: EVD_101_12
+  - first:
+      213: 1874925631019318934
+    second: EVD_101_13
+  - first:
+      213: 7537592837568073992
+    second: EVD_101_14
+  - first:
+      213: 3292722345995758838
+    second: EVD_101_15
+  - first:
+      213: 1663172822827641760
+    second: EVD_101_16
+  - first:
+      213: 3692722306550785194
+    second: EVD_101_17
+  - first:
+      213: 7709193155667624732
+    second: EVD_101_18
+  - first:
+      213: -8836748039823446028
+    second: EVD_101_19
+  - first:
+      213: -6920457922110926933
+    second: EVD_101_20
+  - first:
+      213: -8970881253874776315
+    second: EVD_101_21
+  - first:
+      213: 106155148514345022
+    second: EVD_101_22
+  - first:
+      213: 2877025199062007560
+    second: EVD_101_23
+  - first:
+      213: 4723304723775293530
+    second: EVD_101_24
+  - first:
+      213: 6024132794129962319
+    second: EVD_101_25
+  - first:
+      213: -5031930515955388981
+    second: EVD_101_26
+  - first:
+      213: 3838793056639575412
+    second: EVD_101_27
+  - first:
+      213: 951858456437726924
+    second: EVD_101_28
+  - first:
+      213: -4487948367135733530
+    second: EVD_101_29
+  - first:
+      213: 3670311790038706622
+    second: EVD_101_30
+  - first:
+      213: -7704736021329966370
+    second: EVD_101_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: EVD_101_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1254
+        height: 1254
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92294d129939cd8d0800000000000000
+      internalID: -2820216980733914583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 25ad143c0ef703346920348f6226ff8b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":1254.0,"y":1254.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      EVD_101_0: -2820216980733914583
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

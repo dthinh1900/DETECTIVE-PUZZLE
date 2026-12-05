@@ -1,205 +1,208 @@
-﻿{
+{
   "chapterId": "CH01",
   "items": [
     {
       "itemId": "B001",
-      "itemName": "Chiếc đồng hồ đeo tay",
-      "description": "Đồng hồ dây da màu đen.",
-      "decoyDetail": "Đây là đồng hồ đeo tay thông thường, có giá trị khoảng 1.500.000 đồng."
+      "itemName": "Ảnh vũng nước",
+      "description": "Một vũng nước được phát hiện trên nền nhà kho.",
+      "decoyDetail": "Vũng nước lớn ở giữa phòng nơi nước mưa hắt không tới."
     },
     {
       "itemId": "B002",
-      "itemName": "Chiếc bật lửa",
-      "description": "Bật lửa kim loại màu bạc.",
-      "decoyDetail": "Bật lửa kim loại dùng để châm thuốc, giá bán khoảng 80.000 đồng."
+      "itemName": "Dây điện hở",
+      "description": "Đoạn dây điện có phần vỏ cách điện bị hỏng.",
+      "decoyDetail": "Một đoạn dây điện bị hỏng được có tình sắp đặt 1 đầu cắm điện 1 đầu nối vào vũng nước."
     },
     {
       "itemId": "B003",
-      "itemName": "Chìa khóa",
-      "description": "Một chiếc chìa khóa nhỏ.",
-      "decoyDetail": "Chìa khóa dự phòng thông thường, không có dấu hiệu đặc biệt, giá trị khoảng 20.000 đồng."
+      "itemName": "Quả cân kim loại",
+      "description": "Một quả cân kim loại được tìm thấy trong nhà kho.",
+      "decoyDetail": "Một quả cân kỹ lạ nằm ngay dưới cầu dao."
     },
     {
       "itemId": "B004",
-      "itemName": "Chiếc cốc thủy tinh",
-      "description": "Cốc thủy tinh trong suốt.",
-      "decoyDetail": "Cốc uống nước bằng thủy tinh, có giá khoảng 35.000 đồng."
+      "itemName": "Mảnh dây buộc",
+      "description": "Một đoạn dây nằm cạch quả cân.",
+      "decoyDetail": "Một đoạn dây có 2 đầu kỳ lạ, 1 đầu đc móc vào quả cân."
     },
     {
       "itemId": "B005",
-      "itemName": "Quyển sổ tay",
-      "description": "Sổ bìa nâu, kích thước nhỏ.",
-      "decoyDetail": "Sổ ghi chép cá nhân thông thường, giá bán khoảng 45.000 đồng."
+      "itemName": "Vết dầu trên tường",
+      "description": "Một vết dầu còn mới trên tường nhà kho.",
+      "decoyDetail": "Vết dầu chưa khô mà trên người Giang không có vết dầu nào."
     },
     {
       "itemId": "B006",
-      "itemName": "Đôi găng tay",
-      "description": "Găng tay vải màu xám.",
-      "decoyDetail": "Găng tay giữ ấm thông thường, giá khoảng 60.000 đồng."
+      "itemName": "Nhật ký của Giang",
+      "description": "Cuốn nhật ký chứa những ghi chép về An và câu lạc bộ.",
+      "decoyDetail": "Những ghi chép liên quan đến quá khứ của Giang."
     },
     {
       "itemId": "B007",
-      "itemName": "Chiếc khăn tay",
-      "description": "Khăn tay màu trắng.",
-      "decoyDetail": "Khăn tay bằng vải cotton, giá khoảng 25.000 đồng."
+      "itemName": "Búa sắt",
+      "description": "Chiếc búa cũ nằm trên kệ dụng cụ.",
+      "decoyDetail": "Dụng cụ sửa chữa thông thường."
     },
     {
       "itemId": "B008",
-      "itemName": "Chiếc điện thoại cũ",
-      "description": "Điện thoại màu đen đã qua sử dụng.",
-      "decoyDetail": "Điện thoại đời cũ đã qua sử dụng, giá trị khoảng 700.000 đồng."
+      "itemName": "Cờ lê",
+      "description": "Một chiếc cờ lê đã qua sử dụng.",
+      "decoyDetail": "Không phát hiện dấu hiệu bất thường."
     },
     {
       "itemId": "B009",
-      "itemName": "Hộp thuốc",
-      "description": "Hộp đựng thuốc nhỏ.",
-      "decoyDetail": "Hộp đựng thuốc cá nhân thông thường, giá trị khoảng 30.000 đồng."
+      "itemName": "Chìa khóa nhà kho",
+      "description": "Chìa khóa dùng để mở cửa nhà kho.",
+      "decoyDetail": "Chưa đủ căn cứ xác định người đã sử dụng."
     },
     {
       "itemId": "B010",
-      "itemName": "Chiếc kính mắt",
-      "description": "Kính mắt gọng đen.",
-      "decoyDetail": "Kính mắt dùng để hỗ trợ thị lực, giá khoảng 400.000 đồng."
+      "itemName": "Ổ khóa cũ",
+      "description": "Một chiếc ổ khóa kim loại đã hoen gỉ, được tìm thấy trên kệ nhà kho.",
+      "decoyDetail": "Ổ khóa đã lâu không được sử dụng, không phát hiện dấu hiệu bất thường."
     },
     {
       "itemId": "B011",
-      "itemName": "Cây bút máy",
-      "description": "Bút máy màu xanh đậm.",
-      "decoyDetail": "Bút máy dùng để viết và ghi chép, giá khoảng 120.000 đồng."
+      "itemName": "Bóng đèn bị hỏng",
+      "description": "Bóng đèn cũ đặt trên kệ.",
+      "decoyDetail": "Bóng đèn đã hỏng từ trước."
     },
     {
       "itemId": "B012",
-      "itemName": "Chiếc ví da",
-      "description": "Ví da màu nâu.",
-      "decoyDetail": "Ví đựng tiền và giấy tờ cá nhân, giá khoảng 250.000 đồng."
+      "itemName": "Tua vít",
+      "description": "Chiếc tua vít nằm trong hộp dụng cụ.",
+      "decoyDetail": "Dụng cụ sửa chữa thông thường."
     },
     {
       "itemId": "B013",
-      "itemName": "Tờ hóa đơn",
-      "description": "Một tờ hóa đơn mua hàng.",
-      "decoyDetail": "Hóa đơn mua sắm thông thường, không có giá trị sử dụng đáng kể."
+      "itemName": "Chai nước uống",
+      "description": "Chai nước đã được uống một phần.",
+      "decoyDetail": "Chưa phát hiện liên hệ với vụ án."
     },
     {
       "itemId": "B014",
-      "itemName": "Chiếc kéo",
-      "description": "Kéo nhỏ có tay cầm màu đỏ.",
-      "decoyDetail": "Kéo gia dụng dùng để cắt giấy và vật liệu mỏng, giá khoảng 40.000 đồng."
+      "itemName": "Cuộn băng dính",
+      "description": "Cuộn băng dính đã qua sử dụng.",
+      "decoyDetail": "Vật dụng thông thường trong nhà kho."
     },
     {
       "itemId": "B015",
-      "itemName": "Chiếc USB",
-      "description": "USB màu bạc dung lượng nhỏ.",
-      "decoyDetail": "Thiết bị lưu trữ dữ liệu thông thường, giá khoảng 100.000 đồng."
+      "itemName": "Găng tay lao động",
+      "description": "Đôi găng tay có nhiều vết bụi bẩn.",
+      "decoyDetail": "Chưa xác định được người sử dụng gần nhất."
     },
     {
       "itemId": "B016",
-      "itemName": "Chai nước",
-      "description": "Chai nước nhựa đã mở nắp.",
-      "decoyDetail": "Chai nước uống thông thường, giá khoảng 10.000 đồng."
+      "itemName": "Giẻ lau dính dầu",
+      "description": "Mảnh giẻ có vết dầu được tìm thấy trong kho.",
+      "decoyDetail": "Có thể đã được dùng để lau dầu, nhưng riêng mảnh giẻ chưa đủ để xác định ai đã lau."
     },
     {
       "itemId": "B017",
-      "itemName": "Chiếc lược",
-      "description": "Lược nhựa màu đen.",
-      "decoyDetail": "Lược chải tóc bằng nhựa, giá khoảng 20.000 đồng."
+      "itemName": "Sổ kiểm kê nhà kho",
+      "description": "Cuốn sổ ghi danh sách đồ đạc trong kho.",
+      "decoyDetail": "Nội dung chủ yếu là thông tin kiểm kê."
     },
     {
       "itemId": "B018",
-      "itemName": "Khung ảnh",
-      "description": "Khung ảnh nhỏ đặt trên bàn.",
-      "decoyDetail": "Khung ảnh trang trí bằng gỗ, giá khoảng 90.000 đồng."
+      "itemName": "Đèn pin",
+      "description": "Chiếc đèn pin được tìm thấy trong nhà kho.",
+      "decoyDetail": "Đèn vẫn hoạt động bình thường."
     },
     {
       "itemId": "B019",
-      "itemName": "Chiếc điều khiển",
-      "description": "Điều khiển TV màu đen.",
-      "decoyDetail": "Điều khiển từ xa của TV, giá thay thế khoảng 100.000 đồng."
+      "itemName": "Áo mưa",
+      "description": "Chiếc áo mưa được treo gần cửa.",
+      "decoyDetail": "Vật dụng dùng khi trời mưa."
     },
     {
       "itemId": "B020",
-      "itemName": "Cuốn tạp chí",
-      "description": "Tạp chí cũ đặt trên bàn.",
-      "decoyDetail": "Tạp chí giải trí thông thường, giá bìa khoảng 35.000 đồng."
+      "itemName": "Xô nhựa cũ",
+      "description": "Chiếc xô trống đặt ở góc nhà kho.",
+      "decoyDetail": "Không phát hiện dấu hiệu bất thường."
     }
   ],
   "branches": [
     {
       "branchId": "BR01",
-      "specialEvidenceId": "B002",
+      "specialEvidenceId": "B006",
       "correctEvidence": [
         {
           "itemId": "B001",
-          "killerInfo": "[TEST] Đồng hồ có dấu hiệu bất thường liên quan đến thời điểm xảy ra vụ án."
+          "killerInfo": "Vũng nước có nguồn gốc chưa được giải thích; cần đối chiếu với các dấu vết khác tại hiện trường."
         },
         {
-          "itemId": "B006",
-          "killerInfo": "[TEST] Găng tay có dấu vết cần được đối chiếu với lời khai."
+          "itemId": "B002",
+          "killerInfo": "Dây điện có dấu hiệu bất thường, cần xem xét trong quá trình xác định sự cố điện."
         },
         {
-          "itemId": "B011",
-          "killerInfo": "[TEST] Bút máy có liên quan đến một tài liệu đáng ngờ."
+          "itemId": "B003",
+          "killerInfo": "Quả cân là vật chứng cần đối chiếu khi tái hiện diễn biến mất điện."
         },
         {
-          "itemId": "B016",
-          "killerInfo": "[TEST] Chai nước có dấu vết tiếp xúc cần điều tra."
+          "itemId": "B004",
+          "killerInfo": "Mảnh dây là dấu vết cần xem xét cùng các vật chứng khác để làm rõ sự cố."
         },
         {
-          "itemId": "B020",
-          "killerInfo": "[TEST] Tạp chí chứa thông tin có thể liên quan đến nạn nhân."
+          "itemId": "B005",
+          "killerInfo": "Dầu được cất trong nhà kho, nơi ít người lui tới. Vết dầu còn mới và giẻ lau dính dầu gợi ý có người vừa lau dọn. Nếu phát hiện vết dầu mới trên trang phục của người phủ nhận đã vào kho, lời khai của họ trở nên đáng nghi. Đây là căn cứ nghi ngờ, chưa đủ kết luận người đó là hung thủ."
         }
-      ]
+      ],
+      "significantEvidenceId": "B005"
     },
     {
       "branchId": "BR02",
-      "specialEvidenceId": "B003",
+      "specialEvidenceId": "B006",
       "correctEvidence": [
         {
+          "itemId": "B001",
+          "killerInfo": "Vũng nước có nguồn gốc chưa được giải thích; cần đối chiếu với các dấu vết khác tại hiện trường."
+        },
+        {
           "itemId": "B002",
-          "killerInfo": "[TEST] Bật lửa có dấu hiệu cá nhân của một người đáng nghi."
+          "killerInfo": "Dây điện có dấu hiệu bất thường, cần xem xét trong quá trình xác định sự cố điện."
         },
         {
-          "itemId": "B007",
-          "killerInfo": "[TEST] Khăn tay có dấu vết cần phân tích."
+          "itemId": "B003",
+          "killerInfo": "Quả cân là vật chứng cần đối chiếu khi tái hiện diễn biến mất điện."
         },
         {
-          "itemId": "B012",
-          "killerInfo": "[TEST] Ví da chứa thông tin liên quan đến mối quan hệ tài chính."
+          "itemId": "B004",
+          "killerInfo": "Mảnh dây là dấu vết cần xem xét cùng các vật chứng khác để làm rõ sự cố."
         },
         {
-          "itemId": "B017",
-          "killerInfo": "[TEST] Lược có dấu vết có thể giúp xác định người sử dụng."
-        },
-        {
-          "itemId": "B018",
-          "killerInfo": "[TEST] Khung ảnh có thể tiết lộ mối quan hệ giữa các nhân vật."
+          "itemId": "B005",
+          "killerInfo": "Dầu được cất trong nhà kho, nơi ít người lui tới. Vết dầu còn mới và giẻ lau dính dầu gợi ý có người vừa lau dọn. Nếu phát hiện vết dầu mới trên trang phục của người phủ nhận đã vào kho, lời khai của họ trở nên đáng nghi. Đây là căn cứ nghi ngờ, chưa đủ kết luận người đó là hung thủ."
         }
-      ]
+      ],
+      "significantEvidenceId": "B005"
     },
     {
       "branchId": "BR03",
-      "specialEvidenceId": "B004",
+      "specialEvidenceId": "B006",
       "correctEvidence": [
         {
+          "itemId": "B001",
+          "killerInfo": "Vũng nước có nguồn gốc chưa được giải thích; cần đối chiếu với các dấu vết khác tại hiện trường."
+        },
+        {
+          "itemId": "B002",
+          "killerInfo": "Dây điện có dấu hiệu bất thường, cần xem xét trong quá trình xác định sự cố điện."
+        },
+        {
           "itemId": "B003",
-          "killerInfo": "[TEST] Chìa khóa có thể mở một khu vực liên quan đến vụ án."
+          "killerInfo": "Quả cân là vật chứng cần đối chiếu khi tái hiện diễn biến mất điện."
         },
         {
-          "itemId": "B008",
-          "killerInfo": "[TEST] Điện thoại lưu lại thông tin liên lạc đáng ngờ."
+          "itemId": "B004",
+          "killerInfo": "Mảnh dây là dấu vết cần xem xét cùng các vật chứng khác để làm rõ sự cố."
         },
         {
-          "itemId": "B013",
-          "killerInfo": "[TEST] Hóa đơn có thời gian cần đối chiếu."
-        },
-        {
-          "itemId": "B019",
-          "killerInfo": "[TEST] Điều khiển có thể giúp xác định hoạt động trong căn phòng."
-        },
-        {
-          "itemId": "B020",
-          "killerInfo": "[TEST] Tạp chí có một chi tiết liên quan đến lời khai."
+          "itemId": "B005",
+          "killerInfo": "Dầu được cất trong nhà kho, nơi ít người lui tới. Vết dầu còn mới và giẻ lau dính dầu gợi ý có người vừa lau dọn. Nếu phát hiện vết dầu mới trên trang phục của người phủ nhận đã vào kho, lời khai của họ trở nên đáng nghi. Đây là căn cứ nghi ngờ, chưa đủ kết luận người đó là hung thủ."
         }
-      ]
+      ],
+      "significantEvidenceId": "B005"
     }
   ]
 }

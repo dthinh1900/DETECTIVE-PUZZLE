@@ -1,19 +1,21 @@
 {
   "dialogues": [
     {
-      "speaker": "ChatGPT",
+      "speaker": "Thịnh",
       "text": "Bắt đầu chương 2",
-      "backgroundIndex": 0
+      "backgroundIndex": 0,
+      "backgroundId": "BG_Story1"
     },
     {
-      "speaker": "ChatGPT",
+      "speaker": "Thịnh",
       "text": "Đường đường là 1 thám tử chả lẽ nay lại phải ngủ giữa rừng sao?!",
       "backgroundIndex": -1
     },
     {
-      "speaker": "ChatGPT",
+      "speaker": "Thịnh",
       "text": "Ồ, có một chiếc xe đang tới! MÌnh đúng là quá may mắn mà! Làm ơn giúp tôi với...!",
-      "backgroundIndex": 1
+      "backgroundIndex": 1,
+      "backgroundId": "BG_Story2"
     }
   ]
 }

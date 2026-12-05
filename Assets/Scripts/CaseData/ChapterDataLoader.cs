@@ -1,9 +1,9 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ChapterDataLoader : MonoBehaviour
 {
-    public ChapterData LoadCase(int chapterNumber, int caseNumber)
+    public ChapterData LoadCase(int chapterNumber, int caseNumber, string branchId = null)
     {
         ChapterDefinition config = ChapterDefinition.Load(chapterNumber, true);
         if (config == null) return null;
@@ -13,10 +13,53 @@ public class ChapterDataLoader : MonoBehaviour
             return null;
         }
 
-        string resourcePath = config.GetCaseResourcePath(caseNumber);
+        ChapterData chapter = LoadResource(config, config.GetInvestigationResourcePath(caseNumber, branchId ?? CaseSessionData.SelectedBranchId));
+        NormalizeSessionEvidence(config.chapterId, caseNumber, chapter);
+        return chapter;
+    }
+
+    // Chapter 1: raw IDs A-F belong to victims; runtime IDs A-D belong to the case order.
+    public static void NormalizeSessionEvidence(int chapterId, int caseNumber, ChapterData chapter)
+    {
+        if (chapterId != 1 || chapter == null || caseNumber < 1 || caseNumber > 4) return;
+        string prefix = ((char)('A' + caseNumber - 1)).ToString();
+        foreach (CaseItemData item in chapter.items)
+            if (item != null && !string.IsNullOrEmpty(item.itemId))
+                item.itemId = prefix + item.itemId.Substring(1);
+        foreach (CaseBranchData branch in chapter.branches)
+        {
+            if (branch == null) continue;
+            foreach (CorrectEvidenceData item in branch.correctEvidence)
+                if (item != null && !string.IsNullOrEmpty(item.itemId))
+                    item.itemId = prefix + item.itemId.Substring(1);
+            if (!string.IsNullOrEmpty(branch.significantEvidenceId))
+                branch.significantEvidenceId = prefix + branch.significantEvidenceId.Substring(1);
+            branch.specialEvidenceId = caseNumber == 4 ? "" :
+                (string.IsNullOrEmpty(branch.specialEvidenceId) ? "" : prefix + branch.specialEvidenceId.Substring(1));
+        }
+    }
+
+    // Inverse lookup for every image consumer, including restored saves and old cases.
+    public static string GetSourceEvidenceId(int chapterId, string sessionId, string branchId)
+    {
+        if (chapterId != 1 || string.IsNullOrEmpty(sessionId) || sessionId.Length != 4) return sessionId;
+        int caseNumber = sessionId[0] - 'A' + 1;
+        if (caseNumber < 1 || caseNumber > 4) return sessionId;
+        ChapterDefinition config = ChapterDefinition.Load(chapterId);
+        if (config == null) return sessionId;
+        string resourcePath = config.GetInvestigationResourcePath(caseNumber, branchId);
+        if (string.IsNullOrEmpty(resourcePath)) return sessionId;
+        for (int i = 1; i <= config.EvidencePoolFileCount; i++)
+            if (resourcePath == config.GetCaseResourcePath(i))
+                return ((char)('A' + i - 1)).ToString() + sessionId.Substring(1);
+        return sessionId;
+    }
+
+    private ChapterData LoadResource(ChapterDefinition config, string resourcePath)
+    {
         if (string.IsNullOrWhiteSpace(resourcePath))
         {
-            Debug.LogError("[CASE DATA] Chưa cấu hình đường dẫn JSON hiện trường cho Chapter " + chapterNumber + ".");
+            Debug.LogError("[CASE DATA] Chưa cấu hình đường dẫn JSON hiện trường cho Chapter " + config.chapterId + ".");
             return null;
         }
 
@@ -90,6 +133,9 @@ public class ChapterDataLoader : MonoBehaviour
                 }
             }
 
+            if (!string.IsNullOrWhiteSpace(branch.significantEvidenceId) && !correctIds.Contains(branch.significantEvidenceId))
+            { Debug.LogError("[CASE DATA] Significant Evidence phải thuộc Correct Evidence."); return null; }
+
             bool specialExists = itemIds.Contains(branch.specialEvidenceId.Trim());
             bool specialIsCorrect = correctIds.Contains(branch.specialEvidenceId.Trim());
             if (!specialExists || specialIsCorrect)
@@ -126,9 +172,9 @@ public class ChapterDataLoader : MonoBehaviour
         if (config == null) return false;
 
         HashSet<string> chapterEvidenceIds = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
-        for (int caseNumber = 1; caseNumber <= config.investigationCaseCount; caseNumber++)
+        for (int caseNumber = 1; caseNumber <= config.EvidencePoolFileCount; caseNumber++)
         {
-            ChapterData chapter = LoadCase(chapterId, caseNumber);
+            ChapterData chapter = LoadResource(config, config.GetCaseResourcePath(caseNumber));
             if (chapter == null) return false;
 
             foreach (CaseItemData item in chapter.items)
@@ -154,7 +200,7 @@ public class ChapterDataLoader : MonoBehaviour
             return false;
         }
 
-        Debug.Log("[CHAPTER VALIDATION] Đã kiểm tra " + config.investigationCaseCount +
+        Debug.Log("[CHAPTER VALIDATION] Đã kiểm tra " + config.EvidencePoolFileCount +
             " Case, " + chapterEvidenceIds.Count + " Evidence ID duy nhất và các JSON liên kết của Chapter " + chapterId + ".");
         return true;
     }

@@ -22,14 +22,14 @@ public class TimelineController : MonoBehaviour
 
     private const string BackgroundResourcesFolder = "TimelineUI/";
 
-    private static readonly Color CardBackground = new Color(0.055f, 0.075f, 0.12f, 0.97f);
-    private static readonly Color SectionBackground = new Color(0.10f, 0.13f, 0.19f, 0.98f);
-    private static readonly Color EvidenceBackground = new Color(0.13f, 0.16f, 0.22f, 1f);
-    private static readonly Color PreviousAnswerBackground = new Color(0.22f, 0.12f, 0.12f, 0.95f);
-    private static readonly Color UpdatedAnswerBackground = new Color(0.09f, 0.20f, 0.15f, 0.95f);
-    private static readonly Color AccentGold = new Color(1f, 0.79f, 0.30f, 1f);
-    private static readonly Color MutedText = new Color(0.76f, 0.81f, 0.88f, 1f);
-    private static readonly Color SuccessGreen = new Color(0.36f, 0.86f, 0.58f, 1f);
+    private static readonly Color CardBackground = new Color(1f, 0.949f, 0.825f, 0.94f);
+    private static readonly Color SectionBackground = new Color(0.95f, 0.855f, 0.66f, 0.88f);
+    private static readonly Color EvidenceBackground = new Color(1f, 0.949f, 0.825f, 0.94f);
+    private static readonly Color PreviousAnswerBackground = new Color(0.95f, 0.8f, 0.73f, 0.95f);
+    private static readonly Color UpdatedAnswerBackground = new Color(0.82f, 0.89f, 0.72f, 0.95f);
+    private static readonly Color AccentGold = new Color(0.38f, 0.1f, 0.065f, 1f);
+    private static readonly Color MutedText = new Color(0.43f, 0.28f, 0.14f, 1f);
+    private static readonly Color SuccessGreen = new Color(0.21f, 0.38f, 0.22f, 1f);
 
     [Serializable]
     private class IntroSummaryData
@@ -60,7 +60,7 @@ public class TimelineController : MonoBehaviour
         if (config == null) return;
 
         ClearGeneratedContent();
-        timelineTitleText.text = "HỒ SƠ ĐIỀU TRA – " + (string.IsNullOrWhiteSpace(config.chapterName) ? "CHUỖI VỤ ÁN LIÊN HOÀN" : config.chapterName);
+        timelineTitleText.text = "TIMELINE";
 
         BuildProgressSection(config);
 
@@ -142,7 +142,10 @@ public class TimelineController : MonoBehaviour
             Transform child = timelineContent.GetChild(i);
             // Chỉ xóa các phần tử Timeline được code tạo; vẫn giữ object tĩnh mà người dùng có thể đặt trong Content.
             if (child.name.StartsWith("RuntimeTimeline_", StringComparison.Ordinal))
+            {
+                child.gameObject.SetActive(false);
                 Destroy(child.gameObject);
+            }
         }
         spawnedObjects.Clear();
     }
@@ -152,9 +155,6 @@ public class TimelineController : MonoBehaviour
         int totalCases = Mathf.Max(0, config.investigationCaseCount);
         List<int> completed = GameSessionData.GetCompletedTimelineCases();
         int completedCount = completed != null ? Mathf.Clamp(completed.Count, 0, totalCases) : 0;
-        string branch = string.IsNullOrWhiteSpace(CaseSessionData.SelectedBranchId)
-            ? "CHƯA XÁC ĐỊNH BRANCH"
-            : CaseSessionData.SelectedBranchId.Trim().ToUpperInvariant();
 
         int currentCase = CaseSessionData.CurrentCaseNumber;
         string status = totalCases > 0 && completedCount >= totalCases
@@ -163,9 +163,9 @@ public class TimelineController : MonoBehaviour
                 ? "ĐANG ĐIỀU TRA VỤ ÁN " + currentCase.ToString("00")
                 : "CHƯA BẮT ĐẦU ĐIỀU TRA");
 
-        GameObject card = CreateCard("RuntimeTimeline_Progress", "BG_Progress", CardBackground, 126f);
-        AddText(card.transform, "TIẾN TRÌNH ĐIỀU TRA", 17f, FontStyles.Bold, AccentGold);
-        AddText(card.transform, branch + "   •   ĐÃ KHÉP LẠI " + completedCount + "/" + totalCases + " VỤ ÁN", 15f, FontStyles.Bold, Color.white);
+        GameObject card = CreateCard("RuntimeTimeline_Progress", "BG_Progress", CardBackground, 0f);
+        AddText(card.transform, "TỔNG QUAN ĐIỀU TRA", 17f, FontStyles.Bold, AccentGold);
+        AddText(card.transform, "ĐÃ KHÉP LẠI " + completedCount + "/" + totalCases + " VỤ ÁN", 15f, FontStyles.Bold, new Color(0.25f, 0.12f, 0.06f));
         CreateProgressBar(card.transform, totalCases > 0 ? completedCount / (float)totalCases : 0f);
         AddText(card.transform, status, 12.5f, FontStyles.Normal, MutedText);
     }
@@ -181,7 +181,7 @@ public class TimelineController : MonoBehaviour
         GameObject card = CreateCard("RuntimeTimeline_Intro", "BG_IntroCard", CardBackground, -1f);
         AddText(card.transform, "MỞ ĐẦU – " + title, 20f, FontStyles.Bold, AccentGold);
         AddText(card.transform, "SỰ KIỆN BAN ĐẦU", 12.5f, FontStyles.Bold, SuccessGreen);
-        AddText(card.transform, summary, 15f, FontStyles.Normal, Color.white);
+        AddText(card.transform, summary, 15f, FontStyles.Normal, new Color(0.25f, 0.12f, 0.06f));
     }
 
     private void LoadIntroFallback(ChapterDefinition config, ref string title, ref string summary)
@@ -219,7 +219,7 @@ public class TimelineController : MonoBehaviour
 
         GameObject card = CreateCard("RuntimeTimeline_Case_" + caseNumber.ToString("00"), "BG_CaseCard", CardBackground, -1f);
         string visibleTitle = completed ? caseData.title : (locked ? "VỤ ÁN " + caseNumber.ToString("00") : "HỒ SƠ VỤ ÁN " + caseNumber.ToString("00"));
-        string status = completed ? "ĐÃ HOÀN THÀNH MAINSTORY" :
+        string status = completed ? "ĐÃ KHÉP LẠI" :
             (locked ? "CHƯA MỞ KHÓA" : (hasDiscovery ? "ĐANG ĐIỀU TRA – ĐÃ CÓ PHÁT HIỆN" : "ĐANG ĐIỀU TRA"));
 
         AddText(card.transform, visibleTitle, 19f, FontStyles.Bold, AccentGold);
@@ -234,6 +234,15 @@ public class TimelineController : MonoBehaviour
             CreateEvidenceSection(card.transform, "VẬT CHỨNG ĐẶC BIỆT ĐÃ THU THẬP", specialEvidence, "VẬT CHỨNG ĐẶC BIỆT");
         if (statementChanges.Count > 0)
             CreateStatementSection(card.transform, statementChanges);
+        if (chapterId == 1)
+        {
+            string outcome = GameSessionData.GetCipherOutcome(caseNumber);
+            string outcomeText = outcome == "Caught" ? "Giải đúng; đã bắt được hung thủ." :
+                outcome == "ProtectionFailed" ? "Giải đúng; không bảo vệ được mục tiêu, hung thủ chưa bị bắt." :
+                outcome == "Wrong" ? "Giải sai mật mã." : "";
+            if (!string.IsNullOrEmpty(outcomeText))
+                CreateInfoSection(card.transform, "KẾT QUẢ GIẢI MẬT MÃ", outcomeText, "BG_CaseSummary");
+        }
 
         string deadCharacterId = completed ? CaseSessionData.GetDeadCharacterAfterCase(caseNumber) : null;
         bool hasDeathEvent = !string.IsNullOrWhiteSpace(deadCharacterId) && GameSessionData.IsCharacterDead(chapterId, deadCharacterId);
@@ -249,12 +258,12 @@ public class TimelineController : MonoBehaviour
         foreach (CollectedEvidenceInfo evidence in evidenceList)
         {
             if (evidence == null) continue;
-            GameObject row = CreateRow(section.transform, "RuntimeTimeline_Evidence_" + evidence.evidenceId, "BG_EvidenceItem", 82f);
+            GameObject row = CreateRow(section.transform, "RuntimeTimeline_Evidence_" + evidence.evidenceId, "BG_EvidenceItem", 136f);
             Sprite sprite = evidence.evidenceImage != null ? evidence.evidenceImage : EvidenceSpawner.FindSprite(evidence.evidenceId, evidence.imageResourcePath);
             CreateThumbnail(row.transform, sprite);
 
             GameObject textColumn = CreateVerticalContainer(row.transform, "EvidenceText", null, 0f);
-            AddText(textColumn.transform, evidence.evidenceName, 15f, FontStyles.Bold, Color.white);
+            AddText(textColumn.transform, evidence.evidenceName, 15f, FontStyles.Bold, new Color(0.25f, 0.12f, 0.06f));
             AddText(textColumn.transform, category, 11.5f, FontStyles.Bold, SuccessGreen);
             AddText(textColumn.transform, evidence.description, 12.5f, FontStyles.Normal, MutedText);
         }
@@ -269,7 +278,7 @@ public class TimelineController : MonoBehaviour
         {
             if (change == null) continue;
             GameObject item = CreateVerticalContainer(section.transform, "RuntimeTimeline_Statement_" + change.characterId, "BG_StatementItem", -1f);
-            AddText(item.transform, GetCharacterDisplayName(change.characterId), 15f, FontStyles.Bold, Color.white);
+            AddText(item.transform, GetCharacterDisplayName(change.characterId), 15f, FontStyles.Bold, new Color(0.25f, 0.12f, 0.06f));
             if (!string.IsNullOrWhiteSpace(change.question))
                 AddText(item.transform, "CÂU HỎI: " + change.question, 12f, FontStyles.Normal, MutedText);
             CreateInfoSection(item.transform, "LỜI KHAI BAN ĐẦU", change.previousAnswer, "BG_PreviousAnswer");
@@ -280,14 +289,19 @@ public class TimelineController : MonoBehaviour
     private void CreateInfoSection(Transform parent, string heading, string body, string backgroundKey)
     {
         if (string.IsNullOrWhiteSpace(body)) return;
-        GameObject panel = CreateVerticalContainer(parent, "RuntimeTimeline_InfoSection", backgroundKey, -1f);
+        Color tint = backgroundKey == "BG_PreviousAnswer" ? PreviousAnswerBackground :
+            (backgroundKey == "BG_UpdatedAnswer" ? UpdatedAnswerBackground : SectionBackground);
+        GameObject panel = CreateVerticalContainer(parent, "RuntimeTimeline_InfoSection", backgroundKey, -1f, tint);
         AddText(panel.transform, heading, 12.5f, FontStyles.Bold, AccentGold);
-        AddText(panel.transform, body, 14f, FontStyles.Normal, Color.white);
+        AddText(panel.transform, body, 14f, FontStyles.Normal, new Color(0.25f, 0.12f, 0.06f));
     }
 
     private GameObject CreateCard(string objectName, string backgroundKey, Color fallbackColor, float preferredHeight)
     {
         GameObject card = CreateVerticalContainer(timelineContent, objectName, backgroundKey, preferredHeight, fallbackColor);
+        Outline edge = card.AddComponent<Outline>();
+        edge.effectColor = new Color(0.58f, 0.36f, 0.15f, 0.70f);
+        edge.effectDistance = new Vector2(2f, -2f);
         return card;
     }
 
@@ -298,35 +312,35 @@ public class TimelineController : MonoBehaviour
 
     private GameObject CreateVerticalContainer(Transform parent, string objectName, string backgroundKey, float preferredHeight, Color? fallbackColor = null)
     {
-        GameObject go = new GameObject(objectName, typeof(RectTransform), typeof(Image), typeof(VerticalLayoutGroup), typeof(ContentSizeFitter), typeof(LayoutElement));
+        // Content_Timeline giữ ContentSizeFitter. Các card con do LayoutGroup của cha tính chiều cao.
+        GameObject go = new GameObject(objectName, typeof(RectTransform), typeof(Image), typeof(VerticalLayoutGroup), typeof(LayoutElement));
         go.transform.SetParent(parent, false);
         go.transform.localScale = Vector3.one;
 
         Image image = go.GetComponent<Image>();
-        image.color = fallbackColor ?? EvidenceBackground;
+        image.color = string.IsNullOrEmpty(backgroundKey) ? Color.clear : (fallbackColor ?? EvidenceBackground);
         image.raycastTarget = false;
         ApplyBackgroundSprite(image, backgroundKey);
 
         VerticalLayoutGroup layout = go.GetComponent<VerticalLayoutGroup>();
-        layout.padding = new RectOffset(14, 14, 12, 12);
-        layout.spacing = 8f;
+        layout.padding = string.IsNullOrEmpty(backgroundKey)
+            ? new RectOffset(0, 0, 0, 0) : new RectOffset(24, 24, 20, 20);
+        layout.spacing = 12f;
         layout.childAlignment = TextAnchor.UpperLeft;
         layout.childControlWidth = true;
         layout.childControlHeight = true;
         layout.childForceExpandWidth = true;
         layout.childForceExpandHeight = false;
 
-        ContentSizeFitter fitter = go.GetComponent<ContentSizeFitter>();
-        fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
-        fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-
         LayoutElement element = go.GetComponent<LayoutElement>();
         element.flexibleWidth = 1f;
-        if (preferredHeight > 0f)
+        if (string.IsNullOrEmpty(backgroundKey))
         {
-            element.minHeight = preferredHeight;
-            element.preferredHeight = preferredHeight;
+            element.minWidth = 0f;
+            element.preferredWidth = 0f;
         }
+        if (preferredHeight > 0f)
+            element.minHeight = preferredHeight;
 
         spawnedObjects.Add(go);
         return go;
@@ -342,9 +356,9 @@ public class TimelineController : MonoBehaviour
         ApplyBackgroundSprite(image, backgroundKey);
 
         HorizontalLayoutGroup layout = go.GetComponent<HorizontalLayoutGroup>();
-        layout.padding = new RectOffset(8, 8, 8, 8);
-        layout.spacing = 10f;
-        layout.childAlignment = TextAnchor.MiddleLeft;
+        layout.padding = new RectOffset(12, 12, 12, 12);
+        layout.spacing = 16f;
+        layout.childAlignment = TextAnchor.UpperLeft;
         layout.childControlWidth = true;
         layout.childControlHeight = true;
         layout.childForceExpandWidth = false;
@@ -352,7 +366,6 @@ public class TimelineController : MonoBehaviour
 
         LayoutElement element = go.GetComponent<LayoutElement>();
         element.minHeight = preferredHeight;
-        element.preferredHeight = preferredHeight;
         element.flexibleWidth = 1f;
         spawnedObjects.Add(go);
         return go;
@@ -369,10 +382,10 @@ public class TimelineController : MonoBehaviour
         image.raycastTarget = false;
 
         LayoutElement element = go.GetComponent<LayoutElement>();
-        element.minWidth = 64f;
-        element.preferredWidth = 64f;
-        element.minHeight = 64f;
-        element.preferredHeight = 64f;
+        element.minWidth = 112f;
+        element.preferredWidth = 112f;
+        element.minHeight = 112f;
+        element.preferredHeight = 112f;
         element.flexibleWidth = 0f;
         element.flexibleHeight = 0f;
     }
@@ -382,26 +395,23 @@ public class TimelineController : MonoBehaviour
         GameObject background = new GameObject("ProgressBar_Background", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
         background.transform.SetParent(parent, false);
         Image bgImage = background.GetComponent<Image>();
-        bgImage.color = new Color(0.22f, 0.27f, 0.34f, 1f);
+        bgImage.color = new Color(0.73f, 0.60f, 0.42f, 1f);
         bgImage.raycastTarget = false;
         LayoutElement bgLayout = background.GetComponent<LayoutElement>();
-        bgLayout.minHeight = 7f;
-        bgLayout.preferredHeight = 7f;
+        bgLayout.minHeight = 16f;
+        bgLayout.preferredHeight = 16f;
         bgLayout.flexibleWidth = 1f;
 
         GameObject fill = new GameObject("ProgressBar_Fill", typeof(RectTransform), typeof(Image));
         fill.transform.SetParent(background.transform, false);
         RectTransform fillRect = fill.GetComponent<RectTransform>();
         fillRect.anchorMin = Vector2.zero;
-        fillRect.anchorMax = Vector2.one;
+        fillRect.anchorMax = new Vector2(Mathf.Clamp01(progress), 1f);
         fillRect.offsetMin = Vector2.zero;
         fillRect.offsetMax = Vector2.zero;
         Image fillImage = fill.GetComponent<Image>();
         fillImage.color = SuccessGreen;
-        fillImage.type = Image.Type.Filled;
-        fillImage.fillMethod = Image.FillMethod.Horizontal;
-        fillImage.fillOrigin = (int)Image.OriginHorizontal.Left;
-        fillImage.fillAmount = Mathf.Clamp01(progress);
+        fillImage.type = Image.Type.Simple;
         fillImage.raycastTarget = false;
     }
 
@@ -412,7 +422,9 @@ public class TimelineController : MonoBehaviour
         TextMeshProUGUI text = go.GetComponent<TextMeshProUGUI>();
         text.text = value ?? string.Empty;
         text.font = timelineTitleText != null && timelineTitleText.font != null ? timelineTitleText.font : TMP_Settings.defaultFontAsset;
-        text.fontSize = fontSize;
+        text.fontSize = fontSize * 2f;
+        text.lineSpacing = style == FontStyles.Normal ? 5f : 1f;
+        text.paragraphSpacing = 5f;
         text.fontStyle = style;
         text.color = color;
         text.alignment = TextAlignmentOptions.Left;
@@ -453,7 +465,7 @@ public class TimelineController : MonoBehaviour
         List<CollectedEvidenceInfo> correctEvidence, List<CollectedEvidenceInfo> specialEvidence)
     {
         if (config == null || correctEvidence == null || specialEvidence == null) return;
-        string resourcePath = config.GetCaseResourcePath(caseNumber);
+        string resourcePath = config.GetInvestigationResourcePath(caseNumber, CaseSessionData.SelectedBranchId);
         TextAsset json = string.IsNullOrWhiteSpace(resourcePath) ? null : Resources.Load<TextAsset>(resourcePath);
         if (json == null)
         {
@@ -461,6 +473,7 @@ public class TimelineController : MonoBehaviour
             return;
         }
         ChapterData chapter = JsonUtility.FromJson<ChapterData>(json.text);
+        ChapterDataLoader.NormalizeSessionEvidence(chapterId, caseNumber, chapter);
         if (chapter == null || chapter.branches == null) return;
         CaseBranchData branch = chapter.branches.Find(x => x != null &&
             string.Equals(x.branchId, CaseSessionData.SelectedBranchId, StringComparison.OrdinalIgnoreCase));

@@ -1,35 +1,250 @@
-﻿{
+{
   "characters": [
     {
       "characterId": "BAO",
       "questions": [
         {
           "questionText": "Anh đã ở đâu khi vụ án xảy ra?",
-          "answerText": "Tôi ở phòng khách vào thời điểm đó."
+          "answerText": "Tôi ở phòng khách vào thời điểm đó.",
+          "caseNumber": 1,
+          "questionId": "BAO_01_01"
         },
         {
           "questionText": "Anh có quen nạn nhân không?",
-          "answerText": "Tôi đã quen nạn nhân nhiều năm."
+          "answerText": "Tôi đã quen nạn nhân nhiều năm.",
+          "caseNumber": 1,
+          "questionId": "BAO_01_02"
         },
         {
           "questionText": "Anh có nghe thấy tiếng động gì không?",
-          "answerText": "Tôi nghe thấy tiếng động từ tầng trên."
+          "answerText": "Tôi nghe thấy tiếng động từ tầng trên.",
+          "caseNumber": 1,
+          "questionId": "BAO_01_03"
         },
         {
           "questionText": "Anh gặp nạn nhân lần cuối khi nào?",
-          "answerText": "Tôi gặp nạn nhân vào buổi chiều."
+          "answerText": "Tôi gặp nạn nhân vào buổi chiều.",
+          "caseNumber": 1,
+          "questionId": "BAO_01_04"
         },
         {
           "questionText": "Anh có rời khỏi phòng khách trong buổi tối không?",
-          "answerText": "[TEST - GOC] Không, tôi ở phòng khách gần như suốt buổi tối."
+          "answerText": "[TEST - GOC] Không, tôi ở phòng khách gần như suốt buổi tối.",
+          "caseNumber": 1,
+          "questionId": "BAO_01_05"
         },
         {
           "questionText": "Anh có biết chiếc chìa khóa dự phòng được cất ở đâu không?",
-          "answerText": "[TEST - GOC] Tôi nghĩ nó thường được để trong ngăn kéo gần cửa."
+          "answerText": "[TEST - GOC] Tôi nghĩ nó thường được để trong ngăn kéo gần cửa.",
+          "caseNumber": 1,
+          "questionId": "BAO_01_06"
         },
         {
           "questionText": "Trước khi vụ án xảy ra, anh có tranh cãi với nạn nhân không?",
-          "answerText": "[TEST - GOC] Chúng tôi chỉ bất đồng về một chuyện nhỏ, không có gì nghiêm trọng."
+          "answerText": "[TEST - GOC] Chúng tôi chỉ bất đồng về một chuyện nhỏ, không có gì nghiêm trọng.",
+          "caseNumber": 1,
+          "questionId": "BAO_01_07"
+        },
+        {
+          "questionId": "BR01_2_BAO_1",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Lần cuối anh gặp Giang là khi nào?",
+          "answerText": "[TEST] Bảo – BR01, vụ 2, câu 1. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_2_BAO_2",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Anh ở đâu trước khi phát hiện Giang?",
+          "answerText": "[TEST] Bảo – BR01, vụ 2, câu 2. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_2_BAO_3",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Giang không?",
+          "answerText": "[TEST] Bảo – BR01, vụ 2, câu 3. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_2_BAO_4",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Anh biết gì về mối quan hệ giữa Giang và An?",
+          "answerText": "[TEST] Bảo – BR01, vụ 2, câu 4. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_2_BAO_5",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Anh đã gặp ai trước khi phát hiện Giang?",
+          "answerText": "[TEST] Bảo – BR01, vụ 2, câu 5. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_3_BAO_1",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Lần cuối anh gặp Hải là khi nào?",
+          "answerText": "[TEST] Bảo – BR01, vụ 3, câu 1. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_3_BAO_2",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Anh ở đâu trước khi phát hiện Hải?",
+          "answerText": "[TEST] Bảo – BR01, vụ 3, câu 2. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_3_BAO_3",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Hải không?",
+          "answerText": "[TEST] Bảo – BR01, vụ 3, câu 3. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_3_BAO_4",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Anh biết gì về mối quan hệ giữa Hải và An?",
+          "answerText": "[TEST] Bảo – BR01, vụ 3, câu 4. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_3_BAO_5",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Anh đã gặp ai trước khi phát hiện Hải?",
+          "answerText": "[TEST] Bảo – BR01, vụ 3, câu 5. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_4_BAO_1",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Lần cuối anh gặp Dũng là khi nào?",
+          "answerText": "[TEST] Bảo – BR01, vụ 4, câu 1. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_4_BAO_2",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Anh ở đâu trước khi phát hiện Dũng?",
+          "answerText": "[TEST] Bảo – BR01, vụ 4, câu 2. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_4_BAO_3",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Dũng không?",
+          "answerText": "[TEST] Bảo – BR01, vụ 4, câu 3. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_4_BAO_4",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Anh biết gì về mối quan hệ giữa Dũng và An?",
+          "answerText": "[TEST] Bảo – BR01, vụ 4, câu 4. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_4_BAO_5",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Anh đã gặp ai trước khi phát hiện Dũng?",
+          "answerText": "[TEST] Bảo – BR01, vụ 4, câu 5. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_1_GATED_1",
+          "caseNumber": 1,
+          "branchId": "BR01",
+          "questionText": "[TEST] Thông tin 1 mở khóa sau khi điều tra Minh?",
+          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "requiredEvidenceId": "A005"
+        },
+        {
+          "questionId": "BR01_1_GATED_2",
+          "caseNumber": 1,
+          "branchId": "BR01",
+          "questionText": "[TEST] Thông tin 2 mở khóa sau khi điều tra Minh?",
+          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "requiredStoryKey": "1|BR01|C1_CASE1_BR01_NORMAL"
+        },
+        {
+          "questionId": "BR01_2_GATED_1",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "[TEST] Thông tin 1 mở khóa sau khi điều tra Giang?",
+          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "requiredEvidenceId": "B005"
+        },
+        {
+          "questionId": "BR01_2_GATED_2",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "[TEST] Thông tin 2 mở khóa sau khi điều tra Giang?",
+          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "requiredStoryKey": "1|BR01|C1_CASE2_BR01_NORMAL"
+        },
+        {
+          "questionId": "BR01_3_GATED_1",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "[TEST] Thông tin 1 mở khóa sau khi điều tra Hải?",
+          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "requiredEvidenceId": "C005"
+        },
+        {
+          "questionId": "BR01_3_GATED_2",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "[TEST] Thông tin 2 mở khóa sau khi điều tra Hải?",
+          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "requiredStoryKey": "1|BR01|C1_CASE3_BR01_NORMAL"
+        },
+        {
+          "questionId": "BR01_4_GATED_1",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "[TEST] Thông tin 1 mở khóa sau khi điều tra Dũng?",
+          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "requiredEvidenceId": "D005"
+        },
+        {
+          "questionId": "BR01_4_GATED_2",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "[TEST] Thông tin 2 mở khóa sau khi điều tra Dũng?",
+          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "requiredStoryKey": "1|BR01|C1_CASE3_BR01_NORMAL"
+        },
+        {
+          "questionId": "BR02_1_GATED_1",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "[TEST] Thông tin 1 mở khóa sau khi điều tra Minh?",
+          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "requiredEvidenceId": "A005"
+        },
+        {
+          "questionId": "BR02_1_GATED_2",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "[TEST] Thông tin 2 mở khóa sau khi điều tra Minh?",
+          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "requiredStoryKey": "1|BR02|C1_CASE1_BR02_NORMAL"
+        },
+        {
+          "questionId": "BR03_1_GATED_1",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "[TEST] Thông tin 1 mở khóa sau khi điều tra Minh?",
+          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "requiredEvidenceId": "A005"
+        },
+        {
+          "questionId": "BR03_1_GATED_2",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "[TEST] Thông tin 2 mở khóa sau khi điều tra Minh?",
+          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "requiredStoryKey": "1|BR03|C1_CASE1_BR03_NORMAL"
         }
       ]
     },
@@ -38,27 +253,399 @@
       "questions": [
         {
           "questionText": "Lần cuối cô gặp nạn nhân là khi nào?",
-          "answerText": "Tôi gặp nạn nhân vào buổi chiều."
+          "answerText": "Tôi gặp nạn nhân vào buổi chiều.",
+          "caseNumber": 1,
+          "questionId": "CHI_01_01"
         },
         {
           "questionText": "Cô có thấy ai đi vào phòng không?",
-          "answerText": "Tôi thấy một người đi về phía hành lang."
+          "answerText": "Tôi thấy một người đi về phía hành lang.",
+          "caseNumber": 1,
+          "questionId": "CHI_01_02"
         },
         {
           "questionText": "Cô có thấy ai sử dụng chiếc điều khiển này không?",
-          "answerText": "[TEST - GOC] Tôi không nhớ rõ chi tiết này. Tôi chưa có gì thêm để khai báo."
+          "answerText": "[TEST - GOC] Tôi không nhớ rõ chi tiết này. Tôi chưa có gì thêm để khai báo.",
+          "caseNumber": 1,
+          "questionId": "CHI_01_03"
         },
         {
           "questionText": "Cô có nghe thấy tiếng bước chân ở hành lang không?",
-          "answerText": "[TEST - GOC] Tôi nghe thấy tiếng bước chân nhưng không xác định được là của ai."
+          "answerText": "[TEST - GOC] Tôi nghe thấy tiếng bước chân nhưng không xác định được là của ai.",
+          "caseNumber": 1,
+          "questionId": "CHI_01_04"
         },
         {
           "questionText": "Cô có biết ai thường sử dụng bật lửa kim loại không?",
-          "answerText": "[TEST - GOC] Tôi không để ý ai thường mang theo bật lửa đó."
+          "answerText": "[TEST - GOC] Tôi không để ý ai thường mang theo bật lửa đó.",
+          "caseNumber": 1,
+          "questionId": "CHI_01_05"
         },
         {
           "questionText": "Cô có vào phòng nạn nhân trong ngày xảy ra vụ án không?",
-          "answerText": "[TEST - GOC] Tôi có đi ngang qua nhưng không ở lại lâu."
+          "answerText": "[TEST - GOC] Tôi có đi ngang qua nhưng không ở lại lâu.",
+          "caseNumber": 1,
+          "questionId": "CHI_01_06"
+        },
+        {
+          "questionId": "BR01_2_CHI_1",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Lần cuối cô gặp Giang là khi nào?",
+          "answerText": "[TEST] Chi – BR01, vụ 2, câu 1. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_2_CHI_2",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Cô ở đâu trước khi phát hiện Giang?",
+          "answerText": "[TEST] Chi – BR01, vụ 2, câu 2. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_2_CHI_3",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Cô có nhận thấy điều gì bất thường liên quan đến Giang không?",
+          "answerText": "[TEST] Chi – BR01, vụ 2, câu 3. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_2_CHI_4",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Cô biết gì về mối quan hệ giữa Giang và An?",
+          "answerText": "[TEST] Chi – BR01, vụ 2, câu 4. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_2_CHI_5",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Cô đã gặp ai trước khi phát hiện Giang?",
+          "answerText": "[TEST] Chi – BR01, vụ 2, câu 5. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_3_CHI_1",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Lần cuối cô gặp Hải là khi nào?",
+          "answerText": "[TEST] Chi – BR01, vụ 3, câu 1. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_3_CHI_2",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Cô ở đâu trước khi phát hiện Hải?",
+          "answerText": "[TEST] Chi – BR01, vụ 3, câu 2. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_3_CHI_3",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Cô có nhận thấy điều gì bất thường liên quan đến Hải không?",
+          "answerText": "[TEST] Chi – BR01, vụ 3, câu 3. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_3_CHI_4",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Cô biết gì về mối quan hệ giữa Hải và An?",
+          "answerText": "[TEST] Chi – BR01, vụ 3, câu 4. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_3_CHI_5",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Cô đã gặp ai trước khi phát hiện Hải?",
+          "answerText": "[TEST] Chi – BR01, vụ 3, câu 5. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_4_CHI_1",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Lần cuối cô gặp Dũng là khi nào?",
+          "answerText": "[TEST] Chi – BR01, vụ 4, câu 1. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_4_CHI_2",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Cô ở đâu trước khi phát hiện Dũng?",
+          "answerText": "[TEST] Chi – BR01, vụ 4, câu 2. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_4_CHI_3",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Cô có nhận thấy điều gì bất thường liên quan đến Dũng không?",
+          "answerText": "[TEST] Chi – BR01, vụ 4, câu 3. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_4_CHI_4",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Cô biết gì về mối quan hệ giữa Dũng và An?",
+          "answerText": "[TEST] Chi – BR01, vụ 4, câu 4. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_4_CHI_5",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Cô đã gặp ai trước khi phát hiện Dũng?",
+          "answerText": "[TEST] Chi – BR01, vụ 4, câu 5. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_2_CHI_1",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Lần cuối cô gặp Bảo là khi nào?",
+          "answerText": "[TEST] Chi – BR02, vụ 2, câu 1. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_2_CHI_2",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Cô ở đâu trước khi phát hiện Bảo?",
+          "answerText": "[TEST] Chi – BR02, vụ 2, câu 2. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_2_CHI_3",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Cô có nhận thấy điều gì bất thường liên quan đến Bảo không?",
+          "answerText": "[TEST] Chi – BR02, vụ 2, câu 3. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_2_CHI_4",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Cô biết gì về mối quan hệ giữa Bảo và An?",
+          "answerText": "[TEST] Chi – BR02, vụ 2, câu 4. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_2_CHI_5",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Cô đã gặp ai trước khi phát hiện Bảo?",
+          "answerText": "[TEST] Chi – BR02, vụ 2, câu 5. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_3_CHI_1",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Lần cuối cô gặp Giang là khi nào?",
+          "answerText": "[TEST] Chi – BR02, vụ 3, câu 1. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_3_CHI_2",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Cô ở đâu trước khi phát hiện Giang?",
+          "answerText": "[TEST] Chi – BR02, vụ 3, câu 2. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_3_CHI_3",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Cô có nhận thấy điều gì bất thường liên quan đến Giang không?",
+          "answerText": "[TEST] Chi – BR02, vụ 3, câu 3. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_3_CHI_4",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Cô biết gì về mối quan hệ giữa Giang và An?",
+          "answerText": "[TEST] Chi – BR02, vụ 3, câu 4. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_3_CHI_5",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Cô đã gặp ai trước khi phát hiện Giang?",
+          "answerText": "[TEST] Chi – BR02, vụ 3, câu 5. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_2_CHI_1",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Lần cuối cô gặp Bảo là khi nào?",
+          "answerText": "[TEST] Chi – BR03, vụ 2, câu 1. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_2_CHI_2",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Cô ở đâu trước khi phát hiện Bảo?",
+          "answerText": "[TEST] Chi – BR03, vụ 2, câu 2. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_2_CHI_3",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Cô có nhận thấy điều gì bất thường liên quan đến Bảo không?",
+          "answerText": "[TEST] Chi – BR03, vụ 2, câu 3. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_2_CHI_4",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Cô biết gì về mối quan hệ giữa Bảo và An?",
+          "answerText": "[TEST] Chi – BR03, vụ 2, câu 4. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_2_CHI_5",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Cô đã gặp ai trước khi phát hiện Bảo?",
+          "answerText": "[TEST] Chi – BR03, vụ 2, câu 5. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_3_CHI_1",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Lần cuối cô gặp Hải là khi nào?",
+          "answerText": "[TEST] Chi – BR03, vụ 3, câu 1. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_3_CHI_2",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Cô ở đâu trước khi phát hiện Hải?",
+          "answerText": "[TEST] Chi – BR03, vụ 3, câu 2. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_3_CHI_3",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Cô có nhận thấy điều gì bất thường liên quan đến Hải không?",
+          "answerText": "[TEST] Chi – BR03, vụ 3, câu 3. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_3_CHI_4",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Cô biết gì về mối quan hệ giữa Hải và An?",
+          "answerText": "[TEST] Chi – BR03, vụ 3, câu 4. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_3_CHI_5",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Cô đã gặp ai trước khi phát hiện Hải?",
+          "answerText": "[TEST] Chi – BR03, vụ 3, câu 5. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_4_CHI_1",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Lần cuối cô gặp Giang là khi nào?",
+          "answerText": "[TEST] Chi – BR03, vụ 4, câu 1. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_4_CHI_2",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Cô ở đâu trước khi phát hiện Giang?",
+          "answerText": "[TEST] Chi – BR03, vụ 4, câu 2. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_4_CHI_3",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Cô có nhận thấy điều gì bất thường liên quan đến Giang không?",
+          "answerText": "[TEST] Chi – BR03, vụ 4, câu 3. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_4_CHI_4",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Cô biết gì về mối quan hệ giữa Giang và An?",
+          "answerText": "[TEST] Chi – BR03, vụ 4, câu 4. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_4_CHI_5",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Cô đã gặp ai trước khi phát hiện Giang?",
+          "answerText": "[TEST] Chi – BR03, vụ 4, câu 5. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_2_GATED_1",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "[TEST] Thông tin 1 mở khóa sau khi điều tra Bảo?",
+          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "requiredEvidenceId": "B005"
+        },
+        {
+          "questionId": "BR02_2_GATED_2",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "[TEST] Thông tin 2 mở khóa sau khi điều tra Bảo?",
+          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "requiredStoryKey": "1|BR02|C1_CASE2_BR02_NORMAL"
+        },
+        {
+          "questionId": "BR02_3_GATED_1",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "[TEST] Thông tin 1 mở khóa sau khi điều tra Giang?",
+          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "requiredEvidenceId": "C005"
+        },
+        {
+          "questionId": "BR02_3_GATED_2",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "[TEST] Thông tin 2 mở khóa sau khi điều tra Giang?",
+          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "requiredStoryKey": "1|BR02|C1_CASE3_BR02_NORMAL"
+        },
+        {
+          "questionId": "BR03_2_GATED_1",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "[TEST] Thông tin 1 mở khóa sau khi điều tra Bảo?",
+          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "requiredEvidenceId": "B005"
+        },
+        {
+          "questionId": "BR03_2_GATED_2",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "[TEST] Thông tin 2 mở khóa sau khi điều tra Bảo?",
+          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "requiredStoryKey": "1|BR03|C1_CASE2_BR03_NORMAL"
+        },
+        {
+          "questionId": "BR03_3_GATED_1",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "[TEST] Thông tin 1 mở khóa sau khi điều tra Hải?",
+          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "requiredEvidenceId": "C005"
+        },
+        {
+          "questionId": "BR03_3_GATED_2",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "[TEST] Thông tin 2 mở khóa sau khi điều tra Hải?",
+          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "requiredStoryKey": "1|BR03|C1_CASE3_BR03_NORMAL"
+        },
+        {
+          "questionId": "BR03_4_GATED_1",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "[TEST] Thông tin 1 mở khóa sau khi điều tra Giang?",
+          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "requiredEvidenceId": "D005"
+        },
+        {
+          "questionId": "BR03_4_GATED_2",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "[TEST] Thông tin 2 mở khóa sau khi điều tra Giang?",
+          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "requiredStoryKey": "1|BR03|C1_CASE3_BR03_NORMAL"
         }
       ]
     },
@@ -67,23 +654,329 @@
       "questions": [
         {
           "questionText": "Anh có biết ai đã sử dụng quyển sổ tay này không?",
-          "answerText": "[TEST - GOC] Tôi không nhớ rõ chi tiết này. Tôi chưa có gì thêm để khai báo."
+          "answerText": "[TEST - GOC] Tôi không nhớ rõ chi tiết này. Tôi chưa có gì thêm để khai báo.",
+          "caseNumber": 1,
+          "questionId": "DUNG_01_01"
         },
         {
           "questionText": "Anh có biết bức ảnh trong khung này được chụp khi nào không?",
-          "answerText": "[TEST - GOC] Tôi không nhớ rõ chi tiết này. Tôi chưa có gì thêm để khai báo."
+          "answerText": "[TEST - GOC] Tôi không nhớ rõ chi tiết này. Tôi chưa có gì thêm để khai báo.",
+          "caseNumber": 1,
+          "questionId": "DUNG_01_02"
         },
         {
           "questionText": "Anh có thường xuyên gặp nạn nhân không?",
-          "answerText": "[TEST - GOC] Tôi chỉ gặp nạn nhân khi có việc cần trao đổi."
+          "answerText": "[TEST - GOC] Tôi chỉ gặp nạn nhân khi có việc cần trao đổi.",
+          "caseNumber": 1,
+          "questionId": "DUNG_01_03"
         },
         {
           "questionText": "Anh có biết quyển sổ tay được cất ở đâu không?",
-          "answerText": "[TEST - GOC] Tôi không rõ, có thể nó được để trên bàn làm việc."
+          "answerText": "[TEST - GOC] Tôi không rõ, có thể nó được để trên bàn làm việc.",
+          "caseNumber": 1,
+          "questionId": "DUNG_01_04"
         },
         {
           "questionText": "Tối hôm đó anh có nhìn thấy ai rời khỏi hiện trường không?",
-          "answerText": "[TEST - GOC] Tôi thấy một bóng người đi về phía hành lang."
+          "answerText": "[TEST - GOC] Tôi thấy một bóng người đi về phía hành lang.",
+          "caseNumber": 1,
+          "questionId": "DUNG_01_05"
+        },
+        {
+          "questionId": "BR01_2_DUNG_1",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Lần cuối anh gặp Giang là khi nào?",
+          "answerText": "[TEST] Dũng – BR01, vụ 2, câu 1. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_2_DUNG_2",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Anh ở đâu trước khi phát hiện Giang?",
+          "answerText": "[TEST] Dũng – BR01, vụ 2, câu 2. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_2_DUNG_3",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Giang không?",
+          "answerText": "[TEST] Dũng – BR01, vụ 2, câu 3. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_2_DUNG_4",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Anh biết gì về mối quan hệ giữa Giang và An?",
+          "answerText": "[TEST] Dũng – BR01, vụ 2, câu 4. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_2_DUNG_5",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Anh đã gặp ai trước khi phát hiện Giang?",
+          "answerText": "[TEST] Dũng – BR01, vụ 2, câu 5. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_3_DUNG_1",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Lần cuối anh gặp Hải là khi nào?",
+          "answerText": "[TEST] Dũng – BR01, vụ 3, câu 1. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_3_DUNG_2",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Anh ở đâu trước khi phát hiện Hải?",
+          "answerText": "[TEST] Dũng – BR01, vụ 3, câu 2. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_3_DUNG_3",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Hải không?",
+          "answerText": "[TEST] Dũng – BR01, vụ 3, câu 3. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_3_DUNG_4",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Anh biết gì về mối quan hệ giữa Hải và An?",
+          "answerText": "[TEST] Dũng – BR01, vụ 3, câu 4. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_3_DUNG_5",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Anh đã gặp ai trước khi phát hiện Hải?",
+          "answerText": "[TEST] Dũng – BR01, vụ 3, câu 5. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_2_DUNG_1",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Lần cuối anh gặp Bảo là khi nào?",
+          "answerText": "[TEST] Dũng – BR02, vụ 2, câu 1. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_2_DUNG_2",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Anh ở đâu trước khi phát hiện Bảo?",
+          "answerText": "[TEST] Dũng – BR02, vụ 2, câu 2. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_2_DUNG_3",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Bảo không?",
+          "answerText": "[TEST] Dũng – BR02, vụ 2, câu 3. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_2_DUNG_4",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Anh biết gì về mối quan hệ giữa Bảo và An?",
+          "answerText": "[TEST] Dũng – BR02, vụ 2, câu 4. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_2_DUNG_5",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Anh đã gặp ai trước khi phát hiện Bảo?",
+          "answerText": "[TEST] Dũng – BR02, vụ 2, câu 5. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_3_DUNG_1",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Lần cuối anh gặp Giang là khi nào?",
+          "answerText": "[TEST] Dũng – BR02, vụ 3, câu 1. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_3_DUNG_2",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Anh ở đâu trước khi phát hiện Giang?",
+          "answerText": "[TEST] Dũng – BR02, vụ 3, câu 2. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_3_DUNG_3",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Giang không?",
+          "answerText": "[TEST] Dũng – BR02, vụ 3, câu 3. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_3_DUNG_4",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Anh biết gì về mối quan hệ giữa Giang và An?",
+          "answerText": "[TEST] Dũng – BR02, vụ 3, câu 4. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_3_DUNG_5",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Anh đã gặp ai trước khi phát hiện Giang?",
+          "answerText": "[TEST] Dũng – BR02, vụ 3, câu 5. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_4_DUNG_1",
+          "caseNumber": 4,
+          "branchId": "BR02",
+          "questionText": "Lần cuối anh gặp Chi là khi nào?",
+          "answerText": "[TEST] Dũng – BR02, vụ 4, câu 1. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_4_DUNG_2",
+          "caseNumber": 4,
+          "branchId": "BR02",
+          "questionText": "Anh ở đâu trước khi phát hiện Chi?",
+          "answerText": "[TEST] Dũng – BR02, vụ 4, câu 2. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_4_DUNG_3",
+          "caseNumber": 4,
+          "branchId": "BR02",
+          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Chi không?",
+          "answerText": "[TEST] Dũng – BR02, vụ 4, câu 3. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_4_DUNG_4",
+          "caseNumber": 4,
+          "branchId": "BR02",
+          "questionText": "Anh biết gì về mối quan hệ giữa Chi và An?",
+          "answerText": "[TEST] Dũng – BR02, vụ 4, câu 4. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_4_DUNG_5",
+          "caseNumber": 4,
+          "branchId": "BR02",
+          "questionText": "Anh đã gặp ai trước khi phát hiện Chi?",
+          "answerText": "[TEST] Dũng – BR02, vụ 4, câu 5. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_2_DUNG_1",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Lần cuối anh gặp Bảo là khi nào?",
+          "answerText": "[TEST] Dũng – BR03, vụ 2, câu 1. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_2_DUNG_2",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Anh ở đâu trước khi phát hiện Bảo?",
+          "answerText": "[TEST] Dũng – BR03, vụ 2, câu 2. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_2_DUNG_3",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Bảo không?",
+          "answerText": "[TEST] Dũng – BR03, vụ 2, câu 3. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_2_DUNG_4",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Anh biết gì về mối quan hệ giữa Bảo và An?",
+          "answerText": "[TEST] Dũng – BR03, vụ 2, câu 4. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_2_DUNG_5",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Anh đã gặp ai trước khi phát hiện Bảo?",
+          "answerText": "[TEST] Dũng – BR03, vụ 2, câu 5. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_3_DUNG_1",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Lần cuối anh gặp Hải là khi nào?",
+          "answerText": "[TEST] Dũng – BR03, vụ 3, câu 1. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_3_DUNG_2",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Anh ở đâu trước khi phát hiện Hải?",
+          "answerText": "[TEST] Dũng – BR03, vụ 3, câu 2. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_3_DUNG_3",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Hải không?",
+          "answerText": "[TEST] Dũng – BR03, vụ 3, câu 3. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_3_DUNG_4",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Anh biết gì về mối quan hệ giữa Hải và An?",
+          "answerText": "[TEST] Dũng – BR03, vụ 3, câu 4. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_3_DUNG_5",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Anh đã gặp ai trước khi phát hiện Hải?",
+          "answerText": "[TEST] Dũng – BR03, vụ 3, câu 5. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_4_DUNG_1",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Lần cuối anh gặp Giang là khi nào?",
+          "answerText": "[TEST] Dũng – BR03, vụ 4, câu 1. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_4_DUNG_2",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Anh ở đâu trước khi phát hiện Giang?",
+          "answerText": "[TEST] Dũng – BR03, vụ 4, câu 2. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_4_DUNG_3",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Giang không?",
+          "answerText": "[TEST] Dũng – BR03, vụ 4, câu 3. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_4_DUNG_4",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Anh biết gì về mối quan hệ giữa Giang và An?",
+          "answerText": "[TEST] Dũng – BR03, vụ 4, câu 4. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_4_DUNG_5",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Anh đã gặp ai trước khi phát hiện Giang?",
+          "answerText": "[TEST] Dũng – BR03, vụ 4, câu 5. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_4_GATED_1",
+          "caseNumber": 4,
+          "branchId": "BR02",
+          "questionText": "[TEST] Thông tin 1 mở khóa sau khi điều tra Chi?",
+          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "requiredEvidenceId": "D005"
+        },
+        {
+          "questionId": "BR02_4_GATED_2",
+          "caseNumber": 4,
+          "branchId": "BR02",
+          "questionText": "[TEST] Thông tin 2 mở khóa sau khi điều tra Chi?",
+          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "requiredStoryKey": "1|BR02|C1_CASE3_BR02_NORMAL"
         }
       ]
     },
@@ -92,23 +985,138 @@
       "questions": [
         {
           "questionText": "Cô có nhận ra chiếc lược này không?",
-          "answerText": "[TEST - GOC] Tôi không nhớ rõ chi tiết này. Tôi chưa có gì thêm để khai báo."
+          "answerText": "[TEST - GOC] Tôi không nhớ rõ chi tiết này. Tôi chưa có gì thêm để khai báo.",
+          "caseNumber": 1,
+          "questionId": "GIANG_01_01"
         },
         {
           "questionText": "Cô có biết ai đã đọc cuốn tạp chí này không?",
-          "answerText": "[TEST - GOC] Tôi không nhớ rõ chi tiết này. Tôi chưa có gì thêm để khai báo."
+          "answerText": "[TEST - GOC] Tôi không nhớ rõ chi tiết này. Tôi chưa có gì thêm để khai báo.",
+          "caseNumber": 1,
+          "questionId": "GIANG_01_02"
         },
         {
           "questionText": "Cô có từng vào phòng nghỉ trước khi vụ án xảy ra không?",
-          "answerText": "[TEST - GOC] Tôi có vào đó một lần để tìm đồ cá nhân."
+          "answerText": "[TEST - GOC] Tôi có vào đó một lần để tìm đồ cá nhân.",
+          "caseNumber": 1,
+          "questionId": "GIANG_01_03"
         },
         {
           "questionText": "Cô có nhận thấy ai mang theo túi đồ lạ không?",
-          "answerText": "[TEST - GOC] Tôi thấy một chiếc túi đặt gần cửa nhưng không biết của ai."
+          "answerText": "[TEST - GOC] Tôi thấy một chiếc túi đặt gần cửa nhưng không biết của ai.",
+          "caseNumber": 1,
+          "questionId": "GIANG_01_04"
         },
         {
           "questionText": "Cô có nghe mọi người nhắc đến cuốn tạp chí không?",
-          "answerText": "[TEST - GOC] Tôi nghe nhắc đến nó nhưng không biết ai là người đọc."
+          "answerText": "[TEST - GOC] Tôi nghe nhắc đến nó nhưng không biết ai là người đọc.",
+          "caseNumber": 1,
+          "questionId": "GIANG_01_05"
+        },
+        {
+          "questionId": "BR02_2_GIANG_1",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Lần cuối cô gặp Bảo là khi nào?",
+          "answerText": "[TEST] Giang – BR02, vụ 2, câu 1. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_2_GIANG_2",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Cô ở đâu trước khi phát hiện Bảo?",
+          "answerText": "[TEST] Giang – BR02, vụ 2, câu 2. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_2_GIANG_3",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Cô có nhận thấy điều gì bất thường liên quan đến Bảo không?",
+          "answerText": "[TEST] Giang – BR02, vụ 2, câu 3. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_2_GIANG_4",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Cô biết gì về mối quan hệ giữa Bảo và An?",
+          "answerText": "[TEST] Giang – BR02, vụ 2, câu 4. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_2_GIANG_5",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Cô đã gặp ai trước khi phát hiện Bảo?",
+          "answerText": "[TEST] Giang – BR02, vụ 2, câu 5. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_2_GIANG_1",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Lần cuối cô gặp Bảo là khi nào?",
+          "answerText": "[TEST] Giang – BR03, vụ 2, câu 1. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_2_GIANG_2",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Cô ở đâu trước khi phát hiện Bảo?",
+          "answerText": "[TEST] Giang – BR03, vụ 2, câu 2. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_2_GIANG_3",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Cô có nhận thấy điều gì bất thường liên quan đến Bảo không?",
+          "answerText": "[TEST] Giang – BR03, vụ 2, câu 3. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_2_GIANG_4",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Cô biết gì về mối quan hệ giữa Bảo và An?",
+          "answerText": "[TEST] Giang – BR03, vụ 2, câu 4. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_2_GIANG_5",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Cô đã gặp ai trước khi phát hiện Bảo?",
+          "answerText": "[TEST] Giang – BR03, vụ 2, câu 5. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_3_GIANG_1",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Lần cuối cô gặp Hải là khi nào?",
+          "answerText": "[TEST] Giang – BR03, vụ 3, câu 1. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_3_GIANG_2",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Cô ở đâu trước khi phát hiện Hải?",
+          "answerText": "[TEST] Giang – BR03, vụ 3, câu 2. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_3_GIANG_3",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Cô có nhận thấy điều gì bất thường liên quan đến Hải không?",
+          "answerText": "[TEST] Giang – BR03, vụ 3, câu 3. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_3_GIANG_4",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Cô biết gì về mối quan hệ giữa Hải và An?",
+          "answerText": "[TEST] Giang – BR03, vụ 3, câu 4. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_3_GIANG_5",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Cô đã gặp ai trước khi phát hiện Hải?",
+          "answerText": "[TEST] Giang – BR03, vụ 3, câu 5. Nội dung lời khai sẽ được duyệt sau."
         }
       ]
     },
@@ -117,23 +1125,214 @@
       "questions": [
         {
           "questionText": "Anh có từng nhìn thấy chiếc đồng hồ này trước đây không?",
-          "answerText": "[TEST - GOC] Tôi không nhớ rõ chi tiết này. Tôi chưa có gì thêm để khai báo."
+          "answerText": "[TEST - GOC] Tôi không nhớ rõ chi tiết này. Tôi chưa có gì thêm để khai báo.",
+          "caseNumber": 1,
+          "questionId": "HAI_01_01"
         },
         {
           "questionText": "Anh có nhận ra chiếc cốc thủy tinh này không?",
-          "answerText": "[TEST - GOC] Tôi không nhớ rõ chi tiết này. Tôi chưa có gì thêm để khai báo."
+          "answerText": "[TEST - GOC] Tôi không nhớ rõ chi tiết này. Tôi chưa có gì thêm để khai báo.",
+          "caseNumber": 1,
+          "questionId": "HAI_01_02"
         },
         {
           "questionText": "Anh có tham dự buổi gặp mặt trước đó không?",
-          "answerText": "[TEST - GOC] Có, tôi chỉ ở lại một lúc rồi rời đi."
+          "answerText": "[TEST - GOC] Có, tôi chỉ ở lại một lúc rồi rời đi.",
+          "caseNumber": 1,
+          "questionId": "HAI_01_03"
         },
         {
           "questionText": "Anh có nhìn thấy chiếc cốc thủy tinh trên bàn không?",
-          "answerText": "[TEST - GOC] Tôi có thấy nó nhưng không để ý ai đã sử dụng."
+          "answerText": "[TEST - GOC] Tôi có thấy nó nhưng không để ý ai đã sử dụng.",
+          "caseNumber": 1,
+          "questionId": "HAI_01_04"
         },
         {
           "questionText": "Anh có biết ai sở hữu chiếc đồng hồ này không?",
-          "answerText": "[TEST - GOC] Tôi không chắc, nhưng hình như đã thấy nó ở buổi gặp mặt."
+          "answerText": "[TEST - GOC] Tôi không chắc, nhưng hình như đã thấy nó ở buổi gặp mặt.",
+          "caseNumber": 1,
+          "questionId": "HAI_01_05"
+        },
+        {
+          "questionId": "HAI_01_06",
+          "caseNumber": 1,
+          "questionText": "Trước đây Minh và chị Giang có mâu thuẫn gì không?",
+          "answerText": "[TEST] Tôi biết chị Giang từng đe dọa Minh, nhưng chưa rõ vì sao."
+        },
+        {
+          "questionId": "BR01_2_HAI_1",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Lần cuối anh gặp Giang là khi nào?",
+          "answerText": "[TEST] Hải – BR01, vụ 2, câu 1. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_2_HAI_2",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Anh ở đâu trước khi phát hiện Giang?",
+          "answerText": "[TEST] Hải – BR01, vụ 2, câu 2. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_2_HAI_3",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Giang không?",
+          "answerText": "[TEST] Hải – BR01, vụ 2, câu 3. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_2_HAI_4",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Anh biết gì về mối quan hệ giữa Giang và An?",
+          "answerText": "[TEST] Hải – BR01, vụ 2, câu 4. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR01_2_HAI_5",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Anh đã gặp ai trước khi phát hiện Giang?",
+          "answerText": "[TEST] Hải – BR01, vụ 2, câu 5. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_2_HAI_1",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Lần cuối anh gặp Bảo là khi nào?",
+          "answerText": "[TEST] Hải – BR02, vụ 2, câu 1. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_2_HAI_2",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Anh ở đâu trước khi phát hiện Bảo?",
+          "answerText": "[TEST] Hải – BR02, vụ 2, câu 2. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_2_HAI_3",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Bảo không?",
+          "answerText": "[TEST] Hải – BR02, vụ 2, câu 3. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_2_HAI_4",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Anh biết gì về mối quan hệ giữa Bảo và An?",
+          "answerText": "[TEST] Hải – BR02, vụ 2, câu 4. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_2_HAI_5",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Anh đã gặp ai trước khi phát hiện Bảo?",
+          "answerText": "[TEST] Hải – BR02, vụ 2, câu 5. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_3_HAI_1",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Lần cuối anh gặp Giang là khi nào?",
+          "answerText": "[TEST] Hải – BR02, vụ 3, câu 1. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_3_HAI_2",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Anh ở đâu trước khi phát hiện Giang?",
+          "answerText": "[TEST] Hải – BR02, vụ 3, câu 2. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_3_HAI_3",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Giang không?",
+          "answerText": "[TEST] Hải – BR02, vụ 3, câu 3. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_3_HAI_4",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Anh biết gì về mối quan hệ giữa Giang và An?",
+          "answerText": "[TEST] Hải – BR02, vụ 3, câu 4. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_3_HAI_5",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Anh đã gặp ai trước khi phát hiện Giang?",
+          "answerText": "[TEST] Hải – BR02, vụ 3, câu 5. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_4_HAI_1",
+          "caseNumber": 4,
+          "branchId": "BR02",
+          "questionText": "Lần cuối anh gặp Chi là khi nào?",
+          "answerText": "[TEST] Hải – BR02, vụ 4, câu 1. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_4_HAI_2",
+          "caseNumber": 4,
+          "branchId": "BR02",
+          "questionText": "Anh ở đâu trước khi phát hiện Chi?",
+          "answerText": "[TEST] Hải – BR02, vụ 4, câu 2. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_4_HAI_3",
+          "caseNumber": 4,
+          "branchId": "BR02",
+          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Chi không?",
+          "answerText": "[TEST] Hải – BR02, vụ 4, câu 3. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_4_HAI_4",
+          "caseNumber": 4,
+          "branchId": "BR02",
+          "questionText": "Anh biết gì về mối quan hệ giữa Chi và An?",
+          "answerText": "[TEST] Hải – BR02, vụ 4, câu 4. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR02_4_HAI_5",
+          "caseNumber": 4,
+          "branchId": "BR02",
+          "questionText": "Anh đã gặp ai trước khi phát hiện Chi?",
+          "answerText": "[TEST] Hải – BR02, vụ 4, câu 5. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_2_HAI_1",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Lần cuối anh gặp Bảo là khi nào?",
+          "answerText": "[TEST] Hải – BR03, vụ 2, câu 1. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_2_HAI_2",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Anh ở đâu trước khi phát hiện Bảo?",
+          "answerText": "[TEST] Hải – BR03, vụ 2, câu 2. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_2_HAI_3",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Bảo không?",
+          "answerText": "[TEST] Hải – BR03, vụ 2, câu 3. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_2_HAI_4",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Anh biết gì về mối quan hệ giữa Bảo và An?",
+          "answerText": "[TEST] Hải – BR03, vụ 2, câu 4. Nội dung lời khai sẽ được duyệt sau."
+        },
+        {
+          "questionId": "BR03_2_HAI_5",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Anh đã gặp ai trước khi phát hiện Bảo?",
+          "answerText": "[TEST] Hải – BR03, vụ 2, câu 5. Nội dung lời khai sẽ được duyệt sau."
         }
       ]
     }

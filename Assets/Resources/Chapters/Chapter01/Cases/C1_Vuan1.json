@@ -1,205 +1,208 @@
-﻿{
+{
   "chapterId": "CH01",
   "items": [
     {
       "itemId": "A001",
-      "itemName": "Chiếc đồng hồ đeo tay",
-      "description": "Đồng hồ dây da màu đen.",
-      "decoyDetail": "Đây là đồng hồ đeo tay thông thường, có giá trị khoảng 1.500.000 đồng."
+      "itemName": "Ảnh dấu kim ở cổ",
+      "description": "Ảnh chụp cận cảnh vùng cổ của Minh, có một dấu kim rất nhỏ.",
+      "decoyDetail": "Có vẻ nguyên nhân tử vong là vết kim nhỏ này."
     },
     {
       "itemId": "A002",
-      "itemName": "Chiếc bật lửa",
-      "description": "Bật lửa kim loại màu bạc.",
-      "decoyDetail": "Bật lửa kim loại dùng để châm thuốc, giá bán khoảng 80.000 đồng."
+      "itemName": "Khăn tay có mùi lạ",
+      "description": "Chiếc khăn tay hơi nhàu, có mùi lạ, được tìm thấy gần bàn làm việc.",
+      "decoyDetail": "Chiếc khăn này có vẻ là đã được tẩm thuốc ngủ."
     },
     {
       "itemId": "A003",
-      "itemName": "Chìa khóa",
-      "description": "Một chiếc chìa khóa nhỏ.",
-      "decoyDetail": "Chìa khóa dự phòng thông thường, không có dấu hiệu đặc biệt, giá trị khoảng 20.000 đồng."
+      "itemName": "Bút bi trong rác",
+      "description": "Một cây bút bi nằm trong thùng rác.",
+      "decoyDetail": "Cây bút này nặng hơn bình thường hình như bên trong có gì đó. Là một cây kim!"
     },
     {
       "itemId": "A004",
-      "itemName": "Chiếc cốc thủy tinh",
-      "description": "Cốc thủy tinh trong suốt.",
-      "decoyDetail": "Cốc uống nước bằng thủy tinh, có giá khoảng 35.000 đồng."
+      "itemName": "Lịch của Minh",
+      "description": "Cuốn lịch có đánh dấu một cuộc hẹn đặc biệt vào ngày hôm nay.",
+      "decoyDetail": "Cuộc hẹn đặc biệt vào ngày hôm này, rốt cuộc hôm này có gì đặc biệt."
     },
     {
       "itemId": "A005",
-      "itemName": "Quyển sổ tay",
-      "description": "Sổ bìa nâu, kích thước nhỏ.",
-      "decoyDetail": "Sổ ghi chép cá nhân thông thường, giá bán khoảng 45.000 đồng."
+      "itemName": "Mảnh ghi chú lạ",
+      "description": "Một mảnh giấy ghi một ngôn ngữ kỳ lạ.",
+      "decoyDetail": "Hóa ra đó là lời hẹn gặp của hung thủ với Minh."
     },
     {
       "itemId": "A006",
-      "itemName": "Đôi găng tay",
-      "description": "Găng tay vải màu xám.",
-      "decoyDetail": "Găng tay giữ ấm thông thường, giá khoảng 60.000 đồng."
+      "itemName": "Thư chưa gửi",
+      "description": "Một lá thư viết dở, được kẹp giữa những tài liệu cũ của câu lạc bộ.",
+      "decoyDetail": "Lá thư thể hiện sự day dứt của Minh về những chuyện xảy ra với An."
     },
     {
       "itemId": "A007",
-      "itemName": "Chiếc khăn tay",
-      "description": "Khăn tay màu trắng.",
-      "decoyDetail": "Khăn tay bằng vải cotton, giá khoảng 25.000 đồng."
+      "itemName": "Biên bản họp CLB",
+      "description": "Biên bản ghi lại nội dung một cuộc họp cũ.",
+      "decoyDetail": "Nội dung chủ yếu là phân công công việc trong câu lạc bộ."
     },
     {
       "itemId": "A008",
-      "itemName": "Chiếc điện thoại cũ",
-      "description": "Điện thoại màu đen đã qua sử dụng.",
-      "decoyDetail": "Điện thoại đời cũ đã qua sử dụng, giá trị khoảng 700.000 đồng."
+      "itemName": "Ảnh tập thể CLB",
+      "description": "Một bức ảnh tập thể được chụp khi An vẫn còn sống.",
+      "decoyDetail": "Bức ảnh lưu giữ kỷ niệm của các thành viên."
     },
     {
       "itemId": "A009",
-      "itemName": "Hộp thuốc",
-      "description": "Hộp đựng thuốc nhỏ.",
-      "decoyDetail": "Hộp đựng thuốc cá nhân thông thường, giá trị khoảng 30.000 đồng."
+      "itemName": "Thẻ thành viên CLB",
+      "description": "Thẻ thành viên cũ có ghi chức vụ thư ký.",
+      "decoyDetail": "Xác nhận Minh từng giữ chức vụ thư ký câu lạc bộ."
     },
     {
       "itemId": "A010",
-      "itemName": "Chiếc kính mắt",
-      "description": "Kính mắt gọng đen.",
-      "decoyDetail": "Kính mắt dùng để hỗ trợ thị lực, giá khoảng 400.000 đồng."
+      "itemName": "Tài liệu mất trang",
+      "description": "Tập tài liệu cũ có số trang không liên tục.",
+      "decoyDetail": "Không có căn cứ cho thấy những trang tài liệu bị mất trong đêm xảy ra vụ án."
     },
     {
       "itemId": "A011",
-      "itemName": "Cây bút máy",
-      "description": "Bút máy màu xanh đậm.",
-      "decoyDetail": "Bút máy dùng để viết và ghi chép, giá khoảng 120.000 đồng."
+      "itemName": "Cốc nước trên bàn",
+      "description": "Một chiếc cốc thủy tinh vẫn còn nước bên trong.",
+      "decoyDetail": "Chưa phát hiện dấu hiệu liên quan đến nguyên nhân tử vong."
     },
     {
       "itemId": "A012",
-      "itemName": "Chiếc ví da",
-      "description": "Ví da màu nâu.",
-      "decoyDetail": "Ví đựng tiền và giấy tờ cá nhân, giá khoảng 250.000 đồng."
+      "itemName": "Đồng hồ của Minh",
+      "description": "Đồng hồ cá nhân có dây đeo bằng da.",
+      "decoyDetail": "Đồng hồ vẫn hoạt động bình thường."
     },
     {
       "itemId": "A013",
-      "itemName": "Tờ hóa đơn",
-      "description": "Một tờ hóa đơn mua hàng.",
-      "decoyDetail": "Hóa đơn mua sắm thông thường, không có giá trị sử dụng đáng kể."
+      "itemName": "Chìa khóa phòng",
+      "description": "Chìa khóa phòng ngủ của Minh.",
+      "decoyDetail": "Không đủ căn cứ để xác định người từng vào phòng."
     },
     {
       "itemId": "A014",
-      "itemName": "Chiếc kéo",
-      "description": "Kéo nhỏ có tay cầm màu đỏ.",
-      "decoyDetail": "Kéo gia dụng dùng để cắt giấy và vật liệu mỏng, giá khoảng 40.000 đồng."
+      "itemName": "Hóa đơn mua đồ",
+      "description": "Hóa đơn mua hàng trước chuyến đi.",
+      "decoyDetail": "Các mặt hàng trên hóa đơn đều là đồ dùng sinh hoạt."
     },
     {
       "itemId": "A015",
-      "itemName": "Chiếc USB",
-      "description": "USB màu bạc dung lượng nhỏ.",
-      "decoyDetail": "Thiết bị lưu trữ dữ liệu thông thường, giá khoảng 100.000 đồng."
+      "itemName": "Sổ tay cá nhân",
+      "description": "Cuốn sổ ghi lại những công việc Minh cần thực hiện.",
+      "decoyDetail": "Không có nội dung bất thường liên quan đến vụ án."
     },
     {
       "itemId": "A016",
-      "itemName": "Chai nước",
-      "description": "Chai nước nhựa đã mở nắp.",
-      "decoyDetail": "Chai nước uống thông thường, giá khoảng 10.000 đồng."
+      "itemName": "Dây sạc điện thoại",
+      "description": "Dây sạc điện thoại đặt cạnh giường ngủ.",
+      "decoyDetail": "Một vật dụng cá nhân thông thường."
     },
     {
       "itemId": "A017",
-      "itemName": "Chiếc lược",
-      "description": "Lược nhựa màu đen.",
-      "decoyDetail": "Lược chải tóc bằng nhựa, giá khoảng 20.000 đồng."
+      "itemName": "Áo khoác",
+      "description": "Chiếc áo khoác của Minh được treo gần cửa.",
+      "decoyDetail": "Không phát hiện dấu vết bất thường."
     },
     {
       "itemId": "A018",
-      "itemName": "Khung ảnh",
-      "description": "Khung ảnh nhỏ đặt trên bàn.",
-      "decoyDetail": "Khung ảnh trang trí bằng gỗ, giá khoảng 90.000 đồng."
+      "itemName": "Tờ báo cũ",
+      "description": "Một tờ báo đã được đọc và gấp lại.",
+      "decoyDetail": "Nội dung không liên quan đến vụ án."
     },
     {
       "itemId": "A019",
-      "itemName": "Chiếc điều khiển",
-      "description": "Điều khiển TV màu đen.",
-      "decoyDetail": "Điều khiển từ xa của TV, giá thay thế khoảng 100.000 đồng."
+      "itemName": "Tin nhắn nhắc giờ",
+      "description": "Tin nhắn nhắc các thành viên tập trung tại phòng khách.",
+      "decoyDetail": "Đây là tin nhắn được gửi chung cho cả nhóm."
     },
     {
       "itemId": "A020",
-      "itemName": "Cuốn tạp chí",
-      "description": "Tạp chí cũ đặt trên bàn.",
-      "decoyDetail": "Tạp chí giải trí thông thường, giá bìa khoảng 35.000 đồng."
+      "itemName": "Đèn bàn",
+      "description": "Chiếc đèn trên bàn làm việc của Minh vẫn đang sáng.",
+      "decoyDetail": "Đèn hoạt động bình thường."
     }
   ],
   "branches": [
     {
       "branchId": "BR01",
-      "specialEvidenceId": "A016",
+      "specialEvidenceId": "A006",
       "correctEvidence": [
         {
           "itemId": "A001",
-          "killerInfo": "Đồng hồ có thời gian dừng bất thường, giúp xác định khoảng thời gian hung thủ có mặt tại hiện trường."
+          "killerInfo": "Dấu kim nhỏ ở cổ là dấu vết quan trọng cần được làm rõ khi xác định nguyên nhân tử vong."
         },
         {
           "itemId": "A002",
-          "killerInfo": "Dấu hiệu cá nhân trên bật lửa liên kết với một người có mặt tại hiện trường trước thời điểm xảy ra án mạng."
+          "killerInfo": "Chiếc khăn có thể liên quan đến tình trạng mất ý thức của Minh trước khi tử vong."
         },
         {
           "itemId": "A003",
-          "killerInfo": "Chìa khóa có hình dạng phù hợp với ổ khóa tại căn phòng hung thủ đã sử dụng."
+          "killerInfo": "Trọng lượng bất thường của cây bút là một chi tiết cần đối chiếu với những dấu vết trên thi thể."
         },
         {
           "itemId": "A004",
-          "killerInfo": "Dấu vân tay trên cốc giúp xác định người đã tiếp xúc với nạn nhân trước khi án mạng xảy ra."
+          "killerInfo": "Minh là người tổ chức buổi gặp mặt. Ngày gặp mặt vô tình trùng với ngày giỗ của An."
         },
         {
           "itemId": "A005",
-          "killerInfo": "Một ghi chú trong sổ tay thể hiện động cơ và mối quan hệ giữa hung thủ với nạn nhân."
+          "killerInfo": "Ghi chú nhắc đến một kỷ niệm từ thời trung học. Cần đối chiếu với lời khai của người từng học cùng An."
         }
-      ]
+      ],
+      "significantEvidenceId": "A005"
     },
     {
       "branchId": "BR02",
-      "specialEvidenceId": "A001",
+      "specialEvidenceId": "A006",
       "correctEvidence": [
         {
-          "itemId": "A006",
-          "killerInfo": "Sợi vải trên găng tay trùng với chất liệu trang phục được xác định thuộc về hung thủ."
+          "itemId": "A001",
+          "killerInfo": "Dấu kim nhỏ ở cổ là dấu vết quan trọng cần được làm rõ khi xác định nguyên nhân tử vong."
         },
         {
-          "itemId": "A007",
-          "killerInfo": "Dấu vết trên khăn tay cho thấy hung thủ đã cố lau sạch một vị trí trong hiện trường."
+          "itemId": "A002",
+          "killerInfo": "Chiếc khăn có thể liên quan đến tình trạng mất ý thức của Minh trước khi tử vong."
         },
         {
-          "itemId": "A008",
-          "killerInfo": "Dữ liệu trong điện thoại cho thấy liên lạc đáng ngờ giữa hung thủ và nạn nhân."
+          "itemId": "A003",
+          "killerInfo": "Trọng lượng bất thường của cây bút là một chi tiết cần đối chiếu với những dấu vết trên thi thể."
         },
         {
-          "itemId": "A009",
-          "killerInfo": "Thông tin trên hộp thuốc giúp xác định hung thủ biết rõ tình trạng sức khỏe của nạn nhân."
+          "itemId": "A004",
+          "killerInfo": "Minh là người tổ chức buổi gặp mặt. Ngày gặp mặt vô tình trùng với ngày giỗ của An."
         },
         {
-          "itemId": "A010",
-          "killerInfo": "Dấu vết trên gọng kính liên kết với người đã xuất hiện tại hiện trường."
+          "itemId": "A005",
+          "killerInfo": "Ghi chú đề cập đến chuyện gia đình của An. Chi tiết này có thể đối chiếu với lời khai về cuộc gặp riêng."
         }
-      ]
+      ],
+      "significantEvidenceId": "A005"
     },
     {
       "branchId": "BR03",
-      "specialEvidenceId": "A020",
+      "specialEvidenceId": "A006",
       "correctEvidence": [
         {
-          "itemId": "A011",
-          "killerInfo": "Nét chữ trên bút và tài liệu liên quan có đặc điểm trùng khớp với chữ viết của hung thủ."
+          "itemId": "A001",
+          "killerInfo": "Dấu kim nhỏ ở cổ là dấu vết quan trọng cần được làm rõ khi xác định nguyên nhân tử vong."
         },
         {
-          "itemId": "A012",
-          "killerInfo": "Một giấy tờ nằm trong ví hé lộ mối quan hệ tài chính giữa hung thủ và nạn nhân."
+          "itemId": "A002",
+          "killerInfo": "Chiếc khăn có thể liên quan đến tình trạng mất ý thức của Minh trước khi tử vong."
         },
         {
-          "itemId": "A013",
-          "killerInfo": "Thời gian trên hóa đơn giúp đối chiếu lời khai và phát hiện hung thủ khai báo sai."
+          "itemId": "A003",
+          "killerInfo": "Trọng lượng bất thường của cây bút là một chi tiết cần đối chiếu với những dấu vết trên thi thể."
         },
         {
-          "itemId": "A014",
-          "killerInfo": "Dấu vết còn lại trên kéo liên kết với hành động chuẩn bị của hung thủ trước vụ án."
+          "itemId": "A004",
+          "killerInfo": "Minh là người tổ chức buổi gặp mặt. Ngày gặp mặt vô tình trùng với ngày giỗ của An."
         },
         {
-          "itemId": "A015",
-          "killerInfo": "Dữ liệu lưu trong USB chứa thông tin quan trọng liên quan đến kế hoạch của hung thủ."
+          "itemId": "A005",
+          "killerInfo": "Ghi chú đề cập đến những lá thư cũ của An. Nội dung có thể đối chiếu với lời khai về cuộc gặp riêng."
         }
-      ]
+      ],
+      "significantEvidenceId": "A005"
     }
   ]
 }

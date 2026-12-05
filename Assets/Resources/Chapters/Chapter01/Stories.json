@@ -1,4 +1,4 @@
-﻿{
+{
   "chapterId": "CH01",
   "branches": [
     {
@@ -8,7 +8,7 @@
           "storyId": "C1_CASE1_BR01_SPECIAL",
           "title": "Vụ án 1 - Story đặc biệt",
           "storyType": "special",
-          "requiredEvidenceId": "A016",
+          "requiredEvidenceId": "A006",
           "requiredEvidenceCount": 1,
           "candidateEvidenceIds": [],
           "statementUpdates": [
@@ -20,19 +20,24 @@
           ],
           "dialogues": [
             {
-              "speaker": "Người dẫn chuyện",
-              "text": "Sau khi trở về nhà nghỉ, mọi người bắt đầu chuẩn bị cho buổi tối.",
-              "backgroundIndex": 0
+              "speaker": "Thịnh",
+              "text": "Mọi người đã trở về nhà nghỉ và đang chuẩn bị cho buổi tối. Mình nên để ý những chuyện xảy ra lúc đó.",
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Story1",
+              "speakerCharacterId": "THINH"
             },
             {
               "speaker": "Bảo",
               "text": "Mọi người cứ nghỉ ngơi đi. Tôi sẽ kiểm tra lại đồ đạc.",
-              "backgroundIndex": -1
+              "backgroundIndex": -1,
+              "speakerCharacterId": "BAO"
             },
             {
-              "speaker": "ChatGPT",
+              "speaker": "Thịnh",
               "text": "Có điều gì đó không ổn. Mình cần quan sát kỹ hơn.",
-              "backgroundIndex": 1
+              "backgroundIndex": 1,
+              "backgroundId": "BG_Story2",
+              "speakerCharacterId": "THINH"
             }
           ],
           "caseNumber": 1
@@ -49,23 +54,17 @@
             "A003",
             "A004",
             "A005",
-            "D002",
-            "D005",
-            "D008",
-            "D011",
-            "D014"
+            "D001",
+            "D002"
           ],
           "statementUpdates": [],
           "dialogues": [
             {
-              "speaker": "Người dẫn chuyện",
-              "text": "Điện thoại của mọi người đồng loạt nhận được một tin nhắn ẩn danh.",
-              "backgroundIndex": 0
-            },
-            {
-              "speaker": "Giang",
-              "text": "Tin nhắn này là sao? Ai gửi nó cho chúng ta?",
-              "backgroundIndex": -1
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "text": "[TEST] Những vật chứng thu được cho thấy cái chết của Minh có nhiều điểm bất thường. Mình cần đối chiếu với lời khai của mọi người. Nội dung Story chính thức sẽ bổ sung ở mục 3.7.",
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Explore_Minh"
             }
           ],
           "caseNumber": 1
@@ -74,31 +73,41 @@
           "storyId": "C1_CASE2_BR01_SPECIAL",
           "title": "Vụ án 2 - Story đặc biệt",
           "storyType": "special",
-          "requiredEvidenceId": "B002",
+          "requiredEvidenceId": "B006",
           "requiredEvidenceCount": 1,
           "candidateEvidenceIds": [],
           "statementUpdates": [
             {
-              "characterId": "CHI",
-              "question": "Cô có thấy ai đi vào phòng không?",
-              "answer": "[TEST] Tôi có thấy một người đi vào phòng, nhưng lúc đầu không dám nói vì không nhìn rõ mặt. Người đó có cầm một chiếc bật lửa kim loại."
+              "characterId": "BAO",
+              "question": "[TEST] Thông tin bổ sung về Giang?",
+              "answer": "[TEST] Lời khai bổ sung sau Story."
             }
           ],
           "dialogues": [
             {
-              "speaker": "Người dẫn chuyện",
-              "text": "Sau khi trở về nhà nghỉ, mọi người bắt đầu chuẩn bị cho buổi tối.",
-              "backgroundIndex": 0
+              "speaker": "Thịnh",
+              "text": "Đây là nhật ký của Giang. Có lẽ bên trong còn những chuyện mà cô ấy chưa từng kể với mọi người.",
+              "backgroundIndex": 0,
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Giang"
             },
             {
-              "speaker": "Bảo",
-              "text": "Mọi người cứ nghỉ ngơi đi. Tôi sẽ kiểm tra lại đồ đạc.",
-              "backgroundIndex": -1
+              "speaker": "Thịnh",
+              "text": "Những ghi chép về An cho thấy chuyện xảy ra năm đó vẫn khiến Giang bận lòng.",
+              "backgroundIndex": -1,
+              "speakerCharacterId": "THINH"
             },
             {
-              "speaker": "ChatGPT",
-              "text": "Có điều gì đó không ổn. Mình cần quan sát kỹ hơn.",
-              "backgroundIndex": 1
+              "speaker": "Thịnh",
+              "text": "Liệu những chuyện trong quá khứ có liên quan đến cái chết của Minh và Giang không?",
+              "backgroundIndex": -1,
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Mình cần hỏi lại những người còn sống về An. Chưa thể kết luận chỉ dựa vào cuốn nhật ký này.",
+              "backgroundIndex": -1,
+              "speakerCharacterId": "THINH"
             }
           ],
           "caseNumber": 2
@@ -111,27 +120,39 @@
           "requiredEvidenceCount": 3,
           "candidateEvidenceIds": [
             "B001",
-            "B006",
-            "B011",
-            "B016",
-            "B020",
-            "D005",
-            "D008",
-            "D002",
-            "D011",
-            "D014"
+            "B002",
+            "B003",
+            "B004",
+            "B005",
+            "D003",
+            "D004"
           ],
           "statementUpdates": [],
           "dialogues": [
             {
-              "speaker": "Người dẫn chuyện",
-              "text": "Điện thoại của mọi người đồng loạt nhận được một tin nhắn ẩn danh.",
-              "backgroundIndex": 0
+              "speaker": "Thịnh",
+              "text": "Những dấu vết trong nhà kho có điểm bất thường. Mình không nghĩ sự cố mất điện đơn thuần là do mưa bão.",
+              "backgroundIndex": 0,
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Giang"
             },
             {
-              "speaker": "Giang",
-              "text": "Tin nhắn này là sao? Ai gửi nó cho chúng ta?",
-              "backgroundIndex": -1
+              "speaker": "Thịnh",
+              "text": "Có khả năng việc mất điện đã được sắp đặt từ trước. Nếu vậy, chứng cứ ngoại phạm lúc mất điện chưa chắc đã đáng tin.",
+              "backgroundIndex": -1,
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Mình cần xem xét những vật chứng còn lại và đối chiếu với lời khai của từng người.",
+              "backgroundIndex": -1,
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Trước khi có thêm bằng chứng, mình chưa thể xác định ai đã thực hiện việc này.",
+              "backgroundIndex": -1,
+              "speakerCharacterId": "THINH"
             }
           ],
           "caseNumber": 2
@@ -140,31 +161,23 @@
           "storyId": "C1_CASE3_BR01_SPECIAL",
           "title": "Vụ án 3 - Story đặc biệt",
           "storyType": "special",
-          "requiredEvidenceId": "C005",
+          "requiredEvidenceId": "C006",
           "requiredEvidenceCount": 1,
           "candidateEvidenceIds": [],
           "statementUpdates": [
             {
-              "characterId": "DUNG",
-              "question": "Anh có biết ai đã sử dụng quyển sổ tay này không?",
-              "answer": "[TEST] Tôi từng thấy quyển sổ này trên bàn của nạn nhân. Có vẻ người đó thường ghi lại những cuộc hẹn quan trọng."
+              "characterId": "BAO",
+              "question": "[TEST] Thông tin bổ sung về Hải?",
+              "answer": "[TEST] Lời khai bổ sung sau Story."
             }
           ],
           "dialogues": [
             {
-              "speaker": "Người dẫn chuyện",
-              "text": "Sau khi trở về nhà nghỉ, mọi người bắt đầu chuẩn bị cho buổi tối.",
-              "backgroundIndex": 0
-            },
-            {
-              "speaker": "Bảo",
-              "text": "Mọi người cứ nghỉ ngơi đi. Tôi sẽ kiểm tra lại đồ đạc.",
-              "backgroundIndex": -1
-            },
-            {
-              "speaker": "ChatGPT",
-              "text": "Có điều gì đó không ổn. Mình cần quan sát kỹ hơn.",
-              "backgroundIndex": 1
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "text": "[TEST] Story special của Hải – vụ 3. Nội dung chính thức sẽ bổ sung ở mục 3.7.",
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Explore_Hai"
             }
           ],
           "caseNumber": 3
@@ -176,28 +189,21 @@
           "requiredEvidenceId": "",
           "requiredEvidenceCount": 3,
           "candidateEvidenceIds": [
+            "C001",
+            "C002",
+            "C003",
             "C004",
-            "C009",
-            "C014",
-            "C018",
-            "C019",
-            "D011",
-            "D014",
-            "D002",
-            "D005",
-            "D008"
+            "C005",
+            "D005"
           ],
           "statementUpdates": [],
           "dialogues": [
             {
-              "speaker": "Người dẫn chuyện",
-              "text": "Điện thoại của mọi người đồng loạt nhận được một tin nhắn ẩn danh.",
-              "backgroundIndex": 0
-            },
-            {
-              "speaker": "Giang",
-              "text": "Tin nhắn này là sao? Ai gửi nó cho chúng ta?",
-              "backgroundIndex": -1
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "text": "[TEST] Story normal của Hải – vụ 3. Nội dung chính thức sẽ bổ sung ở mục 3.7.",
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Explore_Hai"
             }
           ],
           "caseNumber": 3
@@ -211,7 +217,7 @@
           "storyId": "C1_CASE1_BR02_SPECIAL",
           "title": "Vụ án 1 - Story đặc biệt",
           "storyType": "special",
-          "requiredEvidenceId": "A001",
+          "requiredEvidenceId": "A006",
           "requiredEvidenceCount": 1,
           "candidateEvidenceIds": [],
           "statementUpdates": [
@@ -223,19 +229,24 @@
           ],
           "dialogues": [
             {
-              "speaker": "Người dẫn chuyện",
-              "text": "Sau khi trở về nhà nghỉ, mọi người bắt đầu chuẩn bị cho buổi tối.",
-              "backgroundIndex": 0
+              "speaker": "Thịnh",
+              "text": "Mọi người đã trở về nhà nghỉ và đang chuẩn bị cho buổi tối. Mình nên để ý những chuyện xảy ra lúc đó.",
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Story1",
+              "speakerCharacterId": "THINH"
             },
             {
               "speaker": "Bảo",
               "text": "Mọi người cứ nghỉ ngơi đi. Tôi sẽ kiểm tra lại đồ đạc.",
-              "backgroundIndex": -1
+              "backgroundIndex": -1,
+              "speakerCharacterId": "BAO"
             },
             {
-              "speaker": "ChatGPT",
+              "speaker": "Thịnh",
               "text": "Có điều gì đó không ổn. Mình cần quan sát kỹ hơn.",
-              "backgroundIndex": 1
+              "backgroundIndex": 1,
+              "backgroundId": "BG_Story2",
+              "speakerCharacterId": "THINH"
             }
           ],
           "caseNumber": 1
@@ -247,28 +258,22 @@
           "requiredEvidenceId": "",
           "requiredEvidenceCount": 3,
           "candidateEvidenceIds": [
-            "A006",
-            "A007",
-            "A008",
-            "A009",
-            "A010",
-            "D003",
-            "D006",
-            "D009",
-            "D012",
-            "D015"
+            "A001",
+            "A002",
+            "A003",
+            "A004",
+            "A005",
+            "D001",
+            "D002"
           ],
           "statementUpdates": [],
           "dialogues": [
             {
-              "speaker": "Người dẫn chuyện",
-              "text": "Điện thoại của mọi người đồng loạt nhận được một tin nhắn ẩn danh.",
-              "backgroundIndex": 0
-            },
-            {
-              "speaker": "Giang",
-              "text": "Tin nhắn này là sao? Ai gửi nó cho chúng ta?",
-              "backgroundIndex": -1
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "text": "[TEST] Những vật chứng thu được cho thấy cái chết của Minh có nhiều điểm bất thường. Mình cần đối chiếu với lời khai của mọi người. Nội dung Story chính thức sẽ bổ sung ở mục 3.7.",
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Explore_Minh"
             }
           ],
           "caseNumber": 1
@@ -277,31 +282,23 @@
           "storyId": "C1_CASE2_BR02_SPECIAL",
           "title": "Vụ án 2 - Story đặc biệt",
           "storyType": "special",
-          "requiredEvidenceId": "B003",
+          "requiredEvidenceId": "B006",
           "requiredEvidenceCount": 1,
           "candidateEvidenceIds": [],
           "statementUpdates": [
             {
-              "characterId": "BAO",
-              "question": "Anh có nghe thấy tiếng động gì không?",
-              "answer": "[TEST] Tôi có nghe thấy tiếng kim loại rơi xuống sàn. Khi kiểm tra lại, tôi nhận ra âm thanh đó có thể phát ra từ chiếc chìa khóa."
+              "characterId": "CHI",
+              "question": "[TEST] Thông tin bổ sung về Bảo?",
+              "answer": "[TEST] Lời khai bổ sung sau Story."
             }
           ],
           "dialogues": [
             {
-              "speaker": "Người dẫn chuyện",
-              "text": "Sau khi trở về nhà nghỉ, mọi người bắt đầu chuẩn bị cho buổi tối.",
-              "backgroundIndex": 0
-            },
-            {
-              "speaker": "Bảo",
-              "text": "Mọi người cứ nghỉ ngơi đi. Tôi sẽ kiểm tra lại đồ đạc.",
-              "backgroundIndex": -1
-            },
-            {
-              "speaker": "ChatGPT",
-              "text": "Có điều gì đó không ổn. Mình cần quan sát kỹ hơn.",
-              "backgroundIndex": 1
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "text": "[TEST] Story special của Bảo – vụ 2. Nội dung chính thức sẽ bổ sung ở mục 3.7.",
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Explore_Bao"
             }
           ],
           "caseNumber": 2
@@ -313,28 +310,22 @@
           "requiredEvidenceId": "",
           "requiredEvidenceCount": 3,
           "candidateEvidenceIds": [
+            "B001",
             "B002",
-            "B007",
-            "B012",
-            "B017",
-            "B018",
-            "D009",
+            "B003",
+            "B004",
+            "B005",
             "D003",
-            "D006",
-            "D012",
-            "D015"
+            "D004"
           ],
           "statementUpdates": [],
           "dialogues": [
             {
-              "speaker": "Người dẫn chuyện",
-              "text": "Điện thoại của mọi người đồng loạt nhận được một tin nhắn ẩn danh.",
-              "backgroundIndex": 0
-            },
-            {
-              "speaker": "Giang",
-              "text": "Tin nhắn này là sao? Ai gửi nó cho chúng ta?",
-              "backgroundIndex": -1
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "text": "[TEST] Story normal của Bảo – vụ 2. Nội dung chính thức sẽ bổ sung ở mục 3.7.",
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Explore_Bao"
             }
           ],
           "caseNumber": 2
@@ -349,25 +340,35 @@
           "statementUpdates": [
             {
               "characterId": "CHI",
-              "question": "Lần cuối cô gặp nạn nhân là khi nào?",
-              "answer": "[TEST] Tôi gặp nạn nhân muộn hơn thời điểm tôi đã khai. Khi đó tôi thấy nạn nhân đang nói chuyện với một người đeo găng tay."
+              "question": "[TEST] Thông tin bổ sung về Giang?",
+              "answer": "[TEST] Lời khai bổ sung sau Story."
             }
           ],
           "dialogues": [
             {
-              "speaker": "Người dẫn chuyện",
-              "text": "Sau khi trở về nhà nghỉ, mọi người bắt đầu chuẩn bị cho buổi tối.",
-              "backgroundIndex": 0
+              "speaker": "Thịnh",
+              "text": "Đây là nhật ký của Giang. Có lẽ bên trong còn những chuyện mà cô ấy chưa từng kể với mọi người.",
+              "backgroundIndex": 0,
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Giang"
             },
             {
-              "speaker": "Bảo",
-              "text": "Mọi người cứ nghỉ ngơi đi. Tôi sẽ kiểm tra lại đồ đạc.",
-              "backgroundIndex": -1
+              "speaker": "Thịnh",
+              "text": "Những ghi chép về An cho thấy chuyện xảy ra năm đó vẫn khiến Giang bận lòng.",
+              "backgroundIndex": -1,
+              "speakerCharacterId": "THINH"
             },
             {
-              "speaker": "ChatGPT",
-              "text": "Có điều gì đó không ổn. Mình cần quan sát kỹ hơn.",
-              "backgroundIndex": 1
+              "speaker": "Thịnh",
+              "text": "Liệu những chuyện trong quá khứ có liên quan đến cái chết của Minh và Giang không?",
+              "backgroundIndex": -1,
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Mình cần hỏi lại những người còn sống về An. Chưa thể kết luận chỉ dựa vào cuốn nhật ký này.",
+              "backgroundIndex": -1,
+              "speakerCharacterId": "THINH"
             }
           ],
           "caseNumber": 3
@@ -379,28 +380,39 @@
           "requiredEvidenceId": "",
           "requiredEvidenceCount": 3,
           "candidateEvidenceIds": [
+            "C001",
+            "C002",
+            "C003",
+            "C004",
             "C005",
-            "C010",
-            "C015",
-            "C016",
-            "C017",
-            "D012",
-            "D015",
-            "D003",
-            "D006",
-            "D009"
+            "D005"
           ],
           "statementUpdates": [],
           "dialogues": [
             {
-              "speaker": "Người dẫn chuyện",
-              "text": "Điện thoại của mọi người đồng loạt nhận được một tin nhắn ẩn danh.",
-              "backgroundIndex": 0
+              "speaker": "Thịnh",
+              "text": "Những dấu vết trong nhà kho có điểm bất thường. Mình không nghĩ sự cố mất điện đơn thuần là do mưa bão.",
+              "backgroundIndex": 0,
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Giang"
             },
             {
-              "speaker": "Giang",
-              "text": "Tin nhắn này là sao? Ai gửi nó cho chúng ta?",
-              "backgroundIndex": -1
+              "speaker": "Thịnh",
+              "text": "Có khả năng việc mất điện đã được sắp đặt từ trước. Nếu vậy, chứng cứ ngoại phạm lúc mất điện chưa chắc đã đáng tin.",
+              "backgroundIndex": -1,
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Mình cần xem xét những vật chứng còn lại và đối chiếu với lời khai của từng người.",
+              "backgroundIndex": -1,
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Trước khi có thêm bằng chứng, mình chưa thể xác định ai đã thực hiện việc này.",
+              "backgroundIndex": -1,
+              "speakerCharacterId": "THINH"
             }
           ],
           "caseNumber": 3
@@ -414,7 +426,7 @@
           "storyId": "C1_CASE1_BR03_SPECIAL",
           "title": "Vụ án 1 - Story đặc biệt",
           "storyType": "special",
-          "requiredEvidenceId": "A020",
+          "requiredEvidenceId": "A006",
           "requiredEvidenceCount": 1,
           "candidateEvidenceIds": [],
           "statementUpdates": [
@@ -426,19 +438,24 @@
           ],
           "dialogues": [
             {
-              "speaker": "Người dẫn chuyện",
-              "text": "Sau khi trở về nhà nghỉ, mọi người bắt đầu chuẩn bị cho buổi tối.",
-              "backgroundIndex": 0
+              "speaker": "Thịnh",
+              "text": "Mọi người đã trở về nhà nghỉ và đang chuẩn bị cho buổi tối. Mình nên để ý những chuyện xảy ra lúc đó.",
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Story1",
+              "speakerCharacterId": "THINH"
             },
             {
               "speaker": "Bảo",
               "text": "Mọi người cứ nghỉ ngơi đi. Tôi sẽ kiểm tra lại đồ đạc.",
-              "backgroundIndex": -1
+              "backgroundIndex": -1,
+              "speakerCharacterId": "BAO"
             },
             {
-              "speaker": "ChatGPT",
+              "speaker": "Thịnh",
               "text": "Có điều gì đó không ổn. Mình cần quan sát kỹ hơn.",
-              "backgroundIndex": 1
+              "backgroundIndex": 1,
+              "backgroundId": "BG_Story2",
+              "speakerCharacterId": "THINH"
             }
           ],
           "caseNumber": 1
@@ -450,28 +467,22 @@
           "requiredEvidenceId": "",
           "requiredEvidenceCount": 3,
           "candidateEvidenceIds": [
-            "A011",
-            "A012",
-            "A013",
-            "A014",
-            "A015",
+            "A001",
+            "A002",
+            "A003",
+            "A004",
+            "A005",
             "D001",
-            "D004",
-            "D007",
-            "D010",
-            "D013"
+            "D002"
           ],
           "statementUpdates": [],
           "dialogues": [
             {
-              "speaker": "Người dẫn chuyện",
-              "text": "Điện thoại của mọi người đồng loạt nhận được một tin nhắn ẩn danh.",
-              "backgroundIndex": 0
-            },
-            {
-              "speaker": "Giang",
-              "text": "Tin nhắn này là sao? Ai gửi nó cho chúng ta?",
-              "backgroundIndex": -1
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "text": "[TEST] Những vật chứng thu được cho thấy cái chết của Minh có nhiều điểm bất thường. Mình cần đối chiếu với lời khai của mọi người. Nội dung Story chính thức sẽ bổ sung ở mục 3.7.",
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Explore_Minh"
             }
           ],
           "caseNumber": 1
@@ -480,31 +491,23 @@
           "storyId": "C1_CASE2_BR03_SPECIAL",
           "title": "Vụ án 2 - Story đặc biệt",
           "storyType": "special",
-          "requiredEvidenceId": "B004",
+          "requiredEvidenceId": "B006",
           "requiredEvidenceCount": 1,
           "candidateEvidenceIds": [],
           "statementUpdates": [
             {
-              "characterId": "HAI",
-              "question": "Anh có nhận ra chiếc cốc thủy tinh này không?",
-              "answer": "[TEST] Tôi nhận ra chiếc cốc vì nó từng được dùng trong buổi gặp mặt. Tôi đã thấy một người cầm nó rời khỏi phòng."
+              "characterId": "CHI",
+              "question": "[TEST] Thông tin bổ sung về Bảo?",
+              "answer": "[TEST] Lời khai bổ sung sau Story."
             }
           ],
           "dialogues": [
             {
-              "speaker": "Người dẫn chuyện",
-              "text": "Sau khi trở về nhà nghỉ, mọi người bắt đầu chuẩn bị cho buổi tối.",
-              "backgroundIndex": 0
-            },
-            {
-              "speaker": "Bảo",
-              "text": "Mọi người cứ nghỉ ngơi đi. Tôi sẽ kiểm tra lại đồ đạc.",
-              "backgroundIndex": -1
-            },
-            {
-              "speaker": "ChatGPT",
-              "text": "Có điều gì đó không ổn. Mình cần quan sát kỹ hơn.",
-              "backgroundIndex": 1
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "text": "[TEST] Story special của Bảo – vụ 2. Nội dung chính thức sẽ bổ sung ở mục 3.7.",
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Explore_Bao"
             }
           ],
           "caseNumber": 2
@@ -516,28 +519,22 @@
           "requiredEvidenceId": "",
           "requiredEvidenceCount": 3,
           "candidateEvidenceIds": [
+            "B001",
+            "B002",
             "B003",
-            "B008",
-            "B013",
-            "B019",
-            "B020",
-            "D007",
-            "D010",
-            "D001",
-            "D004",
-            "D013"
+            "B004",
+            "B005",
+            "D003",
+            "D004"
           ],
           "statementUpdates": [],
           "dialogues": [
             {
-              "speaker": "Người dẫn chuyện",
-              "text": "Điện thoại của mọi người đồng loạt nhận được một tin nhắn ẩn danh.",
-              "backgroundIndex": 0
-            },
-            {
-              "speaker": "Giang",
-              "text": "Tin nhắn này là sao? Ai gửi nó cho chúng ta?",
-              "backgroundIndex": -1
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "text": "[TEST] Story normal của Bảo – vụ 2. Nội dung chính thức sẽ bổ sung ở mục 3.7.",
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Explore_Bao"
             }
           ],
           "caseNumber": 2
@@ -546,31 +543,23 @@
           "storyId": "C1_CASE3_BR03_SPECIAL",
           "title": "Vụ án 3 - Story đặc biệt",
           "storyType": "special",
-          "requiredEvidenceId": "C008",
+          "requiredEvidenceId": "C006",
           "requiredEvidenceCount": 1,
           "candidateEvidenceIds": [],
           "statementUpdates": [
             {
-              "characterId": "BAO",
-              "question": "Anh gặp nạn nhân lần cuối khi nào?",
-              "answer": "[TEST] Tôi gặp nạn nhân sau buổi chiều, không phải vào buổi chiều như lời khai ban đầu. Chúng tôi đã nói chuyện về một chiếc điện thoại cũ."
+              "characterId": "CHI",
+              "question": "[TEST] Thông tin bổ sung về Hải?",
+              "answer": "[TEST] Lời khai bổ sung sau Story."
             }
           ],
           "dialogues": [
             {
-              "speaker": "Người dẫn chuyện",
-              "text": "Sau khi trở về nhà nghỉ, mọi người bắt đầu chuẩn bị cho buổi tối.",
-              "backgroundIndex": 0
-            },
-            {
-              "speaker": "Bảo",
-              "text": "Mọi người cứ nghỉ ngơi đi. Tôi sẽ kiểm tra lại đồ đạc.",
-              "backgroundIndex": -1
-            },
-            {
-              "speaker": "ChatGPT",
-              "text": "Có điều gì đó không ổn. Mình cần quan sát kỹ hơn.",
-              "backgroundIndex": 1
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "text": "[TEST] Story special của Hải – vụ 3. Nội dung chính thức sẽ bổ sung ở mục 3.7.",
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Explore_Hai"
             }
           ],
           "caseNumber": 3
@@ -583,27 +572,20 @@
           "requiredEvidenceCount": 3,
           "candidateEvidenceIds": [
             "C001",
-            "C007",
-            "C012",
-            "C018",
-            "C019",
-            "D013",
-            "D001",
-            "D004",
-            "D007",
-            "D010"
+            "C002",
+            "C003",
+            "C004",
+            "C005",
+            "D005"
           ],
           "statementUpdates": [],
           "dialogues": [
             {
-              "speaker": "Người dẫn chuyện",
-              "text": "Điện thoại của mọi người đồng loạt nhận được một tin nhắn ẩn danh.",
-              "backgroundIndex": 0
-            },
-            {
-              "speaker": "Giang",
-              "text": "Tin nhắn này là sao? Ai gửi nó cho chúng ta?",
-              "backgroundIndex": -1
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "text": "[TEST] Story normal của Hải – vụ 3. Nội dung chính thức sẽ bổ sung ở mục 3.7.",
+              "backgroundIndex": 0,
+              "backgroundId": "BG_Explore_Hai"
             }
           ],
           "caseNumber": 3

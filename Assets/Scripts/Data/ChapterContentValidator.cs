@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -11,7 +11,7 @@ public static class ChapterContentValidator
 {
     [Serializable] private class QuestionRoot { public QuestionCharacter[] characters; }
     [Serializable] private class QuestionCharacter { public string characterId; public QuestionEntry[] questions; }
-    [Serializable] private class QuestionEntry { public string questionText; public string answerText; }
+    [Serializable] private class QuestionEntry { public string questionText; public string answerText; public string questionId; public int caseNumber; public string branchId; }
     [Serializable] private class IntroRoot { public IntroLine[] dialogues; }
     [Serializable] private class IntroLine { public string speaker; public string speakerCharacterId; public string text; }
     [Serializable] private class IntroSummaryRoot { public string chapterName; public string summary; }
@@ -67,6 +67,7 @@ public static class ChapterContentValidator
         if (root == null || root.characters == null || root.characters.Length != characterIds.Count)
             return Fail("Questions.json không khớp số nhân vật trong Characters.json.");
 
+        HashSet<string> questionIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (QuestionCharacter character in root.characters)
         {
@@ -76,8 +77,14 @@ public static class ChapterContentValidator
             if (character.questions == null || character.questions.Length == 0)
                 return Fail("Nhân vật " + character.characterId + " chưa có câu hỏi trong Questions.json.");
             foreach (QuestionEntry question in character.questions)
+            {
                 if (question == null || string.IsNullOrWhiteSpace(question.questionText) || string.IsNullOrWhiteSpace(question.answerText))
                     return Fail("Questions.json có câu hỏi/đáp án rỗng cho " + character.characterId + ".");
+                if (config.chapterId == 1 && (string.IsNullOrWhiteSpace(question.questionId) || !questionIds.Add(question.questionId) ||
+                    question.caseNumber < 1 || question.caseNumber > config.investigationCaseCount ||
+                    (!string.IsNullOrWhiteSpace(question.branchId) && !config.ContainsBranch(question.branchId))))
+                    return Fail("Questions.json có ID, Case hoặc Branch không hợp lệ: " + question.questionText);
+            }
         }
         return true;
     }
@@ -92,7 +99,12 @@ public static class ChapterContentValidator
         foreach (IntroLine line in introData.dialogues)
         {
             if (line == null || string.IsNullOrWhiteSpace(line.text)) return Fail("Intro có dòng thoại rỗng.");
-            if (!string.IsNullOrWhiteSpace(line.speakerCharacterId) && !characterIds.Contains(line.speakerCharacterId.Trim()))
+            // THINH là ID dành riêng cho người chơi,
+            // không thuộc dàn nhân vật điều tra trong Characters.json.
+            bool isReservedPlayer =
+                string.Equals(line.speakerCharacterId?.Trim(), "THINH", StringComparison.OrdinalIgnoreCase);
+            if (!string.IsNullOrWhiteSpace(line.speakerCharacterId) && !isReservedPlayer &&
+                !characterIds.Contains(line.speakerCharacterId.Trim()))
                 return Fail("Intro tham chiếu Character ID không tồn tại: " + line.speakerCharacterId);
         }
 
@@ -119,14 +131,14 @@ public static class ChapterContentValidator
             if (branch == null || string.IsNullOrWhiteSpace(branch.branchId) || !branchSeen.Add(branch.branchId.Trim()) ||
                 !config.ContainsBranch(branch.branchId))
                 return Fail("Story JSON có Branch ID rỗng, trùng hoặc không được khai báo trong ChapterConfig.");
-            if (branch.stories == null || branch.stories.Length == 0)
+            if (branch.stories == null || branch.stories.Length == 0 || (chapterId == 1 && branch.stories.Length != 6))
                 return Fail("Branch " + branch.branchId + " chưa có Story.");
 
             foreach (StoryEntry story in branch.stories)
             {
                 if (story == null || string.IsNullOrWhiteSpace(story.storyId) || !storyIds.Add(branch.branchId + "|" + story.storyId))
                     return Fail("Story trong Branch " + branch.branchId + " thiếu storyId hoặc bị trùng.");
-                if (story.caseNumber < 1 || story.caseNumber > config.investigationCaseCount)
+                if (story.caseNumber < 1 || story.caseNumber > (chapterId == 1 ? 3 : config.investigationCaseCount))
                     return Fail("Story " + story.storyId + " có caseNumber ngoài phạm vi Case điều tra.");
                 bool special = string.Equals(story.storyType, "special", StringComparison.OrdinalIgnoreCase);
                 bool normal = string.Equals(story.storyType, "normal", StringComparison.OrdinalIgnoreCase);
@@ -136,9 +148,10 @@ public static class ChapterContentValidator
                 {
                     if (string.IsNullOrWhiteSpace(story.requiredEvidenceId) || !allEvidenceIds.Contains(story.requiredEvidenceId.Trim()))
                         return Fail("Special Story " + story.storyId + " tham chiếu Evidence không tồn tại.");
-                    string casePath = config.GetCaseResourcePath(story.caseNumber);
+                    string casePath = config.GetInvestigationResourcePath(story.caseNumber, branch.branchId);
                     TextAsset caseJson = Resources.Load<TextAsset>(casePath);
                     ChapterData caseData = caseJson != null ? JsonUtility.FromJson<ChapterData>(caseJson.text) : null;
+                    ChapterDataLoader.NormalizeSessionEvidence(chapterId, story.caseNumber, caseData);
                     CaseBranchData caseBranch = caseData?.branches?.Find(x => x != null && string.Equals(x.branchId, branch.branchId, StringComparison.OrdinalIgnoreCase));
                     if (caseBranch == null || !string.Equals(caseBranch.specialEvidenceId, story.requiredEvidenceId, StringComparison.OrdinalIgnoreCase))
                         return Fail("Special Story " + story.storyId + " không trùng Special Evidence của Case/Branch tương ứng.");
@@ -149,6 +162,35 @@ public static class ChapterContentValidator
                         story.requiredEvidenceCount < 1 || story.requiredEvidenceCount > story.candidateEvidenceIds.Length)
                         return Fail("Normal Story " + story.storyId + " có candidateEvidenceIds/requiredEvidenceCount không hợp lệ.");
                     HashSet<string> candidates = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    if (config.evidenceVictimIds != null && config.evidenceVictimIds.Length > 0)
+                    {
+                        string normalPath = config.GetInvestigationResourcePath(story.caseNumber, branch.branchId);
+                        if (string.IsNullOrEmpty(normalPath)) return Fail("Không ánh xạ được Case của Story " + story.storyId);
+                        TextAsset normalJson = Resources.Load<TextAsset>(normalPath);
+                        ChapterData normalCase = normalJson != null ? JsonUtility.FromJson<ChapterData>(normalJson.text) : null;
+                        ChapterDataLoader.NormalizeSessionEvidence(chapterId, story.caseNumber, normalCase);
+                        CaseBranchData normalBranch = normalCase?.branches?.Find(x => x != null && string.Equals(x.branchId, branch.branchId, StringComparison.OrdinalIgnoreCase));
+                        if (normalBranch == null || normalBranch.correctEvidence == null) return Fail("Thiếu Case/Branch cho Story " + story.storyId);
+                        CaseBranchData finalBranch = null;
+                        if (chapterId == 1)
+                        {
+                            TextAsset finalJson = Resources.Load<TextAsset>(config.GetInvestigationResourcePath(4, branch.branchId));
+                            ChapterData finalCase = finalJson != null ? JsonUtility.FromJson<ChapterData>(finalJson.text) : null;
+                            ChapterDataLoader.NormalizeSessionEvidence(chapterId, 4, finalCase);
+                            finalBranch = finalCase?.branches?.Find(x => x != null && string.Equals(x.branchId, branch.branchId, StringComparison.OrdinalIgnoreCase));
+                            if (finalBranch == null || finalBranch.correctEvidence == null) return Fail("Thiếu vật chứng vụ cuối.");
+                            foreach (CorrectEvidenceData correct in normalBranch.correctEvidence)
+                                if (Array.IndexOf(story.candidateEvidenceIds, correct.itemId) < 0)
+                                    return Fail("Story " + story.storyId + " thiếu vật chứng đúng.");
+                        }
+                        foreach (string candidate in story.candidateEvidenceIds)
+                        {
+                            bool own = normalBranch.correctEvidence.Exists(x => x != null && string.Equals(x.itemId, candidate, StringComparison.OrdinalIgnoreCase));
+                            bool supplemental = finalBranch != null && finalBranch.correctEvidence.Exists(x => x != null && string.Equals(x.itemId, candidate, StringComparison.OrdinalIgnoreCase));
+                            if ((!own && !supplemental) || (chapterId != 1 && string.Equals(normalBranch.significantEvidenceId, candidate, StringComparison.OrdinalIgnoreCase)))
+                                return Fail("Story " + story.storyId + " có vật chứng không thuộc nhóm đúng được phép.");
+                        }
+                    }
                     foreach (string id in story.candidateEvidenceIds)
                         if (string.IsNullOrWhiteSpace(id) || !allEvidenceIds.Contains(id.Trim()) || !candidates.Add(id.Trim()))
                             return Fail("Normal Story " + story.storyId + " có Evidence ID rỗng, không tồn tại hoặc bị trùng.");
@@ -163,8 +205,22 @@ public static class ChapterContentValidator
                 if (story.dialogues == null || story.dialogues.Length == 0)
                     return Fail("Story " + story.storyId + " không có Dialogue.");
                 foreach (StoryDialogue line in story.dialogues)
-                    if (line != null && !string.IsNullOrWhiteSpace(line.speakerCharacterId) && !characterIds.Contains(line.speakerCharacterId.Trim()))
+                {
+                    bool isReservedPlayer = line != null &&
+                        (string.Equals(line.speakerCharacterId?.Trim(), "THINH", StringComparison.OrdinalIgnoreCase) ||
+                         (chapterId == 1 &&
+                          (string.Equals(line.speakerCharacterId?.Trim(), "SHADOW", StringComparison.OrdinalIgnoreCase) ||
+                           string.Equals(line.speakerCharacterId?.Trim(), "MINH", StringComparison.OrdinalIgnoreCase) ||
+                           string.Equals(line.speakerCharacterId?.Trim(), "AN", StringComparison.OrdinalIgnoreCase))));
+
+                    if (line != null &&
+                        !string.IsNullOrWhiteSpace(line.speakerCharacterId) &&
+                        !isReservedPlayer &&
+                        !characterIds.Contains(line.speakerCharacterId.Trim()))
+                    {
                         return Fail("Story " + story.storyId + " tham chiếu speakerCharacterId không tồn tại: " + line.speakerCharacterId);
+                    }
+                }
             }
         }
         foreach (string expected in config.branchIds)

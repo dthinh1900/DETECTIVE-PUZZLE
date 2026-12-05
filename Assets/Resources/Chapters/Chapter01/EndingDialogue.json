@@ -1,0 +1,370 @@
+{
+  "chapterId": 1,
+  "caseExplanations": [
+    {
+      "targetId": "MINH",
+      "dialogues": [
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "THINH",
+          "backgroundId": "BG_Explore_Minh",
+          "text": "[CHƯA VIẾT NỘI DUNG] Giải thích vụ án của Minh."
+        }
+      ]
+    },
+    {
+      "targetId": "BAO",
+      "dialogues": [
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "",
+          "backgroundId": "BG_Story2",
+          "text": "[CHƯA VIẾT NỘI DUNG] Đây là đoạn giải thích vụ án liên quan đến mục tiêu BAO. Hãy thay bằng lời giải thích chính thức. Đoạn này sẽ tự động được ghép theo deathOrder của nhánh."
+        }
+      ]
+    },
+    {
+      "targetId": "GIANG",
+      "dialogues": [
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "",
+          "backgroundId": "BG_Story3",
+          "text": "[CHƯA VIẾT NỘI DUNG] Đây là đoạn giải thích vụ án liên quan đến mục tiêu GIANG. Hãy thay bằng lời giải thích chính thức. Đoạn này sẽ tự động được ghép theo deathOrder của nhánh."
+        }
+      ]
+    },
+    {
+      "targetId": "HAI",
+      "dialogues": [
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "",
+          "backgroundId": "BG_Story1",
+          "text": "[CHƯA VIẾT NỘI DUNG] Đây là đoạn giải thích vụ án liên quan đến mục tiêu HAI. Hãy thay bằng lời giải thích chính thức. Đoạn này sẽ tự động được ghép theo deathOrder của nhánh."
+        }
+      ]
+    },
+    {
+      "targetId": "DUNG",
+      "dialogues": [
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "",
+          "backgroundId": "BG_Story2",
+          "text": "[CHƯA VIẾT NỘI DUNG] Đây là đoạn giải thích vụ án liên quan đến mục tiêu DUNG. Hãy thay bằng lời giải thích chính thức. Đoạn này sẽ tự động được ghép theo deathOrder của nhánh."
+        }
+      ]
+    },
+    {
+      "targetId": "CHI",
+      "dialogues": [
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "",
+          "backgroundId": "BG_Story3",
+          "text": "[CHƯA VIẾT NỘI DUNG] Đây là đoạn giải thích vụ án liên quan đến mục tiêu CHI. Hãy thay bằng lời giải thích chính thức. Đoạn này sẽ tự động được ghép theo deathOrder của nhánh."
+        }
+      ]
+    }
+  ],
+  "deductionFinalDialogues": [
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "",
+      "backgroundId": "BG_Story3",
+      "text": "[CHƯA VIẾT NỘI DUNG] Đây là đoạn chốt hung thủ sau khi đã giải thích các vụ án. Có thể dùng speaker @KILLER để hiển thị tên và ảnh hung thủ."
+    }
+  ],
+  "cipherTrapDialogues": [
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "",
+      "backgroundId": "BG_Story2",
+      "text": "[CHƯA VIẾT NỘI DUNG] Mở đầu kết thúc Cipher: đội điều tra đã giăng bẫy dựa trên manh mối mật mã và chuẩn bị bắt hung thủ."
+    },
+    {
+      "speaker": "@KILLER",
+      "speakerCharacterId": "",
+      "backgroundId": "BG_Story3",
+      "text": "[CHƯA VIẾT NỘI DUNG] Đoạn đối thoại khi hung thủ bị bắt trong cái bẫy."
+    }
+  ],
+  "loseDialogues": [
+    {
+      "speaker": "Thịnh",
+      "text": "Mình đã không thể bảo vệ được mục tiêu. Cuộc điều tra đã thất bại.",
+      "backgroundId": "BG_PlayerRoom",
+      "speakerCharacterId": "THINH"
+    }
+  ],
+  "branchLoseDialogues": [
+    {
+      "branchId": "BR01",
+      "dialogues": [
+        {
+          "speaker": "Thịnh",
+          "text": "Sau mấy giờ điều tra, cả ba chúng tôi lại có mặt trong bếp.",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "THINH"
+        },
+        {
+          "speaker": "Chi",
+          "text": "Cả đêm rồi chưa ăn gì. Trong bếp còn đồ ăn không nhỉ?",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "CHI"
+        },
+        {
+          "speaker": "Bảo",
+          "text": "Hình như vẫn còn mấy hộp mì trong tủ.",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "BAO"
+        },
+        {
+          "speaker": "Thịnh",
+          "text": "Vậy mỗi người tự pha một hộp đi.",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "THINH"
+        },
+        {
+          "speaker": "Thịnh",
+          "text": "Mỗi người tự chuẩn bị một hộp mì rồi ngồi ăn. Một lúc sau...",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "THINH"
+        },
+        {
+          "speaker": "Chi",
+          "text": "Sao tôi thấy chóng mặt quá...",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "CHI"
+        },
+        {
+          "speaker": "Thịnh",
+          "text": "Chi? Cô sao vậy?",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "THINH"
+        },
+        {
+          "speaker": "Thịnh",
+          "text": "Chết tiệt... Không lẽ số mì này có vấn đề?",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "THINH"
+        },
+        {
+          "speaker": "Bảo",
+          "text": "Cuối cùng anh cũng nhận ra rồi sao?",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "BAO"
+        },
+        {
+          "speaker": "Thịnh",
+          "text": "Bảo... Là cậu sao?",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "THINH"
+        },
+        {
+          "speaker": "Bảo",
+          "text": "Phải. Tất cả những chuyện xảy ra đêm nay đều do tôi.",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "BAO"
+        },
+        {
+          "speaker": "Thịnh",
+          "text": "Tại sao... cậu lại làm vậy?",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "THINH"
+        },
+        {
+          "speaker": "Bảo",
+          "text": "Vì những chuyện đã xảy ra với An một năm trước. Giờ thì mọi chuyện cũng kết thúc rồi.",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "BAO"
+        },
+        {
+          "speaker": "Thịnh",
+          "text": "Mình không còn tỉnh táo nữa... Vậy là cuộc điều tra đã thất bại.",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "THINH"
+        }
+      ]
+    },
+    {
+      "branchId": "BR02",
+      "dialogues": [
+        {
+          "speaker": "Thịnh",
+          "text": "Sau mấy giờ điều tra, cả ba chúng tôi lại có mặt trong bếp.",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "THINH"
+        },
+        {
+          "speaker": "Hải",
+          "text": "Cả đêm rồi chưa ăn gì. Trong bếp còn đồ ăn không nhỉ?",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "HAI"
+        },
+        {
+          "speaker": "Dũng",
+          "text": "Hình như vẫn còn mấy hộp mì trong tủ.",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "DUNG"
+        },
+        {
+          "speaker": "Thịnh",
+          "text": "Vậy mỗi người tự pha một hộp đi.",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "THINH"
+        },
+        {
+          "speaker": "Thịnh",
+          "text": "Mỗi người tự chuẩn bị một hộp mì rồi ngồi ăn. Một lúc sau...",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "THINH"
+        },
+        {
+          "speaker": "Hải",
+          "text": "Sao tôi thấy chóng mặt quá...",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "HAI"
+        },
+        {
+          "speaker": "Thịnh",
+          "text": "Hải? Cậu sao vậy?",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "THINH"
+        },
+        {
+          "speaker": "Thịnh",
+          "text": "Chết tiệt... Không lẽ số mì này có vấn đề?",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "THINH"
+        },
+        {
+          "speaker": "Dũng",
+          "text": "Cuối cùng anh cũng nhận ra rồi sao?",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "DUNG"
+        },
+        {
+          "speaker": "Thịnh",
+          "text": "Dũng... Là cậu sao?",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "THINH"
+        },
+        {
+          "speaker": "Dũng",
+          "text": "Phải. Tất cả những chuyện xảy ra đêm nay đều do tôi.",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "DUNG"
+        },
+        {
+          "speaker": "Thịnh",
+          "text": "Tại sao... cậu lại làm vậy?",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "THINH"
+        },
+        {
+          "speaker": "Dũng",
+          "text": "Vì những chuyện đã xảy ra với An một năm trước. Giờ thì mọi chuyện cũng kết thúc rồi.",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "DUNG"
+        },
+        {
+          "speaker": "Thịnh",
+          "text": "Mình không còn tỉnh táo nữa... Vậy là cuộc điều tra đã thất bại.",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "THINH"
+        }
+      ]
+    },
+    {
+      "branchId": "BR03",
+      "dialogues": [
+        {
+          "speaker": "Thịnh",
+          "text": "Sau mấy giờ điều tra, cả ba chúng tôi lại có mặt trong bếp.",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "THINH"
+        },
+        {
+          "speaker": "Dũng",
+          "text": "Cả đêm rồi chưa ăn gì. Trong bếp còn đồ ăn không nhỉ?",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "DUNG"
+        },
+        {
+          "speaker": "Chi",
+          "text": "Hình như vẫn còn mấy hộp mì trong tủ.",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "CHI"
+        },
+        {
+          "speaker": "Thịnh",
+          "text": "Vậy mỗi người tự pha một hộp đi.",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "THINH"
+        },
+        {
+          "speaker": "Thịnh",
+          "text": "Mỗi người tự chuẩn bị một hộp mì rồi ngồi ăn. Một lúc sau...",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "THINH"
+        },
+        {
+          "speaker": "Dũng",
+          "text": "Sao tôi thấy chóng mặt quá...",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "DUNG"
+        },
+        {
+          "speaker": "Thịnh",
+          "text": "Dũng? Cậu sao vậy?",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "THINH"
+        },
+        {
+          "speaker": "Thịnh",
+          "text": "Chết tiệt... Không lẽ số mì này có vấn đề?",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "THINH"
+        },
+        {
+          "speaker": "Chi",
+          "text": "Cuối cùng anh cũng nhận ra rồi sao?",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "CHI"
+        },
+        {
+          "speaker": "Thịnh",
+          "text": "Chi... Là cô sao?",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "THINH"
+        },
+        {
+          "speaker": "Chi",
+          "text": "Phải. Tất cả những chuyện xảy ra đêm nay đều do tôi.",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "CHI"
+        },
+        {
+          "speaker": "Thịnh",
+          "text": "Tại sao... cô lại làm vậy?",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "THINH"
+        },
+        {
+          "speaker": "Chi",
+          "text": "Vì những chuyện đã xảy ra với An một năm trước. Giờ thì mọi chuyện cũng kết thúc rồi.",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "CHI"
+        },
+        {
+          "speaker": "Thịnh",
+          "text": "Mình không còn tỉnh táo nữa... Vậy là cuộc điều tra đã thất bại.",
+          "backgroundId": "BG_Kitchen",
+          "speakerCharacterId": "THINH"
+        }
+      ]
+    }
+  ]
+}

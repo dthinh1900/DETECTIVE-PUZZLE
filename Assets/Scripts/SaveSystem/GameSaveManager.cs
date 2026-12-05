@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Text;
 using UnityEngine;
@@ -38,11 +38,14 @@ public static class GameSaveManager
             GameSaveData data = JsonUtility.FromJson<GameSaveData>(File.ReadAllText(SavePath, Encoding.UTF8));
             if (data == null || !data.hasSaveData) return null;
             if (data.saveVersion != 3 && data.saveVersion != 4 &&
-                data.saveVersion != 5 && data.saveVersion != 6 && data.saveVersion != 7)
+                data.saveVersion != 5 && data.saveVersion != 6 && data.saveVersion != 7 && data.saveVersion != 8 && data.saveVersion != 9)
             {
                 Debug.LogWarning("[SAVE] Save không tương thích với cấu trúc hiện tại. Hãy bắt đầu New Game.");
                 return null;
             }
+
+            if (data.chapterId == 1 && data.saveVersion < 9)
+            { Debug.LogWarning("[SAVE] Save Chapter 1 trước bản test mới: cần New Game."); return null; }
 
             // Các Save Version 3-6 được nâng cấu trúc lên Version 7 khi đọc.
             // Những trường mới (imageResourcePath) là tùy chọn nên Save cũ vẫn đọc được.
@@ -87,6 +90,7 @@ public static class GameSaveManager
         if (d.completedStoryKeys == null) d.completedStoryKeys = new System.Collections.Generic.List<string>();
         if (d.collectedCipherIds == null) d.collectedCipherIds = new System.Collections.Generic.List<string>();
         if (d.solvedCipherIds == null) d.solvedCipherIds = new System.Collections.Generic.List<string>();
+        if (d.cipherOutcomes == null) d.cipherOutcomes = new System.Collections.Generic.List<CipherOutcomeSaveData>();
         if (d.deadCharacters == null) d.deadCharacters = new System.Collections.Generic.List<CharacterDeathSaveData>();
         if (d.completedTimelineCases == null) d.completedTimelineCases = new System.Collections.Generic.List<int>();
         if (d.timelineStatementChanges == null) d.timelineStatementChanges = new System.Collections.Generic.List<TimelineStatementChangeSaveData>();

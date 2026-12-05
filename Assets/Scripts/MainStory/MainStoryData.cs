@@ -50,5 +50,6 @@ public class MainStoryDialogueData
 {
     public string speaker;
     public string speakerCharacterId;
+    public string backgroundId;
     public string text;
 }

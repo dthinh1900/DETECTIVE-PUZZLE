@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -217,8 +217,11 @@ public class StoryController : MonoBehaviour
                 CollectedEvidenceInfo info =
                     FindCollectedEvidence(story.requiredEvidenceId);
 
-                if (info != null && info.evidenceImage != null)
-                    icons[1] = info.evidenceImage;
+                if (info != null)
+                {
+                    Sprite resolved = info.evidenceImage != null ? info.evidenceImage : EvidenceSpawner.FindSprite(info.evidenceId);
+                    if (resolved != null) icons[1] = resolved;
+                }
             }
 
             return icons;
@@ -331,7 +334,7 @@ public class StoryController : MonoBehaviour
             return;
         }
 
-        storyDetailController.OpenStory(story, null);
+        storyDetailController.OpenStory(story);
     }
 
     private void TryOpenPendingSpecialStory()

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -229,14 +229,41 @@ public static class CaseSessionData
 
     public static string GetEvidenceDetail(string itemId)
     {
-        if (CurrentChapter == null || CurrentChapter.items == null || CurrentBranch == null) return string.Empty;
-        CaseItemData item = CurrentChapter.items.Find(x => x != null && x.itemId == itemId);
-        if (item == null) return string.Empty;
-        if (IsCorrectEvidence(itemId))
+        return GetEvidenceDetail(itemId, CurrentCaseNumber);
+    }
+
+    public static string GetEvidenceDetail(string itemId, int caseNumber)
+    {
+        ChapterData chapter;
+        CaseBranchData branch;
+
+        if (caseNumber == ViewingCaseNumber)
         {
-            CorrectEvidenceData correct = CurrentBranch.correctEvidence.Find(x => x != null && x.itemId == itemId);
-            return correct != null ? correct.killerInfo : string.Empty;
+            chapter = ViewingChapter;
+            branch = ViewingBranch;
         }
+        else if (caseNumber == CurrentCaseNumber)
+        {
+            chapter = CurrentChapter;
+            branch = CurrentBranch;
+        }
+        else
+        {
+            return string.Empty;
+        }
+
+        if (chapter == null || chapter.items == null || branch == null)
+            return string.Empty;
+
+        CaseItemData item = chapter.items.Find(x => x != null && x.itemId == itemId);
+        if (item == null) return string.Empty;
+
+        CorrectEvidenceData correct = branch.correctEvidence?.Find(
+            x => x != null && x.itemId == itemId);
+
+        if (correct != null && !string.IsNullOrWhiteSpace(correct.killerInfo))
+            return correct.killerInfo;
+
         return item.decoyDetail;
     }
 }

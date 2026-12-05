@@ -31,5 +31,14 @@
     "1",
     "2",
     "3"
-  ]
+  ],
+  "evidenceVictimIds": [
+    "MINH",
+    "GIANG",
+    "HAI",
+    "DUNG",
+    "BAO",
+    "CHI"
+  ],
+  "testBranchId": ""
 }

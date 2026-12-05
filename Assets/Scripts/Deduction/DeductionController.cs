@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -27,8 +27,17 @@ public class DeductionController : MonoBehaviour
     [SerializeField] private Button backButton;
     [SerializeField] private Button submitButton;
 
+    [Header("Nút kết quả - gán trong Panel_Win / Panel_Lose")]
+    [SerializeField] private Button winRetryButton;
+    [SerializeField] private Button winBackToMenuButton;
+    [SerializeField] private Button chapter2Button;
+    [SerializeField] private Button loseRetryButton;
+    [SerializeField] private Button loseBackToMenuButton;
 
 
+
+    private TMP_Text mandatoryTimerText;
+    private bool IsMandatory => GameManager.Instance != null && GameManager.Instance.IsMandatoryDeduction;
     private bool isGameOver;
     private bool deductionDataReady;
     private string deductionDataError;
@@ -53,19 +62,8 @@ public class DeductionController : MonoBehaviour
         isGameOver = false;
         ResolveSceneReferences();
 
-        if (winPanel != null) winPanel.SetActive(false);
-        if (losePanel != null) losePanel.SetActive(false);
+        // Win/Lose Panel đã được chuyển sang MainStory. Deduction chỉ còn xử lý lựa chọn suy luận.
         if (deductionChoicesPanel != null) deductionChoicesPanel.SetActive(true);
-
-        // Chiến thắng bằng mật mã: giữ nguyên luồng đã có, chỉ hiển thị Panel_Win.
-        if (GameManager.Instance != null && GameManager.Instance.IsCipherVictoryPending)
-        {
-            isGameOver = true;
-            if (deductionChoicesPanel != null) deductionChoicesPanel.SetActive(false);
-            if (winPanel != null) winPanel.SetActive(true);
-            else Debug.LogError("[DEDUCTION] Chưa gán Win Panel trong Inspector.");
-            return;
-        }
 
         if (GameManager.Instance == null || !CaseSessionData.IsSessionStarted)
         {
@@ -82,6 +80,21 @@ public class DeductionController : MonoBehaviour
         PopulateSelectionDropdowns();
         BindDropdownEvents();
         BindFallbackButtonEvents();
+        if (IsMandatory)
+        {
+            // Không có bất kỳ vật chứng đúng nào: kết thúc ngay.
+            // Chỉ áp dụng khi đã tải được cấu hình của nhánh hiện tại.
+            if (selectedBranchData != null && evidenceOptions.Count == 0)
+            {
+                isGameOver = true;
+                SetSubmitInteractable(false);
+                Debug.Log("[DEDUCTION] Suy luận bắt buộc không có vật chứng đúng. Thua game.");
+                GameManager.Instance.LoseChapterOneFinal();
+                return;
+            }
+
+            SetupMandatoryMode();
+        }
 
         if (!deductionDataReady)
             SetFeedback(deductionDataError);
@@ -89,6 +102,52 @@ public class DeductionController : MonoBehaviour
             SetFeedback(string.Empty);
 
         UpdateSubmitButton();
+    }
+
+    private void SetupMandatoryMode()
+    {
+        if (backButton != null)
+        {
+            backButton.gameObject.SetActive(true);
+            backButton.interactable = false;
+        }
+        // Existing canvas/font: no additional scene or Inspector assignment needed.
+        Canvas canvas = deductionChoicesPanel != null ? deductionChoicesPanel.GetComponentInParent<Canvas>(true) : null;
+        if (canvas == null) canvas = FindFirstObjectByType<Canvas>();
+        if (canvas == null) { Debug.LogError("[DEDUCTION] Không tìm thấy Canvas để hiển thị đồng hồ cuối."); return; }
+        GameObject timer = new GameObject("MandatoryDeductionTimer", typeof(RectTransform), typeof(TextMeshProUGUI));
+        timer.transform.SetParent(canvas.transform, false);
+        timer.transform.SetAsLastSibling();
+        RectTransform rect = timer.GetComponent<RectTransform>();
+        rect.anchorMin = new Vector2(1f, 1f);
+        rect.anchorMax = new Vector2(1f, 1f);
+        rect.pivot = new Vector2(1f, 1f);
+        rect.anchoredPosition = new Vector2(-18f, -12f);
+        rect.sizeDelta = new Vector2(360f, 52f);
+        mandatoryTimerText = timer.GetComponent<TMP_Text>();
+        if (suspectDropdown != null && suspectDropdown.captionText != null)
+            mandatoryTimerText.font = suspectDropdown.captionText.font;
+        mandatoryTimerText.fontSize = 23;
+        mandatoryTimerText.alignment = TextAlignmentOptions.Right;
+        mandatoryTimerText.color = new Color(1f, 0.78f, 0.28f);
+        mandatoryTimerText.raycastTarget = false;
+        UpdateMandatoryTimer(GameManager.Instance.RemainingTime);
+        GameManager.Instance.OnTimerUpdated += UpdateMandatoryTimer;
+    }
+
+    private void UpdateMandatoryTimer(float remaining)
+    {
+        if (mandatoryTimerText == null) return;
+        int seconds = Mathf.Max(0, Mathf.CeilToInt(remaining));
+        mandatoryTimerText.text = "SUY LUẬN CUỐI  " + (seconds / 60).ToString("00") + ":" + (seconds % 60).ToString("00");
+        if (evidenceOptions.Count == 0) mandatoryTimerText.text += "\nThiếu vật chứng đúng.";
+        mandatoryTimerText.color = seconds <= 10 ? new Color(1f, 0.35f, 0.3f) : new Color(1f, 0.78f, 0.28f);
+    }
+
+    private void OnDestroy()
+    {
+        if (GameManager.Instance != null)
+            GameManager.Instance.OnTimerUpdated -= UpdateMandatoryTimer;
     }
 
     private void ResolveSceneReferences()
@@ -114,6 +173,19 @@ public class DeductionController : MonoBehaviour
 
         if (backButton == null) backButton = FindGameObject("BTN_BackToInvestigation")?.GetComponent<Button>();
         if (submitButton == null) submitButton = FindGameObject("BTN_Chot")?.GetComponent<Button>();
+
+        if (winPanel != null)
+        {
+            if (winRetryButton == null) winRetryButton = FindComponentInChildren<Button>(winPanel.transform, "BTN_Retry");
+            if (winBackToMenuButton == null) winBackToMenuButton = FindComponentInChildren<Button>(winPanel.transform, "BTN_BackToMenu");
+            if (chapter2Button == null) chapter2Button = FindComponentInChildren<Button>(winPanel.transform, "BTN_Chapter2");
+        }
+
+        if (losePanel != null)
+        {
+            if (loseRetryButton == null) loseRetryButton = FindComponentInChildren<Button>(losePanel.transform, "BTN_Retry");
+            if (loseBackToMenuButton == null) loseBackToMenuButton = FindComponentInChildren<Button>(losePanel.transform, "BTN_BackToMenu");
+        }
     }
 
     private static GameObject FindGameObject(string objectName)
@@ -137,6 +209,61 @@ public class DeductionController : MonoBehaviour
             if (found != null) return found;
         }
         return null;
+    }
+
+    private void BindResultButtonEvents()
+    {
+        EnsureButtonHasAction(winRetryButton, RetryCurrentChapter);
+        EnsureButtonHasAction(loseRetryButton, RetryCurrentChapter);
+        EnsureButtonHasAction(winBackToMenuButton, BackToMainMenu);
+        EnsureButtonHasAction(loseBackToMenuButton, BackToMainMenu);
+        EnsureButtonHasAction(chapter2Button, StartChapter2);
+    }
+
+    private void ShowWinPanel()
+    {
+        isGameOver = true;
+        if (deductionChoicesPanel != null) deductionChoicesPanel.SetActive(false);
+        if (losePanel != null) losePanel.SetActive(false);
+        if (winPanel != null) winPanel.SetActive(true);
+        else Debug.LogError("[DEDUCTION] Chưa gán Win Panel trong Inspector.");
+    }
+
+    private void ShowLosePanel()
+    {
+        isGameOver = true;
+        if (deductionChoicesPanel != null) deductionChoicesPanel.SetActive(false);
+        if (winPanel != null) winPanel.SetActive(false);
+        if (losePanel != null) losePanel.SetActive(true);
+        else Debug.LogError("[DEDUCTION] Chưa gán Lose Panel trong Inspector.");
+    }
+
+    public void RetryCurrentChapter()
+    {
+        if (IsMandatory) return;
+        if (GameManager.Instance == null)
+        {
+            Debug.LogError("[DEDUCTION] Không tìm thấy GameManager để chơi lại.");
+            return;
+        }
+        GameManager.Instance.RestartCurrentChapter();
+    }
+
+    public void BackToMainMenu()
+    {
+        if (IsMandatory) return;
+        SceneManager.LoadScene("MainMenu");
+    }
+
+    public void StartChapter2()
+    {
+        if (IsMandatory) return;
+        if (GameManager.Instance == null)
+        {
+            Debug.LogError("[DEDUCTION] Không tìm thấy GameManager để mở Chapter 2.");
+            return;
+        }
+        GameManager.Instance.StartChapterDirect(2);
     }
 
     private void LoadDeductionData()
@@ -200,6 +327,36 @@ public class DeductionController : MonoBehaviour
         deductionDataError = message;
     }
 
+    // Chapter 1: tất cả vật chứng đúng của nhánh, theo ID phiên chơi A-D.
+    // Không tính vật chứng đặc biệt hoặc vật chứng giả.
+    private HashSet<string> GetAllCorrectEvidenceIds()
+    {
+        HashSet<string> result = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        ChapterDefinition config = ChapterDefinition.Load(chapterId, true);
+        if (config == null) return result;
+        string branchId = CaseSessionData.SelectedBranchId;
+        for (int caseNumber = 1; caseNumber <= config.investigationCaseCount; caseNumber++)
+        {
+            string path = config.GetInvestigationResourcePath(caseNumber, branchId);
+            TextAsset json = string.IsNullOrWhiteSpace(path) ? null : Resources.Load<TextAsset>(path);
+            if (json == null)
+            {
+                Debug.LogError("[DEDUCTION] Không tìm thấy dữ liệu hiện trường: " + path);
+                continue;
+            }
+            ChapterData chapter = JsonUtility.FromJson<ChapterData>(json.text);
+            if (chapter == null || chapter.items == null || chapter.branches == null) continue;
+            ChapterDataLoader.NormalizeSessionEvidence(chapterId, caseNumber, chapter);
+            CaseBranchData branch = chapter.branches.Find(x => x != null &&
+                string.Equals(x.branchId, branchId, StringComparison.OrdinalIgnoreCase));
+            if (branch == null || branch.correctEvidence == null) continue;
+            foreach (CorrectEvidenceData correct in branch.correctEvidence)
+                if (correct != null && !string.IsNullOrWhiteSpace(correct.itemId))
+                    result.Add(correct.itemId.Trim());
+        }
+        return result;
+    }
+
     private void BuildChoiceOptions()
     {
         suspectOptions.Clear();
@@ -245,12 +402,14 @@ public class DeductionController : MonoBehaviour
             });
         }
 
-        // 2. Vật chứng: chỉ hiển thị vật chứng VỪA ĐƯỢC THU THẬP,
-        // VỪA nằm trong correctEvidenceIds của Branch hiện tại.
+        // 2. Suy luận thường: giữ danh sách xác đáng như cũ.
+        // Suy luận bắt buộc: hiển thị mọi vật chứng đúng đã thu thập.
         List<CollectedEvidenceInfo> collected = GameSessionData.GetCollectedEvidence();
         HashSet<string> seenEvidence = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        HashSet<string> correctEvidenceSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        if (selectedBranchData.correctEvidenceIds != null)
+        HashSet<string> correctEvidenceSet = IsMandatory
+            ? GetAllCorrectEvidenceIds()
+            : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (!IsMandatory && selectedBranchData.correctEvidenceIds != null)
         {
             foreach (string correctId in selectedBranchData.correctEvidenceIds)
             {
@@ -270,7 +429,7 @@ public class DeductionController : MonoBehaviour
                 continue;
 
             // Nếu JSON có khai báo evidenceOptionIds thì tiếp tục áp dụng giới hạn đó.
-            if (selectedBranchData.evidenceOptionIds != null && selectedBranchData.evidenceOptionIds.Count > 0 &&
+            if (!IsMandatory && selectedBranchData.evidenceOptionIds != null && selectedBranchData.evidenceOptionIds.Count > 0 &&
                 !selectedBranchData.evidenceOptionIds.Exists(id =>
                     string.Equals(id, evidence.evidenceId, StringComparison.OrdinalIgnoreCase)))
                 continue;
@@ -339,7 +498,9 @@ public class DeductionController : MonoBehaviour
 
         if (evidenceOptions.Count == 0)
         {
-            SetDataError("Bạn chưa thu thập vật chứng nào để đưa ra kết luận. Hãy quay lại điều tra.");
+            SetDataError(IsMandatory
+                ? "Không có vật chứng đúng. Không thể quay lại điều tra trong lượt suy luận cuối."
+                : "Bạn chưa thu thập vật chứng nào để đưa ra kết luận. Hãy quay lại điều tra.");
             return;
         }
 
@@ -353,7 +514,9 @@ public class DeductionController : MonoBehaviour
         bool hasCollectedCorrectEvidence = evidenceOptions.Exists(option =>
             selectedBranchData.correctEvidenceIds.Exists(id =>
                 string.Equals(id, option.id, StringComparison.OrdinalIgnoreCase)));
-        if (!hasCollectedCorrectEvidence)
+        // Ở lượt cuối, có vật chứng đúng là đủ để được đưa ra lựa chọn.
+        // Đáp án thắng vẫn kiểm tra correctEvidenceIds trong SubmitFinalDeduction.
+        if (!IsMandatory && !hasCollectedCorrectEvidence)
         {
             SetDataError("Bạn chưa thu thập được vật chứng cần thiết để chứng minh kết luận. Hãy quay lại điều tra.");
             return;
@@ -493,6 +656,12 @@ public class DeductionController : MonoBehaviour
     public void SubmitFinalDeduction()
     {
         if (isGameOver) return;
+        if (IsMandatory && GameManager.Instance.RemainingTime <= 0f)
+        {
+            isGameOver = true;
+            GameManager.Instance.LoseChapterOneFinal();
+            return;
+        }
 
         if (!deductionDataReady)
         {
@@ -527,17 +696,27 @@ public class DeductionController : MonoBehaviour
         {
             isGameOver = true;
             if (GameManager.Instance != null) GameManager.Instance.WinImmediatelyFromFinalDeduction();
-            if (deductionChoicesPanel != null) deductionChoicesPanel.SetActive(false);
-            if (winPanel != null) winPanel.SetActive(true);
-            else Debug.LogError("[DEDUCTION] Chưa gán Win Panel trong Inspector.");
+            return;
+        }
+
+        // Ở các lượt thông thường, suy luận sai chỉ giảm 50% thời gian còn lại.
+        // Chỉ lượt cuối sau MainStory mới kết thúc game và hiện Lose Panel.
+        if (IsMandatory)
+        {
+            isGameOver = true;
+            GameManager.Instance.LoseChapterOneFinal();
+            return;
+        }
+        if (GameManager.Instance != null && !GameManager.Instance.IsFinalChancePending)
+        {
+            GameManager.Instance.ApplyWrongDeductionPenalty();
+            SetFeedback("Suy luận chưa chính xác. Thời gian còn lại đã giảm một nửa. Hãy thử lại.");
+            UpdateSubmitButton();
             return;
         }
 
         isGameOver = true;
         if (GameManager.Instance != null) GameManager.Instance.LoseImmediately();
-        if (deductionChoicesPanel != null) deductionChoicesPanel.SetActive(false);
-        if (losePanel != null) losePanel.SetActive(true);
-        else Debug.LogError("[DEDUCTION] Chưa gán Lose Panel trong Inspector.");
     }
 
     // Giữ tương thích với OnClick cũ của BTN_Chot trong Deduction.unity.
@@ -548,7 +727,7 @@ public class DeductionController : MonoBehaviour
 
     public void BackToInvestigation()
     {
-        if (isGameOver) return;
+        if (isGameOver || IsMandatory) return;
 
         if (GameManager.Instance != null)
         {

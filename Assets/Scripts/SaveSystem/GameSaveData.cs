@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 [Serializable]
 public class GameSaveData
 {
-    public int saveVersion = 7;
+    public int saveVersion = 9;
     public int chapterId;
     public string selectedBranchId;
     public string selectedKillerCharacterId;
@@ -19,6 +19,9 @@ public class GameSaveData
     public bool hasSaveData;
     public string pendingSpecialEvidenceId;
     public int storyDialogueIndex;
+    public bool cipherWrongTransition; // Lưu lời dẫn chuyển vụ án sau khi giải mã sai.
+    public bool cipherProtectionFailedTransition;
+    public List<CipherOutcomeSaveData> cipherOutcomes = new List<CipherOutcomeSaveData>();
     public bool finalChancePending; // Đã hoàn thành 4 vụ án và đang ở lượt điều tra cuối cùng.
     public List<CaseSaveData> cases = new List<CaseSaveData>();
     public List<CollectedEvidenceSaveData> collectedEvidence = new List<CollectedEvidenceSaveData>();
@@ -40,6 +43,13 @@ public class GameSaveData
     public string introTimelineSummary;
     public List<int> completedTimelineCases = new List<int>();
     public List<TimelineStatementChangeSaveData> timelineStatementChanges = new List<TimelineStatementChangeSaveData>();
+}
+
+[Serializable]
+public class CipherOutcomeSaveData
+{
+    public int caseNumber;
+    public string outcome;
 }
 
 [Serializable]
@@ -95,6 +105,8 @@ public class CollectedEvidenceSaveData
 [Serializable]
 public class StatementSaveData
 {
+    public int caseNumber;
+    public string questionId;
     public int chapterId;
     public string characterId;
     public string question;

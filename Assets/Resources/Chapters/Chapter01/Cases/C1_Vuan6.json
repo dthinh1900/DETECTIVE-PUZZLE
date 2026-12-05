@@ -1,0 +1,208 @@
+{
+  "chapterId": "CH01",
+  "items": [
+    {
+      "itemId": "F001",
+      "itemName": "Ảnh vết thương đầu",
+      "description": "Vùng phía sau đầu của Chi có dấu vết va đập mạnh.",
+      "decoyDetail": "Chưa đủ căn cứ để xác định vật gây thương tích."
+    },
+    {
+      "itemId": "F002",
+      "itemName": "Thanh kim loại",
+      "description": "Một thanh kim loại nằm dưới sàn thư viện, trên bề mặt có dấu vết bất thường.",
+      "decoyDetail": "Cần kiểm tra các dấu vết trên thanh kim loại."
+    },
+    {
+      "itemId": "F003",
+      "itemName": "Tập hồ sơ bị xé",
+      "description": "Một tập hồ sơ cũ có một số trang bị xé rách, nằm rải rác gần thi thể.",
+      "decoyDetail": "Chưa xác định được lý do hồ sơ bị xé."
+    },
+    {
+      "itemId": "F004",
+      "itemName": "Vết máu trên bàn",
+      "description": "Trên bàn đọc sách có một vết máu nhỏ.",
+      "decoyDetail": "Chưa xác định được nguồn gốc vết máu."
+    },
+    {
+      "itemId": "F005",
+      "itemName": "Chữ viết bằng máu",
+      "description": "Trên sàn gỗ gần thi thể Chi xuất hiện một số nét chữ nguệch ngoạc được viết bằng máu.",
+      "decoyDetail": "Những nét chữ chưa được giải đọc."
+    },
+    {
+      "itemId": "F006",
+      "itemName": "Lá thư cũ của An",
+      "description": "Một lá thư cũ được Chi giữ trong đồ dùng cá nhân, có dấu hiệu đã được mở ra đọc nhiều lần.",
+      "decoyDetail": "Lá thư liên quan đến những hiểu lầm giữa Chi và An trong quá khứ."
+    },
+    {
+      "itemId": "F007",
+      "itemName": "Cuốn tiểu thuyết",
+      "description": "Một cuốn tiểu thuyết cũ nằm dưới sàn.",
+      "decoyDetail": "Không phát hiện nội dung liên quan đến vụ án."
+    },
+    {
+      "itemId": "F008",
+      "itemName": "Kính lúp",
+      "description": "Một chiếc kính lúp nhỏ đặt trên bàn đọc sách.",
+      "decoyDetail": "Dụng cụ đọc sách thông thường, không có dấu hiệu bất thường."
+    },
+    {
+      "itemId": "F009",
+      "itemName": "Thẻ đánh dấu trang",
+      "description": "Một tấm thẻ giấy được kẹp trong cuốn sách.",
+      "decoyDetail": "Không có ghi chú liên quan đến vụ án."
+    },
+    {
+      "itemId": "F010",
+      "itemName": "Hộp đựng kính",
+      "description": "Một chiếc hộp đựng kính đã qua sử dụng của Chi.",
+      "decoyDetail": "Đồ dùng cá nhân thông thường, không phát hiện dấu vết đáng ngờ."
+    },
+    {
+      "itemId": "F011",
+      "itemName": "Tách trà",
+      "description": "Một tách trà đã nguội đặt trên bàn.",
+      "decoyDetail": "Kết quả kiểm tra trong game không phát hiện chất bất thường."
+    },
+    {
+      "itemId": "F012",
+      "itemName": "Đèn bàn",
+      "description": "Một chiếc đèn đọc sách vẫn hoạt động bình thường.",
+      "decoyDetail": "Không phát hiện hư hỏng hay dấu vết liên quan đến vụ án."
+    },
+    {
+      "itemId": "F013",
+      "itemName": "Quả địa cầu",
+      "description": "Một quả địa cầu nhỏ dùng để trang trí phòng.",
+      "decoyDetail": "Đồ trang trí thông thường."
+    },
+    {
+      "itemId": "F014",
+      "itemName": "Đồng hồ cát",
+      "description": "Một chiếc đồng hồ cát nhỏ được đặt trên kệ sách.",
+      "decoyDetail": "Không có căn cứ liên hệ với thời điểm xảy ra vụ án."
+    },
+    {
+      "itemId": "F015",
+      "itemName": "Kẹp giấy",
+      "description": "Một vài chiếc kẹp giấy nằm rải rác trên bàn.",
+      "decoyDetail": "Dụng cụ văn phòng thông thường."
+    },
+    {
+      "itemId": "F016",
+      "itemName": "Cuốn từ điển",
+      "description": "Một cuốn từ điển dày có nhiều bụi trên bìa.",
+      "decoyDetail": "Không phát hiện nội dung hay dấu vết liên quan."
+    },
+    {
+      "itemId": "F017",
+      "itemName": "Phong bì rỗng",
+      "description": "Một chiếc phong bì cũ không còn giấy tờ bên trong.",
+      "decoyDetail": "Không có thông tin đủ để liên hệ với vụ án."
+    },
+    {
+      "itemId": "F018",
+      "itemName": "Hộp bút",
+      "description": "Một chiếc hộp chứa các dụng cụ viết thông thường.",
+      "decoyDetail": "Không phát hiện vật dụng bất thường."
+    },
+    {
+      "itemId": "F019",
+      "itemName": "Lịch để bàn",
+      "description": "Một cuốn lịch cũ chưa được thay đổi ngày.",
+      "decoyDetail": "Không đủ căn cứ xác định thời điểm vụ án."
+    },
+    {
+      "itemId": "F020",
+      "itemName": "Chổi phủi bụi",
+      "description": "Một chiếc chổi nhỏ dùng để vệ sinh kệ sách.",
+      "decoyDetail": "Dụng cụ vệ sinh thông thường, không phát hiện dấu hiệu bất thường."
+    }
+  ],
+  "branches": [
+    {
+      "branchId": "BR01",
+      "specialEvidenceId": "F006",
+      "correctEvidence": [
+        {
+          "itemId": "F001",
+          "killerInfo": "Chi bị tấn công từ phía sau dẫn đến bất tỉnh và chấn thương nghiêm trọng vùng đầu."
+        },
+        {
+          "itemId": "F002",
+          "killerInfo": "Kết quả kiểm tra cho thấy thanh kim loại có liên quan đến vết thương trên đầu của Chi."
+        },
+        {
+          "itemId": "F003",
+          "killerInfo": "Chi đang tìm kiếm những tài liệu liên quan đến An trước khi bị tấn công."
+        },
+        {
+          "itemId": "F004",
+          "killerInfo": "Vết máu gợi ý Chi bị tấn công trong lúc đang đọc tài liệu trên bàn."
+        },
+        {
+          "itemId": "F005",
+          "killerInfo": "Dữ liệu tạm: vụ điều tra Chi không xuất hiện trong nhánh này."
+        }
+      ],
+      "significantEvidenceId": "F005"
+    },
+    {
+      "branchId": "BR02",
+      "specialEvidenceId": "F006",
+      "correctEvidence": [
+        {
+          "itemId": "F001",
+          "killerInfo": "Chi bị tấn công từ phía sau dẫn đến bất tỉnh và chấn thương nghiêm trọng vùng đầu."
+        },
+        {
+          "itemId": "F002",
+          "killerInfo": "Kết quả kiểm tra cho thấy thanh kim loại có liên quan đến vết thương trên đầu của Chi."
+        },
+        {
+          "itemId": "F003",
+          "killerInfo": "Chi đang tìm kiếm những tài liệu liên quan đến An trước khi bị tấn công."
+        },
+        {
+          "itemId": "F004",
+          "killerInfo": "Vết máu gợi ý Chi bị tấn công trong lúc đang đọc tài liệu trên bàn."
+        },
+        {
+          "itemId": "F005",
+          "killerInfo": "Sau khi tỉnh lại, Chi đã cố gắng viết tên hung thủ trên sàn nhà trước khi tử vong. Những nét chữ để lại tạo thành tên Dũng."
+        }
+      ],
+      "significantEvidenceId": "F005"
+    },
+    {
+      "branchId": "BR03",
+      "specialEvidenceId": "F006",
+      "correctEvidence": [
+        {
+          "itemId": "F001",
+          "killerInfo": "Chi bị tấn công từ phía sau dẫn đến bất tỉnh và chấn thương nghiêm trọng vùng đầu."
+        },
+        {
+          "itemId": "F002",
+          "killerInfo": "Kết quả kiểm tra cho thấy thanh kim loại có liên quan đến vết thương trên đầu của Chi."
+        },
+        {
+          "itemId": "F003",
+          "killerInfo": "Chi đang tìm kiếm những tài liệu liên quan đến An trước khi bị tấn công."
+        },
+        {
+          "itemId": "F004",
+          "killerInfo": "Vết máu gợi ý Chi bị tấn công trong lúc đang đọc tài liệu trên bàn."
+        },
+        {
+          "itemId": "F005",
+          "killerInfo": "Dữ liệu tạm: không áp dụng hiện trường Chi vì Chi là hung thủ."
+        }
+      ],
+      "significantEvidenceId": "F005"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 [Serializable]
@@ -25,6 +25,7 @@ public class CaseBranchData
 {
     public string branchId;
     public string specialEvidenceId;
+    public string significantEvidenceId;
     public List<CorrectEvidenceData> correctEvidence;
 }
 

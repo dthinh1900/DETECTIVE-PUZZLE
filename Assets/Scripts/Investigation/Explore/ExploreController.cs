@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
@@ -153,6 +153,23 @@ public class ExploreController : MonoBehaviour
             bool unlocked = (i + 1) <= highestUnlockedCase;
             locations[i].locationButton.gameObject.SetActive(unlocked);
             locations[i].locationButton.interactable = unlocked;
+
+            // Chỉ đổi tên các hiện trường đã mở để không tiết lộ nạn nhân tiếp theo.
+            if (unlocked && GameManager.Instance != null &&
+                GameManager.Instance.SelectedChapter == 1)
+            {
+                if (TryGetChapter1Location(i + 1, out _, out string locationName))
+                {
+                    TMP_Text label = locations[i].locationButton.GetComponentInChildren<TMP_Text>(true);
+                    if (label != null)
+                        label.text = locationName;
+                    else
+                    {
+                        Text legacyLabel = locations[i].locationButton.GetComponentInChildren<Text>(true);
+                        if (legacyLabel != null) legacyLabel.text = locationName;
+                    }
+                }
+            }
         }
     }
 
@@ -213,15 +230,35 @@ public class ExploreController : MonoBehaviour
 
         CloseEvidenceDetail();
 
-        if (backgroundImage != null && location.background != null)
-            backgroundImage.sprite = location.background;
+        int chapterId = GameManager.Instance.SelectedChapter;
+        string backgroundId = "BG_Explore" + caseNumber;
+        string locationName = string.IsNullOrWhiteSpace(location.locationName)
+            ? "Hiện trường vụ án " + caseNumber
+            : location.locationName;
+
+        // Chapter 1: ảnh và tên hiện trường theo nạn nhân, không theo số thứ tự cố định.
+        // Các Chapter khác tiếp tục dùng cơ chế cũ.
+        if (chapterId == 1)
+        {
+            if (!TryGetChapter1Location(caseNumber, out backgroundId, out locationName))
+            {
+                // Không hiển thị nhầm hiện trường fake khi dữ liệu nhánh bị thiếu.
+                Debug.LogError("[EXPLORE] Không xác định được hiện trường Chapter 1, Branch " +
+                    CaseSessionData.SelectedBranchId + ", Case " + caseNumber + ". Kiểm tra deathOrder trong MainStory.json.");
+                locationName = "Hiện trường vụ án " + caseNumber;
+            }
+        }
+
+        if (backgroundImage != null)
+        {
+            Sprite chapterBackground = GameImageLibrary.GetBackground(chapterId, backgroundId, "Explore");
+            backgroundImage.sprite = chapterBackground;
+            if (chapterBackground == null && !string.IsNullOrWhiteSpace(backgroundId))
+                Debug.LogError("[EXPLORE] Không tìm thấy Background " + backgroundId + " trong ImageLibrary của Chapter " + chapterId + ".");
+        }
 
         if (currentLocationText != null)
-        {
-            currentLocationText.text = string.IsNullOrWhiteSpace(location.locationName)
-                ? "Hiện trường vụ án " + caseNumber
-                : location.locationName;
-        }
+            currentLocationText.text = locationName;
 
         evidenceSpawner.SpawnEvidence(
             this,
@@ -235,6 +272,50 @@ public class ExploreController : MonoBehaviour
         UpdateEvidenceCount();
 
         GameManager.Instance.SaveGame();
+    }
+
+    // Case 1 điều tra cái chết của Minh trong Intro.
+    // Case N (N > 1) điều tra nạn nhân xuất hiện ở MainStory sau Case N - 1.
+    // Dùng caseNumber đang xem, không dùng CurrentCaseNumber (tiến trình cao nhất).
+    private static bool TryGetChapter1Location(int caseNumber, out string backgroundId, out string locationName)
+    {
+        backgroundId = null;
+        locationName = null;
+        if (caseNumber < 1) return false;
+
+        string victimId = caseNumber == 1
+            ? "MINH"
+            : CaseSessionData.GetDeadCharacterAfterCase(caseNumber - 1);
+
+        switch ((victimId ?? "").Trim().ToUpperInvariant())
+        {
+            case "MINH":
+                backgroundId = "BG_Explore_Minh";
+                locationName = "Phòng ngủ của Minh";
+                return true;
+            case "GIANG":
+                backgroundId = "BG_Explore_Giang";
+                locationName = "Nhà kho";
+                return true;
+            case "HAI":
+                backgroundId = "BG_Explore_Hai";
+                locationName = "Sân sau";
+                return true;
+            case "DUNG":
+                backgroundId = "BG_Explore_Dung";
+                locationName = "Phòng giải trí";
+                return true;
+            case "CHI":
+                backgroundId = "BG_Explore_Chi";
+                locationName = "Thư viện";
+                return true;
+            case "BAO":
+                backgroundId = "BG_Explore_Bao";
+                locationName = "Nhà vệ sinh";
+                return true;
+            default:
+                return false;
+        }
     }
 
     private int GetCollectedEvidenceCount()

@@ -1,4 +1,4 @@
-﻿
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -19,6 +19,7 @@ public class SettingsPanelController : MonoBehaviour
     // Mở Settings
     public void OpenSettings()
     {
+        if (GameManager.Instance != null && GameManager.Instance.IsMandatoryDeduction) return;
         if (settingsPanel != null)
         {
             settingsPanel.SetActive(true);
@@ -37,6 +38,7 @@ public class SettingsPanelController : MonoBehaviour
     // Quay về MainMenu
     public void ReturnToMainMenu()
     {
+        if (GameManager.Instance != null && GameManager.Instance.IsMandatoryDeduction) return;
         SceneManager.LoadScene("MainMenu");
     }
 }

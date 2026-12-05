@@ -1,209 +1,309 @@
 {
   "dialogues": [
     {
-      "speaker": "ChatGPT",
-      "text": "Đúng là 1 cơn bão lớn mà. Mãi mới có thể về nhà vậy mà xe lại hỏng.",
-      "backgroundIndex": 0
+      "speaker": "Thịnh",
+      "text": "Chết máy rồi... Đúng lúc trời sắp mưa nữa.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_Story1"
     },
     {
-      "speaker": "ChatGPT",
-      "text": "Đường đường là 1 thám tử chả lẽ nay lại phải ngủ giữa rừng sao?!",
-      "backgroundIndex": -1
-    },
-    {
-      "speaker": "ChatGPT",
-      "text": "Ồ, có một chiếc xe đang tới! MÌnh đúng là quá may mắn mà! Làm ơn giúp tôi với...!",
-      "backgroundIndex": -1
-    },
-    {
-      "speaker": "ChatGPT",
-      "text": "Wao, là 1 cô gái!",
-      "backgroundIndex": 1
+      "speaker": "Thịnh",
+      "text": "Sóng yếu quá. Phải tìm chỗ nào có người mới được.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "THINH"
     },
     {
       "speaker": "Giang",
-      "text": "Chào anh, có vẻ anh đang gặp rắc rối nhỉ! Xung quanh đây không có nhà dân nào đâu. Anh có thể đến nhà nghỉ của tôi nếu muốn?",
-      "backgroundIndex": -1
+      "text": "Xe cậu gặp sự cố à?",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "GIANG",
+      "backgroundId": "BG_Story2"
     },
     {
-      "speaker": "ChatGPT",
-      "text": "Cảm ơn cô vì đã cho giúp tôi. Nhà cô ở trong rừng này nghe có vẻ bất tiện nhỉ, xung quanh cũng không có ai, sao cô không mua 1 căn nhà trong thành phố! ",
-      "backgroundIndex": -1
-    },
-    {
-      "speaker": "Giang",
-      "text": "Thật ra đây là căn nhà cũ của tôi, lâu lâu tôi mới ghé qua thôi. Hôm nay anh gặp may đấy, tôi tính ghé siêu thi mua đồ nếu không chắc anh...",
-      "backgroundIndex": -1
-    },
-    {
-      "speaker": "ChatGPT",
-      "text": "Haha, mà gần đây có siêu thị hả!",
-      "backgroundIndex": -1
+      "speaker": "Thịnh",
+      "text": "Vâng, tôi không khởi động lại được. Gần đây có chỗ nào trú mưa không?",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "THINH"
     },
     {
       "speaker": "Giang",
-      "text": "Siêu thị nằm trong thành phố cơ. Mà muốn vào thành phố thì phải đi qua cây cầu phía trước. Tiếc là cơn bão vừa rồi đã làm sập cây cầu.",
-      "backgroundIndex": -1
+      "text": "Nhà nghỉ của gia đình tôi ở ngay phía trước. Cậu có thể ở nhờ một đêm.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "GIANG"
     },
     {
-      "speaker": "ChatGPT",
-      "text": "Hả?! Cầu sập rồi sao? Vậy chẳng phải chúng ta bị mắc kẹt ở đây à?",
-      "backgroundIndex": -1
-    },
-    {
-      "speaker": "Giang",
-      "text": "Anh không cần lo quá. Tôi đã liên hệ với cơ quan chức năng rồi. Họ nói sẽ tìm cách giải quyết, chậm nhất là 3 ngày!",
-      "backgroundIndex": -1
-    },
-    {
-      "speaker": "ChatGPT",
-      "text": "Tuyệt thật... Xe hỏng, đường về bị chặn, giờ còn phải ở lại một nơi hẻo lánh tận vài ngày.",
-      "backgroundIndex": -1
+      "speaker": "Thịnh",
+      "text": "Vậy phiền chị rồi.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "THINH"
     },
     {
       "speaker": "Giang",
-      "text": "À quên nói với anh là tôi còn 1 vài người bạn ở nhà nghỉ nữa. Cũng sắp đến nơi rồi, tý tôi giới thiệu sau cho anh nha.",
-      "backgroundIndex": -1
+      "text": "Không sao. Mà cậu tên gì?",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "GIANG"
     },
     {
-      "speaker": "ChatGPT",
-      "text": "À vâng không sao đâu.",
-      "backgroundIndex": 2
+      "speaker": "Thịnh",
+      "text": "Tôi tên Thịnh.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "THINH"
+    },
+    {
+      "speaker": "Giang",
+      "text": "Còn tôi là Giang. Đi thôi, trời sắp mưa lớn rồi.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "GIANG"
+    },
+    {
+      "speaker": "Dũng",
+      "text": "Chị Giang! Sao giờ mới về thế?",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "DUNG",
+      "backgroundId": "BG_Story3"
+    },
+    {
+      "speaker": "Giang",
+      "text": "Xe của cậu ấy gặp sự cố giữa đường. Tối nay cậu ấy sẽ ở nhờ đây.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "GIANG"
     },
     {
       "speaker": "Bảo",
-      "text": "Ồ chị Giang về rồi kìa.",
+      "text": "Đưa đồ đây, tôi xách giúp cho.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "BAO"
+    },
+    {
+      "speaker": "Hải",
+      "text": "Thời tiết thế này mà còn đi đường rừng, đen thật đấy.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "HAI"
+    },
+    {
+      "speaker": "Chi",
+      "text": "Mọi người vào nhà đi, mưa rồi kìa.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "CHI"
+    },
+    {
+      "speaker": "Giang",
+      "text": "Minh đâu?",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "GIANG"
+    },
+    {
+      "speaker": "Bảo",
+      "text": "Cậu ấy đang sắp xếp lịch trình, giấy tờ chia phòng với chi phí chuyến đi. Cậu ấy bảo lát nữa sẽ ra.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "BAO"
+    },
+    {
+      "speaker": "Thịnh",
+      "text": "Mưa mỗi lúc một lớn. Mọi người đang tập trung ở phòng khách.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_IntroLivingRoom"
+    },
+    {
+      "speaker": "Giang",
+      "text": "Mọi người, chị vừa nhận được tin cây cầu dưới đường vào bị sập rồi.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "GIANG"
+    },
+    {
+      "speaker": "Dũng",
+      "text": "Thế còn đường nào khác không chị?",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "DUNG"
+    },
+    {
+      "speaker": "Giang",
+      "text": "Không có đường nào an toàn để ra ngoài trong thời tiết này.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "GIANG"
+    },
+    {
+      "speaker": "Hải",
+      "text": "Điện thoại cũng mất sóng rồi.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "HAI"
+    },
+    {
+      "speaker": "Bảo",
+      "text": "Đành chờ đến sáng thôi. Đồ ăn vẫn còn đủ mà.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "BAO"
+    },
+    {
+      "speaker": "Giang",
+      "speakerCharacterId": "GIANG",
+      "text": "Mưa thế này chắc không đi đâu được. Mọi người cứ nghỉ ngơi một lát rồi tập trung lại nhé.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "text": "Một lúc sau, mọi người lại tập trung ở phòng khách. Hình như vẫn còn thiếu một người.",
       "backgroundIndex": -1
     },
     {
       "speaker": "Chi",
-      "text": "Bả đi nhanh vậy sao? Mới đi được một lúc mà!",
-      "backgroundIndex": -1
-    },
-    {
-      "speaker": "Dũng",
-      "text": "Chắc chị ấy quên đồ thôi.",
-      "backgroundIndex": -1
+      "text": "Minh làm gì lâu thế nhỉ? Để em đi gọi.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "CHI"
     },
     {
       "speaker": "Chi",
-      "text": "Ủa, khoan đã... Bả chở trai về kia!",
-      "backgroundIndex": -1
+      "text": "Á! Mọi người! Mau đến đây!",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "CHI",
+      "backgroundId": "BG_Story4"
     },
     {
-      "speaker": "Hải",
-      "text": "Hả?! Đâu, đâu? Xem với!",
-      "backgroundIndex": -1
+      "speaker": "Dũng",
+      "text": "Minh! Minh! Mày nghe tao nói không?",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "DUNG"
+    },
+    {
+      "speaker": "Bảo",
+      "text": "Cậu ấy không còn thở nữa...",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "BAO"
     },
     {
       "speaker": "Giang",
-      "text": "Chị về rồi đây! Mà cầu sập nên chị không mua được gì đâu. À, đây là... Anh tên gì ấy nhỉ?",
-      "backgroundIndex": -1
+      "text": "Hải! Thử gọi cấp cứu đi!",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "GIANG"
     },
     {
-      "speaker": "ChatGPT",
-      "text": "Chào mọi người, tôi là ChatGPT, một thám tử. Xe tôi bị hỏng giữa rừng nên đành xin đến đây tá túc vài ngày.",
-      "backgroundIndex": -1
+      "speaker": "Hải",
+      "text": "Không được! Điện thoại vẫn không có sóng!",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "HAI"
+    },
+    {
+      "speaker": "Thịnh",
+      "text": "Mọi người lùi lại một chút, để tôi kiểm tra.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "THINH"
+    },
+    {
+      "speaker": "Thịnh",
+      "text": "Trên cơ thể Minh không có thương tích nghiêm trọng.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "THINH"
+    },
+    {
+      "speaker": "Thịnh",
+      "text": "Khoan đã... Ở cổ cậu ấy có một dấu kim rất nhỏ.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "THINH"
+    },
+    {
+      "speaker": "Thịnh",
+      "text": "Tài liệu nằm rải rác trên sàn. Có vẻ căn phòng đã bị xáo trộn.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "THINH"
+    },
+    {
+      "speaker": "Thịnh",
+      "text": "Hiện tại vẫn chưa thể xác định chính xác nguyên nhân tử vong.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "THINH"
+    },
+    {
+      "speaker": "Thịnh",
+      "text": "Khoan đã... Có một phong thư chứa mật mã ở đây.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "THINH"
+    },
+    {
+      "speaker": "Thịnh",
+      "text": "Nội dung ghi là:\nMột năm đã qua. Đã đến lúc các người trả giá cho những gì mình từng làm.\nGiải được mật mã, các người sẽ biết ai là người tiếp theo.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "THINH"
     },
     {
       "speaker": "Chi",
-      "text": "Ohhh! Vậy mà tôi cứ tưởng anh là người yêu của bả cơ!",
-      "backgroundIndex": -1
-    },
-    {
-      "speaker": "Dũng",
-      "text": "Thôi đi, Chi! Đừng có nói linh tinh nữa!",
-      "backgroundIndex": -1
-    },
-    {
-      "speaker": "Dũng",
-      "text": "Chào anh, Anh đến đúng lúc thật đấy. Bọn tôi đang tính vào rừng kiếm chút đồ ăn cho mấy ngày tới.",
-      "backgroundIndex": -1
+      "text": "A...? Không lẽ là An?",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "CHI"
     },
     {
       "speaker": "Hải",
-      "text": "Đúng đấy! Quanh đây có nhiều gà rừng, chim với nấm lắm. Chỉ cần chịu khó tìm một chút là có đồ ăn ngay.",
-      "backgroundIndex": -1
+      "text": "Vớ vẩn! An mất được một năm rồi!",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "HAI"
     },
     {
-      "speaker": "ChatGPT",
-      "text": "Vậy à? Nghe cũng thú vị đấy. Chờ tôi cất đồ rồi đi!",
-      "backgroundIndex": -1
+      "speaker": "Dũng",
+      "text": "Ý mày là có người muốn giết tất cả chúng ta à?",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "DUNG"
     },
     {
       "speaker": "Giang",
-      "text": "À, trên tầng 2 còn phóng cuối hành lang trống đó anh ở đó nhá!",
-      "backgroundIndex": -1
+      "text": "Bình tĩnh! Chưa chắc chuyện này đã liên quan đến An.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "GIANG"
+    },
+    {
+      "speaker": "Thịnh",
+      "text": "Nếu lời nhắn này là thật, chúng ta không thể cứ ngồi chờ đến sáng.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "THINH"
     },
     {
       "speaker": "Bảo",
-      "text": "Vậy trong lúc chờ tôi và Dũng sẽ đi lấy cung tên để đi săn!",
-      "backgroundIndex": -1
+      "text": "Cậu định làm gì?",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "BAO"
     },
     {
-      "speaker": "ChatGPT",
-      "text": "Ohh, mọi người có cung tên sao!",
-      "backgroundIndex": -1
-    },
-    {
-      "speaker": "Bảo",
-      "text": "Tất nhiên tôi là tuyển thủ bắn cung mà! Để tôi biểu diễn cho anh xem!",
-      "backgroundIndex": -1
-    },
-    {
-      "speaker": "ChatGPT",
-      "text": "Wao anh bắn chuẩn vậy.",
-      "backgroundIndex": -1
-    },
-    {
-      "speaker": "Dũng",
-      "text": "Anh đừng khen câu ta, không câu ta lại giở chứng khoe khoang đó.",
-      "backgroundIndex": -1
-    },
-    {
-      "speaker": "Bảo",
-      "text": "Tôi đâu có...",
-      "backgroundIndex": -1
+      "speaker": "Thịnh",
+      "text": "Tôi sẽ điều tra cái chết của Minh và tìm ra người để lại mật mã này.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "THINH"
     },
     {
       "speaker": "Hải",
-      "text": "Được rồi, thu tên đi thôi không đợi Bảo chắc đến tối",
-      "backgroundIndex": -1
+      "text": "Khoan đã! Anh là ai mà chúng tôi phải nghe lời anh?",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "HAI"
+    },
+    {
+      "speaker": "Thịnh",
+      "text": "Tôi là điều tra viên ở Hà Nội, tình cờ đi ngang qua khu vực này.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "THINH"
+    },
+    {
+      "speaker": "Giang",
+      "text": "Nếu vậy, đành nhờ cậu giúp đỡ rồi.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "GIANG"
+    },
+    {
+      "speaker": "Thịnh",
+      "text": "Mọi người hãy về phòng, khóa cửa và không tự ý ra ngoài. Tôi sẽ kiểm tra hiện trường rồi thẩm vấn từng người.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "THINH"
     },
     {
       "speaker": "Bảo",
-      "text": "Thôi không cần thu đâu, đi nhanh ko muộn! Tên thì nào rảnh thu sau",
-      "backgroundIndex": -1
+      "text": "Được, mọi người làm theo lời cậu ấy đi.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "BAO"
     },
     {
-      "speaker": "ChatGPT",
-      "text": "Chúng tôi đi sâu vào rừng và săn được vài con gà. Nhưng chẳng bao lâu, mây đen kéo đến, mưa bắt đầu trút xuống.",
-      "backgroundIndex": -1
-    },
-    {
-      "speaker": "ChatGPT",
-      "text": "Chúng tôi vội vàng chạy về nhà nghỉ, trước khi cơn mưa trở nên dữ dội hơn.",
-      "backgroundIndex": -1
-    },
-    {
-      "speaker": "ChatGPT",
-      "text": "Vừa trở về nhà nghỉ, điện thoại của tất cả chúng tôi đồng loạt nhận được một tin nhắn từ số lạ.",
-      "backgroundIndex": -1
-    },
-    {
-      "speaker": "ChatGPT",
-      "text": "Hỡi những kẻ đã đẩy ta vào đường cùng của bóng tối, ta sẽ tổ chức một trò chơi mật, giải thưởng là mạng của các ngươi. Mật thư ta đã gửi đến cửa nhà các ngươi, hãy cố mà giữ mạng của mình!",
-      "backgroundIndex": -1
-    },
-    {
-      "speaker": "ChatGPT",
-      "text": "Chuông cửa bất ngờ vang lên. Tôi bước ra mở cửa và phát hiện một phong thư bí ẩn được đặt ngay trước thềm.",
-      "backgroundIndex": -1
-    },
-    {
-      "speaker": "ChatGPT",
-      "text": "Mọi người đều cho rằng đó chỉ là một trò đùa. Chẳng ai tỏ ra quá lo lắng. Sau đó, mỗi người trở về phòng để tắm rửa và thay đồ. Nhưng tôi có linh cảm rằng chuyện này chưa kết thúc. Hồi 1 bắt đầu.",
-      "backgroundIndex": -1
+      "speaker": "Thịnh",
+      "text": "Nếu phát hiện điều gì bất thường, hãy báo ngay cho tôi.",
+      "backgroundIndex": -1,
+      "speakerCharacterId": "THINH"
     }
   ]
 }

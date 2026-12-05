@@ -3,66 +3,22 @@
   "chapterName": "DETECTIVE PUZZLE - CHƯƠNG 01",
   "commonCases": [
     {
-      "caseNumber": 1,
-      "caseId": "C1_Vuan1",
-      "title": "VỤ ÁN 01 - DẤU VẾT ĐẦU TIÊN",
-      "summary": "Vụ án đầu tiên khép lại nhưng những chứng cứ thu thập được cho thấy đây không phải một sự việc đơn lẻ. Một chi tiết nhỏ trong hồ sơ khiến nhóm điều tra nghi ngờ có người đang cố tình che giấu sự thật.",
-      "dialogues": [
-        {
-          "speaker": "Người dẫn chuyện",
-          "text": "Vụ án đầu tiên đã tạm khép lại. Tuy nhiên, những gì nhóm điều tra tìm thấy vẫn chưa giải thích được toàn bộ sự việc."
-        },
-        {
-          "speaker": "Giang",
-          "text": "Có một chi tiết trong hồ sơ khiến tôi thấy không ổn. Chúng ta cần xem xét nó trong bối cảnh rộng hơn."
-        },
-        {
-          "speaker": "Bảo",
-          "text": "Nếu manh mối này liên quan đến một vụ việc khác thì sao? Có lẽ chúng ta mới chỉ nhìn thấy phần đầu của câu chuyện."
-        }
-      ]
-    },
-    {
-      "caseNumber": 2,
-      "caseId": "C1_Vuan2",
-      "title": "VỤ ÁN 02 - MỐI LIÊN HỆ",
-      "summary": "Một vụ việc mới xuất hiện với những dấu hiệu tương đồng. Nhóm điều tra bắt đầu nhận ra một mối liên hệ giữa các nhân vật và những chứng cứ ở vụ án trước.",
-      "dialogues": [
-        {
-          "speaker": "Người dẫn chuyện",
-          "text": "Không lâu sau, một vụ việc khác được báo cáo. Những dấu hiệu ban đầu khiến nhóm điều tra liên tưởng đến hồ sơ trước đó."
-        },
-        {
-          "speaker": "Chi",
-          "text": "Các chi tiết không hoàn toàn giống nhau, nhưng có một điểm chung mà chúng ta không thể bỏ qua."
-        },
-        {
-          "speaker": "Dũng",
-          "text": "Vậy chúng ta cần kiểm tra từng giả thuyết. Đừng vội kết luận khi chưa có đủ căn cứ."
-        }
-      ]
-    },
-    {
       "caseNumber": 5,
       "caseId": "C1_CoHoiCuoiCung",
       "title": "CƠ HỘI CUỐI CÙNG",
-      "summary": "Bốn vụ án đã lần lượt khép lại. Những chứng cứ và lời khai thu thập được đã đưa nhóm điều tra đến thời khắc phải đưa ra kết luận cuối cùng. Đây là cơ hội cuối cùng để xác định sự thật.",
+      "summary": "Chỉ còn Thịnh và hai người sống sót. Đây là cơ hội cuối cùng.",
       "dialogues": [
         {
-          "speaker": "Người dẫn chuyện",
-          "text": "Bốn vụ án đã khép lại, nhưng tất cả những manh mối tìm được đều dẫn về cùng một sự thật. Giờ đây, nhóm điều tra phải đặt toàn bộ chứng cứ cạnh nhau để tìm ra lời giải cuối cùng."
+          "speaker": "Thịnh",
+          "text": "Chỉ còn hai người ngoài mình.",
+          "backgroundId": "BG_PlayerRoom",
+          "speakerCharacterId": "THINH"
         },
         {
-          "speaker": "Người dẫn chuyện",
-          "text": "Chúng ta không còn vụ án nào tiếp theo để mở rộng điều tra. Mọi chi tiết quan trọng đều đã nằm trong hồ sơ, và chúng ta phải tự mình xâu chuỗi chúng lại."
-        },
-        {
-          "speaker": "@KILLER",
-          "text": "Đây là cơ hội cuối cùng. Hãy kiểm tra thật kỹ chứng cứ và lời khai trước khi lựa chọn nghi phạm. Một kết luận sai có thể khiến sự thật mãi mãi bị chôn vùi."
-        },
-        {
-          "speaker": "Người dẫn chuyện",
-          "text": "Đã đến lúc đưa ra suy luận cuối cùng. Sau quyết định này, mọi chuyện sẽ được định đoạt."
+          "speaker": "Thịnh",
+          "text": "Phải đối chiếu toàn bộ vật chứng và lời khai.",
+          "backgroundId": "BG_PlayerRoom",
+          "speakerCharacterId": "THINH"
         }
       ]
     }
@@ -70,158 +26,818 @@
   "branches": [
     {
       "branchId": "BR01",
-      "cases": [
-        {
-          "caseNumber": 3,
-          "caseId": "C1_Vuan3_BR01",
-          "title": "VỤ ÁN 03 - CUỘC GỌI LÚC NỬA ĐÊM",
-          "summary": "[TEST BR01] Một cuộc gọi bí ẩn xuất hiện trong lịch sử liên lạc, hé lộ rằng nạn nhân đã gặp một người quen ngay trước khi sự việc xảy ra.",
-          "dialogues": [
-            {
-              "speaker": "Người dẫn chuyện",
-              "text": "Dữ liệu điện thoại cho thấy nạn nhân đã nhận một cuộc gọi vào thời điểm bất thường. Cuộc gọi chỉ kéo dài vài giây nhưng đủ để mở ra hướng điều tra mới."
-            },
-            {
-              "speaker": "Dũng",
-              "text": "Số điện thoại này đã được lưu dưới một cái tên giả. Có người rõ ràng không muốn danh tính của mình bị phát hiện."
-            },
-            {
-              "speaker": "Bảo",
-              "text": "Nếu xác định được người đứng sau cuộc gọi, chúng ta có thể tìm ra lý do cuộc hẹn bị che giấu."
-            }
-          ]
-        },
-        {
-          "caseNumber": 4,
-          "caseId": "C1_Vuan4_BR01",
-          "title": "VỤ ÁN 04 - NGƯỜI ĐỨNG SAU CUỘC GỌI",
-          "summary": "[TEST BR01] Những dữ liệu cuối cùng dẫn đến một người từng xuất hiện trong các cuộc gặp bí mật. Nhóm điều tra phải đối chiếu lời khai để xác định vai trò thật sự của người này.",
-          "dialogues": [
-            {
-              "speaker": "Người dẫn chuyện",
-              "text": "Cuộc gọi lúc nửa đêm không phải một sự trùng hợp. Người thực hiện cuộc gọi có liên quan trực tiếp đến chuỗi sự kiện."
-            },
-            {
-              "speaker": "Chi",
-              "text": "Lời khai của người này mâu thuẫn với thời gian trong nhật ký cuộc gọi. Chúng ta đã có cơ sở để đặt câu hỏi."
-            },
-            {
-              "speaker": "Bảo",
-              "text": "Hãy ghép tất cả chứng cứ lại. Chỉ cần một mắt xích sai lệch, toàn bộ câu chuyện có thể bị hiểu nhầm."
-            }
-          ]
-        }
-      ],
       "killerCharacterId": "BAO",
       "deathOrder": [
         "GIANG",
         "HAI",
         "DUNG",
         "CHI"
-      ]
-    },
-    {
-      "branchId": "BR02",
+      ],
       "cases": [
         {
-          "caseNumber": 3,
-          "caseId": "C1_Vuan3_BR02",
-          "title": "VỤ ÁN 03 - BẢN GHI BỊ XÓA",
-          "summary": "[TEST BR02] Một bản ghi âm bị xóa một phần được khôi phục. Nội dung còn sót lại cho thấy có tranh cãi giữa nạn nhân và một người thân cận.",
+          "caseNumber": 1,
+          "caseId": "C1_Vuan1_BR01",
+          "title": "VỤ ÁN 01 - MẤT ĐIỆN",
+          "summary": "Giang được phát hiện tử vong tại nhà kho sau sự cố mất điện. Trên thi thể có dấu vết bị điện giật. Sàn nhà ướt, có dây điện hở và tủ điện đang mở. Chưa xác định đây là tai nạn hay án mạng.",
           "dialogues": [
             {
-              "speaker": "Người dẫn chuyện",
-              "text": "Trong thiết bị lưu trữ, nhóm điều tra tìm thấy một tệp âm thanh đã bị xóa. Phần dữ liệu khôi phục được chứa những câu nói rời rạc nhưng đáng chú ý."
+              "speaker": "Thịnh",
+              "text": "Sao đèn trong nhà lại tắt hết thế này?",
+              "backgroundId": "BG_Blackout",
+              "speakerCharacterId": "THINH"
             },
             {
-              "speaker": "Dũng",
-              "text": "Âm thanh bị cắt đúng đoạn quan trọng nhất. Người xóa nó có thể đã biết chính xác mình cần che giấu điều gì."
+              "speaker": "Thịnh",
+              "text": "Mất điện rồi à?",
+              "backgroundId": "BG_Blackout",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Giang",
+              "text": "Mọi người cứ ở trong phòng nhé! Chị xuống kho kiểm tra cầu dao một lát.",
+              "backgroundId": "BG_Blackout",
+              "speakerCharacterId": "GIANG"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Chị có cần tôi đi cùng không?",
+              "backgroundId": "BG_Blackout",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Giang",
+              "text": "Không cần đâu, chuyện này thường xảy ra khi trời mưa lớn ấy mà.",
+              "backgroundId": "BG_Blackout",
+              "speakerCharacterId": "GIANG"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Có điện lại rồi, nhưng chị Giang vẫn chưa quay về.",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Lâu thế rồi mà chị Giang vẫn chưa về. Hay có chuyện gì xảy ra?",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Mọi người ơi! Chị Giang vẫn chưa quay lại. Tập trung ở đây rồi cùng tôi xuống kho kiểm tra.",
+              "backgroundId": "BG_Hallway",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Chị Giang! Chị có trong đó không?",
+              "backgroundId": "BG_Hallway",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Không ai trả lời cả... Chị Giang! Chị ấy đang nằm trên sàn!",
+              "backgroundId": "BG_Explore_Giang",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Mọi người đứng ngoài cửa, đừng chạm vào bất cứ thứ gì.",
+              "backgroundId": "BG_Explore_Giang",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Chị ấy đã tử vong.",
+              "backgroundId": "BG_Explore_Giang",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Sàn nhà ướt quá. Ở đây còn có một đoạn dây điện bị hở.",
+              "backgroundId": "BG_Explore_Giang",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Trên thi thể chị Giang có dấu vết bị điện giật.",
+              "backgroundId": "BG_Explore_Giang",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Nhưng liệu đây có thực sự là tai nạn không?",
+              "backgroundId": "BG_Explore_Giang",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Lại có một phong thư ở đây.",
+              "backgroundId": "BG_Explore_Giang",
+              "speakerCharacterId": "THINH"
+            }
+          ]
+        },
+        {
+          "caseNumber": 2,
+          "caseId": "C1_Vuan2_BR01",
+          "title": "VỤ ÁN 02 - TIẾNG HÉT TRONG ĐÊM",
+          "summary": "Hải được phát hiện tử vong tại sân sau với vết thương do vật sắc nhọn. Quần áo ướt và dính bùn. Các dấu chân đã bị mưa xóa mất. Chưa xác định lý do Hải ra ngoài.",
+          "dialogues": [
+            {
+              "speaker": "Thịnh",
+              "text": "Những lời khai vẫn còn nhiều điểm chưa khớp. Mình đã bỏ sót điều gì sao?",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Tiếng hét từ tầng dưới? Có chuyện gì vậy?",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
             },
             {
               "speaker": "Chi",
-              "text": "Chúng ta cần xác định ai có quyền truy cập thiết bị và ai là người cuối cùng ở cạnh nạn nhân."
+              "text": "Có ai không?! Mau xuống đây!",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "CHI"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Tôi nghe tiếng hét nên chạy xuống ngay. Có chuyện gì vậy?",
+              "backgroundId": "BG_Kitchen",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Chi",
+              "text": "Tôi vừa xuống lấy nước thì nhìn thấy Hải nằm ngoài sân!",
+              "backgroundId": "BG_Kitchen",
+              "speakerCharacterId": "CHI"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Cứ đợi ở đây. Để tôi ra kiểm tra.",
+              "backgroundId": "BG_Kitchen",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Hải! Cậu có nghe tôi nói không?",
+              "backgroundId": "BG_Explore_Hai",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Hải không còn dấu hiệu sự sống nữa. Cậu ấy đã tử vong.",
+              "backgroundId": "BG_Explore_Hai",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Trên cơ thể Hải có vết thương do vật sắc nhọn. Quần áo cậu ấy ướt và dính bùn.",
+              "backgroundId": "BG_Explore_Hai",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Gần đây có một chiếc đèn và sổ tay.",
+              "backgroundId": "BG_Explore_Hai",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Tại sao cậu ấy lại ra ngoài giữa trời mưa thế này?",
+              "backgroundId": "BG_Explore_Hai",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Mưa lớn đã xóa mất những dấu chân xung quanh.",
+              "backgroundId": "BG_Explore_Hai",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Lại có một phong thư ở đây.",
+              "backgroundId": "BG_Explore_Hai",
+              "speakerCharacterId": "THINH"
+            }
+          ]
+        },
+        {
+          "caseNumber": 3,
+          "caseId": "C1_Vuan3_BR01",
+          "title": "VỤ ÁN 03 - BẢN NHẠC TRONG ĐÊM",
+          "summary": "Dũng được phát hiện tử vong tại phòng giải trí. Trên cổ có vết hằn bất thường, nghi bị siết cổ. Hiện trường không có dấu hiệu xô xát rõ ràng. Máy phát nhạc vẫn hoạt động. Có ghi chép về cuộc hẹn tại căn phòng cách âm. Chưa xác định hung khí và thời điểm tử vong.",
+          "dialogues": [
+            {
+              "speaker": "Thịnh",
+              "text": "Cửa phòng giải trí đang hé mở. Hình như có tiếng nhạc phát ra từ trong đó.",
+              "backgroundId": "BG_Hallway",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Giờ này còn có người nghe nhạc sao?",
+              "backgroundId": "BG_Hallway",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Dũng! Cậu có trong đó không?",
+              "backgroundId": "BG_Hallway",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Không ai trả lời... Tiếng nhạc vẫn đang phát.",
+              "backgroundId": "BG_Hallway",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Trên cổ Dũng có những vết hằn khá rõ. Có khả năng cậu ấy đã bị siết cổ.",
+              "backgroundId": "BG_Explore_Dung",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Xung quanh không có dấu hiệu xô xát rõ ràng. Gần đó có bài, sổ tay và băng cassette.",
+              "backgroundId": "BG_Explore_Dung",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Có một mẩu giấy nhắc đến cuộc hẹn ở phòng giải trí vì căn phòng này cách âm, tiện trao đổi thông tin.",
+              "backgroundId": "BG_Explore_Dung",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Dũng!",
+              "backgroundId": "BG_Explore_Dung",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Dũng không còn dấu hiệu sự sống. Cậu ấy đã tử vong.",
+              "backgroundId": "BG_Explore_Dung",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Dũng nằm trên thảm. Gần đó có bài, sổ tay và băng cassette.",
+              "backgroundId": "BG_Explore_Dung",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Máy phát nhạc vẫn đang chạy, nhưng chưa chắc Dũng còn sống khi tiếng nhạc bắt đầu.",
+              "backgroundId": "BG_Explore_Dung",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Phải xác định lại thời điểm cậu ấy tử vong.",
+              "backgroundId": "BG_Explore_Dung",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Lại có một phong thư ở đây.",
+              "backgroundId": "BG_Explore_Dung",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Kể cả Minh, đã có bốn người thiệt mạng.",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Ngoài mình, chỉ còn hai người sống sót. Một trong hai người rất có thể là hung thủ.",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Không thể để thêm người nào phải chết nữa.",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "CƠ HỘI CUỐI CÙNG\nMình phải tìm ra hung thủ trước khi quá muộn.",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_PlayerRoom",
+              "text": "Ngoài mình ra chỉ còn hai người. Hung thủ chỉ còn một mục tiêu cuối cùng. Đây là cơ hội cuối để ngăn chặn hắn."
             }
           ]
         },
         {
           "caseNumber": 4,
-          "caseId": "C1_Vuan4_BR02",
-          "title": "VỤ ÁN 04 - LỜI THÚ NHẬN DANG DỞ",
-          "summary": "[TEST BR02] Bản ghi được phục hồi hoàn chỉnh hơn, làm sáng tỏ cuộc tranh cãi và một bí mật tài chính bị che giấu.",
+          "caseId": "C1_Vuan4_BR01",
+          "title": "VỤ ÁN 04 - CƠ HỘI CUỐI CÙNG",
+          "summary": "Chỉ còn Thịnh và hai người trong nhà nghỉ. Phải xác định hung thủ trước khi quá muộn.",
           "dialogues": [
             {
-              "speaker": "Người dẫn chuyện",
-              "text": "Phần âm thanh còn thiếu đã được khôi phục. Những lời nói trong đó khiến giả thuyết ban đầu của nhóm điều tra phải thay đổi."
+              "speaker": "Thịnh",
+              "text": "Kể cả Minh, đã có bốn người thiệt mạng.",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
             },
             {
-              "speaker": "Hải",
-              "text": "Cuộc tranh cãi không chỉ liên quan đến tiền bạc. Có vẻ nạn nhân đã phát hiện một việc mà người kia muốn giữ kín."
-            },
-            {
-              "speaker": "Dũng",
-              "text": "Chúng ta không thể dựa vào một đoạn ghi âm duy nhất. Hãy kiểm tra nó với các vật chứng và lời khai còn lại."
+              "speaker": "Thịnh",
+              "text": "Phải tìm ra hung thủ trước khi có thêm nạn nhân.",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
             }
           ]
         }
-      ],
+      ]
+    },
+    {
+      "branchId": "BR02",
       "killerCharacterId": "DUNG",
       "deathOrder": [
         "BAO",
         "GIANG",
         "CHI",
         "HAI"
-      ]
-    },
-    {
-      "branchId": "BR03",
+      ],
       "cases": [
         {
-          "caseNumber": 3,
-          "caseId": "C1_Vuan3_BR03",
-          "title": "VỤ ÁN 03 - CHIẾC CHÌA KHÓA THỨ HAI",
-          "summary": "[TEST BR03] Một chiếc chìa khóa không có trong danh sách bàn giao được phát hiện. Nó có thể mở căn phòng mà mọi người đều cho rằng đã bị khóa suốt đêm.",
+          "caseNumber": 1,
+          "caseId": "C1_Vuan1_BR02",
+          "title": "VỤ ÁN 01 - NHÀ VỆ SINH",
+          "summary": "Bảo được phát hiện tử vong trong nhà vệ sinh, nghi ngờ ngộ độc.",
           "dialogues": [
             {
-              "speaker": "Người dẫn chuyện",
-              "text": "Kết quả đối chiếu cho thấy chiếc chìa khóa tìm được không thuộc bộ chìa khóa chính thức. Sự tồn tại của nó đặt ra câu hỏi về một lối ra vào khác."
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Bao",
+              "text": "[TEST] Bảo được phát hiện tử vong trong nhà vệ sinh, nghi ngờ ngộ độc."
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Bao",
+              "text": "Lại có một phong thư ở đây. Mình cần kiểm tra hiện trường."
+            }
+          ]
+        },
+        {
+          "caseNumber": 2,
+          "caseId": "C1_Vuan2_BR02",
+          "title": "VỤ ÁN 02 - MẤT ĐIỆN",
+          "summary": "Giang được phát hiện tử vong tại nhà kho sau sự cố mất điện. Trên thi thể có dấu vết bị điện giật. Sàn nhà ướt, có dây điện hở và tủ điện đang mở. Chưa xác định đây là tai nạn hay án mạng.",
+          "dialogues": [
+            {
+              "speaker": "Thịnh",
+              "text": "Sao đèn trong nhà lại tắt hết thế này?",
+              "backgroundId": "BG_Blackout",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Mất điện rồi à?",
+              "backgroundId": "BG_Blackout",
+              "speakerCharacterId": "THINH"
             },
             {
               "speaker": "Giang",
-              "text": "Nếu có chìa khóa thứ hai, lời khai rằng căn phòng luôn bị khóa có thể không còn đáng tin."
+              "text": "Mọi người cứ ở trong phòng nhé! Chị xuống kho kiểm tra cầu dao một lát.",
+              "backgroundId": "BG_Blackout",
+              "speakerCharacterId": "GIANG"
             },
             {
-              "speaker": "Dũng",
-              "text": "Chúng ta cần tìm xem chiếc chìa khóa này được tạo ra khi nào và ai có thể đã sử dụng nó."
+              "speaker": "Thịnh",
+              "text": "Chị có cần tôi đi cùng không?",
+              "backgroundId": "BG_Blackout",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Giang",
+              "text": "Không cần đâu, chuyện này thường xảy ra khi trời mưa lớn ấy mà.",
+              "backgroundId": "BG_Blackout",
+              "speakerCharacterId": "GIANG"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Có điện lại rồi, nhưng chị Giang vẫn chưa quay về.",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Lâu thế rồi mà chị Giang vẫn chưa về. Hay có chuyện gì xảy ra?",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Mọi người ơi! Chị Giang vẫn chưa quay lại. Tập trung ở đây rồi cùng tôi xuống kho kiểm tra.",
+              "backgroundId": "BG_Hallway",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Chị Giang! Chị có trong đó không?",
+              "backgroundId": "BG_Hallway",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Không ai trả lời cả... Chị Giang! Chị ấy đang nằm trên sàn!",
+              "backgroundId": "BG_Explore_Giang",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Mọi người đứng ngoài cửa, đừng chạm vào bất cứ thứ gì.",
+              "backgroundId": "BG_Explore_Giang",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Chị ấy đã tử vong.",
+              "backgroundId": "BG_Explore_Giang",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Sàn nhà ướt quá. Ở đây còn có một đoạn dây điện bị hở.",
+              "backgroundId": "BG_Explore_Giang",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Trên thi thể chị Giang có dấu vết bị điện giật.",
+              "backgroundId": "BG_Explore_Giang",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Nhưng liệu đây có thực sự là tai nạn không?",
+              "backgroundId": "BG_Explore_Giang",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Lại có một phong thư ở đây.",
+              "backgroundId": "BG_Explore_Giang",
+              "speakerCharacterId": "THINH"
+            }
+          ]
+        },
+        {
+          "caseNumber": 3,
+          "caseId": "C1_Vuan3_BR02",
+          "title": "VỤ ÁN 03 - THƯ VIỆN",
+          "summary": "Chi được phát hiện tử vong tại thư viện, có dấu hiệu chấn thương vùng đầu.",
+          "dialogues": [
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Chi",
+              "text": "[TEST] Chi được phát hiện tử vong tại thư viện, có dấu hiệu chấn thương vùng đầu."
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Chi",
+              "text": "Lại có một phong thư ở đây. Mình cần kiểm tra hiện trường."
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Kể cả Minh, đã có bốn người thiệt mạng.",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Ngoài mình, chỉ còn hai người sống sót. Một trong hai người rất có thể là hung thủ.",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Không thể để thêm người nào phải chết nữa.",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "CƠ HỘI CUỐI CÙNG\nMình phải tìm ra hung thủ trước khi quá muộn.",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_PlayerRoom",
+              "text": "Ngoài mình ra chỉ còn hai người. Hung thủ chỉ còn một mục tiêu cuối cùng. Đây là cơ hội cuối để ngăn chặn hắn."
             }
           ]
         },
         {
           "caseNumber": 4,
-          "caseId": "C1_Vuan4_BR03",
-          "title": "VỤ ÁN 04 - CÁNH CỬA KHÔNG DẤU VẾT",
-          "summary": "[TEST BR03] Lối ra vào bí mật được xác nhận. Những dấu vết tưởng như không liên quan cuối cùng kết nối thành một diễn biến hoàn chỉnh.",
+          "caseId": "C1_Vuan4_BR02",
+          "title": "VỤ ÁN 04 - CƠ HỘI CUỐI CÙNG",
+          "summary": "Chỉ còn Thịnh và hai người trong nhà nghỉ. Phải xác định hung thủ trước khi quá muộn.",
           "dialogues": [
             {
-              "speaker": "Người dẫn chuyện",
-              "text": "Cuộc kiểm tra cuối cùng xác nhận chiếc chìa khóa có thể mở một cánh cửa phụ. Điều đó giải thích vì sao không có dấu hiệu cạy phá tại hiện trường."
+              "speaker": "Thịnh",
+              "text": "Kể cả Minh, đã có bốn người thiệt mạng.",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
             },
             {
-              "speaker": "Chi",
-              "text": "Có người đã ra vào mà không cần sử dụng cửa chính. Vì vậy, thời gian xuất hiện của họ đã bị bỏ sót."
-            },
-            {
-              "speaker": "Dũng",
-              "text": "Chúng ta đã tìm được mắt xích còn thiếu. Bây giờ hãy đối chiếu toàn bộ chứng cứ trước khi đưa ra kết luận."
+              "speaker": "Thịnh",
+              "text": "Phải tìm ra hung thủ trước khi có thêm nạn nhân.",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
             }
           ]
         }
-      ],
+      ]
+    },
+    {
+      "branchId": "BR03",
       "killerCharacterId": "CHI",
       "deathOrder": [
         "BAO",
         "HAI",
         "GIANG",
         "DUNG"
+      ],
+      "cases": [
+        {
+          "caseNumber": 1,
+          "caseId": "C1_Vuan1_BR03",
+          "title": "VỤ ÁN 01 - NHÀ VỆ SINH",
+          "summary": "Bảo được phát hiện tử vong trong nhà vệ sinh, nghi ngờ ngộ độc.",
+          "dialogues": [
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Bao",
+              "text": "[TEST] Bảo được phát hiện tử vong trong nhà vệ sinh, nghi ngờ ngộ độc."
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Bao",
+              "text": "Lại có một phong thư ở đây. Mình cần kiểm tra hiện trường."
+            }
+          ]
+        },
+        {
+          "caseNumber": 2,
+          "caseId": "C1_Vuan2_BR03",
+          "title": "VỤ ÁN 02 - TIẾNG HÉT TRONG ĐÊM",
+          "summary": "Hải được phát hiện tử vong tại sân sau với vết thương do vật sắc nhọn. Quần áo ướt và dính bùn. Các dấu chân đã bị mưa xóa mất. Gần thi thể có một chiếc đèn và sổ tay. Chưa xác định lý do Hải ra ngoài.",
+          "dialogues": [
+            {
+              "speaker": "Thịnh",
+              "text": "Những lời khai vẫn còn nhiều điểm chưa khớp. Mình đã bỏ sót điều gì sao?",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Tiếng hét từ tầng dưới? Có chuyện gì vậy?",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Dũng",
+              "text": "Có ai không?! Mau xuống đây!",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "DUNG"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Tôi nghe tiếng hét nên chạy xuống ngay. Có chuyện gì vậy?",
+              "backgroundId": "BG_Kitchen",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Dũng",
+              "text": "Tôi vừa xuống lấy nước thì nhìn thấy Hải nằm ngoài sân!",
+              "backgroundId": "BG_Kitchen",
+              "speakerCharacterId": "DUNG"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Cứ đợi ở đây. Để tôi ra kiểm tra.",
+              "backgroundId": "BG_Kitchen",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Hải! Cậu có nghe tôi nói không?",
+              "backgroundId": "BG_Explore_Hai",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Hải không còn dấu hiệu sự sống nữa. Cậu ấy đã tử vong.",
+              "backgroundId": "BG_Explore_Hai",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Trên cơ thể Hải có vết thương do vật sắc nhọn. Quần áo cậu ấy ướt và dính bùn.",
+              "backgroundId": "BG_Explore_Hai",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Gần đây có một chiếc đèn và sổ tay.",
+              "backgroundId": "BG_Explore_Hai",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Tại sao cậu ấy lại ra ngoài giữa trời mưa thế này?",
+              "backgroundId": "BG_Explore_Hai",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Mưa lớn đã xóa mất những dấu chân xung quanh.",
+              "backgroundId": "BG_Explore_Hai",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Lại có một phong thư ở đây.",
+              "backgroundId": "BG_Explore_Hai",
+              "speakerCharacterId": "THINH"
+            }
+          ]
+        },
+        {
+          "caseNumber": 3,
+          "caseId": "C1_Vuan3_BR03",
+          "title": "VỤ ÁN 03 - MẤT ĐIỆN",
+          "summary": "Giang được phát hiện tử vong tại nhà kho sau sự cố mất điện. Trên thi thể có dấu vết bị điện giật. Sàn nhà ướt, có dây điện hở và tủ điện đang mở. Chưa xác định đây là tai nạn hay án mạng.",
+          "dialogues": [
+            {
+              "speaker": "Thịnh",
+              "text": "Sao đèn trong nhà lại tắt hết thế này?",
+              "backgroundId": "BG_Blackout",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Mất điện rồi à?",
+              "backgroundId": "BG_Blackout",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Giang",
+              "text": "Mọi người cứ ở trong phòng nhé! Chị xuống kho kiểm tra cầu dao một lát.",
+              "backgroundId": "BG_Blackout",
+              "speakerCharacterId": "GIANG"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Chị có cần tôi đi cùng không?",
+              "backgroundId": "BG_Blackout",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Giang",
+              "text": "Không cần đâu, chuyện này thường xảy ra khi trời mưa lớn ấy mà.",
+              "backgroundId": "BG_Blackout",
+              "speakerCharacterId": "GIANG"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Có điện lại rồi, nhưng chị Giang vẫn chưa quay về.",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Lâu thế rồi mà chị Giang vẫn chưa về. Hay có chuyện gì xảy ra?",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Mọi người ơi! Chị Giang vẫn chưa quay lại. Tập trung ở đây rồi cùng tôi xuống kho kiểm tra.",
+              "backgroundId": "BG_Hallway",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Chị Giang! Chị có trong đó không?",
+              "backgroundId": "BG_Hallway",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Không ai trả lời cả... Chị Giang! Chị ấy đang nằm trên sàn!",
+              "backgroundId": "BG_Explore_Giang",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Mọi người đứng ngoài cửa, đừng chạm vào bất cứ thứ gì.",
+              "backgroundId": "BG_Explore_Giang",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Chị ấy đã tử vong.",
+              "backgroundId": "BG_Explore_Giang",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Sàn nhà ướt quá. Ở đây còn có một đoạn dây điện bị hở.",
+              "backgroundId": "BG_Explore_Giang",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Trên thi thể chị Giang có dấu vết bị điện giật.",
+              "backgroundId": "BG_Explore_Giang",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Nhưng liệu đây có thực sự là tai nạn không?",
+              "backgroundId": "BG_Explore_Giang",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Lại có một phong thư ở đây.",
+              "backgroundId": "BG_Explore_Giang",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Kể cả Minh, đã có bốn người thiệt mạng.",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Ngoài mình, chỉ còn hai người sống sót. Một trong hai người rất có thể là hung thủ.",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Không thể để thêm người nào phải chết nữa.",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "CƠ HỘI CUỐI CÙNG\nMình phải tìm ra hung thủ trước khi quá muộn.",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_PlayerRoom",
+              "text": "Ngoài mình ra chỉ còn hai người. Hung thủ chỉ còn một mục tiêu cuối cùng. Đây là cơ hội cuối để ngăn chặn hắn."
+            }
+          ]
+        },
+        {
+          "caseNumber": 4,
+          "caseId": "C1_Vuan4_BR03",
+          "title": "VỤ ÁN 04 - CƠ HỘI CUỐI CÙNG",
+          "summary": "Chỉ còn Thịnh và hai người trong nhà nghỉ. Phải xác định hung thủ trước khi quá muộn.",
+          "dialogues": [
+            {
+              "speaker": "Thịnh",
+              "text": "Kể cả Minh, đã có bốn người thiệt mạng.",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
+            },
+            {
+              "speaker": "Thịnh",
+              "text": "Phải tìm ra hung thủ trước khi có thêm nạn nhân.",
+              "backgroundId": "BG_PlayerRoom",
+              "speakerCharacterId": "THINH"
+            }
+          ]
+        }
       ]
     }
   ]

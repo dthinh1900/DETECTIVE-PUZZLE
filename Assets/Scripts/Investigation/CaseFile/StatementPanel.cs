@@ -11,6 +11,8 @@ public class StatementPanel : MonoBehaviour
     [Header("Danh sách nút nghi phạm")]
     [SerializeField] private Transform characterContent;
     [SerializeField] private GameObject characterButtonPrefab;
+    [SerializeField] private Sprite characterButtonNormalSprite;
+    [SerializeField] private Sprite characterButtonSelectedSprite;
 
     [Header("Thông tin nhân vật")]
     [SerializeField] private TMP_Text characterNameText;
@@ -103,7 +105,19 @@ public class StatementPanel : MonoBehaviour
 
         foreach (Transform child in characterContent)
         {
+            child.gameObject.SetActive(false);
             Destroy(child.gameObject);
+        }
+
+        // Giữ số nút theo JSON. Ít nhân vật: tận dụng chiều rộng; nhiều: cuộn ngang.
+        Canvas.ForceUpdateCanvases();
+        ScrollRect characterScroll = characterContent.GetComponentInParent<ScrollRect>();
+        HorizontalLayoutGroup row = characterContent.GetComponent<HorizontalLayoutGroup>();
+        float width = 220f;
+        if (characterScroll != null && characterScroll.viewport != null && row != null && characters.Count > 0)
+        {
+            float available = characterScroll.viewport.rect.width - row.padding.horizontal - row.spacing * (characters.Count - 1) - 2f;
+            if (available > 0f) width = Mathf.Clamp(available / characters.Count, 190f, 300f);
         }
 
         foreach (CaseCharacterInfo character in characters)
@@ -113,6 +127,13 @@ public class StatementPanel : MonoBehaviour
                 characterContent
             );
 
+            LayoutElement size = buttonObject.GetComponent<LayoutElement>();
+            if (size != null)
+            {
+                size.minWidth = width;
+                size.preferredWidth = width;
+                size.flexibleWidth = 0f;
+            }
             Button button = buttonObject.GetComponent<Button>();
 
             TMP_Text buttonText =
@@ -142,6 +163,7 @@ public class StatementPanel : MonoBehaviour
 
             string id = character.characterId;
             string name = character.characterName;
+            buttonObject.name = "CharacterButton_" + id;
 
             button.onClick.RemoveAllListeners();
 
@@ -150,6 +172,10 @@ public class StatementPanel : MonoBehaviour
                 SelectCharacter(id, name);
             });
         }
+
+        Canvas.ForceUpdateCanvases();
+        if (characterScroll != null)
+            characterScroll.horizontalNormalizedPosition = 0f;
 
         // Mặc định chọn nghi phạm đầu tiên
         if (characters.Count > 0)
@@ -179,14 +205,54 @@ public class StatementPanel : MonoBehaviour
 
         if (characterNameText != null)
         {
-            characterNameText.text = characterName;
+            characterNameText.text = "Lời khai: " + characterName;
         }
 
+        RefreshCharacterButtonStyle();
         RefreshStatements();
+
+        ScrollRect scroll = statementContent != null ? statementContent.GetComponentInParent<ScrollRect>() : null;
+        if (scroll != null)
+        {
+            Canvas.ForceUpdateCanvases();
+            scroll.verticalNormalizedPosition = 1f;
+        }
 
         Debug.Log(
             "[HỒ SƠ] Đang xem lời khai: " + characterName
         );
+    }
+
+    // Chỉ đổi màu nút đang xem; không khóa nhân vật đã chết.
+    private void RefreshCharacterButtonStyle()
+    {
+        if (characterContent == null) return;
+        foreach (Transform child in characterContent)
+        {
+            Button button = child.GetComponent<Button>();
+            if (button == null) continue;
+            bool selected = child.name == "CharacterButton_" + selectedCharacterId;
+            Image background = button.targetGraphic as Image;
+            Sprite skin = selected ? characterButtonSelectedSprite : characterButtonNormalSprite;
+            if (background != null)
+            {
+                if (skin != null)
+                {
+                    background.sprite = skin;
+                    background.type = Image.Type.Simple;
+                    background.color = Color.white;
+                }
+                else
+                    background.color = selected
+                        ? new Color(0.36f, 0.10f, 0.065f, 1f)
+                        : new Color(0.86f, 0.72f, 0.49f, 1f);
+            }
+            TMP_Text label = child.GetComponentInChildren<TMP_Text>(true);
+            if (label != null)
+                label.color = selected
+                    ? new Color(1f, 0.90f, 0.65f, 1f)
+                    : new Color(0.29f, 0.12f, 0.07f, 1f);
+        }
     }
 
     // Cập nhật danh sách lời khai
@@ -203,6 +269,7 @@ public class StatementPanel : MonoBehaviour
 
         foreach (Transform child in statementContent)
         {
+            child.gameObject.SetActive(false);
             Destroy(child.gameObject);
         }
 
@@ -236,6 +303,10 @@ public class StatementPanel : MonoBehaviour
                 statementContent
             );
 
+            Outline edge = card.GetComponent<Outline>();
+            if (edge == null) edge = card.AddComponent<Outline>();
+            edge.effectColor = new Color(0.58f, 0.36f, 0.15f, 0.70f);
+            edge.effectDistance = new Vector2(2f, -2f);
             TMP_Text[] texts =
                 card.GetComponentsInChildren<TMP_Text>(true);
 

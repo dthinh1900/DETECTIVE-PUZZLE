@@ -32,6 +32,7 @@ public class EvidencePanel : MonoBehaviour
         // Xóa danh sách cũ trước khi tạo lại.
         foreach (Transform child in content)
         {
+            child.gameObject.SetActive(false);
             Destroy(child.gameObject);
         }
 
@@ -52,6 +53,10 @@ public class EvidencePanel : MonoBehaviour
                 content
             );
 
+            Outline edge = card.GetComponent<Outline>();
+            if (edge == null) edge = card.AddComponent<Outline>();
+            edge.effectColor = new Color(0.58f, 0.36f, 0.15f, 0.70f);
+            edge.effectDistance = new Vector2(2f, -2f);
             TMP_Text[] texts =
                 card.GetComponentsInChildren<TMP_Text>(true);
 
