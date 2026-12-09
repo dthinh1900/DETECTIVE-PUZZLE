@@ -65,6 +65,7 @@ public class PanelQues : MonoBehaviour
     [Header("Cài đặt")]
     [SerializeField] private int questionLimit = 3;
 
+    private readonly ReusableUIList questionPool = new ReusableUIList();
     private InterrogateData questionData;
     // Giữ nguyên nguồn JSON để các câu chưa mở có thể xuất hiện sau lời khai.
     private InterrogateData sourceQuestionData;
@@ -372,13 +373,7 @@ public class PanelQues : MonoBehaviour
         if (questionContent == null)
             return;
 
-        foreach (Transform child in questionContent)
-        {
-            {
-                child.gameObject.SetActive(false);
-                Destroy(child.gameObject);
-            }
-        }
+        questionPool.Clear(questionContent);
     }
 
     // Tạo danh sách câu hỏi
@@ -415,10 +410,8 @@ public class PanelQues : MonoBehaviour
             if (question == null)
                 continue;
 
-            Button button = Instantiate(
-                questionButtonPrefab,
-                questionContent
-            );
+            Button button = questionPool.Rent(questionButtonPrefab.gameObject, questionContent).GetComponent<Button>();
+            button.colors = questionButtonPrefab.colors;
 
             TMP_Text buttonText =
                 button.GetComponentInChildren<TMP_Text>(true);
@@ -470,6 +463,7 @@ public class PanelQues : MonoBehaviour
             {
                 AskQuestion(characterIndex, questionIndex);
             });
+            button.gameObject.SetActive(true);
         }
     }
 

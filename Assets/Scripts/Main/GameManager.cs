@@ -209,7 +209,7 @@ public class GameManager : MonoBehaviour
             cipherProtectionFailedTransition = cipherProtectionFailedTransition
         };
         GameSessionData.WriteToSave(data);
-        GameSaveManager.Save(data);
+        GameSaveManager.QueueSave(data);
     }
 
     public bool ContinueGame() => ContinueGame(null);
@@ -660,6 +660,16 @@ public class GameManager : MonoBehaviour
         });
     }
 
-    private void OnApplicationPause(bool paused) { if (paused && !SceneTransitionManager.IsBusy) SaveGame(); }
-    private void OnApplicationQuit() { if (!SceneTransitionManager.IsBusy) SaveGame(); }
+    private void OnApplicationPause(bool paused)
+    {
+        if (!paused) return;
+        if (!SceneTransitionManager.IsBusy) SaveGame();
+        GameSaveManager.FlushPending();
+    }
+
+    private void OnApplicationQuit()
+    {
+        if (!SceneTransitionManager.IsBusy) SaveGame();
+        GameSaveManager.FlushPending();
+    }
 }

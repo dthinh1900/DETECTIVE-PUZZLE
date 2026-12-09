@@ -27,6 +27,7 @@ public class StatementPanel : MonoBehaviour
     private List<CaseCharacterInfo> characters =
         new List<CaseCharacterInfo>();
 
+    private readonly ReusableUIList statementPool = new ReusableUIList();
     private string selectedCharacterId;
 
     // Chương hiện tại
@@ -267,11 +268,7 @@ public class StatementPanel : MonoBehaviour
             return;
         }
 
-        foreach (Transform child in statementContent)
-        {
-            child.gameObject.SetActive(false);
-            Destroy(child.gameObject);
-        }
+        statementPool.Clear(statementContent);
 
         if (string.IsNullOrWhiteSpace(selectedCharacterId))
         {
@@ -298,10 +295,7 @@ public class StatementPanel : MonoBehaviour
 
         foreach (StatementInfo statement in statements)
         {
-            GameObject card = Instantiate(
-                statementCardPrefab,
-                statementContent
-            );
+            GameObject card = statementPool.Rent(statementCardPrefab, statementContent);
 
             Outline edge = card.GetComponent<Outline>();
             if (edge == null) edge = card.AddComponent<Outline>();
@@ -342,6 +336,7 @@ public class StatementPanel : MonoBehaviour
                     "hoặc Text_StatementContent!"
                 );
             }
+            card.SetActive(true);
         }
 
         Debug.Log(

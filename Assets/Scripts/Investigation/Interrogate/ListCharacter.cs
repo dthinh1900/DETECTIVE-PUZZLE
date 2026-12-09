@@ -14,6 +14,7 @@ public class ListCharacter : MonoBehaviour
 
     public event Action<CaseCharacterInfo> OnCharacterSelected;
 
+    private readonly ReusableUIList characterPool = new ReusableUIList();
     private CaseCharacterListData characterListData;
     private int currentChapterId;
     private bool characterSelectionEnabled;
@@ -90,10 +91,7 @@ public class ListCharacter : MonoBehaviour
             return;
         }
 
-        foreach (Transform child in characterContent)
-        {
-            Destroy(child.gameObject);
-        }
+        characterPool.Clear(characterContent);
 
         if (characterListData == null ||
             characterListData.characters == null)
@@ -106,10 +104,8 @@ public class ListCharacter : MonoBehaviour
                 string.IsNullOrWhiteSpace(character.characterId))
                 continue;
 
-            Button button = Instantiate(
-                characterButtonPrefab,
-                characterContent
-            );
+            Button button = characterPool.Rent(characterButtonPrefab.gameObject, characterContent).GetComponent<Button>();
+            button.colors = characterButtonPrefab.colors;
 
             button.name = "BTN_" + character.characterId;
 
@@ -139,6 +135,7 @@ public class ListCharacter : MonoBehaviour
                 if (characterSelectionEnabled)
                     SelectCharacter(selectedCharacter);
             });
+            button.gameObject.SetActive(true);
         }
     }
 
@@ -181,6 +178,7 @@ public class ListCharacter : MonoBehaviour
 
         // Luôn gán sprite để ảnh Inspector cũ không còn xuất hiện nếu thiếu mapping.
         portraitImage.sprite = portrait;
+        portraitImage.color = Color.white;
 
         if (portrait == null)
         {

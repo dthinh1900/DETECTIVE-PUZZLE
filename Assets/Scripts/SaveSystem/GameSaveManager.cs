@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Text;
+using System.Threading.Tasks;
 using UnityEngine;
 
 public static class GameSaveManager
@@ -8,30 +9,98 @@ public static class GameSaveManager
     private const string SAVE_FILE_NAME = "SaveData.json";
     public static string SavePath => Path.Combine(Application.persistentDataPath, SAVE_FILE_NAME);
 
-    public static bool Save(GameSaveData data)
+    private static readonly object WriteGate = new object();
+    private static Task writer;
+    private static string pendingJson, pendingPath;
+    private static Exception lastWriteError;
+
+    // Snapshot on the Unity thread. Only plain strings and file I/O go to the worker.
+    public static bool QueueSave(GameSaveData data)
     {
         if (data == null) return false;
-        string tempPath = SavePath + ".tmp";
         try
         {
+            ReportWriteError();
             Normalize(data);
             data.hasSaveData = true;
-            string json = JsonUtility.ToJson(data, true);
-            File.WriteAllText(tempPath, json, new UTF8Encoding(false));
-            if (File.Exists(SavePath)) File.Delete(SavePath);
-            File.Move(tempPath, SavePath);
-            Debug.Log("[SAVE] Đã lưu: " + SavePath);
+            string json = JsonUtility.ToJson(data, false);
+            string path = SavePath;
+            lock (WriteGate)
+            {
+                // Coalesce superseded snapshots; the latest state is never overwritten by an older write.
+                pendingJson = json;
+                pendingPath = path;
+                if (writer == null)
+                    writer = Task.Run(DrainWrites);
+            }
             return true;
         }
         catch (Exception e)
         {
-            Debug.LogError("[SAVE] Lỗi ghi file: " + e);
+            Debug.LogError("[SAVE] Lỗi chuẩn bị dữ liệu: " + e);
             return false;
         }
     }
 
+    // Retain the original synchronous API for callers that need completion.
+    public static bool Save(GameSaveData data) => QueueSave(data) && FlushPending();
+
+    private static void DrainWrites()
+    {
+        while (true)
+        {
+            string json, path;
+            lock (WriteGate)
+            {
+                if (pendingJson == null) { writer = null; return; }
+                json = pendingJson;
+                path = pendingPath;
+                pendingJson = pendingPath = null;
+            }
+            try
+            {
+                string temp = path + ".tmp";
+                File.WriteAllText(temp, json, new UTF8Encoding(false));
+                // Replace atomically on the Windows build; do not delete the last good save first.
+                if (File.Exists(path)) File.Replace(temp, path, null);
+                else File.Move(temp, path);
+                lock (WriteGate) lastWriteError = null;
+            }
+            catch (Exception e)
+            {
+                lock (WriteGate) lastWriteError = e;
+            }
+        }
+    }
+
+    private static bool ReportWriteError()
+    {
+        Exception error;
+        lock (WriteGate) { error = lastWriteError; lastWriteError = null; }
+        if (error == null) return true;
+        Debug.LogError("[SAVE] Lỗi ghi file: " + error);
+        return false;
+    }
+
+    // Called on the main thread before reads, deletes, application pause/quit.
+    public static bool FlushPending()
+    {
+        Task active;
+        lock (WriteGate) active = writer;
+        if (active != null) active.GetAwaiter().GetResult();
+        return ReportWriteError();
+    }
+
+    // Domain reload disabled: finish old writes before entering another Play Mode session.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetWriter()
+    {
+        FlushPending();
+    }
+
     public static GameSaveData Load()
     {
+        FlushPending();
         if (!File.Exists(SavePath)) return null;
         try
         {
@@ -78,6 +147,8 @@ public static class GameSaveManager
 
     public static void DeleteSave()
     {
+        // No background write may recreate a deleted save after a win/loss/new game.
+        FlushPending();
         try
         {
             if (File.Exists(SavePath)) File.Delete(SavePath);

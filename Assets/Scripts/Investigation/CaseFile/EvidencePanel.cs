@@ -14,6 +14,8 @@ public class EvidencePanel : MonoBehaviour
     [Header("Thông báo")]
     [SerializeField] private TMP_Text noEvidenceText;
 
+    private readonly ReusableUIList evidencePool = new ReusableUIList();
+
     private void OnEnable()
     {
         RefreshEvidenceList();
@@ -29,12 +31,7 @@ public class EvidencePanel : MonoBehaviour
             return;
         }
 
-        // Xóa danh sách cũ trước khi tạo lại.
-        foreach (Transform child in content)
-        {
-            child.gameObject.SetActive(false);
-            Destroy(child.gameObject);
-        }
+        evidencePool.Clear(content);
 
         List<CollectedEvidenceInfo> evidenceList =
             GameSessionData.GetCollectedEvidence();
@@ -48,10 +45,7 @@ public class EvidencePanel : MonoBehaviour
 
         foreach (CollectedEvidenceInfo evidence in evidenceList)
         {
-            GameObject card = Instantiate(
-                evidenceCardPrefab,
-                content
-            );
+            GameObject card = evidencePool.Rent(evidenceCardPrefab, content);
 
             Outline edge = card.GetComponent<Outline>();
             if (edge == null) edge = card.AddComponent<Outline>();
@@ -99,6 +93,7 @@ public class EvidencePanel : MonoBehaviour
                 evidenceImage.sprite = resolvedSprite;
                 evidenceImage.gameObject.SetActive(resolvedSprite != null);
             }
+            card.SetActive(true);
         }
     }
 }
