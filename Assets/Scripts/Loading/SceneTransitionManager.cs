@@ -11,7 +11,7 @@ public sealed class SceneTransitionManager : MonoBehaviour
     private CanvasGroup curtain;
     private bool busy, capture, activating;
     private string destination, redirect;
-    private StartupLoadingController view;
+    private StartupLoadingController view, cachedView;
     private float elapsed, work;
     private int lastTickFrame = -1;
     private bool opening;
@@ -108,9 +108,14 @@ public sealed class SceneTransitionManager : MonoBehaviour
             else curtain.alpha = 1f;
             if (loading)
             {
-                var go = new GameObject("LoadingView");
-                go.transform.SetParent(transform, false);
-                view = go.AddComponent<StartupLoadingController>();
+                if (cachedView == null)
+                {
+                    var go = new GameObject("LoadingView");
+                    go.transform.SetParent(transform, false);
+                    cachedView = go.AddComponent<StartupLoadingController>();
+                }
+                view = cachedView;
+                view.gameObject.SetActive(true);
                 view.Initialize();
                 if (!startup) view.SetContext(destination == null);
                 elapsed = work = 0f;
@@ -132,12 +137,12 @@ public sealed class SceneTransitionManager : MonoBehaviour
                 yield return Drive(job);
                 if (!jobFailed && !startup)
                 {
-                    // Give the UI a frame before synchronous validation.
+                    // Validate before committing or restoring; keep rendering between groups.
                     Tick(.86f);
                     yield return null;
-                    // Validate before deleting an existing Save or restoring session state.
-                    try { jobFailed = !GamePreloader.ValidateChapter(chapter); }
-                    catch (Exception e) { Debug.LogException(e); jobFailed = true; }
+                    bool valid = false;
+                    yield return Drive(GamePreloader.ValidateChapterAsync(chapter, ok => valid = ok), .86f);
+                    jobFailed = jobFailed || !valid;
                 }
                 if (!jobFailed && commit != null)
                 {
@@ -190,7 +195,8 @@ public sealed class SceneTransitionManager : MonoBehaviour
                 activating = true;
                 operation.allowSceneActivation = true;
                 while (!operation.isDone) yield return null;
-                // Let Awake/Start and sceneLoaded complete behind black.
+                // Keep the cover for two frames while Start/layout settles.
+                yield return null;
                 yield return null;
                 activating = false;
                 if (view != null && (string.IsNullOrEmpty(redirect) || redirect == SceneManager.GetActiveScene().name))
@@ -199,7 +205,7 @@ public sealed class SceneTransitionManager : MonoBehaviour
                     view.SetReady();
                     yield return new WaitForSecondsRealtime(.15f);
                     curtain.alpha = 1f;
-                    Destroy(view.gameObject); view = null;
+                    HideLoadingView();
                 }
                 destination = redirect;
                 if (++redirects > 4 && !string.IsNullOrEmpty(destination))
@@ -216,7 +222,7 @@ public sealed class SceneTransitionManager : MonoBehaviour
         }
         finally
         {
-            if (view != null) { Destroy(view.gameObject); view = null; }
+            HideLoadingView();
             curtain.alpha = 0f;
             curtain.blocksRaycasts = false;
             capture = activating = busy = false;
@@ -231,9 +237,16 @@ public sealed class SceneTransitionManager : MonoBehaviour
         }
     }
 
+    private void HideLoadingView()
+    {
+        if (view == null) return;
+        view.gameObject.SetActive(false);
+        view = null;
+    }
+
     private bool jobFailed;
     // Flatten nested coroutines so exceptions in preload cannot strand the black overlay.
-    private IEnumerator Drive(IEnumerator root)
+    private IEnumerator Drive(IEnumerator root, float fixedTarget = -1f)
     {
         jobFailed = false;
         var stack = new System.Collections.Generic.Stack<IEnumerator>();
@@ -250,15 +263,15 @@ public sealed class SceneTransitionManager : MonoBehaviour
             // Poll async requests so the progress/logo continues animating during resource loads.
             if (current is AsyncOperation operation)
             {
-                while (!operation.isDone) { Tick(.30f + .54f * Mathf.Clamp01(work)); yield return null; }
+                while (!operation.isDone) { Tick(fixedTarget >= 0f ? fixedTarget : .30f + .54f * Mathf.Clamp01(work)); yield return null; }
             }
             else
             {
-                Tick(.30f + .54f * Mathf.Clamp01(work));
+                Tick(fixedTarget >= 0f ? fixedTarget : .30f + .54f * Mathf.Clamp01(work));
                 yield return current;
             }
         }
-        Tick(.30f + .54f * Mathf.Clamp01(work));
+        Tick(fixedTarget >= 0f ? fixedTarget : .30f + .54f * Mathf.Clamp01(work));
     }
 
     private void Tick(float target)

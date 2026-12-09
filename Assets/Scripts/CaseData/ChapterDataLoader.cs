@@ -180,14 +180,21 @@ public class ChapterDataLoader : MonoBehaviour
 
     public static bool ValidateChapterResources(int chapterId)
     {
+        foreach (bool ok in ValidateChapterResourceSteps(chapterId))
+            if (!ok) return false;
+        return true;
+    }
+
+    public static IEnumerable<bool> ValidateChapterResourceSteps(int chapterId)
+    {
         ChapterDefinition config = ChapterDefinition.Load(chapterId, true);
-        if (config == null) return false;
+        if (config == null) { yield return false; yield break; }
 
         HashSet<string> chapterEvidenceIds = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
         for (int caseNumber = 1; caseNumber <= config.EvidencePoolFileCount; caseNumber++)
         {
             ChapterData chapter = LoadResource(config, config.GetCaseResourcePath(caseNumber));
-            if (chapter == null) return false;
+            if (chapter == null) { yield return false; yield break; }
 
             foreach (CaseItemData item in chapter.items)
             {
@@ -195,26 +202,32 @@ public class ChapterDataLoader : MonoBehaviour
                 {
                     Debug.LogError("[CHAPTER VALIDATION] Evidence ID bị rỗng hoặc trùng giữa các Case trong Chapter " + chapterId + ": " +
                         (item != null ? item.itemId : "null"));
-                    return false;
+                    yield return false; yield break;
                 }
             }
+            yield return true; // One evidence pool per step.
         }
 
         if (!MainStoryLoader.ValidateChapterData(chapterId))
         {
             Debug.LogError("[CHAPTER VALIDATION] MainStory/Branch fate không hợp lệ ở Chapter " + chapterId + ".");
-            return false;
+            yield return false; yield break;
         }
 
-        if (!ChapterContentValidator.ValidatePlayableChapter(chapterId, config, chapterEvidenceIds))
+        yield return true;
+        foreach (bool ok in ChapterContentValidator.ValidatePlayableChapterSteps(chapterId, config, chapterEvidenceIds))
         {
-            Debug.LogError("[CHAPTER VALIDATION] Có dữ liệu hỗ trợ không hợp lệ ở Chapter " + chapterId + ".");
-            return false;
+            if (!ok)
+            {
+                Debug.LogError("[CHAPTER VALIDATION] Có dữ liệu hỗ trợ không hợp lệ ở Chapter " + chapterId + ".");
+                yield return false; yield break;
+            }
+            yield return true;
         }
 
         Debug.Log("[CHAPTER VALIDATION] Đã kiểm tra " + config.EvidencePoolFileCount +
             " Case, " + chapterEvidenceIds.Count + " Evidence ID duy nhất và các JSON liên kết của Chapter " + chapterId + ".");
-        return true;
+        yield return true;
     }
 
 }

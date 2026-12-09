@@ -34,29 +34,41 @@ public static class ChapterContentValidator
 
     public static bool ValidatePlayableChapter(int chapterId, ChapterDefinition config, HashSet<string> allEvidenceIds)
     {
+        foreach (bool ok in ValidatePlayableChapterSteps(chapterId, config, allEvidenceIds))
+            if (!ok) return false;
+        return true;
+    }
+
+    public static IEnumerable<bool> ValidatePlayableChapterSteps(int chapterId, ChapterDefinition config, HashSet<string> allEvidenceIds)
+    {
         if (config == null || !config.isPlayable || allEvidenceIds == null || allEvidenceIds.Count == 0)
-            return false;
+        { yield return false; yield break; }
 
         CaseCharacterListData characters = CharacterDataRepository.Load(chapterId, true);
         if (characters == null || characters.characters == null || characters.characters.Length == 0)
-            return Fail("Không tải được Characters.json hoặc danh sách nhân vật rỗng.");
+            { yield return Fail("Không tải được Characters.json hoặc danh sách nhân vật rỗng."); yield break; }
 
         HashSet<string> characterIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (CaseCharacterInfo character in characters.characters)
         {
             if (character == null || string.IsNullOrWhiteSpace(character.characterId) ||
                 string.IsNullOrWhiteSpace(character.characterName) || !characterIds.Add(character.characterId.Trim()))
-                return Fail("Characters.json có nhân vật thiếu ID/tên hoặc ID trùng.");
+                { yield return Fail("Characters.json có nhân vật thiếu ID/tên hoặc ID trùng."); yield break; }
         }
 
-        if (!ValidateQuestions(config, characterIds)) return false;
-        if (!ValidateIntro(config, characterIds)) return false;
-        if (!ValidateStories(chapterId, config, allEvidenceIds, characterIds)) return false;
-        if (!ValidateCiphers(chapterId, config)) return false;
+        yield return true; // Characters
+        if (!ValidateQuestions(config, characterIds)) { yield return false; yield break; }
+        yield return true;
+        if (!ValidateIntro(config, characterIds)) { yield return false; yield break; }
+        yield return true;
+        if (!ValidateStories(chapterId, config, allEvidenceIds, characterIds)) { yield return false; yield break; }
+        yield return true;
+        if (!ValidateCiphers(chapterId, config)) { yield return false; yield break; }
+        yield return true;
         ValidateDeductionScaffold(chapterId, config, allEvidenceIds, characterIds);
 
         Debug.Log("[CHAPTER VALIDATION] Characters, Questions, Intro, Story và Cipher đã liên kết hợp lệ cho Chapter " + chapterId + ".");
-        return true;
+        yield return true;
     }
 
     private static bool ValidateQuestions(ChapterDefinition config, HashSet<string> characterIds)

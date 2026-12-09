@@ -11,6 +11,7 @@ public sealed class StartupLoadingController : MonoBehaviour
     private RawImage fill, status;
     private Text percent, contextText;
     private float shown;
+    private int displayedPercent = -1;
 
     // Existing StartupLoading scene keeps its serialized component and GUID.
     private void Start()
@@ -21,7 +22,11 @@ public sealed class StartupLoadingController : MonoBehaviour
 
     public void Initialize()
     {
-        BuildUI();
+        if (screen == null) BuildUI();
+        SetOpacity(1f);
+        SetReveal(0f);
+        if (contextText != null) contextText.enabled = false;
+        SetTexture(status, "Status");
         SetProgress(0f);
     }
 
@@ -45,6 +50,7 @@ public sealed class StartupLoadingController : MonoBehaviour
             contextText.color = new Color32(255, 224, 162, 255);
             contextText.raycastTarget = false;
         }
+        contextText.enabled = true;
         contextText.text = continuing ? "Đang khôi phục cuộc điều tra..." : "Đang chuẩn bị hồ sơ vụ án...";
     }
 
@@ -125,11 +131,11 @@ public sealed class StartupLoadingController : MonoBehaviour
     private static void SetTexture(RawImage image, string name)
     {
         string path = ArtPath + name;
-        image.texture = Resources.Load<Texture2D>(path);
+        image.texture = GameResourceCache.Load<Texture2D>(path);
         // Also accept a single Sprite if Unity imported the PNG as Sprite (2D and UI).
         if (image.texture == null)
         {
-            Sprite sprite = Resources.Load<Sprite>(path);
+            Sprite sprite = GameResourceCache.Load<Sprite>(path);
             if (sprite != null) image.texture = sprite.texture;
         }
         image.enabled = image.texture != null;
@@ -143,6 +149,11 @@ public sealed class StartupLoadingController : MonoBehaviour
         shown = Mathf.Clamp01(p);
         fill.rectTransform.sizeDelta = new Vector2(744f * shown, 18f);
         fill.uvRect = new UnityEngine.Rect(0f, 0f, shown, 1f);
-        percent.text = Mathf.FloorToInt(shown * 100f + .0001f) + "%";
+        int value = Mathf.FloorToInt(shown * 100f + .0001f);
+        if (value != displayedPercent)
+        {
+            displayedPercent = value;
+            percent.text = value + "%";
+        }
     }
 }

@@ -531,4 +531,20 @@ public static class GamePreloader
         MarkValidated(chapter);
         return true;
     }
+    // Main-thread validation, one bounded group per frame; retain the synchronous API for editor tools.
+    public static IEnumerator ValidateChapterAsync(int chapter, Action<bool> complete)
+    {
+        if (IsValidated(chapter)) { complete?.Invoke(true); yield break; }
+        var gm = GameManager.Instance;
+        if (gm == null || gm.GetComponent<ChapterDataLoader>() == null)
+        { complete?.Invoke(false); yield break; }
+
+        foreach (bool ok in ChapterDataLoader.ValidateChapterResourceSteps(chapter))
+        {
+            if (!ok) { complete?.Invoke(false); yield break; }
+            yield return null;
+        }
+        MarkValidated(chapter);
+        complete?.Invoke(true);
+    }
 }
