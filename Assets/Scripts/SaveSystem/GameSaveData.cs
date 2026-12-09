@@ -5,7 +5,7 @@ using UnityEngine;
 [Serializable]
 public class GameSaveData
 {
-    public int saveVersion = 9;
+    public int saveVersion = 11;
     public int chapterId;
     public string selectedBranchId;
     public string selectedKillerCharacterId;
@@ -14,7 +14,7 @@ public class GameSaveData
     public int viewingCaseNumber; // Case đang xem trong Explore, có thể là Case cũ.
     public string currentSceneName;
     public float remainingTime;
-    // Mức thời gian tối đa cho mỗi giai đoạn; giữ nguyên qua Continue.
+    // Giới hạn hiện tại sau mọi lần suy luận sai; giữ chính xác qua Continue.
     public float maxTimerPerStageSeconds;
     public bool hasSaveData;
     public string pendingSpecialEvidenceId;
@@ -22,7 +22,7 @@ public class GameSaveData
     public bool cipherWrongTransition; // Lưu lời dẫn chuyển vụ án sau khi giải mã sai.
     public bool cipherProtectionFailedTransition;
     public List<CipherOutcomeSaveData> cipherOutcomes = new List<CipherOutcomeSaveData>();
-    public bool finalChancePending; // Đã hoàn thành 4 vụ án và đang ở lượt điều tra cuối cùng.
+    public bool finalChancePending; // Đang ở lượt kết luận bắt buộc sau vụ án 4.
     public List<CaseSaveData> cases = new List<CaseSaveData>();
     public List<CollectedEvidenceSaveData> collectedEvidence = new List<CollectedEvidenceSaveData>();
     // Lời khai người chơi đã thu thập khi thẩm vấn (không sửa JSON gốc).

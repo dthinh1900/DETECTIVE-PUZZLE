@@ -18,14 +18,24 @@ public class ChapterDataLoader : MonoBehaviour
         return chapter;
     }
 
-    // Chapter 1: raw IDs A-F belong to victims; runtime IDs A-D belong to the case order.
+    // Chapters 1 and 2: raw IDs A-F belong to victims; runtime IDs A-D belong to the case order.
     public static void NormalizeSessionEvidence(int chapterId, int caseNumber, ChapterData chapter)
     {
-        if (chapterId != 1 || chapter == null || caseNumber < 1 || caseNumber > 4) return;
+        if ((chapterId != 1 && chapterId != 2) || chapter == null || caseNumber < 1 || caseNumber > 4) return;
         string prefix = ((char)('A' + caseNumber - 1)).ToString();
         foreach (CaseItemData item in chapter.items)
-            if (item != null && !string.IsNullOrEmpty(item.itemId))
-                item.itemId = prefix + item.itemId.Substring(1);
+        {
+            if (item == null || string.IsNullOrEmpty(item.itemId)) continue;
+            item.itemId = prefix + item.itemId.Substring(1);
+            if (caseNumber == 4 && item.itemId == "D006")
+            {
+                // Vật phẩm 006 ở vụ cuối là vật giả, không tiết lộ Story đặc biệt.
+                if (item.itemName == "Nhật ký của Giang") item.description = "Một cuốn nhật ký cũ của Giang.";
+                else if (item.itemName == "Sổ cá cược Dũng") item.description = "Một cuốn sổ cá nhân cũ của Dũng.";
+                else item.description = "Một tài liệu cá nhân cũ của nạn nhân.";
+                item.decoyDetail = "Chưa phát hiện ghi chép đủ liên hệ với vụ án.";
+            }
+        }
         foreach (CaseBranchData branch in chapter.branches)
         {
             if (branch == null) continue;
@@ -42,7 +52,7 @@ public class ChapterDataLoader : MonoBehaviour
     // Inverse lookup for every image consumer, including restored saves and old cases.
     public static string GetSourceEvidenceId(int chapterId, string sessionId, string branchId)
     {
-        if (chapterId != 1 || string.IsNullOrEmpty(sessionId) || sessionId.Length != 4) return sessionId;
+        if ((chapterId != 1 && chapterId != 2) || string.IsNullOrEmpty(sessionId) || sessionId.Length != 4) return sessionId;
         int caseNumber = sessionId[0] - 'A' + 1;
         if (caseNumber < 1 || caseNumber > 4) return sessionId;
         ChapterDefinition config = ChapterDefinition.Load(chapterId);
@@ -55,7 +65,7 @@ public class ChapterDataLoader : MonoBehaviour
         return sessionId;
     }
 
-    private ChapterData LoadResource(ChapterDefinition config, string resourcePath)
+    private static ChapterData LoadResource(ChapterDefinition config, string resourcePath)
     {
         if (string.IsNullOrWhiteSpace(resourcePath))
         {
@@ -63,7 +73,7 @@ public class ChapterDataLoader : MonoBehaviour
             return null;
         }
 
-        TextAsset jsonFile = Resources.Load<TextAsset>(resourcePath);
+        TextAsset jsonFile = GameResourceCache.Load<TextAsset>(resourcePath);
         if (jsonFile == null)
         {
             Debug.LogError("[CASE DATA] Không tìm thấy Resources/" + resourcePath + ".json");
@@ -166,7 +176,9 @@ public class ChapterDataLoader : MonoBehaviour
     /// Kiểm tra toàn bộ Evidence pool của một Chapter trước khi random Branch.
     /// Evidence ID phải duy nhất trong phạm vi Chapter vì Story/Timeline tham chiếu bằng ID.
     /// </summary>
-    public bool ValidateAllCasesForChapter(int chapterId)
+    public bool ValidateAllCasesForChapter(int chapterId) => ValidateChapterResources(chapterId);
+
+    public static bool ValidateChapterResources(int chapterId)
     {
         ChapterDefinition config = ChapterDefinition.Load(chapterId, true);
         if (config == null) return false;

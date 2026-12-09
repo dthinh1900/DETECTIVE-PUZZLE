@@ -29,6 +29,13 @@ public class MainStory : MonoBehaviour
     [SerializeField] private GameObject winPanel;
     [SerializeField] private GameObject losePanel;
 
+    [Header("Thông báo huy hiệu")]
+    [SerializeField] private GameObject badgeNoticePanel;
+    [SerializeField] private TMP_Text badgeNoticeTitle;
+    [SerializeField] private TMP_Text badgeNoticeDescription;
+    [SerializeField] private Image badgeNoticeImage;
+    [SerializeField] private Button badgeNoticeContinueButton;
+
     private MainStoryCaseData currentCaseData;
     private readonly List<MainStoryDialogueData> endingDialogues = new List<MainStoryDialogueData>();
     private int endingDialogueIndex;
@@ -44,6 +51,9 @@ public class MainStory : MonoBehaviour
         losePanel = losePanel != null ? losePanel : FindSceneObject("Panel_Lose");
         if (winPanel != null) winPanel.SetActive(false);
         if (losePanel != null) losePanel.SetActive(false);
+        if (badgeNoticePanel != null) badgeNoticePanel.SetActive(false);
+        if (badgeNoticeContinueButton != null)
+            badgeNoticeContinueButton.onClick.AddListener(CloseBadgeNotice);
 
         if (GameManager.Instance != null && GameManager.Instance.IsEndingPending)
         {
@@ -51,8 +61,8 @@ public class MainStory : MonoBehaviour
             return;
         }
 
-        // Chapter 1 kết thúc ngay ở Case 4, không mở MainStory tử vong thứ năm.
-        if (GameManager.Instance != null && GameManager.Instance.SelectedChapter == 1 &&
+        // Cả hai chương kết thúc điều tra ở Case 4, không mở vụ điều tra thứ năm.
+        if (GameManager.Instance != null &&
             CaseSessionData.IsSessionStarted &&
             CaseSessionData.CurrentCaseNumber >= CaseSessionData.InvestigationCaseCount)
         {
@@ -110,7 +120,7 @@ public class MainStory : MonoBehaviour
             return;
         }
 
-        if (GameManager.Instance != null && GameManager.Instance.SelectedChapter == 1)
+        if (GameManager.Instance != null)
         {
             if (GameManager.Instance.IsCipherWrongTransition)
                 currentCaseData.dialogues.Insert(0, new MainStoryDialogueData {
@@ -175,7 +185,15 @@ public class MainStory : MonoBehaviour
                 : (!string.IsNullOrWhiteSpace(characterId)
                     ? CharacterDataRepository.GetDisplayName(chapterId, characterId)
                     : ResolveSpeakerName(dialogue.speaker));
-            dialogueText.text = "<b>" + speakerName + "</b>\n\n" + dialogue.text;
+            string displayText = dialogue.text ?? string.Empty;
+            if (isEndingMode)
+            {
+                string killerName = CharacterDataRepository.GetDisplayName(chapterId, CaseSessionData.SelectedKillerCharacterId);
+                string evidenceName = GameManager.Instance != null ? GameManager.Instance.EndingEvidenceName : null;
+                displayText = displayText.Replace("@KILLER_NAME", killerName)
+                    .Replace("@EVIDENCE_NAME", string.IsNullOrWhiteSpace(evidenceName) ? "Vật chứng đã chọn" : evidenceName);
+            }
+            dialogueText.text = "<b>" + speakerName + "</b>\n\n" + displayText;
         }
 
         if (backgroundImage != null && !string.IsNullOrWhiteSpace(dialogue.backgroundId))
@@ -289,7 +307,7 @@ public class MainStory : MonoBehaviour
 
         int chapterId = GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1;
         string resourcePath = "Chapters/Chapter" + chapterId.ToString("00") + "/EndingDialogue";
-        TextAsset json = Resources.Load<TextAsset>(resourcePath);
+        TextAsset json = GameResourceCache.Load<TextAsset>(resourcePath);
         EndingDialogueData data = json != null ? JsonUtility.FromJson<EndingDialogueData>(json.text) : null;
         string endingType = GameManager.Instance != null ? GameManager.Instance.EndingType : string.Empty;
 
@@ -305,7 +323,7 @@ public class MainStory : MonoBehaviour
 
         if (endingType.EndsWith("Lose", StringComparison.OrdinalIgnoreCase))
         {
-            if (chapterId == 1 && endingType == "FinalLose")
+            if (endingType == "FinalLose")
             {
                 EndingBranchLoseData branchLose = data != null && data.branchLoseDialogues != null
                     ? data.branchLoseDialogues.Find(x => x != null &&
@@ -321,14 +339,21 @@ public class MainStory : MonoBehaviour
         }
         else
         {
-            // Cipher: mở đầu bằng đoạn giăng bẫy/bắt hung thủ.
+            // Mở đầu -> thú nhận theo nhánh -> các vụ đã xảy ra -> chốt.
+            EndingBranchWinData branchWin = data != null && data.branchWinDialogues != null
+                ? data.branchWinDialogues.Find(x => x != null && string.Equals(x.branchId, CaseSessionData.SelectedBranchId, StringComparison.OrdinalIgnoreCase))
+                : null;
+            bool useBranchWin = branchWin != null && branchWin.dialogues != null && branchWin.dialogues.Count > 0;
             if (endingType == "CipherWin")
                 AddDialogues(data != null ? data.cipherTrapDialogues : null);
+            else if (useBranchWin && endingType == "DeductionWin")
+                AddDialogues(data.deductionFinalDialogues);
+            if (useBranchWin) AddDialogues(branchWin.dialogues);
 
-            if (chapterId == 1 && data != null && data.caseExplanations != null)
+            if (data != null && data.caseExplanations != null)
             {
                 EndingCaseExplanationData introExplanation = data.caseExplanations.Find(x =>
-                    x != null && string.Equals(x.targetId, "MINH", StringComparison.OrdinalIgnoreCase));
+                    x != null && string.Equals(x.targetId, chapterId == 1 ? "MINH" : "KHAI", StringComparison.OrdinalIgnoreCase));
                 if (introExplanation != null) AddDialogues(introExplanation.dialogues);
             }
 
@@ -336,9 +361,7 @@ public class MainStory : MonoBehaviour
             List<string> deathOrder = CaseSessionData.GetDeathOrder();
             // Khi giải Cipher trong Investigation, Case hiện tại vẫn đang diễn ra;
             // chỉ giải thích các Case đã hoàn tất trước đó. Deduction chỉ xuất hiện sau Case cuối.
-            int completedCases = chapterId == 1 || endingType == "CipherWin"
-                ? Mathf.Max(0, CaseSessionData.CurrentCaseNumber - 1)
-                : Mathf.Max(0, CaseSessionData.CurrentCaseNumber);
+            int completedCases = Mathf.Max(0, CaseSessionData.CurrentCaseNumber - 1);
             int casesToExplain = Mathf.Min(completedCases, deathOrder.Count);
             for (int i = 0; i < casesToExplain; i++)
             {
@@ -354,7 +377,8 @@ public class MainStory : MonoBehaviour
             }
 
             // Deduction kết thúc bằng lời chốt hung thủ; Cipher đã có đoạn giăng bẫy riêng.
-            if (endingType == "DeductionWin")
+            if (useBranchWin) AddDialogues(data.winClosingDialogues);
+            else if (endingType == "DeductionWin")
                 AddDialogues(data != null ? data.deductionFinalDialogues : null);
         }
 
@@ -394,15 +418,16 @@ public class MainStory : MonoBehaviour
         if (storyPanel != null) storyPanel.SetActive(false);
         if (endPanel != null) endPanel.SetActive(false);
 
-        if (GameManager.Instance != null && GameManager.Instance.SelectedChapter == 1 &&
+        if (GameManager.Instance != null &&
             GameManager.Instance.EndingType == "FinalLose")
         {
             string finalTarget = CaseSessionData.GetDeadCharacterAfterCase(CaseSessionData.InvestigationCaseCount);
             if (!string.IsNullOrWhiteSpace(finalTarget))
-                GameSessionData.MarkCharacterDead(1, finalTarget);
+                GameSessionData.MarkCharacterDead(GameManager.Instance.SelectedChapter, finalTarget);
         }
 
         bool won = GameManager.Instance != null && GameManager.Instance.IsEndingWin;
+        AudioManager.EndingMusic(won);
         if (winPanel != null) winPanel.SetActive(won);
         if (losePanel != null) losePanel.SetActive(!won);
         if (winPanel == null && won)
@@ -410,7 +435,45 @@ public class MainStory : MonoBehaviour
         if (losePanel == null && !won)
             Debug.LogError("[ENDING] Không tìm thấy Panel_Lose trong MainStory.");
 
+        if (won) ShowBadgeNotice();
         Debug.Log("[ENDING] Đã hoàn thành hội thoại. Hiển thị " + (won ? "Panel_Win" : "Panel_Lose"));
+    }
+
+    private void ShowBadgeNotice()
+    {
+        GameManager gm = GameManager.Instance;
+        if (gm == null || badgeNoticePanel == null || badgeNoticeContinueButton == null ||
+            badgeNoticeTitle == null || badgeNoticeDescription == null || badgeNoticeImage == null) return;
+        if (!gm.TryConsumeBadgeNotice(out int chapterId, out string branchId, out bool firstAward)) return;
+
+        int index = CollectionProgress.GetBadgeIndex(chapterId, branchId);
+        if (index < 0) return;
+        string badgeId = CollectionProgress.GetBadgeId(index);
+        Sprite sprite = GameResourceCache.Load<Sprite>("Collection/Badges/" + badgeId);
+        badgeNoticeImage.sprite = sprite;
+        badgeNoticeImage.gameObject.SetActive(sprite != null);
+        badgeNoticeTitle.text = firstAward ? "NHẬN HUY HIỆU MỚI" : "NHẬN HUY HIỆU";
+        string badgeName = "Chương " + chapterId + " – Nhánh " + (index % 3 + 1);
+        badgeNoticeDescription.text = firstAward
+            ? badgeName + "\nHuy hiệu đã được thêm vào sổ sưu tầm."
+            : badgeName + "\n(Đã sở hữu trong sổ sưu tầm)";
+        badgeNoticePanel.transform.SetAsLastSibling();
+        badgeNoticePanel.SetActive(true);
+        if (UnityEngine.EventSystems.EventSystem.current != null)
+            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(badgeNoticeContinueButton.gameObject);
+    }
+
+    private void CloseBadgeNotice()
+    {
+        if (badgeNoticePanel != null) badgeNoticePanel.SetActive(false);
+        if (UnityEngine.EventSystems.EventSystem.current != null)
+            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(null);
+    }
+
+    private void OnDestroy()
+    {
+        if (badgeNoticeContinueButton != null)
+            badgeNoticeContinueButton.onClick.RemoveListener(CloseBadgeNotice);
     }
 
     private void ConfigureNextButton()
@@ -439,7 +502,7 @@ public class MainStory : MonoBehaviour
 
     public void BackToMainMenu()
     {
-        SceneManager.LoadScene("MainMenu");
+        SceneTransitionManager.Load("MainMenu");
     }
 
     // Giữ nguyên OnClick đã gán trong Scene.
@@ -455,7 +518,7 @@ public class MainStory : MonoBehaviour
         if (GameManager.Instance != null)
             GameManager.Instance.ReturnToInvestigationAfterEnding();
         else
-            SceneManager.LoadScene("Investigation");
+            SceneTransitionManager.Load("Investigation");
     }
 
     public void StartNextChapter()
@@ -477,7 +540,7 @@ public class MainStory : MonoBehaviour
             if (GameManager.Instance != null)
                 GameManager.Instance.CompleteFinalChance();
 
-            SceneManager.LoadScene("Deduction");
+            SceneTransitionManager.Load("Deduction");
             return;
         }
 
@@ -542,7 +605,7 @@ public class MainStory : MonoBehaviour
 
         Debug.Log("[MAIN STORY] Bắt đầu Vụ án " + nextCaseNumber +
                   " | Branch: " + CaseSessionData.SelectedBranchId);
-        SceneManager.LoadScene("Investigation");
+        SceneTransitionManager.Load("Investigation");
     }
 
     // PUBLIC: gắn hàm này vào Button trong EndPanel để quay về Investigation.
@@ -578,17 +641,7 @@ public class MainStory : MonoBehaviour
                 return;
             }
 
-            if (GameManager.Instance.SelectedChapter == 1)
-            {
-                GameManager.Instance.BeginMandatoryDeduction();
-                return;
-            }
-
-            // Đánh dấu lượt điều tra cuối và chạy lại đồng hồ.
-            // Không tăng CurrentCaseNumber và không xóa chứng cứ đã lưu của Case 4.
-            GameManager.Instance.BeginFinalChanceInvestigation();
-            isTransitioning = true;
-            SceneManager.LoadScene("Investigation");
+            GameManager.Instance.BeginMandatoryDeduction();
             return;
         }
 

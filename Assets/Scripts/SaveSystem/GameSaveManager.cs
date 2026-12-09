@@ -38,7 +38,7 @@ public static class GameSaveManager
             GameSaveData data = JsonUtility.FromJson<GameSaveData>(File.ReadAllText(SavePath, Encoding.UTF8));
             if (data == null || !data.hasSaveData) return null;
             if (data.saveVersion != 3 && data.saveVersion != 4 &&
-                data.saveVersion != 5 && data.saveVersion != 6 && data.saveVersion != 7 && data.saveVersion != 8 && data.saveVersion != 9)
+                data.saveVersion != 5 && data.saveVersion != 6 && data.saveVersion != 7 && data.saveVersion != 8 && data.saveVersion != 9 && data.saveVersion != 10 && data.saveVersion != 11)
             {
                 Debug.LogWarning("[SAVE] Save không tương thích với cấu trúc hiện tại. Hãy bắt đầu New Game.");
                 return null;
@@ -46,6 +46,14 @@ public static class GameSaveManager
 
             if (data.chapterId == 1 && data.saveVersion < 9)
             { Debug.LogWarning("[SAVE] Save Chapter 1 trước bản test mới: cần New Game."); return null; }
+
+            // Save C2 trước khi đồng bộ có thể đã ghi nhận mục tiêu cuối tử vong.
+            // Không khôi phục lượt điều tra cuối cũ thành lượt kết luận bắt buộc mới.
+            if (data.chapterId == 2 && data.saveVersion < 10 && data.finalChancePending)
+            {
+                Debug.LogWarning("[SAVE] Lượt cuối Chương 2 thuộc luật chơi cũ. Hãy bắt đầu New Game.");
+                return null;
+            }
 
             // Các Save Version 3-6 được nâng cấu trúc lên Version 7 khi đọc.
             // Những trường mới (imageResourcePath) là tùy chọn nên Save cũ vẫn đọc được.

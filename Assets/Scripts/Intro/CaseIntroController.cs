@@ -122,7 +122,7 @@ public class CaseIntroController : MonoBehaviour
                 return;
             }
 
-            if (!loader.ValidateAllCasesForChapter(selectedChapter))
+            if (!GamePreloader.ValidateChapter(selectedChapter))
             {
                 Debug.LogError("[INTRO] Dữ liệu Chapter " + selectedChapter + " chưa vượt qua kiểm tra toàn bộ Case/Branch. Chưa random Branch.");
                 return;
@@ -185,7 +185,7 @@ public class CaseIntroController : MonoBehaviour
         // Chapter 1
         ChapterDefinition config = ChapterDefinition.Load(selectedChapter, true);
         if (config != null && !string.IsNullOrWhiteSpace(config.introDialogueResourcePath))
-            selectedIntroJson = Resources.Load<TextAsset>(config.introDialogueResourcePath);
+            selectedIntroJson = GameResourceCache.Load<TextAsset>(config.introDialogueResourcePath);
 
         if (selectedIntroJson == null)
         {
@@ -228,7 +228,7 @@ public class CaseIntroController : MonoBehaviour
         TextAsset selectedSummaryJson = null;
         ChapterDefinition config = ChapterDefinition.Load(selectedChapter, true);
         if (config != null && !string.IsNullOrWhiteSpace(config.introSummaryResourcePath))
-            selectedSummaryJson = Resources.Load<TextAsset>(config.introSummaryResourcePath);
+            selectedSummaryJson = GameResourceCache.Load<TextAsset>(config.introSummaryResourcePath);
 
 
         if (selectedSummaryJson == null)
@@ -547,7 +547,7 @@ public class CaseIntroController : MonoBehaviour
             $"Branch {CaseSessionData.SelectedBranchId} - Hung thủ {CaseSessionData.SelectedKillerCharacterId}"
         );
 
-        SceneManager.LoadScene("Investigation");
+        SceneTransitionManager.Load("Investigation");
     }
 
     private Coroutine dialogueAnimationCoroutine;

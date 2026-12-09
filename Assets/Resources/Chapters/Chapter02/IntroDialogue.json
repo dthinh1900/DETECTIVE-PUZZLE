@@ -2,20 +2,52 @@
   "dialogues": [
     {
       "speaker": "Thịnh",
-      "text": "Bắt đầu chương 2",
-      "backgroundIndex": 0,
-      "backgroundId": "BG_Story1"
-    },
-    {
-      "speaker": "Thịnh",
-      "text": "Đường đường là 1 thám tử chả lẽ nay lại phải ngủ giữa rừng sao?!",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_IntroCity",
+      "text": "Khải hẹn mình nhận bản lưu dự án. Ba năm trước Yến qua đời sau một tai nạn công trình; hồ sơ chính thức vẫn còn nhiều câu hỏi.",
       "backgroundIndex": -1
     },
     {
       "speaker": "Thịnh",
-      "text": "Ồ, có một chiếc xe đang tới! MÌnh đúng là quá may mắn mà! Làm ơn giúp tôi với...!",
-      "backgroundIndex": 1,
-      "backgroundId": "BG_Story2"
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_IntroCity",
+      "text": "Mười người có liên quan được mời đến để đối chiếu tài liệu. Hôm nay không phải buổi kết luận tội danh.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Hạnh",
+      "speakerCharacterId": "HANH",
+      "backgroundId": "BG_Explore_KHAI",
+      "text": "Anh Thịnh! Ông Khải nằm trong phòng, tôi gọi không thấy trả lời.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Phúc",
+      "speakerCharacterId": "PHUC",
+      "backgroundId": "BG_Explore_KHAI",
+      "text": "Tôi đã gọi cấp cứu và báo công an. Đồng nghiệp đang giữ nguyên hiện trường.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_Explore_KHAI",
+      "text": "Mọi người hãy đứng ngoài. Không ai tự ý di chuyển đồ vật.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_Explore_KHAI",
+      "text": "Khải đã tử vong. Trên bàn còn hồ sơ chưa bàn giao và một phong thư chứa mật mã.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_Explore_KHAI",
+      "text": "Lực lượng hỗ trợ sẽ xác minh ngoại phạm và kết quả giám định. Mình cần thu thập vật chứng, hỏi đúng người và phân biệt sự thật với giả thuyết.",
+      "backgroundIndex": -1
     }
   ]
 }

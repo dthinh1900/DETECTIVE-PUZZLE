@@ -1,0 +1,208 @@
+{
+  "chapterId": "CH02",
+  "items": [
+    {
+      "itemId": "F001",
+      "itemName": "Phiếu khám nghiệm",
+      "description": "Phiếu khám nghiệm được ghi nhận tại phòng y tế.",
+      "decoyDetail": "Khám nghiệm xác định Linh tử vong do chấn thương, không phải sự cố y tế."
+    },
+    {
+      "itemId": "F002",
+      "itemName": "Túi đựng tài liệu nhỏ",
+      "description": "Túi đựng tài liệu nhỏ được ghi nhận tại phòng y tế.",
+      "decoyDetail": "Túi chứa bản sao tài liệu Linh chuẩn bị bàn giao; nội dung liên quan lời kể của Yến."
+    },
+    {
+      "itemId": "F003",
+      "itemName": "Khăn mặt bị xê dịch",
+      "description": "Khăn mặt bị xê dịch được ghi nhận tại phòng y tế.",
+      "decoyDetail": "Khăn bị xê dịch trong cuộc giằng co; dấu vết được đối chiếu với kết quả khám nghiệm."
+    },
+    {
+      "itemId": "F004",
+      "itemName": "Lịch trực",
+      "description": "Lịch trực được ghi nhận tại phòng y tế.",
+      "decoyDetail": "Lịch trực ghi một cuộc hẹn riêng để trao lại tài liệu."
+    },
+    {
+      "itemId": "F005",
+      "itemName": "Phiếu tiếp nhận khách",
+      "description": "Phiếu tiếp nhận khách được ghi nhận tại phòng y tế.",
+      "decoyDetail": "Phiếu tiếp nhận có phiên chưa xác định; lời khai độc lập và dữ liệu xác thực liên kết người nhận với cuộc đối đầu."
+    },
+    {
+      "itemId": "F006",
+      "itemName": "Bản in lời kể của Yến",
+      "description": "Bản in lời kể của Yến được ghi nhận tại phòng y tế.",
+      "decoyDetail": "Linh lưu lời kể của Yến về áp lực trước tai nạn; cô không tham gia sửa hồ sơ."
+    },
+    {
+      "itemId": "F007",
+      "itemName": "Kem đánh răng",
+      "description": "Kem đánh răng được ghi nhận tại phòng y tế.",
+      "decoyDetail": "Kem đánh răng thuộc tủ nghỉ trực."
+    },
+    {
+      "itemId": "F008",
+      "itemName": "Dầu gội",
+      "description": "Dầu gội được ghi nhận tại phòng y tế.",
+      "decoyDetail": "Dầu gội dùng sinh hoạt cá nhân."
+    },
+    {
+      "itemId": "F009",
+      "itemName": "Sữa tắm",
+      "description": "Sữa tắm được ghi nhận tại phòng y tế.",
+      "decoyDetail": "Sữa tắm thuộc khu vệ sinh nhân viên."
+    },
+    {
+      "itemId": "F010",
+      "itemName": "Xà phòng",
+      "description": "Xà phòng được ghi nhận tại phòng y tế.",
+      "decoyDetail": "Xà phòng dùng rửa tay."
+    },
+    {
+      "itemId": "F011",
+      "itemName": "Khăn tắm",
+      "description": "Khăn tắm được ghi nhận tại phòng y tế.",
+      "decoyDetail": "Khăn tắm sạch trong tủ."
+    },
+    {
+      "itemId": "F012",
+      "itemName": "Lược",
+      "description": "Lược được ghi nhận tại phòng y tế.",
+      "decoyDetail": "Lược thuộc đồ cá nhân."
+    },
+    {
+      "itemId": "F013",
+      "itemName": "Dao cạo",
+      "description": "Dao cạo được ghi nhận tại phòng y tế.",
+      "decoyDetail": "Dao cạo không liên quan thương tích theo giám định."
+    },
+    {
+      "itemId": "F014",
+      "itemName": "Bọt cạo râu",
+      "description": "Bọt cạo râu được ghi nhận tại phòng y tế.",
+      "decoyDetail": "Bọt cạo râu trong tủ dùng chung."
+    },
+    {
+      "itemId": "F015",
+      "itemName": "Nước hoa",
+      "description": "Nước hoa được ghi nhận tại phòng y tế.",
+      "decoyDetail": "Nước hoa thuộc đồ cá nhân của nhân viên."
+    },
+    {
+      "itemId": "F016",
+      "itemName": "Sữa rửa mặt",
+      "description": "Sữa rửa mặt được ghi nhận tại phòng y tế.",
+      "decoyDetail": "Sữa rửa mặt không liên quan vụ án."
+    },
+    {
+      "itemId": "F017",
+      "itemName": "Giấy vệ sinh",
+      "description": "Giấy vệ sinh được ghi nhận tại phòng y tế.",
+      "decoyDetail": "Giấy vệ sinh còn trong tủ."
+    },
+    {
+      "itemId": "F018",
+      "itemName": "Túi đồ cá nhân",
+      "description": "Túi đồ cá nhân được ghi nhận tại phòng y tế.",
+      "decoyDetail": "Túi cá nhân chứa đồ sinh hoạt."
+    },
+    {
+      "itemId": "F019",
+      "itemName": "Nước rửa tay",
+      "description": "Nước rửa tay được ghi nhận tại phòng y tế.",
+      "decoyDetail": "Nước rửa tay dùng thường lệ."
+    },
+    {
+      "itemId": "F020",
+      "itemName": "Thùng rác",
+      "description": "Thùng rác được ghi nhận tại phòng y tế.",
+      "decoyDetail": "Thùng rác chỉ chứa rác sinh hoạt đã kiểm tra."
+    }
+  ],
+  "branches": [
+    {
+      "branchId": "BR01",
+      "specialEvidenceId": "F006",
+      "significantEvidenceId": "F005",
+      "correctEvidence": [
+        {
+          "itemId": "F001",
+          "killerInfo": "Khám nghiệm xác định Linh tử vong do chấn thương, không phải sự cố y tế."
+        },
+        {
+          "itemId": "F002",
+          "killerInfo": "Túi chứa bản sao tài liệu Linh chuẩn bị bàn giao; nội dung liên quan lời kể của Yến."
+        },
+        {
+          "itemId": "F003",
+          "killerInfo": "Khăn bị xê dịch trong cuộc giằng co; dấu vết được đối chiếu với kết quả khám nghiệm."
+        },
+        {
+          "itemId": "F004",
+          "killerInfo": "Lịch trực ghi một cuộc hẹn riêng để trao lại tài liệu."
+        },
+        {
+          "itemId": "F005",
+          "killerInfo": "Phiếu tiếp nhận có phiên R-17; lời khai độc lập và dữ liệu xác thực liên kết người nhận với cuộc đối đầu."
+        }
+      ]
+    },
+    {
+      "branchId": "BR02",
+      "specialEvidenceId": "F006",
+      "significantEvidenceId": "F005",
+      "correctEvidence": [
+        {
+          "itemId": "F001",
+          "killerInfo": "Khám nghiệm xác định Linh tử vong do chấn thương, không phải sự cố y tế."
+        },
+        {
+          "itemId": "F002",
+          "killerInfo": "Túi chứa bản sao tài liệu Linh chuẩn bị bàn giao; nội dung liên quan lời kể của Yến."
+        },
+        {
+          "itemId": "F003",
+          "killerInfo": "Khăn bị xê dịch trong cuộc giằng co; dấu vết được đối chiếu với kết quả khám nghiệm."
+        },
+        {
+          "itemId": "F004",
+          "killerInfo": "Lịch trực ghi một cuộc hẹn riêng để trao lại tài liệu."
+        },
+        {
+          "itemId": "F005",
+          "killerInfo": "Phiếu tiếp nhận có phiên K-04; lời khai độc lập và dữ liệu xác thực liên kết người nhận với cuộc đối đầu."
+        }
+      ]
+    },
+    {
+      "branchId": "BR03",
+      "specialEvidenceId": "F006",
+      "significantEvidenceId": "F005",
+      "correctEvidence": [
+        {
+          "itemId": "F001",
+          "killerInfo": "Khám nghiệm xác định Linh tử vong do chấn thương, không phải sự cố y tế."
+        },
+        {
+          "itemId": "F002",
+          "killerInfo": "Túi chứa bản sao tài liệu Linh chuẩn bị bàn giao; nội dung liên quan lời kể của Yến."
+        },
+        {
+          "itemId": "F003",
+          "killerInfo": "Khăn bị xê dịch trong cuộc giằng co; dấu vết được đối chiếu với kết quả khám nghiệm."
+        },
+        {
+          "itemId": "F004",
+          "killerInfo": "Lịch trực ghi một cuộc hẹn riêng để trao lại tài liệu."
+        },
+        {
+          "itemId": "F005",
+          "killerInfo": "Phiếu tiếp nhận có phiên Q-12; lời khai độc lập và dữ liệu xác thực liên kết người nhận với cuộc đối đầu."
+        }
+      ]
+    }
+  ]
+}

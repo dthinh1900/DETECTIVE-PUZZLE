@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -188,7 +188,7 @@ public class TimelineController : MonoBehaviour
     {
         if (!string.IsNullOrWhiteSpace(title) && !string.IsNullOrWhiteSpace(summary)) return;
         if (config == null || string.IsNullOrWhiteSpace(config.timelineIntroResourcePath)) return;
-        TextAsset introJson = Resources.Load<TextAsset>(config.timelineIntroResourcePath);
+        TextAsset introJson = GameResourceCache.Load<TextAsset>(config.timelineIntroResourcePath);
         if (introJson == null) return;
         IntroSummaryData data = JsonUtility.FromJson<IntroSummaryData>(introJson.text);
         if (data == null) return;
@@ -198,56 +198,109 @@ public class TimelineController : MonoBehaviour
 
     private void BuildCaseSection(MainStoryData storyData, int caseNumber, int chapterId, ChapterDefinition config)
     {
-        MainStoryCaseData caseData = FindCaseData(storyData, caseNumber);
-        if (caseData == null)
-        {
-            Debug.LogWarning("[TIMELINE] Không tìm thấy Case " + caseNumber + " cho Branch " + CaseSessionData.SelectedBranchId + ".");
-            return;
-        }
+        BuildInvestigationCaseSection(storyData, caseNumber, config);
+    }
 
+    // MainStory case N describes the transition to investigation N+1.
+    // Use the preceding transition only when the corresponding investigation has started.
+    private void BuildInvestigationCaseSection(MainStoryData mainStory, int caseNumber, ChapterDefinition config)
+    {
+        if (caseNumber > CaseSessionData.CurrentCaseNumber) return;
+        int chapterId = config.chapterId;
         bool completed = GameSessionData.IsTimelineCaseCompleted(chapterId, caseNumber);
-        List<CollectedEvidenceInfo> correctEvidence = new List<CollectedEvidenceInfo>();
-        List<CollectedEvidenceInfo> specialEvidence = new List<CollectedEvidenceInfo>();
-        GetImportantEvidence(chapterId, caseNumber, config, correctEvidence, specialEvidence);
-        List<TimelineStatementChangeSaveData> statementChanges =
-            GameSessionData.GetTimelineStatementChanges(chapterId, caseNumber, CaseSessionData.SelectedBranchId);
+        MainStoryCaseData transition = caseNumber > 1 ? FindCaseData(mainStory, caseNumber - 1) : null;
+        string title = caseNumber == 1 ? (chapterId == 1 ? "VỤ ÁN 01 – MINH" : "VỤ ÁN 01 – KHẢI") :
+            (transition != null ? transition.title : "VỤ ÁN " + caseNumber.ToString("00"));
+        string summary = caseNumber == 1 ?
+            (chapterId == 1
+                ? "Chi phát hiện Minh tử vong trong phòng ngủ. Thịnh tìm thấy một phong thư chứa mật mã và bắt đầu điều tra."
+                : "Thịnh phát hiện Khải tử vong tại phòng giám đốc và bắt đầu điều tra.") :
+            (transition != null ? transition.summary : null);
 
-        bool hasDiscovery = correctEvidence.Count > 0 || specialEvidence.Count > 0 || statementChanges.Count > 0;
-        int currentCaseNumber = CaseSessionData.CurrentCaseNumber;
-        bool unlocked = currentCaseNumber > 0 && caseNumber <= currentCaseNumber;
-        bool locked = !completed && !unlocked && !hasDiscovery;
+        GameObject card = CreateCard("RuntimeTimeline_Case_" + caseNumber.ToString("00"),
+            "BG_CaseCard", CardBackground, -1f);
+        AddText(card.transform, title, 19f, FontStyles.Bold, AccentGold);
+        AddText(card.transform, completed ? "ĐÃ KHÉP LẠI" :
+            (caseNumber == CaseSessionData.CurrentCaseNumber ? "ĐANG ĐIỀU TRA" : "ĐÃ QUA"),
+            12.5f, FontStyles.Bold, completed ? SuccessGreen : MutedText);
+        CreateInfoSection(card.transform, "DIỄN BIẾN", summary, "BG_CaseSummary");
 
-        GameObject card = CreateCard("RuntimeTimeline_Case_" + caseNumber.ToString("00"), "BG_CaseCard", CardBackground, -1f);
-        string visibleTitle = completed ? caseData.title : (locked ? "VỤ ÁN " + caseNumber.ToString("00") : "HỒ SƠ VỤ ÁN " + caseNumber.ToString("00"));
-        string status = completed ? "ĐÃ KHÉP LẠI" :
-            (locked ? "CHƯA MỞ KHÓA" : (hasDiscovery ? "ĐANG ĐIỀU TRA – ĐÃ CÓ PHÁT HIỆN" : "ĐANG ĐIỀU TRA"));
+        AddViewedStorySummaries(card.transform, caseNumber, config);
+        AddCollectedStatements(card.transform, caseNumber, chapterId);
 
-        AddText(card.transform, visibleTitle, 19f, FontStyles.Bold, AccentGold);
-        AddText(card.transform, status, 12.5f, FontStyles.Bold, completed ? SuccessGreen : MutedText);
+        string outcome = GameSessionData.GetCipherOutcome(caseNumber);
+        string outcomeText = outcome == "Caught" ? "Giải đúng; đã bắt được hung thủ." :
+            outcome == "ProtectionFailed" ? "Giải đúng; không bảo vệ được mục tiêu." :
+            outcome == "Wrong" ? "Giải sai mật mã." : "";
+        CreateInfoSection(card.transform, "KẾT QUẢ GIẢI MẬT MÃ", outcomeText, "BG_CaseSummary");
+    }
 
-        if (completed && !string.IsNullOrWhiteSpace(caseData.summary))
-            CreateInfoSection(card.transform, "TÓM TẮT VỤ ÁN", caseData.summary, "BG_CaseSummary");
+    private void AddViewedStorySummaries(Transform parent, int caseNumber, ChapterDefinition config)
+    {
+        if (config == null || string.IsNullOrWhiteSpace(config.storyResourcePath)) return;
+        TextAsset asset = GameResourceCache.Load<TextAsset>(config.storyResourcePath);
+        if (asset == null) return;
+        var data = JsonUtility.FromJson<StoryDetailController.ChapterStoryData>(asset.text);
+        if (data == null || data.branches == null) return;
+        var branch = Array.Find(data.branches, b => b != null &&
+            string.Equals(b.branchId, CaseSessionData.SelectedBranchId, StringComparison.OrdinalIgnoreCase));
+        if (branch == null || branch.stories == null) return;
+        var viewed = new HashSet<string>(GameSessionData.GetCompletedStoryKeys(), StringComparer.OrdinalIgnoreCase);
 
-        if (correctEvidence.Count > 0)
-            CreateEvidenceSection(card.transform, "VẬT CHỨNG ĐÚNG ĐÃ THU THẬP", correctEvidence, "VẬT CHỨNG ĐÚNG");
-        if (specialEvidence.Count > 0)
-            CreateEvidenceSection(card.transform, "VẬT CHỨNG ĐẶC BIỆT ĐÃ THU THẬP", specialEvidence, "VẬT CHỨNG ĐẶC BIỆT");
-        if (statementChanges.Count > 0)
-            CreateStatementSection(card.transform, statementChanges);
-        if (chapterId == 1)
+        // Story thường trước, Story đặc biệt sau, độc lập với thứ tự trong JSON.
+        foreach (string kind in new[] { "normal", "special" })
         {
-            string outcome = GameSessionData.GetCipherOutcome(caseNumber);
-            string outcomeText = outcome == "Caught" ? "Giải đúng; đã bắt được hung thủ." :
-                outcome == "ProtectionFailed" ? "Giải đúng; không bảo vệ được mục tiêu, hung thủ chưa bị bắt." :
-                outcome == "Wrong" ? "Giải sai mật mã." : "";
-            if (!string.IsNullOrEmpty(outcomeText))
-                CreateInfoSection(card.transform, "KẾT QUẢ GIẢI MẬT MÃ", outcomeText, "BG_CaseSummary");
+            var story = Array.Find(branch.stories, v => v != null && v.caseNumber == caseNumber &&
+                string.Equals(v.storyType, kind, StringComparison.OrdinalIgnoreCase));
+            if (story == null) continue;
+            string heading = (kind == "special" ? "STORY ĐẶC BIỆT " : "STORY ") + caseNumber;
+            string key = config.chapterId + "|" + branch.branchId + "|" + story.storyId;
+            if (viewed.Contains(key))
+                CreateInfoSection(parent, heading, story.summary, "BG_CaseSummary");
+            else
+            {
+                bool unlocked = kind == "special"
+                    ? !string.IsNullOrWhiteSpace(story.requiredEvidenceId) &&
+                      GameSessionData.IsEvidenceCollectedInAnyCase(story.requiredEvidenceId)
+                    : story.candidateEvidenceIds != null &&
+                      new HashSet<string>(Array.FindAll(story.candidateEvidenceIds, id =>
+                          !string.IsNullOrWhiteSpace(id) && GameSessionData.IsEvidenceCollectedInAnyCase(id)),
+                          StringComparer.OrdinalIgnoreCase).Count >= Mathf.Max(1, story.requiredEvidenceCount);
+                AddText(parent, heading + (unlocked ? " – ĐÃ MỞ, CHƯA XEM" : " – CHƯA MỞ KHÓA"),
+                    12.5f, FontStyles.Normal, MutedText);
+            }
         }
+    }
 
-        string deadCharacterId = completed ? CaseSessionData.GetDeadCharacterAfterCase(caseNumber) : null;
-        bool hasDeathEvent = !string.IsNullOrWhiteSpace(deadCharacterId) && GameSessionData.IsCharacterDead(chapterId, deadCharacterId);
-        if (hasDeathEvent)
-            CreateInfoSection(card.transform, "SỰ KIỆN SAU VỤ ÁN", GetCharacterDisplayName(deadCharacterId) + " đã bị sát hại.", "BG_DeathEvent");
+    private void AddCollectedStatements(Transform parent, int caseNumber, int chapterId)
+    {
+        // Chỉ hiển thị các lời khai người chơi đã thực sự hỏi; không tạo lời khai
+        // mới từ danh sách câu hỏi hoặc từ những cập nhật chưa từng được nghe.
+        GameObject section = CreateSection(parent, "RuntimeTimeline_Statements", "BG_StatementSection");
+        AddText(section.transform, "NỘI DUNG THẨM VẤN", 14f, FontStyles.Bold, AccentGold);
+        bool any = false;
+        foreach (string id in CharacterDataRepository.GetCharacterIds(chapterId))
+        {
+            List<StatementInfo> original = GameSessionData.GetOriginalStatements(chapterId, id);
+            List<StatementInfo> updates = GameSessionData.GetStoryStatementOverrides(chapterId, id);
+            foreach (StatementInfo statement in original)
+            {
+                if (statement == null || statement.caseNumber != caseNumber) continue;
+                any = true;
+                StatementInfo update = updates.Find(v => v != null && v.caseNumber == caseNumber &&
+                    string.Equals(v.question, statement.question, StringComparison.OrdinalIgnoreCase));
+                GameObject row = CreateVerticalContainer(section.transform, "RuntimeTimeline_Statement_" + id,
+                    "BG_StatementItem", -1f);
+                AddText(row.transform, GetCharacterDisplayName(id), 15f, FontStyles.Bold, AccentGold);
+                AddText(row.transform, "Hỏi: " + statement.question, 12.5f, FontStyles.Normal, MutedText);
+                AddText(row.transform, "Đáp: " + (update != null ? update.answer : statement.answer),
+                    14f, FontStyles.Normal, new Color(0.25f, 0.12f, 0.06f));
+                if (update != null && !string.Equals(update.answer, statement.answer, StringComparison.Ordinal))
+                    AddText(row.transform, "Lời khai ban đầu: " + statement.answer,
+                        12.5f, FontStyles.Normal, MutedText);
+            }
+        }
+        if (!any) AddText(section.transform, "Chưa có lời khai.", 12.5f, FontStyles.Normal, MutedText);
     }
 
     private void CreateEvidenceSection(Transform parent, string heading, List<CollectedEvidenceInfo> evidenceList, string category)
@@ -438,7 +491,7 @@ public class TimelineController : MonoBehaviour
     private void ApplyBackgroundSprite(Image image, string backgroundKey)
     {
         if (image == null || string.IsNullOrWhiteSpace(backgroundKey)) return;
-        Sprite sprite = Resources.Load<Sprite>(BackgroundResourcesFolder + backgroundKey);
+        Sprite sprite = GameResourceCache.Load<Sprite>(BackgroundResourcesFolder + backgroundKey);
         if (sprite == null) return;
         image.sprite = sprite;
         image.type = Image.Type.Sliced;
@@ -466,7 +519,7 @@ public class TimelineController : MonoBehaviour
     {
         if (config == null || correctEvidence == null || specialEvidence == null) return;
         string resourcePath = config.GetInvestigationResourcePath(caseNumber, CaseSessionData.SelectedBranchId);
-        TextAsset json = string.IsNullOrWhiteSpace(resourcePath) ? null : Resources.Load<TextAsset>(resourcePath);
+        TextAsset json = string.IsNullOrWhiteSpace(resourcePath) ? null : GameResourceCache.Load<TextAsset>(resourcePath);
         if (json == null)
         {
             Debug.LogWarning("[TIMELINE] Không tìm thấy dữ liệu hiện trường: " + resourcePath);

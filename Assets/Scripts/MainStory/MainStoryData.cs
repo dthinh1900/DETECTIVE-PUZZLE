@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 [Serializable]
@@ -43,6 +43,8 @@ public class MainStoryCaseData
     public string title;
     public string summary;
     public List<MainStoryDialogueData> dialogues;
+    public List<string> exoneratedCharacterIds;
+    public List<string> nextActiveSuspectIds;
 }
 
 [Serializable]
@@ -52,4 +54,24 @@ public class MainStoryDialogueData
     public string speakerCharacterId;
     public string backgroundId;
     public string text;
+}
+
+// C2: derive cleared suspects from completed cases, never from a mutable UI list.
+public static class ChapterTwoSuspects
+{
+    public static HashSet<string> GetCleared(int chapterId)
+    {
+        var cleared = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (chapterId != 2 || !CaseSessionData.IsSessionStarted) return cleared;
+        var branch = MainStoryLoader.GetBranchConfiguration(chapterId, CaseSessionData.SelectedBranchId);
+        if (branch == null || branch.cases == null) return cleared;
+        foreach (var item in branch.cases)
+        {
+            if (item == null || item.caseNumber >= CaseSessionData.CurrentCaseNumber ||
+                item.exoneratedCharacterIds == null) continue;
+            foreach (var id in item.exoneratedCharacterIds)
+                if (!string.IsNullOrWhiteSpace(id)) cleared.Add(id);
+        }
+        return cleared;
+    }
 }

@@ -4,8 +4,8 @@
     {
       "itemId": "F001",
       "itemName": "Ảnh vết thương đầu",
-      "description": "Vùng phía sau đầu của Chi có dấu vết va đập mạnh.",
-      "decoyDetail": "Chưa đủ căn cứ để xác định vật gây thương tích."
+      "description": "Phía sau đầu Chi có vết thương do va đập mạnh.",
+      "decoyDetail": "Chưa đủ căn cứ để xác định vật gây ra vết thương."
     },
     {
       "itemId": "F002",
@@ -16,7 +16,7 @@
     {
       "itemId": "F003",
       "itemName": "Tập hồ sơ bị xé",
-      "description": "Một tập hồ sơ cũ có một số trang bị xé rách, nằm rải rác gần thi thể.",
+      "description": "Một tập hồ sơ cũ bị xé mất vài trang. Những trang rách nằm rải rác gần thi thể.",
       "decoyDetail": "Chưa xác định được lý do hồ sơ bị xé."
     },
     {
@@ -29,7 +29,7 @@
       "itemId": "F005",
       "itemName": "Chữ viết bằng máu",
       "description": "Trên sàn gỗ gần thi thể Chi xuất hiện một số nét chữ nguệch ngoạc được viết bằng máu.",
-      "decoyDetail": "Những nét chữ chưa được giải đọc."
+      "decoyDetail": "Chưa đọc được những nét chữ này."
     },
     {
       "itemId": "F006",
@@ -47,7 +47,7 @@
       "itemId": "F008",
       "itemName": "Kính lúp",
       "description": "Một chiếc kính lúp nhỏ đặt trên bàn đọc sách.",
-      "decoyDetail": "Dụng cụ đọc sách thông thường, không có dấu hiệu bất thường."
+      "decoyDetail": "Dụng cụ đọc sách bình thường, chưa thấy dấu hiệu đáng ngờ."
     },
     {
       "itemId": "F009",
@@ -65,7 +65,7 @@
       "itemId": "F011",
       "itemName": "Tách trà",
       "description": "Một tách trà đã nguội đặt trên bàn.",
-      "decoyDetail": "Kết quả kiểm tra trong game không phát hiện chất bất thường."
+      "decoyDetail": "Chưa phát hiện dấu hiệu bất thường trong tách trà."
     },
     {
       "itemId": "F012",
@@ -83,7 +83,7 @@
       "itemId": "F014",
       "itemName": "Đồng hồ cát",
       "description": "Một chiếc đồng hồ cát nhỏ được đặt trên kệ sách.",
-      "decoyDetail": "Không có căn cứ liên hệ với thời điểm xảy ra vụ án."
+      "decoyDetail": "Chưa thấy vật này giúp xác định thời điểm xảy ra vụ án."
     },
     {
       "itemId": "F015",
@@ -95,31 +95,31 @@
       "itemId": "F016",
       "itemName": "Cuốn từ điển",
       "description": "Một cuốn từ điển dày có nhiều bụi trên bìa.",
-      "decoyDetail": "Không phát hiện nội dung hay dấu vết liên quan."
+      "decoyDetail": "Chưa tìm thấy nội dung hay dấu vết nào liên quan đến vụ án."
     },
     {
       "itemId": "F017",
       "itemName": "Phong bì rỗng",
       "description": "Một chiếc phong bì cũ không còn giấy tờ bên trong.",
-      "decoyDetail": "Không có thông tin đủ để liên hệ với vụ án."
+      "decoyDetail": "Chưa có thông tin nào cho thấy vật này liên quan đến vụ án."
     },
     {
       "itemId": "F018",
       "itemName": "Hộp bút",
       "description": "Một chiếc hộp chứa các dụng cụ viết thông thường.",
-      "decoyDetail": "Không phát hiện vật dụng bất thường."
+      "decoyDetail": "Bên trong chỉ có những đồ dùng bình thường."
     },
     {
       "itemId": "F019",
       "itemName": "Lịch để bàn",
-      "description": "Một cuốn lịch cũ chưa được thay đổi ngày.",
-      "decoyDetail": "Không đủ căn cứ xác định thời điểm vụ án."
+      "description": "Một cuốn lịch cũ vẫn chưa được lật sang ngày mới.",
+      "decoyDetail": "Chưa đủ căn cứ để xác định thời điểm xảy ra vụ án."
     },
     {
       "itemId": "F020",
       "itemName": "Chổi phủi bụi",
       "description": "Một chiếc chổi nhỏ dùng để vệ sinh kệ sách.",
-      "decoyDetail": "Dụng cụ vệ sinh thông thường, không phát hiện dấu hiệu bất thường."
+      "decoyDetail": "Dụng cụ vệ sinh bình thường, chưa thấy dấu hiệu bất thường."
     }
   ],
   "branches": [
@@ -133,7 +133,7 @@
         },
         {
           "itemId": "F002",
-          "killerInfo": "Kết quả kiểm tra cho thấy thanh kim loại có liên quan đến vết thương trên đầu của Chi."
+          "killerInfo": "Những dấu vết trên thanh kim loại cho thấy nó có thể liên quan đến vết thương trên đầu Chi."
         },
         {
           "itemId": "F003",
@@ -145,7 +145,7 @@
         },
         {
           "itemId": "F005",
-          "killerInfo": "Dữ liệu tạm: vụ điều tra Chi không xuất hiện trong nhánh này."
+          "killerInfo": "Đây là chữ B"
         }
       ],
       "significantEvidenceId": "F005"
@@ -160,7 +160,7 @@
         },
         {
           "itemId": "F002",
-          "killerInfo": "Kết quả kiểm tra cho thấy thanh kim loại có liên quan đến vết thương trên đầu của Chi."
+          "killerInfo": "Những dấu vết trên thanh kim loại cho thấy nó có thể liên quan đến vết thương trên đầu Chi."
         },
         {
           "itemId": "F003",
@@ -172,7 +172,7 @@
         },
         {
           "itemId": "F005",
-          "killerInfo": "Sau khi tỉnh lại, Chi đã cố gắng viết tên hung thủ trên sàn nhà trước khi tử vong. Những nét chữ để lại tạo thành tên Dũng."
+          "killerInfo": "Những nét chữ bằng máu còn dang dở, có thể đọc thành “D…”."
         }
       ],
       "significantEvidenceId": "F005"
@@ -187,7 +187,7 @@
         },
         {
           "itemId": "F002",
-          "killerInfo": "Kết quả kiểm tra cho thấy thanh kim loại có liên quan đến vết thương trên đầu của Chi."
+          "killerInfo": "Những dấu vết trên thanh kim loại cho thấy nó có thể liên quan đến vết thương trên đầu Chi."
         },
         {
           "itemId": "F003",
@@ -199,7 +199,7 @@
         },
         {
           "itemId": "F005",
-          "killerInfo": "Dữ liệu tạm: không áp dụng hiện trường Chi vì Chi là hung thủ."
+          "killerInfo": "Chữ này là C sao"
         }
       ],
       "significantEvidenceId": "F005"

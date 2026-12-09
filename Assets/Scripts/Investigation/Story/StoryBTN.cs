@@ -1,4 +1,4 @@
-﻿
+
 using System;
 using TMPro;
 using UnityEngine;
@@ -29,12 +29,56 @@ public class StoryBTN : MonoBehaviour
         bool unlocked,
         Color lockedColor,
         Color unlockedColor,
-        Action onClick)
+        Action onClick,
+        Sprite unlockedBackground = null,
+        bool compactTitle = false)
     {
         CacheReferences();
 
+        bool useArtwork = unlocked && unlockedBackground != null && backgroundImage != null;
         if (titleText != null)
+        {
             titleText.text = title;
+            titleText.gameObject.SetActive(true);
+            if (compactTitle)
+            {
+                RectTransform titleRect = titleText.rectTransform;
+                titleRect.localScale = Vector3.one;
+                titleRect.anchorMin = new Vector2(0.05f, 0.64f);
+                titleRect.anchorMax = new Vector2(0.95f, 0.94f);
+                titleRect.offsetMin = Vector2.zero;
+                titleRect.offsetMax = Vector2.zero;
+                titleText.color = useArtwork ? Color.white : new Color(0.32f, 0.13f, 0.04f);
+                titleText.enableAutoSizing = true;
+                titleText.fontSizeMin = 14;
+                titleText.fontSizeMax = 25;
+                titleText.alignment = TextAlignmentOptions.Center;
+                titleText.raycastTarget = false;
+            }
+        }
+
+        if (useArtwork)
+        {
+            backgroundImage.sprite = unlockedBackground;
+            backgroundImage.type = Image.Type.Simple;
+            // Giữ đúng RectTransform BG và khung vàng gốc; chỉ thay nền.
+            backgroundImage.preserveAspect = false;
+            if (titleText != null)
+            {
+                RectTransform titleRect = titleText.rectTransform;
+                GameObject shade = new GameObject("StoryTitleShade", typeof(RectTransform), typeof(Image));
+                shade.transform.SetParent(titleRect.parent, false);
+                shade.transform.SetSiblingIndex(titleRect.GetSiblingIndex());
+                RectTransform shadeRect = shade.GetComponent<RectTransform>();
+                shadeRect.anchorMin = titleRect.anchorMin;
+                shadeRect.anchorMax = titleRect.anchorMax;
+                shadeRect.offsetMin = Vector2.zero;
+                shadeRect.offsetMax = Vector2.zero;
+                Image shadeImage = shade.GetComponent<Image>();
+                shadeImage.color = new Color(0.18f, 0.10f, 0.05f, 0.72f);
+                shadeImage.raycastTarget = false;
+            }
+        }
 
         // Nền luôn màu trắng.
         if (backgroundImage != null)
@@ -88,7 +132,7 @@ public class StoryBTN : MonoBehaviour
         }
 
         if (iconsRoot != null)
-            iconsRoot.gameObject.SetActive(true);
+            iconsRoot.gameObject.SetActive(!unlocked);
     }
 
     private void CacheReferences()

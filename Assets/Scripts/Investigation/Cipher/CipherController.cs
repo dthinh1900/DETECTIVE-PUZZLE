@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
@@ -25,6 +25,7 @@ public class CipherController : MonoBehaviour
     [Header("Thông báo khi nhập sai")]
     [SerializeField] private GameObject wrongAnswerPanel;
     [SerializeField] private Button continueAfterWrongButton;
+    [SerializeField] private TMP_Text wrongAnswerDescription;
 
     [Header("Tuỳ chỉnh danh sách")]
     [SerializeField] private float entrySpacing = 8f;
@@ -33,6 +34,8 @@ public class CipherController : MonoBehaviour
     private CipherEntryData selectedCipher;
     private bool checkListenerAdded;
     private bool continueListenerAdded;
+    private bool wrongNoticeOpen;
+    private bool advanceAfterNotice;
 
     private void Awake()
     {
@@ -68,6 +71,7 @@ public class CipherController : MonoBehaviour
 
     public void RefreshPanel()
     {
+        if (wrongNoticeOpen) return;
         if (GameManager.Instance == null || ChapterDefinition.Load(GameManager.Instance.SelectedChapter, true) == null)
         {
             ShowEmptyState("Chapter hiện tại chưa có cấu hình mật mã hợp lệ.");
@@ -212,6 +216,7 @@ public class CipherController : MonoBehaviour
 
     public void SelectCipher(string cipherId)
     {
+        if (wrongNoticeOpen) return;
         selectedCipher = branchCiphers.Find(c => c != null && c.cipherId == cipherId);
         if (selectedCipher == null || !GameSessionData.IsCipherCollected(cipherId))
         {
@@ -239,10 +244,19 @@ public class CipherController : MonoBehaviour
                 targetStatusText.text = targetName + "\nĐÃ BỊ SÁT HẠI";
             else if (solved)
                 targetStatusText.text = "Mục tiêu đã được xác định: " + targetName;
+            else if (!string.IsNullOrWhiteSpace(selectedCipher.description))
+                targetStatusText.text = selectedCipher.description;
             else if (active)
                 targetStatusText.text = "Mật mã hiện tại - hãy giải mã để xác định mục tiêu.";
             else
                 targetStatusText.text = "Mật mã đã lưu trong hồ sơ.";
+
+            // Giữ RectTransform hiện tại; cho mô tả dài tự co chữ trong khung.
+            {
+                targetStatusText.enableAutoSizing = true;
+                targetStatusText.fontSizeMin = 18f;
+                targetStatusText.fontSizeMax = 30f;
+            }
         }
 
         bool canAnswer = active && !solved && !targetDead;
@@ -287,6 +301,7 @@ public class CipherController : MonoBehaviour
 
     public void CheckAnswer()
     {
+        if (wrongNoticeOpen || SceneTransitionManager.IsBusy) return;
         if (selectedCipher == null ||
             !GameSessionData.IsCipherCollected(selectedCipher.cipherId))
         {
@@ -355,12 +370,13 @@ public class CipherController : MonoBehaviour
             return;
         }
 
+        AudioManager.PlayEffect("SFX_Correct");
         Debug.Log("[CIPHER] Đáp án chính xác: " + selectedCipher.cipherId);
 
         if (GameManager.Instance == null)
         {
             Debug.LogError("[CIPHER] Không tìm thấy GameManager để xử lý kết quả mật mã.");
-            SceneManager.LoadScene("Deduction");
+            SceneTransitionManager.Load("Deduction");
             return;
         }
 
@@ -376,49 +392,80 @@ public class CipherController : MonoBehaviour
         }
         else
         {
-            if (GameManager.Instance.SelectedChapter == 1)
-                GameManager.Instance.ContinueAfterCipherProtectionFailure();
-            else
-                GameManager.Instance.LoseFromCipher(selectedCipher.targetCharacterId);
+            GameManager.Instance.ContinueAfterCipherProtectionFailure();
         }
     }
 
     private void HandleWrongAnswer()
     {
-        if (GameManager.Instance != null && GameManager.Instance.SelectedChapter == 1)
+        if (wrongNoticeOpen) return;
+        GameManager gm = GameManager.Instance;
+        if (gm == null)
         {
-            if (checkAnswerButton != null) checkAnswerButton.interactable = false;
-            if (answerArea != null) answerArea.SetActive(false);
-            GameManager.Instance.AdvanceAfterWrongCipher();
+            Debug.LogError("[CIPHER] Không tìm thấy GameManager.");
             return;
         }
 
-        if (GameManager.Instance != null)
-            GameManager.Instance.ApplyCipherWrongAnswerPenaltyAndPause();
-        else
-            Debug.LogError("[CIPHER] Không tìm thấy GameManager để giảm thời gian.");
-
-        if (answerArea != null)
-            answerArea.SetActive(false);
-
-        if (wrongAnswerPanel != null)
+        AudioManager.PlayEffect("SFX_Wrong");
+        advanceAfterNotice = true;
+        string message;
+        if (advanceAfterNotice)
         {
-            wrongAnswerPanel.SetActive(true);
+            bool isLast = CaseSessionData.CurrentCaseNumber >= CaseSessionData.InvestigationCaseCount;
+            if (!gm.PrepareWrongCipherNotice()) return;
+            message = isLast
+                ? "Đáp án chưa chính xác. Bạn đã bỏ lỡ cơ hội bảo vệ mục tiêu cuối cùng.\nNhấn Tiếp tục để xem kết quả."
+                : "Đáp án chưa chính xác. Bạn đã bỏ lỡ cơ hội bảo vệ mục tiêu tiếp theo.\nNhấn Tiếp tục để theo dõi diễn biến vụ án.";
         }
         else
         {
-            Debug.LogError("[CIPHER] Chưa gán Panel_CipherWrong trong Inspector. Đồng hồ đã bị giảm một nửa và tạm dừng.");
+            float beforeLimit = gm.MaxTimerPerStageSeconds;
+            gm.ApplyCipherWrongAnswerPenaltyAndPause();
+            float afterLimit = gm.MaxTimerPerStageSeconds;
+            message = "Đáp án chưa chính xác.\n"
+                + (beforeLimit > afterLimit
+                    ? "Mốc thời gian: " + FormatTime(beforeLimit) + " xuống " + FormatTime(afterLimit)
+                    : "Mốc thời gian vẫn là " + FormatTime(afterLimit))
+                + "\nÁp dụng đến hết chương. Còn lại: " + FormatTime(gm.RemainingTime);
+        }
+        wrongNoticeOpen = true;
+        if (checkAnswerButton != null) checkAnswerButton.interactable = false;
+        if (answerArea != null) answerArea.SetActive(false);
+        if (wrongAnswerDescription != null) wrongAnswerDescription.text = message;
+        if (wrongAnswerPanel != null && continueAfterWrongButton != null)
+        {
+            wrongAnswerPanel.transform.SetAsLastSibling();
+            wrongAnswerPanel.SetActive(true);
+            if (UnityEngine.EventSystems.EventSystem.current != null)
+                UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(continueAfterWrongButton.gameObject);
+        }
+        else
+        {
+            Debug.LogError("[CIPHER] Thiếu tham chiếu Panel_CipherWrong hoặc nút Tiếp tục.");
+            OnContinueAfterWrongAnswer();
         }
     }
 
-    // Gắn tự động vào Button Tiếp tục của Panel_CipherWrong.
+    private static string FormatTime(float seconds)
+    {
+        int s = Mathf.Max(0, Mathf.CeilToInt(seconds));
+        return (s / 60).ToString("00") + ":" + (s % 60).ToString("00");
+    }
+
     public void OnContinueAfterWrongAnswer()
     {
-        if (wrongAnswerPanel != null)
-            wrongAnswerPanel.SetActive(false);
+        if (!wrongNoticeOpen) return;
+        wrongNoticeOpen = false;
+        if (wrongAnswerPanel != null) wrongAnswerPanel.SetActive(false);
+        if (advanceAfterNotice)
+        {
+            advanceAfterNotice = false;
+            if (GameManager.Instance != null) GameManager.Instance.CompleteWrongCipherNotice();
+            return;
+        }
 
+        if (checkAnswerButton != null) checkAnswerButton.interactable = true;
         RefreshPanel();
-
         if (GameManager.Instance != null)
             GameManager.Instance.ResumeTimerAfterCipherWrongAnswer();
     }

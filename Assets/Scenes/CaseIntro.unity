@@ -211,8 +211,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -2.1149902, y: 174.948}
-  m_SizeDelta: {x: -815.674, y: -771.666}
+  m_AnchoredPosition: {x: -2.1149902, y: 174.258}
+  m_SizeDelta: {x: -801.892, y: -762.018}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &143289035
 MonoBehaviour:
@@ -1610,10 +1610,10 @@ MonoBehaviour:
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
-  m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_wordSpacing: 5
+  m_lineSpacing: 25
   m_lineSpacingMax: 0
-  m_paragraphSpacing: 0
+  m_paragraphSpacing: -10
   m_charWidthMaxAdj: 0
   m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4

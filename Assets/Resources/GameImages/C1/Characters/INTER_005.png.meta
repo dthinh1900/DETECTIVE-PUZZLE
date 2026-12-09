@@ -116,12 +116,12 @@ TextureImporter:
       name: INTER_005_0
       rect:
         serializedVersion: 2
-        x: 6
+        x: 43
         y: 0
-        width: 382
+        width: 340
         height: 400
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -138,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 81df96082988a014588fdfcb01d74ed8
     internalID: 0
     vertices: []
     indices: 

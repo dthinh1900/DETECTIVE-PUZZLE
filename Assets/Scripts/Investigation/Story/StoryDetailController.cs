@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -38,6 +38,8 @@ public class StoryDetailController : MonoBehaviour
 
         public string storyId;
         public string title;
+        public string summary;
+        public string previewImageId;
 
         // "special" hoac "normal".
         public string storyType;
@@ -323,25 +325,7 @@ public class StoryDetailController : MonoBehaviour
             return;
 
         if (dialogueText != null)
-        {
-            int speakerChapter = GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1;
-            string speakerId = ResolveCharacterId(speakerChapter, line);
-            string speakerName;
-
-            if (string.Equals(speakerId, "THINH", StringComparison.OrdinalIgnoreCase))
-                speakerName = "Thịnh";
-            else if (speakerChapter == 1 && string.Equals(speakerId, "SHADOW", StringComparison.OrdinalIgnoreCase))
-                speakerName = "Hung thủ";
-            else if (speakerChapter == 1 && string.Equals(speakerId, "MINH", StringComparison.OrdinalIgnoreCase))
-                speakerName = "Minh";
-            else if (speakerChapter == 1 && string.Equals(speakerId, "AN", StringComparison.OrdinalIgnoreCase))
-                speakerName = "An";
-            else
-                speakerName = !string.IsNullOrWhiteSpace(line.speakerCharacterId)
-                    ? CharacterDataRepository.GetDisplayName(speakerChapter, line.speakerCharacterId)
-                    : line.speaker;
-            dialogueText.text = (string.IsNullOrWhiteSpace(speakerName) ? string.Empty : "<b>" + speakerName + "</b>\n\n") + line.text;
-        }
+            dialogueText.text = line.text ?? string.Empty;
 
         int chapterId = GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1;
         // ID ảnh là nguồn chính; index cũ chỉ được ánh xạ sang ID thư viện,
@@ -504,7 +488,8 @@ public class StoryDetailController : MonoBehaviour
 
         if (currentStory.statementUpdates == null || currentStory.statementUpdates.Length == 0)
         {
-            Debug.LogWarning("Story đặc biệt chưa có statementUpdates: " + currentStory.storyId);
+            // Chương 1: câu hỏi 006 mở bằng completionKey, không tự cấp lời khai.
+            if (chapterId != 1) Debug.LogWarning("Story đặc biệt chưa có statementUpdates: " + currentStory.storyId);
             return;
         }
 

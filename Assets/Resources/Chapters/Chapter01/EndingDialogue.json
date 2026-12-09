@@ -5,21 +5,16 @@
       "targetId": "MINH",
       "dialogues": [
         {
+          "speaker": "@KILLER",
+          "speakerCharacterId": "",
+          "backgroundId": "BG_Explore_Minh",
+          "text": "Tôi đã tới phòng Minh và gõ cửa. Sau đó tôi dùng khăn tay có tẩm thuốc mê làm câu ây ngất đi,rồi sát hại cậu ta trong phòng. Tôi để lại lời nhắn và mật mã để mọi người phải trờ lên hoảng sợ vì những gì đã làm."
+        },
+        {
           "speaker": "Thịnh",
           "speakerCharacterId": "THINH",
           "backgroundId": "BG_Explore_Minh",
-          "text": "[CHƯA VIẾT NỘI DUNG] Giải thích vụ án của Minh."
-        }
-      ]
-    },
-    {
-      "targetId": "BAO",
-      "dialogues": [
-        {
-          "speaker": "Thịnh",
-          "speakerCharacterId": "",
-          "backgroundId": "BG_Story2",
-          "text": "[CHƯA VIẾT NỘI DUNG] Đây là đoạn giải thích vụ án liên quan đến mục tiêu BAO. Hãy thay bằng lời giải thích chính thức. Đoạn này sẽ tự động được ghép theo deathOrder của nhánh."
+          "text": "Vậy là cậu nhận tội luôn rồi sao! Tôi còn khá nhiều bằng chứng để buộc tội cậu đấy."
         }
       ]
     },
@@ -27,21 +22,64 @@
       "targetId": "GIANG",
       "dialogues": [
         {
-          "speaker": "Thịnh",
+          "speaker": "@KILLER",
           "speakerCharacterId": "",
-          "backgroundId": "BG_Story3",
-          "text": "[CHƯA VIẾT NỘI DUNG] Đây là đoạn giải thích vụ án liên quan đến mục tiêu GIANG. Hãy thay bằng lời giải thích chính thức. Đoạn này sẽ tự động được ghép theo deathOrder của nhánh."
+          "backgroundId": "BG_Explore_Giang",
+          "text": "Sau đó là Giang."
+        },
+        {
+          "speaker": "@KILLER",
+          "speakerCharacterId": "",
+          "backgroundId": "BG_Explore_Giang",
+          "text": "Tôi biết khi nhà nghỉ mất điện, Giang sẽ đi kiểm tra vì đây là biệt thự của cô ta mà. Tôi đã lợi dụng điều đó để ra tay."
+        },
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "THINH",
+          "backgroundId": "BG_Explore_Giang",
+          "text": "Có phải câu đã treo quả cân lên cầu dao và kê bên dưới 1 cục nước đá để hẹn giờ tạo bằng chứng ngoại phạm không. Tôi đã nghĩ tới thủ thuật này khi thấy những vật đó."
+        },
+        {
+          "speaker": "@KILLER",
+          "speakerCharacterId": "",
+          "backgroundId": "BG_Explore_Giang",
+          "text": "Không hổ danh là 1 điều tra viên, câu rất thông minh. Rồi sau đó chắc cậu cũng đoán đc, tôi đã để dây diện cắm sẵn với 1 đầu hở ở đó."
+        },
+        {
+          "speaker": "@KILLER",
+          "speakerCharacterId": "",
+          "backgroundId": "BG_Explore_Giang",
+          "text": "Chỉ cần đá tan sẽ có 1 vũng nước đủ lớn ở đó, việc còn lại chỉ cần chờ Giang bật điện là kế hoạch thành công."
         }
+
       ]
     },
     {
       "targetId": "HAI",
       "dialogues": [
         {
-          "speaker": "Thịnh",
+          "speaker": "@KILLER",
           "speakerCharacterId": "",
-          "backgroundId": "BG_Story1",
-          "text": "[CHƯA VIẾT NỘI DUNG] Đây là đoạn giải thích vụ án liên quan đến mục tiêu HAI. Hãy thay bằng lời giải thích chính thức. Đoạn này sẽ tự động được ghép theo deathOrder của nhánh."
+          "backgroundId": "BG_Explore_Hai",
+          "text": "Tiếp đến là Hải. Anh đoán thử diễn biến xem"
+        },
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "THINH",
+          "backgroundId": "BG_Explore_Hai",
+          "text": "Tôi nghĩ cô đã nói gì đó để dụ anh ta ra ngoài gặp mặt. Khi gặp thì cô đã tấn công và sát hại anh ta."
+        },
+        {
+          "speaker": "@KILLER",
+          "speakerCharacterId": "",
+          "backgroundId": "BG_Explore_Hai",
+          "text": "Cũng khá đúng đấy, tôi đã lừa anh ta rằng tôi và anh đã biết được hung thủ là ai."
+        },
+        {
+          "speaker": "@KILLER",
+          "speakerCharacterId": "",
+          "backgroundId": "BG_Explore_Hai",
+          "text": "Khi gặp tôi,cậu ta còn hào hứng lắm tưởng sắp bắt được hung thủ. Ai ngờ bị tôi xiên cho một nhát đâu."
         }
       ]
     },
@@ -49,10 +87,45 @@
       "targetId": "DUNG",
       "dialogues": [
         {
-          "speaker": "Thịnh",
+          "speaker": "@KILLER",
           "speakerCharacterId": "",
-          "backgroundId": "BG_Story2",
-          "text": "[CHƯA VIẾT NỘI DUNG] Đây là đoạn giải thích vụ án liên quan đến mục tiêu DUNG. Hãy thay bằng lời giải thích chính thức. Đoạn này sẽ tự động được ghép theo deathOrder của nhánh."
+          "backgroundId": "BG_Explore_Hai",
+          "text": "Sau đó là Dũng. Với khả năng của chắc cũng đoán được nhỉ. Tôi hẹn gặp Dũng ở phòng giải trí và lừa anh ta rằng đây là lời anh nhờ vả."
+        },
+        {
+          "speaker": "@KILLER",
+          "speakerCharacterId": "",
+          "backgroundId": "BG_Explore_Dung",
+          "text": "Thế là cậu ta ngoan ngoãn ngồi chờ tôi đến. Khi vừa xuất hiện, tôi bịt thuốc mê cho câu ta ngất luôn rồi sát hại bằng dây băng trong cuộn băng cassette"
+        },
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "THINH",
+          "backgroundId": "BG_Explore_Dung",
+          "text": "Đúng như nhưng gì tôi nghĩ."
+        }
+      ]
+    },
+    {
+      "targetId": "BAO",
+      "dialogues": [
+        {
+          "speaker": "@KILLER",
+          "speakerCharacterId": "",
+          "backgroundId": "BG_Explore_Bao",
+          "text": "Tiếp đến là Bảo. Tôi đã sát hại cậu ta trong nhà vệ sinh."
+        },
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "THINH",
+          "backgroundId": "BG_Explore_Bao",
+          "text": "Có phải cậu đã dùng xyanua để hạ độc vào kem đánh răng không? Tôi đã tìm thấy một số manh mối về việc đó."
+        },
+        {
+          "speaker": "@KILLER",
+          "speakerCharacterId": "",
+          "backgroundId": "BG_Explore_Bao",
+          "text": "Đúng, chúng tôi đều là bạn học mà nên tôi biết thói quen của của cậu ta mà. Chỉ cần lúc mới đến đây sắp xếp một tý là đầy cơ hội để cho xyanua vô mà."
         }
       ]
     },
@@ -60,10 +133,16 @@
       "targetId": "CHI",
       "dialogues": [
         {
-          "speaker": "Thịnh",
+          "speaker": "@KILLER",
           "speakerCharacterId": "",
-          "backgroundId": "BG_Story3",
-          "text": "[CHƯA VIẾT NỘI DUNG] Đây là đoạn giải thích vụ án liên quan đến mục tiêu CHI. Hãy thay bằng lời giải thích chính thức. Đoạn này sẽ tự động được ghép theo deathOrder của nhánh."
+          "backgroundId": "BG_Explore_Chi",
+          "text": "Kế tiếp là Chi. Tôi cũng không ngờ cậu ấy thông minh vậy, thiếu tý nữa là tìm ra danh tính tôi rồi."
+        },
+        {
+          "speaker": "@KILLER",
+          "speakerCharacterId": "",
+          "backgroundId": "BG_Explore_Chi",
+          "text": "Vì vậy, tôi đã dùng bìa sách sát hại cô ta. Không ngờ cô ta vẫn còn sức để ghi lại tên tôi."
         }
       ]
     }
@@ -71,31 +150,55 @@
   "deductionFinalDialogues": [
     {
       "speaker": "Thịnh",
-      "speakerCharacterId": "",
-      "backgroundId": "BG_Story3",
-      "text": "[CHƯA VIẾT NỘI DUNG] Đây là đoạn chốt hung thủ sau khi đã giải thích các vụ án. Có thể dùng speaker @KILLER để hiển thị tên và ảnh hung thủ."
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_IntroLivingRoom",
+      "text": "Tôi đã tìm ra người đứng sau những vụ án này. Đó là @KILLER_NAME."
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_IntroLivingRoom",
+      "text": "@EVIDENCE_NAME là một manh mối quan trọng. Những chuyện từng xảy ra với An cũng giúp tôi hiểu vì sao cậu lại làm vậy."
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_IntroLivingRoom",
+      "text": "Nhưng đó chỉ là suy nghĩ của tôi thôi. Tôi muốn nghe chính cậu nói. Có phải cậu đã để lại những mật mã đó không?"
     }
   ],
   "cipherTrapDialogues": [
     {
       "speaker": "Thịnh",
-      "speakerCharacterId": "",
-      "backgroundId": "BG_Story2",
-      "text": "[CHƯA VIẾT NỘI DUNG] Mở đầu kết thúc Cipher: đội điều tra đã giăng bẫy dựa trên manh mối mật mã và chuẩn bị bắt hung thủ."
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_IntroLivingRoom",
+      "text": "Vậy là đã giải được mật mã và biết được mục tiêu tiếp theo. Giờ chỉ cần nhắc nhở và phục kích bên cạnh là được."
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_IntroLivingRoom",
+      "text": "Đúng như mình lo, người để lại mật mã đã xuất hiện. Dừng lại!"
     },
     {
       "speaker": "@KILLER",
       "speakerCharacterId": "",
-      "backgroundId": "BG_Story3",
-      "text": "[CHƯA VIẾT NỘI DUNG] Đoạn đối thoại khi hung thủ bị bắt trong cái bẫy."
+      "backgroundId": "BG_IntroLivingRoom",
+      "text": "Sao... Sao anh lại ở đây?"
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_IntroLivingRoom",
+      "text": "Tôi đã giải được mật mã rồi. Dừng lại ở đây thôi. Giờ thì cho tôi biết diễn biến mọi chuyện nào?"
     }
   ],
   "loseDialogues": [
     {
       "speaker": "Thịnh",
-      "text": "Mình đã không thể bảo vệ được mục tiêu. Cuộc điều tra đã thất bại.",
+      "speakerCharacterId": "THINH",
       "backgroundId": "BG_PlayerRoom",
-      "speakerCharacterId": "THINH"
+      "text": "Mình đã không thể ngăn được hung thủ. Cuộc điều tra đến đây là thất bại rồi."
     }
   ],
   "branchLoseDialogues": [
@@ -104,87 +207,99 @@
       "dialogues": [
         {
           "speaker": "Thịnh",
-          "text": "Sau mấy giờ điều tra, cả ba chúng tôi lại có mặt trong bếp.",
+          "speakerCharacterId": "THINH",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "THINH"
+          "text": "Được rồi giờ chỉ còn 2 người, hung thủ sẽ là 1 trong 2."
         },
         {
           "speaker": "Chi",
-          "text": "Cả đêm rồi chưa ăn gì. Trong bếp còn đồ ăn không nhỉ?",
+          "speakerCharacterId": "CHI",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "CHI"
+          "text": "Tôi chắc chắn hung thủ là Bảo!"
         },
         {
           "speaker": "Bảo",
-          "text": "Hình như vẫn còn mấy hộp mì trong tủ.",
+          "speakerCharacterId": "BAO",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "BAO"
+          "text": "Có mà cô là hung thủ ấy."
         },
         {
           "speaker": "Thịnh",
-          "text": "Vậy mỗi người tự pha một hộp đi.",
+          "speakerCharacterId": "THINH",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "THINH"
+          "text": "Cả hai bình tĩnh đi giờ 3 người cùng ngồi đây thì dù ai là hung thủ cũng không ra tay được."
+        },
+        {
+          "speaker": "Bảo",
+          "speakerCharacterId": "BAO",
+          "backgroundId": "BG_Kitchen",
+          "text": "Anh nói có lý, vậy tôi sẽ pha 1 hộp mỳ ăn liền."
         },
         {
           "speaker": "Thịnh",
-          "text": "Mỗi người tự chuẩn bị một hộp mì rồi ngồi ăn. Một lúc sau...",
+          "speakerCharacterId": "THINH",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "THINH"
+          "text": "Bảo. Cậu không sợ có độc à."
+        },
+        {
+          "speaker": "Bảo",
+          "speakerCharacterId": "BAO",
+          "backgroundId": "BG_Kitchen",
+          "text": "Mỳ này chị Giang mua hồi chiều làm gì đã có ai động vào, với tôi pha bằng nước máy mà chả lẽ hung thủ bỏ độc vào cả nước máy sao."
+        },
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "THINH",
+          "backgroundId": "BG_Kitchen",
+          "text": "Thôi được rồi. Vậy để tôi cùng cậu pha mỳ, tôi cũng chưa ăn gì nữa. Cô có ăn luôn không Chi."
         },
         {
           "speaker": "Chi",
-          "text": "Sao tôi thấy chóng mặt quá...",
+          "speakerCharacterId": "CHI",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "CHI"
+          "text": "Có cho tôi đi cùng với!"
         },
         {
           "speaker": "Thịnh",
-          "text": "Chi? Cô sao vậy?",
+          "speakerCharacterId": "THINH",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "THINH"
+          "text": "Mỳ được rồi này, ăn thôi mọi người."
+        },
+        {
+          "speaker": "Chi",
+          "speakerCharacterId": "CHI",
+          "backgroundId": "BG_Kitchen",
+          "text": "A... Khó chịu quá."
         },
         {
           "speaker": "Thịnh",
-          "text": "Chết tiệt... Không lẽ số mì này có vấn đề?",
+          "speakerCharacterId": "THINH",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "THINH"
+          "text": "A... Cảm giác này, là độc sao, từ lúc nào mà..."
         },
         {
           "speaker": "Bảo",
-          "text": "Cuối cùng anh cũng nhận ra rồi sao?",
+          "speakerCharacterId": "BAO",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "BAO"
+          "text": "Là từ chiều đấy, tôi đã đổi hộp mỳ Giang mua với hộp mỳ tôi chuẩn bị."
         },
         {
           "speaker": "Thịnh",
-          "text": "Bảo... Là cậu sao?",
+          "speakerCharacterId": "THINH",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "THINH"
+          "text": "Nhưng câu cũng ăn mà, sao câu biết hộp nào không có độc."
         },
         {
           "speaker": "Bảo",
-          "text": "Phải. Tất cả những chuyện xảy ra đêm nay đều do tôi.",
+          "speakerCharacterId": "BAO",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "BAO"
-        },
-        {
-          "speaker": "Thịnh",
-          "text": "Tại sao... cậu lại làm vậy?",
-          "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "THINH"
+          "text": "Tôi đã bỏ độc vào gói súp đó. Và giờ tôi chỉ cần pha mỳ không có gói súp thôi."
         },
         {
           "speaker": "Bảo",
-          "text": "Vì những chuyện đã xảy ra với An một năm trước. Giờ thì mọi chuyện cũng kết thúc rồi.",
+          "speakerCharacterId": "BAO",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "BAO"
-        },
-        {
-          "speaker": "Thịnh",
-          "text": "Mình không còn tỉnh táo nữa... Vậy là cuộc điều tra đã thất bại.",
-          "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "THINH"
+          "text": "Tôi đánh giá cao khả năng điều tra của anh nhưng để bắt được tôi thì khó lắm. Bye nha."
         }
       ]
     },
@@ -193,87 +308,99 @@
       "dialogues": [
         {
           "speaker": "Thịnh",
-          "text": "Sau mấy giờ điều tra, cả ba chúng tôi lại có mặt trong bếp.",
+          "speakerCharacterId": "THINH",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "THINH"
+          "text": "Được rồi giờ chỉ còn 2 người, hung thủ sẽ là 1 trong 2."
         },
         {
           "speaker": "Hải",
-          "text": "Cả đêm rồi chưa ăn gì. Trong bếp còn đồ ăn không nhỉ?",
+          "speakerCharacterId": "HAI",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "HAI"
+          "text": "Tôi chắc chắn hung thủ là Dũng!"
         },
         {
           "speaker": "Dũng",
-          "text": "Hình như vẫn còn mấy hộp mì trong tủ.",
+          "speakerCharacterId": "DUNG",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "DUNG"
+          "text": "Có mà anh là hung thủ ấy."
         },
         {
           "speaker": "Thịnh",
-          "text": "Vậy mỗi người tự pha một hộp đi.",
+          "speakerCharacterId": "THINH",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "THINH"
+          "text": "Cả hai bình tĩnh đi giờ 3 người cùng ngồi đây thì dù ai là hung thủ cũng không ra tay được."
+        },
+        {
+          "speaker": "Dũng",
+          "speakerCharacterId": "DUNG",
+          "backgroundId": "BG_Kitchen",
+          "text": "Anh nói có lý, vậy tôi sẽ pha 1 hộp mỳ ăn liền."
         },
         {
           "speaker": "Thịnh",
-          "text": "Mỗi người tự chuẩn bị một hộp mì rồi ngồi ăn. Một lúc sau...",
+          "speakerCharacterId": "THINH",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "THINH"
+          "text": "Dũng. Cậu không sợ có độc à."
+        },
+        {
+          "speaker": "Dũng",
+          "speakerCharacterId": "DUNG",
+          "backgroundId": "BG_Kitchen",
+          "text": "Mỳ này chị Giang mua hồi chiều làm gì đã có ai động vào, với tôi pha bằng nước máy mà chả lẽ hung thủ bỏ độc vào cả nước máy sao."
+        },
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "THINH",
+          "backgroundId": "BG_Kitchen",
+          "text": "Thôi được rồi. Vậy để tôi cùng cậu pha mỳ, tôi cũng chưa ăn gì nữa. Anh làm 1 hộp luôn không Hải."
         },
         {
           "speaker": "Hải",
-          "text": "Sao tôi thấy chóng mặt quá...",
+          "speakerCharacterId": "HAI",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "HAI"
+          "text": "Có cho tôi đi cùng với!"
         },
         {
           "speaker": "Thịnh",
-          "text": "Hải? Cậu sao vậy?",
+          "speakerCharacterId": "THINH",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "THINH"
+          "text": "Mỳ được rồi này, ăn thôi mọi người."
+        },
+        {
+          "speaker": "Hải",
+          "speakerCharacterId": "HAI",
+          "backgroundId": "BG_Kitchen",
+          "text": "A... Cổ tôi."
         },
         {
           "speaker": "Thịnh",
-          "text": "Chết tiệt... Không lẽ số mì này có vấn đề?",
+          "speakerCharacterId": "THINH",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "THINH"
+          "text": "A... Cảm giác này, là độc sao, từ lúc nào mà..."
         },
         {
           "speaker": "Dũng",
-          "text": "Cuối cùng anh cũng nhận ra rồi sao?",
+          "speakerCharacterId": "DUNG",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "DUNG"
+          "text": "Là từ chiều đấy, tôi đã đổi hộp mỳ Giang mua với hộp mỳ tôi chuẩn bị."
         },
         {
           "speaker": "Thịnh",
-          "text": "Dũng... Là cậu sao?",
+          "speakerCharacterId": "THINH",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "THINH"
+          "text": "Nhưng câu cũng ăn mà, sao câu biết hộp nào không có độc."
         },
         {
           "speaker": "Dũng",
-          "text": "Phải. Tất cả những chuyện xảy ra đêm nay đều do tôi.",
+          "speakerCharacterId": "DUNG",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "DUNG"
-        },
-        {
-          "speaker": "Thịnh",
-          "text": "Tại sao... cậu lại làm vậy?",
-          "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "THINH"
+          "text": "Tôi đã bỏ độc vào gói súp đó. Và giờ tôi chỉ cần pha mỳ không có gói súp thôi."
         },
         {
           "speaker": "Dũng",
-          "text": "Vì những chuyện đã xảy ra với An một năm trước. Giờ thì mọi chuyện cũng kết thúc rồi.",
+          "speakerCharacterId": "DUNG",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "DUNG"
-        },
-        {
-          "speaker": "Thịnh",
-          "text": "Mình không còn tỉnh táo nữa... Vậy là cuộc điều tra đã thất bại.",
-          "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "THINH"
+          "text": "Tôi đánh giá cao khả năng điều tra của anh nhưng để bắt được tôi thì khó lắm. Bye nha."
         }
       ]
     },
@@ -282,89 +409,210 @@
       "dialogues": [
         {
           "speaker": "Thịnh",
-          "text": "Sau mấy giờ điều tra, cả ba chúng tôi lại có mặt trong bếp.",
+          "speakerCharacterId": "THINH",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "THINH"
+          "text": "Được rồi giờ chỉ còn 2 người, hung thủ sẽ là 1 trong 2."
         },
         {
           "speaker": "Dũng",
-          "text": "Cả đêm rồi chưa ăn gì. Trong bếp còn đồ ăn không nhỉ?",
+          "speakerCharacterId": "DUNG",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "DUNG"
+          "text": "Tôi chắc chắn hung thủ là Chi!"
         },
         {
           "speaker": "Chi",
-          "text": "Hình như vẫn còn mấy hộp mì trong tủ.",
+          "speakerCharacterId": "CHI",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "CHI"
+          "text": "Có mà anh là hung thủ ấy."
         },
         {
           "speaker": "Thịnh",
-          "text": "Vậy mỗi người tự pha một hộp đi.",
+          "speakerCharacterId": "THINH",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "THINH"
+          "text": "Cả hai bình tĩnh đi giờ 3 người cùng ngồi đây thì dù ai là hung thủ cũng không ra tay được."
+        },
+        {
+          "speaker": "Chi",
+          "speakerCharacterId": "CHI",
+          "backgroundId": "BG_Kitchen",
+          "text": "Anh nói có lý, vậy tôi sẽ pha 1 hộp mỳ ăn liền."
         },
         {
           "speaker": "Thịnh",
-          "text": "Mỗi người tự chuẩn bị một hộp mì rồi ngồi ăn. Một lúc sau...",
+          "speakerCharacterId": "THINH",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "THINH"
+          "text": "Chi. Cô không sợ có độc à."
+        },
+        {
+          "speaker": "Chi",
+          "speakerCharacterId": "CHI",
+          "backgroundId": "BG_Kitchen",
+          "text": "Mỳ này chị Giang mua hồi chiều làm gì đã có ai động vào, với tôi pha bằng nước máy mà chả lẽ hung thủ bỏ độc vào cả nước máy sao."
+        },
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "THINH",
+          "backgroundId": "BG_Kitchen",
+          "text": "Thôi được rồi. Vậy để tôi cùng cậu pha mỳ, tôi cũng chưa ăn gì nữa. Anh có ăn luôn không Dũng."
         },
         {
           "speaker": "Dũng",
-          "text": "Sao tôi thấy chóng mặt quá...",
+          "speakerCharacterId": "DUNG",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "DUNG"
+          "text": "Có cho tôi đi cùng với!"
         },
         {
           "speaker": "Thịnh",
-          "text": "Dũng? Cậu sao vậy?",
+          "speakerCharacterId": "THINH",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "THINH"
+          "text": "Mỳ được rồi này, ăn thôi mọi người."
+        },
+        {
+          "speaker": "Dũng",
+          "speakerCharacterId": "DUNG",
+          "backgroundId": "BG_Kitchen",
+          "text": "A... Khó chịu quá."
         },
         {
           "speaker": "Thịnh",
-          "text": "Chết tiệt... Không lẽ số mì này có vấn đề?",
+          "speakerCharacterId": "THINH",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "THINH"
+          "text": "A... Cảm giác này, là độc sao, từ lúc nào mà..."
         },
         {
           "speaker": "Chi",
-          "text": "Cuối cùng anh cũng nhận ra rồi sao?",
+          "speakerCharacterId": "CHI",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "CHI"
+          "text": "Là từ chiều đấy, tôi đã đổi hộp mỳ Giang mua với hộp mỳ tôi chuẩn bị."
         },
         {
           "speaker": "Thịnh",
-          "text": "Chi... Là cô sao?",
+          "speakerCharacterId": "THINH",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "THINH"
+          "text": "Nhưng câu cũng ăn mà, sao câu biết hộp nào không có độc."
         },
         {
           "speaker": "Chi",
-          "text": "Phải. Tất cả những chuyện xảy ra đêm nay đều do tôi.",
+          "speakerCharacterId": "CHI",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "CHI"
-        },
-        {
-          "speaker": "Thịnh",
-          "text": "Tại sao... cô lại làm vậy?",
-          "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "THINH"
+          "text": "Tôi đã bỏ độc vào gói súp đó. Và giờ tôi chỉ cần pha mỳ không có gói súp thôi."
         },
         {
           "speaker": "Chi",
-          "text": "Vì những chuyện đã xảy ra với An một năm trước. Giờ thì mọi chuyện cũng kết thúc rồi.",
+          "speakerCharacterId": "CHI",
           "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "CHI"
-        },
-        {
-          "speaker": "Thịnh",
-          "text": "Mình không còn tỉnh táo nữa... Vậy là cuộc điều tra đã thất bại.",
-          "backgroundId": "BG_Kitchen",
-          "speakerCharacterId": "THINH"
+          "text": "Tôi đánh giá cao khả năng điều tra của anh nhưng để bắt được tôi thì khó lắm. Bye nha."
         }
       ]
+    }
+  ],
+  "branchWinDialogues": [
+    {
+      "branchId": "BR01",
+      "dialogues": [
+        {
+          "speaker": "Bảo",
+          "speakerCharacterId": "BAO",
+          "backgroundId": "BG_IntroLivingRoom",
+          "text": "Là tôi. Trước chuyến đi, tôi tìm được nhật ký của An. Giờ tôi mới biết nó bị oan, còn chính tôi lại bỏ mặc nó lúc nó cần tôi nhất."
+        },
+        {
+          "speaker": "Bảo",
+          "speakerCharacterId": "BAO",
+          "backgroundId": "BG_IntroLivingRoom",
+          "text": "Tôi cứ nghĩ những người đối xử với An như thế phải trả giá. Tôi thấy bất công cho nó, nhưng chính tôi cũng từng làm nó tổn thương."
+        },
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "THINH",
+          "backgroundId": "BG_IntroLivingRoom",
+          "text": "Cậu có thể tìm cách làm rõ sự thật, đâu cần phải cướp đi mạng sống của người khác. Cậu phải chịu trách nhiệm về những gì mình đã làm."
+        },
+        {
+          "speaker": "Bảo",
+          "speakerCharacterId": "BAO",
+          "backgroundId": "BG_IntroLivingRoom",
+          "text": "Ukm... Tôi biết. Tôi sẽ không chống cự nữa."
+        }
+      ]
+    },
+    {
+      "branchId": "BR02",
+      "dialogues": [
+        {
+          "speaker": "Dũng",
+          "speakerCharacterId": "DUNG",
+          "backgroundId": "BG_IntroLivingRoom",
+          "text": "Phải, là tôi. Sau khi An mất, bọn họ lấy chuyện cờ bạc và việc tôi đã làm với An ra đe dọa kể cho nhà tôi, bắt tôi chi tiền cho nhưng cuộc vui chơi. Những người khác thì biết mà làm ngơ."
+        },
+        {
+          "speaker": "Dũng",
+          "speakerCharacterId": "DUNG",
+          "backgroundId": "BG_IntroLivingRoom",
+          "text": "Đọc nhật ký của An, tôi mới biết thêm những chuyện họ giấu. Tôi chán cảnh bị lợi dụng lắm rồi. Tôi làm thế vì căm ghét bọn họ, chứ không phải để trả thù cho An."
+        },
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "THINH",
+          "backgroundId": "BG_IntroLivingRoom",
+          "text": "Dù vậy nhưng cậu cũng không cho cậu quyền giết họ. Khi câu lấy đi sinh mạng người khác thì chính cậu cũng trở lên tha hóa rồi."
+        },
+        {
+          "speaker": "Dũng",
+          "speakerCharacterId": "DUNG",
+          "backgroundId": "BG_IntroLivingRoom",
+          "text": "Vâng... Tôi không còn gì để nói nữa."
+        }
+      ]
+    },
+    {
+      "branchId": "BR03",
+      "dialogues": [
+        {
+          "speaker": "Chi",
+          "speakerCharacterId": "CHI",
+          "backgroundId": "BG_IntroLivingRoom",
+          "text": "Là tôi. Tôi đã tìm được nhật ký của An. Tôi cứ tưởng anh ấy bỏ tôi vì đã trở lên giàu có."
+        },
+        {
+          "speaker": "Chi",
+          "speakerCharacterId": "CHI",
+          "backgroundId": "BG_IntroLivingRoom",
+          "text": " Tôi đã hận anh ấy, rồi khi tin đồn anh ấy đang nợ nần xuất hiện. Tôi đã nghĩ đáng đời anh ta và hùa theo những lời người khác nói."
+        },
+        {
+          "speaker": "Chi",
+          "speakerCharacterId": "CHI",
+          "backgroundId": "BG_IntroLivingRoom",
+          "text": "Hóa ra anh ấy chỉ sợ tôi bị liên lụy. Lúc tôi hiểu ra thì đã quá muộn. Tôi không tha thứ được cho bản thân, rồi trút hết nỗi oán giận lên những người đã làm anh ấy tổn thương."
+        },
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "THINH",
+          "backgroundId": "BG_IntroLivingRoom",
+          "text": "An muốn bảo vệ cậu. Việc cậu làm không thể sửa được quá khứ, chỉ khiến nhiều người khác phải chịu thêm đau khổ thôi."
+        },
+        {
+          "speaker": "Chi",
+          "speakerCharacterId": "CHI",
+          "backgroundId": "BG_IntroLivingRoom",
+          "text": "Tôi... xin lỗi. Tôi sẽ không làm gì nữa."
+        }
+      ]
+    }
+  ],
+  "winClosingDialogues": [
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_IntroLivingRoom",
+      "text": "Được rồi! Tôi sẽ giữ cậu ở đây cho đến khi lực lượng hỗ trợ đến. Chuyện xảy ra với An, Tôi cũng sẽ báo cáo lên trên để làm sáng tỏ cho cậu."
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_IntroLivingRoom",
+      "text": "Cuối cùng cuộc điều tra cũng kết thúc."
     }
   ]
 }

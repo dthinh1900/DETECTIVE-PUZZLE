@@ -24,6 +24,10 @@ public static class GameImageLibrary
     private static readonly Dictionary<int, LibraryData> DataCache = new Dictionary<int, LibraryData>();
     private static readonly Dictionary<string, Sprite> SpriteCache = new Dictionary<string, Sprite>(StringComparer.OrdinalIgnoreCase);
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetCache() { ClearCache(); }
+    public static void WarmData(int chapterId) { LoadData(chapterId); }
+
     private static string ChapterFolder(int chapterId) => "GameImages/C" + chapterId;
 
     private static LibraryData LoadData(int chapterId)
@@ -31,7 +35,7 @@ public static class GameImageLibrary
         if (chapterId < 1) return null;
         if (DataCache.TryGetValue(chapterId, out LibraryData cached) && cached != null) return cached;
         string path = ChapterFolder(chapterId) + "/ImageLibrary";
-        TextAsset json = Resources.Load<TextAsset>(path);
+        TextAsset json = GameResourceCache.Load<TextAsset>(path);
         if (json == null)
         {
             Debug.LogWarning("[GAME IMAGE] Chưa có Resources/" + path + ".json. Hãy tạo theo mẫu trong thư mục GameImages.");
@@ -56,7 +60,7 @@ public static class GameImageLibrary
         {
             string atlasPath = ChapterFolder(chapterId) + "/" + folder + "/" + fileValue.Substring(0, separator);
             string spriteName = fileValue.Substring(separator + 1);
-            Sprite[] subSprites = Resources.LoadAll<Sprite>(atlasPath);
+            Sprite[] subSprites = GameResourceCache.LoadSprites(atlasPath);
             foreach (Sprite subSprite in subSprites)
             {
                 if (subSprite != null && string.Equals(subSprite.name, spriteName, StringComparison.OrdinalIgnoreCase))
@@ -69,7 +73,7 @@ public static class GameImageLibrary
             return null;
         }
 
-        Sprite sprite = Resources.Load<Sprite>(path);
+        Sprite sprite = GameResourceCache.Load<Sprite>(path);
         if (sprite == null) Debug.LogWarning("[GAME IMAGE] Không tìm thấy Sprite: Resources/" + path + ".png");
         else SpriteCache[path] = sprite;
         return sprite;
@@ -129,7 +133,7 @@ public static class GameImageLibrary
     public static Sprite GetEvidence(int chapterId, string evidenceId)
     {
         if (string.IsNullOrWhiteSpace(evidenceId)) return null;
-        if (chapterId == 1 && CaseSessionData.IsSessionStarted)
+        if ((chapterId == 1 || chapterId == 2) && CaseSessionData.IsSessionStarted)
             evidenceId = ChapterDataLoader.GetSourceEvidenceId(chapterId, evidenceId, CaseSessionData.SelectedBranchId);
         LibraryData data = LoadData(chapterId);
         if (data?.evidence == null) return null;
@@ -149,6 +153,8 @@ public static class GameImageLibrary
                 return LoadSprite(chapterId, "Evidence", entry.file);
         return null;
     }
+
+    public static void ClearSpriteCache() { SpriteCache.Clear(); }
 
     public static void ClearCache(int chapterId = 0)
     {

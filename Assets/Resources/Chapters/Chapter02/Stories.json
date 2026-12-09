@@ -3,15 +3,1032 @@
   "branches": [
     {
       "branchId": "BR01",
-      "stories": []
+      "stories": [
+        {
+          "storyId": "C2_CASE1_BR01_SPECIAL",
+          "title": "Story đặc biệt 1",
+          "storyType": "special",
+          "requiredEvidenceId": "A006",
+          "requiredEvidenceCount": 1,
+          "candidateEvidenceIds": [],
+          "statementUpdates": [],
+          "dialogues": [
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_KHAI",
+              "text": "Tài liệu này mở ra một phần quá khứ. Mình thử hình dung cuộc trao đổi dựa trên nội dung được lưu lại.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Yến",
+              "speakerCharacterId": "YEN",
+              "backgroundId": "BG_Past_KHAI",
+              "text": "Em đã ghi rõ chỗ sai trong phụ lục. Anh đừng ký trước khi kiểm tra lại.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Khải",
+              "speakerCharacterId": "KHAI",
+              "backgroundId": "BG_Past_KHAI",
+              "text": "Anh biết. Nhưng nếu dừng dự án, cả hội đồng sẽ quy trách nhiệm cho anh.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Yến",
+              "speakerCharacterId": "YEN",
+              "backgroundId": "BG_Past_KHAI",
+              "text": "Nếu có người gặp nạn, một chữ ký không thể bảo vệ được họ.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_KHAI",
+              "text": "Khải thừa nhận đã nhận cảnh báo của Yến nhưng ký báo cáo vì sợ dự án đình trệ. Đây là căn cứ tìm động cơ, không phải chứng cứ xác định hung thủ.",
+              "backgroundIndex": -1
+            }
+          ],
+          "caseNumber": 1,
+          "previewImageId": "StoryPreview_KHAI_special",
+          "summary": "Khải thừa nhận đã nhận cảnh báo của Yến nhưng ký báo cáo vì sợ dự án đình trệ."
+        },
+        {
+          "storyId": "C2_CASE1_BR01_NORMAL",
+          "title": "Story 1",
+          "storyType": "normal",
+          "requiredEvidenceId": "",
+          "requiredEvidenceCount": 3,
+          "candidateEvidenceIds": [
+            "A001",
+            "A002",
+            "A003",
+            "A004",
+            "A005",
+            "D001",
+            "D002"
+          ],
+          "statementUpdates": [],
+          "dialogues": [
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_KHAI",
+              "text": "Những vật chứng phù hợp cho phép dựng lại một giả thuyết. Lời nói sau đây là tái hiện, không phải bản ghi nguyên văn.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Khải",
+              "speakerCharacterId": "KHAI",
+              "backgroundId": "BG_Past_KHAI",
+              "text": "Tập phụ lục này phải được giao tận tay. Tôi không muốn ký thêm một lần im lặng.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Hung thủ",
+              "speakerCharacterId": "SHADOW",
+              "backgroundId": "BG_Past_KHAI",
+              "text": "Ông định đưa cả bản lưu cho điều tra viên sao?",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Khải",
+              "speakerCharacterId": "KHAI",
+              "backgroundId": "BG_Past_KHAI",
+              "text": "Tôi đã ký một báo cáo sai. Lần này tôi phải nói rõ.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_KHAI",
+              "text": "Cuộc gặp kết thúc trong căng thẳng. Khải gục xuống cạnh bàn; kết quả khám nghiệm sau đó xác định ngộ độc.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_KHAI",
+              "text": "Dữ liệu về cuộc gặp cần đối chiếu với những vụ khác. Một người có động cơ chưa chắc là người gây án.",
+              "backgroundIndex": -1
+            }
+          ],
+          "caseNumber": 1,
+          "previewImageId": "StoryPreview_KHAI_normal",
+          "summary": "Giả thuyết tái hiện tại phòng giám đốc: Cuộc gặp kết thúc trong căng thẳng. Khải gục xuống cạnh bàn; kết quả khám nghiệm sau đó xác định ngộ độc. Danh tính người gặp nạn nhân chưa được xác định chỉ từ cuộc gặp."
+        },
+        {
+          "storyId": "C2_CASE2_BR01_SPECIAL",
+          "title": "Story đặc biệt 2",
+          "storyType": "special",
+          "requiredEvidenceId": "B006",
+          "requiredEvidenceCount": 1,
+          "candidateEvidenceIds": [],
+          "statementUpdates": [],
+          "dialogues": [
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_TUAN",
+              "text": "Tài liệu này mở ra một phần quá khứ. Mình thử hình dung cuộc trao đổi dựa trên nội dung được lưu lại.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Yến",
+              "speakerCharacterId": "YEN",
+              "backgroundId": "BG_Past_TUAN",
+              "text": "Anh Tuấn, cảnh báo này cần được gửi đi, không thể chỉ ghi vào sổ.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Tuấn",
+              "speakerCharacterId": "TUAN",
+              "backgroundId": "BG_Past_TUAN",
+              "text": "Tôi đã báo miệng rồi. Tôi không muốn tên mình đứng trong một văn bản phản đối.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Yến",
+              "speakerCharacterId": "YEN",
+              "backgroundId": "BG_Past_TUAN",
+              "text": "Nếu không có văn bản thì sau này không ai chứng minh được anh đã biết.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_TUAN",
+              "text": "Tuấn từng nhận cảnh báo của Yến nhưng không chuyển đến bộ phận có trách nhiệm. Đây là căn cứ tìm động cơ, không phải chứng cứ xác định hung thủ.",
+              "backgroundIndex": -1
+            }
+          ],
+          "caseNumber": 2,
+          "previewImageId": "StoryPreview_TUAN_special",
+          "summary": "Tuấn từng nhận cảnh báo của Yến nhưng không chuyển đến bộ phận có trách nhiệm."
+        },
+        {
+          "storyId": "C2_CASE2_BR01_NORMAL",
+          "title": "Story 2",
+          "storyType": "normal",
+          "requiredEvidenceId": "",
+          "requiredEvidenceCount": 3,
+          "candidateEvidenceIds": [
+            "B001",
+            "B002",
+            "B003",
+            "B004",
+            "B005",
+            "D003",
+            "D004"
+          ],
+          "statementUpdates": [],
+          "dialogues": [
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_TUAN",
+              "text": "Những vật chứng phù hợp cho phép dựng lại một giả thuyết. Lời nói sau đây là tái hiện, không phải bản ghi nguyên văn.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Tuấn",
+              "speakerCharacterId": "TUAN",
+              "backgroundId": "BG_Past_TUAN",
+              "text": "Tôi đến để nói về bản báo cáo, không phải để tranh cãi.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Hung thủ",
+              "speakerCharacterId": "SHADOW",
+              "backgroundId": "BG_Past_TUAN",
+              "text": "Anh biết cảnh báo đã bị bỏ qua mà vẫn im lặng.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Tuấn",
+              "speakerCharacterId": "TUAN",
+              "backgroundId": "BG_Past_TUAN",
+              "text": "Tôi sẽ nói những gì mình biết. Tôi không thể quay lại ba năm trước.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_TUAN",
+              "text": "Cuộc đối đầu kết thúc bằng cú ngã của Tuấn. Dấu vết tại khu vực và kết quả khám nghiệm phù hợp với diễn biến này.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_TUAN",
+              "text": "Dữ liệu về cuộc gặp cần đối chiếu với những vụ khác. Một người có động cơ chưa chắc là người gây án.",
+              "backgroundIndex": -1
+            }
+          ],
+          "caseNumber": 2,
+          "previewImageId": "StoryPreview_TUAN_normal",
+          "summary": "Giả thuyết tái hiện tại bãi đỗ xe: Cuộc đối đầu kết thúc bằng cú ngã của Tuấn. Dấu vết tại khu vực và kết quả khám nghiệm phù hợp với diễn biến này. Danh tính người gặp nạn nhân chưa được xác định chỉ từ cuộc gặp."
+        },
+        {
+          "storyId": "C2_CASE3_BR01_SPECIAL",
+          "title": "Story đặc biệt 3",
+          "storyType": "special",
+          "requiredEvidenceId": "C006",
+          "requiredEvidenceCount": 1,
+          "candidateEvidenceIds": [],
+          "statementUpdates": [],
+          "dialogues": [
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_HANH",
+              "text": "Tài liệu này mở ra một phần quá khứ. Mình thử hình dung cuộc trao đổi dựa trên nội dung được lưu lại.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Yến",
+              "speakerCharacterId": "YEN",
+              "backgroundId": "BG_Past_HANH",
+              "text": "Chị Hạnh, giữ giúp em bản kiến nghị có ngày nhận nhé.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Hạnh",
+              "speakerCharacterId": "HANH",
+              "backgroundId": "BG_Past_HANH",
+              "text": "Chị sẽ giữ một bản, nhưng chị không dám đưa nó vào hồ sơ chính thức.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Yến",
+              "speakerCharacterId": "YEN",
+              "backgroundId": "BG_Past_HANH",
+              "text": "Em chỉ cần nó không biến mất. Sau này có thể sẽ có người cần.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_HANH",
+              "text": "Yến từng gửi thư nhờ Hạnh giữ lại bản gốc kiến nghị. Đây là căn cứ tìm động cơ, không phải chứng cứ xác định hung thủ.",
+              "backgroundIndex": -1
+            }
+          ],
+          "caseNumber": 3,
+          "previewImageId": "StoryPreview_HANH_special",
+          "summary": "Yến từng gửi thư nhờ Hạnh giữ lại bản gốc kiến nghị."
+        },
+        {
+          "storyId": "C2_CASE3_BR01_NORMAL",
+          "title": "Story 3",
+          "storyType": "normal",
+          "requiredEvidenceId": "",
+          "requiredEvidenceCount": 3,
+          "candidateEvidenceIds": [
+            "C001",
+            "C002",
+            "C003",
+            "C004",
+            "C005",
+            "D005"
+          ],
+          "statementUpdates": [],
+          "dialogues": [
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_HANH",
+              "text": "Những vật chứng phù hợp cho phép dựng lại một giả thuyết. Lời nói sau đây là tái hiện, không phải bản ghi nguyên văn.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Hạnh",
+              "speakerCharacterId": "HANH",
+              "backgroundId": "BG_Past_HANH",
+              "text": "Bản lưu vẫn còn. Tôi sẽ không để nó bị biến mất lần nữa.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Hung thủ",
+              "speakerCharacterId": "SHADOW",
+              "backgroundId": "BG_Past_HANH",
+              "text": "Chị định giao những trang đó cho Thịnh?",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Hạnh",
+              "speakerCharacterId": "HANH",
+              "backgroundId": "BG_Past_HANH",
+              "text": "Phải. Tôi không muốn tiếp tục chịu trách nhiệm cho quyết định của người khác.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_HANH",
+              "text": "Hạnh ngã xuống sau cuộc xô xát. Tài liệu bị xáo trộn; kết quả giám định ghi nhận chấn thương vùng đầu.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_HANH",
+              "text": "Dữ liệu về cuộc gặp cần đối chiếu với những vụ khác. Một người có động cơ chưa chắc là người gây án.",
+              "backgroundIndex": -1
+            }
+          ],
+          "caseNumber": 3,
+          "previewImageId": "StoryPreview_HANH_normal",
+          "summary": "Giả thuyết tái hiện tại phòng lưu trữ: Hạnh ngã xuống sau cuộc xô xát. Tài liệu bị xáo trộn; kết quả giám định ghi nhận chấn thương vùng đầu. Danh tính người gặp nạn nhân chưa được xác định chỉ từ cuộc gặp."
+        }
+      ]
     },
     {
       "branchId": "BR02",
-      "stories": []
+      "stories": [
+        {
+          "storyId": "C2_CASE1_BR02_SPECIAL",
+          "title": "Story đặc biệt 1",
+          "storyType": "special",
+          "requiredEvidenceId": "A006",
+          "requiredEvidenceCount": 1,
+          "candidateEvidenceIds": [],
+          "statementUpdates": [],
+          "dialogues": [
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_KHAI",
+              "text": "Tài liệu này mở ra một phần quá khứ. Mình thử hình dung cuộc trao đổi dựa trên nội dung được lưu lại.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Yến",
+              "speakerCharacterId": "YEN",
+              "backgroundId": "BG_Past_KHAI",
+              "text": "Em đã ghi rõ chỗ sai trong phụ lục. Anh đừng ký trước khi kiểm tra lại.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Khải",
+              "speakerCharacterId": "KHAI",
+              "backgroundId": "BG_Past_KHAI",
+              "text": "Anh biết. Nhưng nếu dừng dự án, cả hội đồng sẽ quy trách nhiệm cho anh.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Yến",
+              "speakerCharacterId": "YEN",
+              "backgroundId": "BG_Past_KHAI",
+              "text": "Nếu có người gặp nạn, một chữ ký không thể bảo vệ được họ.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_KHAI",
+              "text": "Khải thừa nhận đã nhận cảnh báo của Yến nhưng ký báo cáo vì sợ dự án đình trệ. Đây là căn cứ tìm động cơ, không phải chứng cứ xác định hung thủ.",
+              "backgroundIndex": -1
+            }
+          ],
+          "caseNumber": 1,
+          "previewImageId": "StoryPreview_KHAI_special",
+          "summary": "Khải thừa nhận đã nhận cảnh báo của Yến nhưng ký báo cáo vì sợ dự án đình trệ."
+        },
+        {
+          "storyId": "C2_CASE1_BR02_NORMAL",
+          "title": "Story 1",
+          "storyType": "normal",
+          "requiredEvidenceId": "",
+          "requiredEvidenceCount": 3,
+          "candidateEvidenceIds": [
+            "A001",
+            "A002",
+            "A003",
+            "A004",
+            "A005",
+            "D001",
+            "D002"
+          ],
+          "statementUpdates": [],
+          "dialogues": [
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_KHAI",
+              "text": "Những vật chứng phù hợp cho phép dựng lại một giả thuyết. Lời nói sau đây là tái hiện, không phải bản ghi nguyên văn.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Khải",
+              "speakerCharacterId": "KHAI",
+              "backgroundId": "BG_Past_KHAI",
+              "text": "Tập phụ lục này phải được giao tận tay. Tôi không muốn ký thêm một lần im lặng.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Hung thủ",
+              "speakerCharacterId": "SHADOW",
+              "backgroundId": "BG_Past_KHAI",
+              "text": "Ông định đưa cả bản lưu cho điều tra viên sao?",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Khải",
+              "speakerCharacterId": "KHAI",
+              "backgroundId": "BG_Past_KHAI",
+              "text": "Tôi đã ký một báo cáo sai. Lần này tôi phải nói rõ.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_KHAI",
+              "text": "Cuộc gặp kết thúc trong căng thẳng. Khải gục xuống cạnh bàn; kết quả khám nghiệm sau đó xác định ngộ độc.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_KHAI",
+              "text": "Dữ liệu về cuộc gặp cần đối chiếu với những vụ khác. Một người có động cơ chưa chắc là người gây án.",
+              "backgroundIndex": -1
+            }
+          ],
+          "caseNumber": 1,
+          "previewImageId": "StoryPreview_KHAI_normal",
+          "summary": "Giả thuyết tái hiện tại phòng giám đốc: Cuộc gặp kết thúc trong căng thẳng. Khải gục xuống cạnh bàn; kết quả khám nghiệm sau đó xác định ngộ độc. Danh tính người gặp nạn nhân chưa được xác định chỉ từ cuộc gặp."
+        },
+        {
+          "storyId": "C2_CASE2_BR02_SPECIAL",
+          "title": "Story đặc biệt 2",
+          "storyType": "special",
+          "requiredEvidenceId": "B006",
+          "requiredEvidenceCount": 1,
+          "candidateEvidenceIds": [],
+          "statementUpdates": [],
+          "dialogues": [
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_SON",
+              "text": "Tài liệu này mở ra một phần quá khứ. Mình thử hình dung cuộc trao đổi dựa trên nội dung được lưu lại.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Yến",
+              "speakerCharacterId": "YEN",
+              "backgroundId": "BG_Past_SON",
+              "text": "Chứng từ của Vy không thể giải thích cho quyết định của cả hội đồng.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Sơn",
+              "speakerCharacterId": "SON",
+              "backgroundId": "BG_Past_SON",
+              "text": "Cô ấy đã ký. Đó là điều hồ sơ thể hiện.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Yến",
+              "speakerCharacterId": "YEN",
+              "backgroundId": "BG_Past_SON",
+              "text": "Chữ ký không xóa được việc người khác đã gây áp lực lên cô ấy.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_SON",
+              "text": "Sơn từng gây áp lực để Vy nhận trách nhiệm thay cho những người ký duyệt. Đây là căn cứ tìm động cơ, không phải chứng cứ xác định hung thủ.",
+              "backgroundIndex": -1
+            }
+          ],
+          "caseNumber": 2,
+          "previewImageId": "StoryPreview_SON_special",
+          "summary": "Sơn từng gây áp lực để Vy nhận trách nhiệm thay cho những người ký duyệt."
+        },
+        {
+          "storyId": "C2_CASE2_BR02_NORMAL",
+          "title": "Story 2",
+          "storyType": "normal",
+          "requiredEvidenceId": "",
+          "requiredEvidenceCount": 3,
+          "candidateEvidenceIds": [
+            "B001",
+            "B002",
+            "B003",
+            "B004",
+            "B005",
+            "D003",
+            "D004"
+          ],
+          "statementUpdates": [],
+          "dialogues": [
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_SON",
+              "text": "Những vật chứng phù hợp cho phép dựng lại một giả thuyết. Lời nói sau đây là tái hiện, không phải bản ghi nguyên văn.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Sơn",
+              "speakerCharacterId": "SON",
+              "backgroundId": "BG_Past_SON",
+              "text": "Tôi đã chuẩn bị bản giải trình mới. Lần này sẽ ghi đủ trách nhiệm của từng người.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Hung thủ",
+              "speakerCharacterId": "SHADOW",
+              "backgroundId": "BG_Past_SON",
+              "text": "Ông nghĩ một bản giải trình là đủ sao?",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Sơn",
+              "speakerCharacterId": "SON",
+              "backgroundId": "BG_Past_SON",
+              "text": "Không. Nhưng người bị đổ lỗi cần được nghe sự thật.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_SON",
+              "text": "Cuộc đối chất chuyển thành giằng co. Sơn tử vong; khám nghiệm xác định ngạt cơ học.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_SON",
+              "text": "Dữ liệu về cuộc gặp cần đối chiếu với những vụ khác. Một người có động cơ chưa chắc là người gây án.",
+              "backgroundIndex": -1
+            }
+          ],
+          "caseNumber": 2,
+          "previewImageId": "StoryPreview_SON_normal",
+          "summary": "Giả thuyết tái hiện tại phòng họp pháp lý: Cuộc đối chất chuyển thành giằng co. Sơn tử vong; khám nghiệm xác định ngạt cơ học. Danh tính người gặp nạn nhân chưa được xác định chỉ từ cuộc gặp."
+        },
+        {
+          "storyId": "C2_CASE3_BR02_SPECIAL",
+          "title": "Story đặc biệt 3",
+          "storyType": "special",
+          "requiredEvidenceId": "C006",
+          "requiredEvidenceCount": 1,
+          "candidateEvidenceIds": [],
+          "statementUpdates": [],
+          "dialogues": [
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_PHUC",
+              "text": "Tài liệu này mở ra một phần quá khứ. Mình thử hình dung cuộc trao đổi dựa trên nội dung được lưu lại.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Yến",
+              "speakerCharacterId": "YEN",
+              "backgroundId": "BG_Past_PHUC",
+              "text": "Anh Phúc, dữ liệu ra vào hôm kiểm tra có khoảng trống. Anh còn bản ghi không?",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Phúc",
+              "speakerCharacterId": "PHUC",
+              "backgroundId": "BG_Past_PHUC",
+              "text": "Có một phần. Tôi đã được yêu cầu chỉ nộp bản tổng hợp.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Yến",
+              "speakerCharacterId": "YEN",
+              "backgroundId": "BG_Past_PHUC",
+              "text": "Anh giữ bản gốc đi. Đừng để dữ liệu biến thành lời kể.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_PHUC",
+              "text": "Phúc từng ghi nhận dữ liệu an ninh bị thiếu nhưng không báo cáo đầy đủ. Đây là căn cứ tìm động cơ, không phải chứng cứ xác định hung thủ.",
+              "backgroundIndex": -1
+            }
+          ],
+          "caseNumber": 3,
+          "previewImageId": "StoryPreview_PHUC_special",
+          "summary": "Phúc từng ghi nhận dữ liệu an ninh bị thiếu nhưng không báo cáo đầy đủ."
+        },
+        {
+          "storyId": "C2_CASE3_BR02_NORMAL",
+          "title": "Story 3",
+          "storyType": "normal",
+          "requiredEvidenceId": "",
+          "requiredEvidenceCount": 3,
+          "candidateEvidenceIds": [
+            "C001",
+            "C002",
+            "C003",
+            "C004",
+            "C005",
+            "D005"
+          ],
+          "statementUpdates": [],
+          "dialogues": [
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_PHUC",
+              "text": "Những vật chứng phù hợp cho phép dựng lại một giả thuyết. Lời nói sau đây là tái hiện, không phải bản ghi nguyên văn.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Phúc",
+              "speakerCharacterId": "PHUC",
+              "backgroundId": "BG_Past_PHUC",
+              "text": "Tôi tìm thấy một điểm bất thường trong dữ liệu. Tôi sẽ báo lại.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Hung thủ",
+              "speakerCharacterId": "SHADOW",
+              "backgroundId": "BG_Past_PHUC",
+              "text": "Anh vẫn còn giữ bản ghi cũ sao?",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Phúc",
+              "speakerCharacterId": "PHUC",
+              "backgroundId": "BG_Past_PHUC",
+              "text": "Dữ liệu là dữ liệu. Tôi không thể sửa nó để vừa với lời kể của ai.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_PHUC",
+              "text": "Sau cuộc gặp, Phúc tử vong trong sự cố điện. Kết quả kiểm tra cho thấy không thể coi đây là tai nạn thông thường.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_PHUC",
+              "text": "Dữ liệu về cuộc gặp cần đối chiếu với những vụ khác. Một người có động cơ chưa chắc là người gây án.",
+              "backgroundIndex": -1
+            }
+          ],
+          "caseNumber": 3,
+          "previewImageId": "StoryPreview_PHUC_normal",
+          "summary": "Giả thuyết tái hiện tại phòng an ninh: Sau cuộc gặp, Phúc tử vong trong sự cố điện. Kết quả kiểm tra cho thấy không thể coi đây là tai nạn thông thường. Danh tính người gặp nạn nhân chưa được xác định chỉ từ cuộc gặp."
+        }
+      ]
     },
     {
       "branchId": "BR03",
-      "stories": []
+      "stories": [
+        {
+          "storyId": "C2_CASE1_BR03_SPECIAL",
+          "title": "Story đặc biệt 1",
+          "storyType": "special",
+          "requiredEvidenceId": "A006",
+          "requiredEvidenceCount": 1,
+          "candidateEvidenceIds": [],
+          "statementUpdates": [],
+          "dialogues": [
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_KHAI",
+              "text": "Tài liệu này mở ra một phần quá khứ. Mình thử hình dung cuộc trao đổi dựa trên nội dung được lưu lại.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Yến",
+              "speakerCharacterId": "YEN",
+              "backgroundId": "BG_Past_KHAI",
+              "text": "Em đã ghi rõ chỗ sai trong phụ lục. Anh đừng ký trước khi kiểm tra lại.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Khải",
+              "speakerCharacterId": "KHAI",
+              "backgroundId": "BG_Past_KHAI",
+              "text": "Anh biết. Nhưng nếu dừng dự án, cả hội đồng sẽ quy trách nhiệm cho anh.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Yến",
+              "speakerCharacterId": "YEN",
+              "backgroundId": "BG_Past_KHAI",
+              "text": "Nếu có người gặp nạn, một chữ ký không thể bảo vệ được họ.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_KHAI",
+              "text": "Khải thừa nhận đã nhận cảnh báo của Yến nhưng ký báo cáo vì sợ dự án đình trệ. Đây là căn cứ tìm động cơ, không phải chứng cứ xác định hung thủ.",
+              "backgroundIndex": -1
+            }
+          ],
+          "caseNumber": 1,
+          "previewImageId": "StoryPreview_KHAI_special",
+          "summary": "Khải thừa nhận đã nhận cảnh báo của Yến nhưng ký báo cáo vì sợ dự án đình trệ."
+        },
+        {
+          "storyId": "C2_CASE1_BR03_NORMAL",
+          "title": "Story 1",
+          "storyType": "normal",
+          "requiredEvidenceId": "",
+          "requiredEvidenceCount": 3,
+          "candidateEvidenceIds": [
+            "A001",
+            "A002",
+            "A003",
+            "A004",
+            "A005",
+            "D001",
+            "D002"
+          ],
+          "statementUpdates": [],
+          "dialogues": [
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_KHAI",
+              "text": "Những vật chứng phù hợp cho phép dựng lại một giả thuyết. Lời nói sau đây là tái hiện, không phải bản ghi nguyên văn.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Khải",
+              "speakerCharacterId": "KHAI",
+              "backgroundId": "BG_Past_KHAI",
+              "text": "Tập phụ lục này phải được giao tận tay. Tôi không muốn ký thêm một lần im lặng.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Hung thủ",
+              "speakerCharacterId": "SHADOW",
+              "backgroundId": "BG_Past_KHAI",
+              "text": "Ông định đưa cả bản lưu cho điều tra viên sao?",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Khải",
+              "speakerCharacterId": "KHAI",
+              "backgroundId": "BG_Past_KHAI",
+              "text": "Tôi đã ký một báo cáo sai. Lần này tôi phải nói rõ.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_KHAI",
+              "text": "Cuộc gặp kết thúc trong căng thẳng. Khải gục xuống cạnh bàn; kết quả khám nghiệm sau đó xác định ngộ độc.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_KHAI",
+              "text": "Dữ liệu về cuộc gặp cần đối chiếu với những vụ khác. Một người có động cơ chưa chắc là người gây án.",
+              "backgroundIndex": -1
+            }
+          ],
+          "caseNumber": 1,
+          "previewImageId": "StoryPreview_KHAI_normal",
+          "summary": "Giả thuyết tái hiện tại phòng giám đốc: Cuộc gặp kết thúc trong căng thẳng. Khải gục xuống cạnh bàn; kết quả khám nghiệm sau đó xác định ngộ độc. Danh tính người gặp nạn nhân chưa được xác định chỉ từ cuộc gặp."
+        },
+        {
+          "storyId": "C2_CASE2_BR03_SPECIAL",
+          "title": "Story đặc biệt 2",
+          "storyType": "special",
+          "requiredEvidenceId": "B006",
+          "requiredEvidenceCount": 1,
+          "candidateEvidenceIds": [],
+          "statementUpdates": [],
+          "dialogues": [
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_LINH",
+              "text": "Tài liệu này mở ra một phần quá khứ. Mình thử hình dung cuộc trao đổi dựa trên nội dung được lưu lại.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Yến",
+              "speakerCharacterId": "YEN",
+              "backgroundId": "BG_Past_LINH",
+              "text": "Linh, nếu mình không nói được nữa, cậu giữ đoạn trò chuyện này nhé.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Linh",
+              "speakerCharacterId": "LINH",
+              "backgroundId": "BG_Past_LINH",
+              "text": "Cậu đang sợ điều gì? Hay mình cùng gặp người có thẩm quyền?",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Yến",
+              "speakerCharacterId": "YEN",
+              "backgroundId": "BG_Past_LINH",
+              "text": "Mình muốn họ biết bản báo cáo không phản ánh điều mình đã thấy.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_LINH",
+              "text": "Linh lưu lời kể của Yến về áp lực trước tai nạn; cô không tham gia sửa hồ sơ. Đây là căn cứ tìm động cơ, không phải chứng cứ xác định hung thủ.",
+              "backgroundIndex": -1
+            }
+          ],
+          "caseNumber": 2,
+          "previewImageId": "StoryPreview_LINH_special",
+          "summary": "Linh lưu lời kể của Yến về áp lực trước tai nạn; cô không tham gia sửa hồ sơ."
+        },
+        {
+          "storyId": "C2_CASE2_BR03_NORMAL",
+          "title": "Story 2",
+          "storyType": "normal",
+          "requiredEvidenceId": "",
+          "requiredEvidenceCount": 3,
+          "candidateEvidenceIds": [
+            "B001",
+            "B002",
+            "B003",
+            "B004",
+            "B005",
+            "D003",
+            "D004"
+          ],
+          "statementUpdates": [],
+          "dialogues": [
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_LINH",
+              "text": "Những vật chứng phù hợp cho phép dựng lại một giả thuyết. Lời nói sau đây là tái hiện, không phải bản ghi nguyên văn.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Linh",
+              "speakerCharacterId": "LINH",
+              "backgroundId": "BG_Past_LINH",
+              "text": "Yến đã kể cho tôi những điều không có trong báo cáo. Tôi sẽ giao lại chúng.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Hung thủ",
+              "speakerCharacterId": "SHADOW",
+              "backgroundId": "BG_Past_LINH",
+              "text": "Cô không cần phải nhắc lại chuyện đó nữa.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Linh",
+              "speakerCharacterId": "LINH",
+              "backgroundId": "BG_Past_LINH",
+              "text": "Tôi không thể im lặng thay cho người đã mất.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_LINH",
+              "text": "Cuộc đối đầu kết thúc bằng cái chết của Linh. Khám nghiệm xác định chấn thương; dấu vết cho thấy có người khác liên quan.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_LINH",
+              "text": "Dữ liệu về cuộc gặp cần đối chiếu với những vụ khác. Một người có động cơ chưa chắc là người gây án.",
+              "backgroundIndex": -1
+            }
+          ],
+          "caseNumber": 2,
+          "previewImageId": "StoryPreview_LINH_normal",
+          "summary": "Giả thuyết tái hiện tại phòng y tế: Cuộc đối đầu kết thúc bằng cái chết của Linh. Khám nghiệm xác định chấn thương; dấu vết cho thấy có người khác liên quan. Danh tính người gặp nạn nhân chưa được xác định chỉ từ cuộc gặp."
+        },
+        {
+          "storyId": "C2_CASE3_BR03_SPECIAL",
+          "title": "Story đặc biệt 3",
+          "storyType": "special",
+          "requiredEvidenceId": "C006",
+          "requiredEvidenceCount": 1,
+          "candidateEvidenceIds": [],
+          "statementUpdates": [],
+          "dialogues": [
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_TUAN",
+              "text": "Tài liệu này mở ra một phần quá khứ. Mình thử hình dung cuộc trao đổi dựa trên nội dung được lưu lại.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Yến",
+              "speakerCharacterId": "YEN",
+              "backgroundId": "BG_Past_TUAN",
+              "text": "Anh Tuấn, cảnh báo này cần được gửi đi, không thể chỉ ghi vào sổ.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Tuấn",
+              "speakerCharacterId": "TUAN",
+              "backgroundId": "BG_Past_TUAN",
+              "text": "Tôi đã báo miệng rồi. Tôi không muốn tên mình đứng trong một văn bản phản đối.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Yến",
+              "speakerCharacterId": "YEN",
+              "backgroundId": "BG_Past_TUAN",
+              "text": "Nếu không có văn bản thì sau này không ai chứng minh được anh đã biết.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_TUAN",
+              "text": "Tuấn từng nhận cảnh báo của Yến nhưng không chuyển đến bộ phận có trách nhiệm. Đây là căn cứ tìm động cơ, không phải chứng cứ xác định hung thủ.",
+              "backgroundIndex": -1
+            }
+          ],
+          "caseNumber": 3,
+          "previewImageId": "StoryPreview_TUAN_special",
+          "summary": "Tuấn từng nhận cảnh báo của Yến nhưng không chuyển đến bộ phận có trách nhiệm."
+        },
+        {
+          "storyId": "C2_CASE3_BR03_NORMAL",
+          "title": "Story 3",
+          "storyType": "normal",
+          "requiredEvidenceId": "",
+          "requiredEvidenceCount": 3,
+          "candidateEvidenceIds": [
+            "C001",
+            "C002",
+            "C003",
+            "C004",
+            "C005",
+            "D005"
+          ],
+          "statementUpdates": [],
+          "dialogues": [
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_TUAN",
+              "text": "Những vật chứng phù hợp cho phép dựng lại một giả thuyết. Lời nói sau đây là tái hiện, không phải bản ghi nguyên văn.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Tuấn",
+              "speakerCharacterId": "TUAN",
+              "backgroundId": "BG_Past_TUAN",
+              "text": "Tôi đến để nói về bản báo cáo, không phải để tranh cãi.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Hung thủ",
+              "speakerCharacterId": "SHADOW",
+              "backgroundId": "BG_Past_TUAN",
+              "text": "Anh biết cảnh báo đã bị bỏ qua mà vẫn im lặng.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Tuấn",
+              "speakerCharacterId": "TUAN",
+              "backgroundId": "BG_Past_TUAN",
+              "text": "Tôi sẽ nói những gì mình biết. Tôi không thể quay lại ba năm trước.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_TUAN",
+              "text": "Cuộc đối đầu kết thúc bằng cú ngã của Tuấn. Dấu vết tại khu vực và kết quả khám nghiệm phù hợp với diễn biến này.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_TUAN",
+              "text": "Dữ liệu về cuộc gặp cần đối chiếu với những vụ khác. Một người có động cơ chưa chắc là người gây án.",
+              "backgroundIndex": -1
+            }
+          ],
+          "caseNumber": 3,
+          "previewImageId": "StoryPreview_TUAN_normal",
+          "summary": "Giả thuyết tái hiện tại bãi đỗ xe: Cuộc đối đầu kết thúc bằng cú ngã của Tuấn. Dấu vết tại khu vực và kết quả khám nghiệm phù hợp với diễn biến này. Danh tính người gặp nạn nhân chưa được xác định chỉ từ cuộc gặp."
+        }
+      ]
     }
   ]
 }

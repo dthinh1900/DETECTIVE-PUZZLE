@@ -1,0 +1,208 @@
+{
+  "chapterId": "CH02",
+  "items": [
+    {
+      "itemId": "E001",
+      "itemName": "Bản in kết quả khám nghiệm",
+      "description": "Bản in kết quả khám nghiệm được ghi nhận tại phòng họp pháp lý.",
+      "decoyDetail": "Khám nghiệm xác định nguyên nhân là ngạt cơ học, không phải bệnh lý."
+    },
+    {
+      "itemId": "E002",
+      "itemName": "Cúc áo của Sơn",
+      "description": "Cúc áo của Sơn được ghi nhận tại phòng họp pháp lý.",
+      "decoyDetail": "Cúc áo thuộc trang phục của Sơn; dấu vết khác xác nhận từng xảy ra giằng co."
+    },
+    {
+      "itemId": "E003",
+      "itemName": "Hóa đơn dự án",
+      "description": "Hóa đơn dự án được ghi nhận tại phòng họp pháp lý.",
+      "decoyDetail": "Hóa đơn thuộc khoản chi bị tranh cãi trong hồ sơ cũ; không tự chứng minh ai có tội."
+    },
+    {
+      "itemId": "E004",
+      "itemName": "Sổ họp",
+      "description": "Sổ họp được ghi nhận tại phòng họp pháp lý.",
+      "decoyDetail": "Sổ họp cho thấy Sơn muốn đối chiếu trách nhiệm trước khi bàn giao bản giải trình."
+    },
+    {
+      "itemId": "E005",
+      "itemName": "Điện thoại ghi âm",
+      "description": "Điện thoại ghi âm được ghi nhận tại phòng họp pháp lý.",
+      "decoyDetail": "Bản ghi âm đã xác thực ghi lại cuộc đối chất với người sử dụng phiên chưa xác định; các dữ kiện độc lập liên hệ người đó với sự việc."
+    },
+    {
+      "itemId": "E006",
+      "itemName": "Bản giải trình cũ",
+      "description": "Bản giải trình cũ được ghi nhận tại phòng họp pháp lý.",
+      "decoyDetail": "Sơn từng gây áp lực để Vy nhận trách nhiệm thay cho những người ký duyệt."
+    },
+    {
+      "itemId": "E007",
+      "itemName": "Bút bi",
+      "description": "Bút bi được ghi nhận tại phòng họp pháp lý.",
+      "decoyDetail": "Bút dùng ghi biên bản họp thường lệ."
+    },
+    {
+      "itemId": "E008",
+      "itemName": "Thẻ khách hết hạn",
+      "description": "Thẻ khách hết hạn được ghi nhận tại phòng họp pháp lý.",
+      "decoyDetail": "Thẻ đã hết hạn trước ngày vụ án."
+    },
+    {
+      "itemId": "E009",
+      "itemName": "Bút chì",
+      "description": "Bút chì được ghi nhận tại phòng họp pháp lý.",
+      "decoyDetail": "Bút chì dùng đánh dấu tài liệu."
+    },
+    {
+      "itemId": "E010",
+      "itemName": "Kính mắt",
+      "description": "Kính mắt được ghi nhận tại phòng họp pháp lý.",
+      "decoyDetail": "Kính của Sơn, không có dấu hiệu liên quan."
+    },
+    {
+      "itemId": "E011",
+      "itemName": "Hộp kính",
+      "description": "Hộp kính được ghi nhận tại phòng họp pháp lý.",
+      "decoyDetail": "Hộp kính nằm trong ngăn đồ cá nhân."
+    },
+    {
+      "itemId": "E012",
+      "itemName": "Đèn bàn xanh",
+      "description": "Đèn bàn xanh được ghi nhận tại phòng họp pháp lý.",
+      "decoyDetail": "Đèn dùng đọc văn bản."
+    },
+    {
+      "itemId": "E013",
+      "itemName": "Ảnh báo cáo cơ sở vật chất",
+      "description": "Ảnh báo cáo cơ sở vật chất được ghi nhận tại phòng họp pháp lý.",
+      "decoyDetail": "Ảnh thuộc báo cáo thấm nước đã giải quyết từ trước."
+    },
+    {
+      "itemId": "E014",
+      "itemName": "Kính lúp",
+      "description": "Kính lúp được ghi nhận tại phòng họp pháp lý.",
+      "decoyDetail": "Kính lúp dùng đọc chữ nhỏ."
+    },
+    {
+      "itemId": "E015",
+      "itemName": "Kẹp giấy",
+      "description": "Kẹp giấy được ghi nhận tại phòng họp pháp lý.",
+      "decoyDetail": "Kẹp giấy dùng sắp tài liệu."
+    },
+    {
+      "itemId": "E016",
+      "itemName": "Khăn tay",
+      "description": "Khăn tay được ghi nhận tại phòng họp pháp lý.",
+      "decoyDetail": "Khăn tay không có dấu vết liên quan."
+    },
+    {
+      "itemId": "E017",
+      "itemName": "Phong bì rỗng",
+      "description": "Phong bì rỗng được ghi nhận tại phòng họp pháp lý.",
+      "decoyDetail": "Phong bì chưa được sử dụng."
+    },
+    {
+      "itemId": "E018",
+      "itemName": "Ảnh báo cáo vết bẩn cũ",
+      "description": "Ảnh báo cáo vết bẩn cũ được ghi nhận tại phòng họp pháp lý.",
+      "decoyDetail": "Ảnh vết bẩn thuộc hồ sơ bảo trì cũ."
+    },
+    {
+      "itemId": "E019",
+      "itemName": "Ô gãy",
+      "description": "Ô gãy được ghi nhận tại phòng họp pháp lý.",
+      "decoyDetail": "Ô hỏng được để ở khu vực cửa ra vào."
+    },
+    {
+      "itemId": "E020",
+      "itemName": "Túi nilon",
+      "description": "Túi nilon được ghi nhận tại phòng họp pháp lý.",
+      "decoyDetail": "Túi dùng đựng giấy tờ thông thường."
+    }
+  ],
+  "branches": [
+    {
+      "branchId": "BR01",
+      "specialEvidenceId": "E006",
+      "significantEvidenceId": "E005",
+      "correctEvidence": [
+        {
+          "itemId": "E001",
+          "killerInfo": "Khám nghiệm xác định nguyên nhân là ngạt cơ học, không phải bệnh lý."
+        },
+        {
+          "itemId": "E002",
+          "killerInfo": "Cúc áo thuộc trang phục của Sơn; dấu vết khác xác nhận từng xảy ra giằng co."
+        },
+        {
+          "itemId": "E003",
+          "killerInfo": "Hóa đơn thuộc khoản chi bị tranh cãi trong hồ sơ cũ; không tự chứng minh ai có tội."
+        },
+        {
+          "itemId": "E004",
+          "killerInfo": "Sổ họp cho thấy Sơn muốn đối chiếu trách nhiệm trước khi bàn giao bản giải trình."
+        },
+        {
+          "itemId": "E005",
+          "killerInfo": "Bản ghi âm đã xác thực ghi lại cuộc đối chất với người sử dụng phiên R-17; các dữ kiện độc lập liên hệ người đó với sự việc."
+        }
+      ]
+    },
+    {
+      "branchId": "BR02",
+      "specialEvidenceId": "E006",
+      "significantEvidenceId": "E005",
+      "correctEvidence": [
+        {
+          "itemId": "E001",
+          "killerInfo": "Khám nghiệm xác định nguyên nhân là ngạt cơ học, không phải bệnh lý."
+        },
+        {
+          "itemId": "E002",
+          "killerInfo": "Cúc áo thuộc trang phục của Sơn; dấu vết khác xác nhận từng xảy ra giằng co."
+        },
+        {
+          "itemId": "E003",
+          "killerInfo": "Hóa đơn thuộc khoản chi bị tranh cãi trong hồ sơ cũ; không tự chứng minh ai có tội."
+        },
+        {
+          "itemId": "E004",
+          "killerInfo": "Sổ họp cho thấy Sơn muốn đối chiếu trách nhiệm trước khi bàn giao bản giải trình."
+        },
+        {
+          "itemId": "E005",
+          "killerInfo": "Bản ghi âm đã xác thực ghi lại cuộc đối chất với người sử dụng phiên K-04; các dữ kiện độc lập liên hệ người đó với sự việc."
+        }
+      ]
+    },
+    {
+      "branchId": "BR03",
+      "specialEvidenceId": "E006",
+      "significantEvidenceId": "E005",
+      "correctEvidence": [
+        {
+          "itemId": "E001",
+          "killerInfo": "Khám nghiệm xác định nguyên nhân là ngạt cơ học, không phải bệnh lý."
+        },
+        {
+          "itemId": "E002",
+          "killerInfo": "Cúc áo thuộc trang phục của Sơn; dấu vết khác xác nhận từng xảy ra giằng co."
+        },
+        {
+          "itemId": "E003",
+          "killerInfo": "Hóa đơn thuộc khoản chi bị tranh cãi trong hồ sơ cũ; không tự chứng minh ai có tội."
+        },
+        {
+          "itemId": "E004",
+          "killerInfo": "Sổ họp cho thấy Sơn muốn đối chiếu trách nhiệm trước khi bàn giao bản giải trình."
+        },
+        {
+          "itemId": "E005",
+          "killerInfo": "Bản ghi âm đã xác thực ghi lại cuộc đối chất với người sử dụng phiên Q-12; các dữ kiện độc lập liên hệ người đó với sự việc."
+        }
+      ]
+    }
+  ]
+}

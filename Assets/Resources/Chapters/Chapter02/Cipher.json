@@ -1,48 +1,56 @@
-﻿{
-  "chapterId": 1,
+{
+  "chapterId": 2,
   "branches": [
     {
       "branchId": "BR01",
       "ciphers": [
         {
-          "cipherId": "C1_BR01_CIPHER_01",
+          "cipherId": "C2_BR01_CIPHER_01",
           "caseNumber": 0,
-          "title": "MẬT MÃ HIỆN TRƯỜNG",
-          "description": "Mật mã đầu tiên được tìm thấy tại hiện trường vụ án.",
-          "targetCharacterId": "GIANG",
-          "imageResourcePath": "CipherImages/C1/C1_BR01_CIPHER_01",
-          "answer": "Giang",
-          "acceptedAnswers": []
+          "title": "MẬT MÃ 01",
+          "description": "HIR PYSX XYER\nBốn nhịp đã qua, những chữ cái vẫn muốn quay về.",
+          "targetCharacterId": "TUAN",
+          "imageResourcePath": "CipherImages/C2/C2_BR01_CIPHER_01",
+          "answer": "Tuấn",
+          "acceptedAnswers": [
+            "TUAN"
+          ]
         },
         {
-          "cipherId": "C1_BR01_CIPHER_02",
+          "cipherId": "C2_BR01_CIPHER_02",
           "caseNumber": 1,
           "title": "MẬT MÃ 02",
-          "description": "Mật mã mới được tìm thấy sau khi vụ án thứ nhất khép lại.",
-          "targetCharacterId": "HAI",
-          "imageResourcePath": "CipherImages/C1/C1_BR01_CIPHER_02",
-          "answer": "Hải",
-          "acceptedAnswers": []
+          "description": "– / ·· / –– / ···· / ·– / –· / ····\nTiếng gõ ngắn dài vang lên giữa thành phố.",
+          "targetCharacterId": "HANH",
+          "imageResourcePath": "CipherImages/C2/C2_BR01_CIPHER_02",
+          "answer": "Hạnh",
+          "acceptedAnswers": [
+            "HANH"
+          ]
         },
         {
-          "cipherId": "C1_BR01_CIPHER_03",
+          "cipherId": "C2_BR01_CIPHER_03",
           "caseNumber": 2,
           "title": "MẬT MÃ 03",
-          "description": "Mật mã mới được tìm thấy sau khi vụ án thứ hai khép lại.",
-          "targetCharacterId": "DUNG",
-          "imageResourcePath": "CipherImages/C1/C1_BR01_CIPHER_03",
-          "answer": "Dũng",
-          "acceptedAnswers": []
+          "description": "H  Y  I  P  U\nA  T  M  H  C\nHai hàng đèn cùng kể một câu chuyện.",
+          "targetCharacterId": "PHUC",
+          "imageResourcePath": "CipherImages/C2/C2_BR01_CIPHER_03",
+          "answer": "Phúc",
+          "acceptedAnswers": [
+            "PHUC"
+          ]
         },
         {
-          "cipherId": "C1_BR01_CIPHER_04",
+          "cipherId": "C2_BR01_CIPHER_04",
           "caseNumber": 3,
           "title": "MẬT MÃ 04",
-          "description": "Mật mã mới được tìm thấy sau khi vụ án thứ ba khép lại.",
-          "targetCharacterId": "CHI",
-          "imageResourcePath": "CipherImages/C1/C1_BR01_CIPHER_04",
-          "answer": "Chi",
-          "acceptedAnswers": []
+          "description": "66 65 79 32 86 69 32 86 89\nTrong trí nhớ của máy tính, chữ cũng có một địa chỉ.",
+          "targetCharacterId": "VY",
+          "imageResourcePath": "CipherImages/C2/C2_BR01_CIPHER_04",
+          "answer": "Vy",
+          "acceptedAnswers": [
+            "VY"
+          ]
         }
       ]
     },
@@ -50,44 +58,52 @@
       "branchId": "BR02",
       "ciphers": [
         {
-          "cipherId": "C1_BR02_CIPHER_01",
+          "cipherId": "C2_BR02_CIPHER_01",
           "caseNumber": 0,
-          "title": "MẬT MÃ HIỆN TRƯỜNG",
-          "description": "Mật mã đầu tiên được tìm thấy tại hiện trường vụ án.",
-          "targetCharacterId": "BAO",
-          "imageResourcePath": "CipherImages/C1/C1_BR02_CIPHER_01",
-          "answer": "Bảo",
-          "acceptedAnswers": []
+          "title": "MẬT MÃ 01",
+          "description": "20 / 9 / 13 / 19 / 15 / 14\nNhững con số đã xếp hàng từ đầu đến cuối.",
+          "targetCharacterId": "SON",
+          "imageResourcePath": "CipherImages/C2/C2_BR02_CIPHER_01",
+          "answer": "Sơn",
+          "acceptedAnswers": [
+            "SON"
+          ]
         },
         {
-          "cipherId": "C1_BR02_CIPHER_02",
+          "cipherId": "C2_BR02_CIPHER_02",
           "caseNumber": 1,
           "title": "MẬT MÃ 02",
-          "description": "Mật mã mới được tìm thấy sau khi vụ án thứ nhất khép lại.",
-          "targetCharacterId": "GIANG",
-          "imageResourcePath": "CipherImages/C1/C1_BR02_CIPHER_02",
-          "answer": "Giang",
-          "acceptedAnswers": []
+          "description": "3 / 33 / 66 / 555 / 88 / 666\n8 / 7 / 44 / 88 / 222\nChiếc điện thoại cũ nhớ từng lần chạm.",
+          "targetCharacterId": "PHUC",
+          "imageResourcePath": "CipherImages/C2/C2_BR02_CIPHER_02",
+          "answer": "Phúc",
+          "acceptedAnswers": [
+            "PHUC"
+          ]
         },
         {
-          "cipherId": "C1_BR02_CIPHER_03",
+          "cipherId": "C2_BR02_CIPHER_03",
           "caseNumber": 2,
           "title": "MẬT MÃ 03",
-          "description": "Mật mã mới được tìm thấy sau khi vụ án thứ hai khép lại.",
-          "targetCharacterId": "CHI",
-          "imageResourcePath": "CipherImages/C1/C1_BR02_CIPHER_03",
-          "answer": "Chi",
-          "acceptedAnswers": []
+          "description": "NAUT CAIG HNAC\nNhìn về phía sau, đôi khi sẽ thấy người ở trước.",
+          "targetCharacterId": "TUAN",
+          "imageResourcePath": "CipherImages/C2/C2_BR02_CIPHER_03",
+          "answer": "Tuấn",
+          "acceptedAnswers": [
+            "TUAN"
+          ]
         },
         {
-          "cipherId": "C1_BR02_CIPHER_04",
+          "cipherId": "C2_BR02_CIPHER_04",
           "caseNumber": 3,
           "title": "MẬT MÃ 04",
-          "description": "Mật mã mới được tìm thấy sau khi vụ án thứ ba khép lại.",
-          "targetCharacterId": "HAI",
-          "imageResourcePath": "CipherImages/C1/C1_BR02_CIPHER_04",
-          "answer": "Hải",
-          "acceptedAnswers": []
+          "description": "XTIDMZQSHRUPARBJNT\nChỉ những kẻ có đúng hai điều ước mới đáng được lắng nghe.",
+          "targetCharacterId": "QUAN",
+          "imageResourcePath": "CipherImages/C2/C2_BR02_CIPHER_04",
+          "answer": "Quân",
+          "acceptedAnswers": [
+            "QUAN"
+          ]
         }
       ]
     },
@@ -95,44 +111,52 @@
       "branchId": "BR03",
       "ciphers": [
         {
-          "cipherId": "C1_BR03_CIPHER_01",
+          "cipherId": "C2_BR03_CIPHER_01",
           "caseNumber": 0,
-          "title": "MẬT MÃ HIỆN TRƯỜNG",
-          "description": "Mật mã đầu tiên được tìm thấy tại hiện trường vụ án.",
-          "targetCharacterId": "BAO",
-          "imageResourcePath": "CipherImages/C1/C1_BR03_CIPHER_01",
-          "answer": "Bảo",
-          "acceptedAnswers": []
+          "title": "MẬT MÃ 01",
+          "description": "GRN ORMS\nTrong tấm gương, chẳng ai giữ nguyên vị trí.",
+          "targetCharacterId": "LINH",
+          "imageResourcePath": "CipherImages/C2/C2_BR03_CIPHER_01",
+          "answer": "Linh",
+          "acceptedAnswers": [
+            "LINH"
+          ]
         },
         {
-          "cipherId": "C1_BR03_CIPHER_02",
+          "cipherId": "C2_BR03_CIPHER_02",
           "caseNumber": 1,
           "title": "MẬT MÃ 02",
-          "description": "Mật mã mới được tìm thấy sau khi vụ án thứ nhất khép lại.",
-          "targetCharacterId": "HAI",
-          "imageResourcePath": "CipherImages/C1/C1_BR03_CIPHER_02",
-          "answer": "Hải",
-          "acceptedAnswers": []
+          "description": "TAM → AM   /   VUI → VU   /   MAI → AI\nTAN → AN   /   CUA → CA   /   BAO → BO   /   NHA → HA\nThứ biến mất có khi mới đáng nhớ.",
+          "targetCharacterId": "TUAN",
+          "imageResourcePath": "CipherImages/C2/C2_BR03_CIPHER_02",
+          "answer": "Tuấn",
+          "acceptedAnswers": [
+            "TUAN"
+          ]
         },
         {
-          "cipherId": "C1_BR03_CIPHER_03",
+          "cipherId": "C2_BR03_CIPHER_03",
           "caseNumber": 2,
           "title": "MẬT MÃ 03",
-          "description": "Mật mã mới được tìm thấy sau khi vụ án thứ hai khép lại.",
-          "targetCharacterId": "GIANG",
-          "imageResourcePath": "CipherImages/C1/C1_BR03_CIPHER_03",
-          "answer": "Giang",
-          "acceptedAnswers": []
+          "description": "T  H  P  M\nN  I  A  R\nS  U  C  Q\nE  G  L  O\n(1,1) (2,2) (1,4) (1,2) (2,3) (2,1) (1,2)\nTầng trước, phòng sau. Thành phố là một bảng địa chỉ.",
+          "targetCharacterId": "HANH",
+          "imageResourcePath": "CipherImages/C2/C2_BR03_CIPHER_03",
+          "answer": "Hạnh",
+          "acceptedAnswers": [
+            "HANH"
+          ]
         },
         {
-          "cipherId": "C1_BR03_CIPHER_04",
+          "cipherId": "C2_BR03_CIPHER_04",
           "caseNumber": 3,
           "title": "MẬT MÃ 04",
-          "description": "Mật mã mới được tìm thấy sau khi vụ án thứ ba khép lại.",
-          "targetCharacterId": "DUNG",
-          "imageResourcePath": "CipherImages/C1/C1_BR03_CIPHER_04",
-          "answer": "Dũng",
-          "acceptedAnswers": []
+          "description": "Tôi im miệng, liệu ai mừng?\nMọi lời nói đều bắt đầu ở đâu đó.",
+          "targetCharacterId": "LAM",
+          "imageResourcePath": "CipherImages/C2/C2_BR03_CIPHER_04",
+          "answer": "Lâm",
+          "acceptedAnswers": [
+            "LAM"
+          ]
         }
       ]
     }

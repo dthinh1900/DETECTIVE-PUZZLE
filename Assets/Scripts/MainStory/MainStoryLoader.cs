@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -21,7 +21,7 @@ public class MainStoryLoader : MonoBehaviour
             return null;
         }
 
-        TextAsset jsonFile = Resources.Load<TextAsset>(config.mainStoryResourcePath);
+        TextAsset jsonFile = GameResourceCache.Load<TextAsset>(config.mainStoryResourcePath);
         if (jsonFile == null)
         {
             Debug.LogError("[MAIN STORY] Không tìm thấy Resources/" + config.mainStoryResourcePath + ".json");

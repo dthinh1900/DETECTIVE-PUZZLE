@@ -8,6 +8,14 @@ using UnityEngine.UI;
 public class PanelQues : MonoBehaviour
 {
     [Serializable]
+    public class StatementRequirement
+    {
+        public string characterId;
+        public string questionId;
+        public int caseNumber;
+    }
+
+    [Serializable]
     public class QuestionInfo
     {
         public string questionText;
@@ -16,6 +24,14 @@ public class PanelQues : MonoBehaviour
         public string branchId;
         public string requiredEvidenceId;
         public string requiredStoryKey;
+        public string[] requiredEvidenceIds;
+        public string[] requiredStoryKeys;
+        public StatementRequirement[] requiredStatements;
+
+        // Biến thể cách hỏi: không phải điều kiện khóa câu hỏi.
+        // Khi đã hỏi một ID liên quan ở vụ trước, dùng câu tiếp nối.
+        public string followUpQuestionText;
+        public string[] followUpQuestionIds;
 
         [TextArea(2, 5)]
         public string answerText;
@@ -50,11 +66,22 @@ public class PanelQues : MonoBehaviour
     [SerializeField] private int questionLimit = 3;
 
     private InterrogateData questionData;
+    // Giữ nguyên nguồn JSON để các câu chưa mở có thể xuất hiện sau lời khai.
+    private InterrogateData sourceQuestionData;
 
     private int selectedCharacterIndex = -1;
     private int[] askedCounts;
 
     private bool selectedCharacterIsDead;
+    private bool questionSelectionEnabled;
+
+    // Controller đóng panel sau khi một câu hỏi thực sự được chọn.
+    public event Action OnQuestionAnswered;
+
+    public void SetQuestionSelectionEnabled(bool enabled)
+    {
+        questionSelectionEnabled = enabled;
+    }
 
     public bool HasSelectedCharacter =>
         selectedCharacterIndex >= 0;
@@ -75,14 +102,14 @@ public class PanelQues : MonoBehaviour
 
         TextAsset selectedQuestionJson = string.IsNullOrWhiteSpace(config.questionsResourcePath)
             ? null
-            : Resources.Load<TextAsset>(config.questionsResourcePath);
+            : GameResourceCache.Load<TextAsset>(config.questionsResourcePath);
         if (selectedQuestionJson == null)
         {
             Debug.LogError("[PANEL QUES] Không tìm thấy Questions JSON cho Chapter " + chapterId);
             return;
         }
 
-        questionData = JsonUtility.FromJson<InterrogateData>(selectedQuestionJson.text);
+        questionData = GameResourceCache.ReadOnlyJson<InterrogateData>(selectedQuestionJson);
 
         if (questionData == null ||
             questionData.characters == null)
@@ -120,53 +147,161 @@ public class PanelQues : MonoBehaviour
             }
         }
 
+        sourceQuestionData = questionData;
+        RefreshAvailableQuestions();
+
+        Debug.Log("[PANEL QUES] Đã tải dữ liệu " + questionData.characters.Length + " nhân vật.");
+    }
+
+    // Tạo lại danh sách từ dữ liệu gốc + trạng thái phiên chơi, không sửa nguồn.
+    private void RefreshAvailableQuestions()
+    {
+        if (sourceQuestionData == null || GameManager.Instance == null) return;
+        int chapterId = GameManager.Instance.SelectedChapter;
+        int currentCase = CaseSessionData.CurrentCaseNumber;
+        var evidence = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        // Chỉ vật chứng đúng (gồm xác đáng) và đặc biệt đã thu thập mới mở câu hỏi.
+        // Dùng đúng Branch và loại vật chứng sau khi chuẩn hóa theo thứ tự vụ án.
+        // Giữ khả năng đối chiếu vật chứng ở các vụ trước cho cả hai chương.
+        ChapterDefinition config = ChapterDefinition.Load(chapterId);
+        for (int n = 1; n <= currentCase; n++)
+        {
+            List<string> collected = GameSessionData.GetCollectedEvidenceIds(n);
+            if (collected.Count == 0) continue;
+            HashSet<string> eligible = GetQuestionEvidenceIds(config, n);
+            foreach (string id in collected)
+                if (eligible.Contains(id)) evidence.Add(id);
+        }
+        var stories = new HashSet<string>(GameSessionData.GetCompletedStoryKeys(), StringComparer.OrdinalIgnoreCase);
+        questionData = new InterrogateData { characters = new CharacterQuestions[sourceQuestionData.characters.Length] };
         askedCounts = new int[questionData.characters.Length];
 
         // Khôi phục câu hỏi đã hỏi và ghép các câu hỏi mới do Story bổ sung.
         // Việc ghép chỉ diễn ra trong bộ nhớ runtime; Questions.json không bị sửa.
         for (int characterIndex = 0; characterIndex < questionData.characters.Length; characterIndex++)
         {
-            CharacterQuestions character = questionData.characters[characterIndex];
-            if (character == null) continue;
-
-            if (character.questions == null)
-                character.questions = new QuestionInfo[0];
-
-            int currentCase = CaseSessionData.CurrentCaseNumber;
+            CharacterQuestions source = sourceQuestionData.characters[characterIndex];
+            if (source == null) continue;
+            CharacterQuestions character = new CharacterQuestions { characterId = source.characterId };
+            questionData.characters[characterIndex] = character;
             var history = GameSessionData.GetOriginalStatements(chapterId, character.characterId);
             var visible = new List<QuestionInfo>();
             foreach (StatementInfo old in history)
             {
                 visible.Add(new QuestionInfo { questionText = old.question, questionId = old.questionId,
                     answerText = old.answer, caseNumber = old.caseNumber, asked = true });
-                if (chapterId != 1 || old.caseNumber == currentCase) askedCounts[characterIndex]++;
+                if (old.caseNumber == currentCase) askedCounts[characterIndex]++;
             }
             if (!GameSessionData.IsCharacterDead(chapterId, character.characterId))
             {
-                foreach (QuestionInfo q in character.questions)
+                foreach (QuestionInfo q in source.questions ?? new QuestionInfo[0])
                 {
                     if (q == null || (q.caseNumber > 0 && q.caseNumber != currentCase) ||
                         (!string.IsNullOrEmpty(q.branchId) && q.branchId != CaseSessionData.SelectedBranchId)) continue;
-                    if (!string.IsNullOrEmpty(q.requiredEvidenceId) && !GameSessionData.GetCollectedEvidenceIds(currentCase).Contains(q.requiredEvidenceId)) continue;
-                    if (!string.IsNullOrEmpty(q.requiredStoryKey) && !GameSessionData.GetCompletedStoryKeys().Contains(q.requiredStoryKey)) continue;
-                    if (visible.Exists(x => !string.IsNullOrEmpty(q.questionId) ? string.Equals(x.questionId, q.questionId, StringComparison.OrdinalIgnoreCase) : (chapterId != 1 || x.caseNumber == currentCase) && string.Equals(x.questionText, q.questionText, StringComparison.OrdinalIgnoreCase))) continue;
-                    visible.Add(q);
+                    if (!RequirementsMet(q, chapterId, currentCase, evidence, stories)) continue;
+                    string displayQuestion = ResolveQuestionText(q, currentCase, history);
+                    if (chapterId == 1 && string.Equals(character.characterId, "GIANG", StringComparison.OrdinalIgnoreCase))
+                        displayQuestion = AddressGiang(displayQuestion);
+                    if (visible.Exists(x =>
+                        (x.caseNumber == currentCase && !string.IsNullOrEmpty(q.questionId) && string.Equals(x.questionId, q.questionId, StringComparison.OrdinalIgnoreCase)) ||
+                        ((x.caseNumber == currentCase) && string.Equals(x.questionText?.Trim(), displayQuestion?.Trim(), StringComparison.OrdinalIgnoreCase)))) continue;
+                    // Không dùng chung instance với nguồn JSON: asked/answer có thể thay đổi.
+                    visible.Add(new QuestionInfo { questionId = q.questionId, questionText = displayQuestion,
+                        answerText = q.answerText, caseNumber = q.caseNumber, branchId = q.branchId });
                 }
                 foreach (StatementInfo update in GameSessionData.GetStoryStatementOverrides(chapterId, character.characterId))
                 {
-                    if (chapterId == 1 && update.caseNumber != currentCase) continue;
-                    if (!visible.Exists(x => (chapterId != 1 || x.caseNumber == currentCase) && string.Equals(x.questionText, update.question, StringComparison.OrdinalIgnoreCase)))
+                    if (update.caseNumber != currentCase) continue;
+                    if (!visible.Exists(x => (x.caseNumber == currentCase) && string.Equals(x.questionText, update.question, StringComparison.OrdinalIgnoreCase)))
                         visible.Add(new QuestionInfo { questionText = update.question, answerText = update.answer, caseNumber = currentCase });
                 }
             }
             character.questions = visible.ToArray();
         }
 
-        Debug.Log(
-            "[PANEL QUES] Đã tải dữ liệu " +
-            questionData.characters.Length +
-            " nhân vật."
-        );
+    }
+
+    // Không dựa vào hậu tố ID, không sửa dữ liệu Case đang chơi hoặc Save.
+    private static HashSet<string> GetQuestionEvidenceIds(ChapterDefinition config, int caseNumber)
+    {
+        var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (config == null || !CaseSessionData.IsSessionStarted ||
+            string.IsNullOrWhiteSpace(CaseSessionData.SelectedBranchId)) return ids;
+
+        CaseBranchData branch;
+        if (caseNumber == CaseSessionData.CurrentCaseNumber)
+        {
+            branch = CaseSessionData.CurrentBranch;
+        }
+        else
+        {
+            string path = config.GetInvestigationResourcePath(caseNumber, CaseSessionData.SelectedBranchId);
+            if (string.IsNullOrWhiteSpace(path)) return ids;
+            TextAsset json = GameResourceCache.Load<TextAsset>(path);
+            if (json == null) return ids;
+            // Tạo instance riêng: NormalizeSessionEvidence thay đổi ID trong dữ liệu.
+            ChapterData data = JsonUtility.FromJson<ChapterData>(json.text);
+            if (data == null || data.items == null || data.branches == null) return ids;
+            ChapterDataLoader.NormalizeSessionEvidence(config.chapterId, caseNumber, data);
+            branch = data.branches.Find(b => b != null && string.Equals(
+                b.branchId, CaseSessionData.SelectedBranchId, StringComparison.OrdinalIgnoreCase));
+        }
+        if (branch == null) return ids;
+        if (branch.correctEvidence != null)
+            foreach (CorrectEvidenceData item in branch.correctEvidence)
+                if (item != null && !string.IsNullOrWhiteSpace(item.itemId)) ids.Add(item.itemId);
+        if (!string.IsNullOrWhiteSpace(branch.specialEvidenceId)) ids.Add(branch.specialEvidenceId);
+        return ids;
+    }
+
+    private static string AddressGiang(string question)
+    {
+        if (string.IsNullOrEmpty(question)) return question;
+        // Không thay "cậu ấy" (đang chỉ người khác). Chỉ đổi cách gọi trực tiếp.
+        return System.Text.RegularExpressions.Regex.Replace(question, @"\b[Cc]ậu\b(?!\s+ấy\b)",
+            m => char.IsUpper(m.Value[0]) ? "Chị" : "chị");
+    }
+
+    private string ResolveQuestionText(QuestionInfo q, int currentCase, List<StatementInfo> history)
+    {
+        if (string.IsNullOrWhiteSpace(q.followUpQuestionText) || q.followUpQuestionIds == null || history == null)
+            return q.questionText;
+
+        foreach (string priorId in q.followUpQuestionIds)
+        {
+            if (string.IsNullOrWhiteSpace(priorId)) continue;
+            if (history.Exists(s => s.caseNumber > 0 && s.caseNumber < currentCase &&
+                string.Equals(s.questionId, priorId, StringComparison.OrdinalIgnoreCase)))
+                return q.followUpQuestionText;
+        }
+        return q.questionText;
+    }
+
+    private bool RequirementsMet(QuestionInfo q, int chapterId, int currentCase,
+        HashSet<string> evidence, HashSet<string> stories)
+    {
+        if (!string.IsNullOrEmpty(q.requiredEvidenceId) && !evidence.Contains(q.requiredEvidenceId)) return false;
+        if (!string.IsNullOrEmpty(q.requiredStoryKey) && !stories.Contains(q.requiredStoryKey)) return false;
+        if (q.requiredEvidenceIds != null)
+            foreach (string id in q.requiredEvidenceIds)
+                if (string.IsNullOrWhiteSpace(id) || !evidence.Contains(id)) return false;
+        if (q.requiredStoryKeys != null)
+            foreach (string key in q.requiredStoryKeys)
+                if (string.IsNullOrWhiteSpace(key) || !stories.Contains(key)) return false;
+        if (q.requiredStatements != null)
+            foreach (StatementRequirement req in q.requiredStatements)
+            {
+                if (req == null || string.IsNullOrWhiteSpace(req.characterId) ||
+                    string.IsNullOrWhiteSpace(req.questionId) || req.caseNumber < 1 || req.caseNumber > currentCase)
+                    return false;
+                // Chỉ tính lời khai thực sự đã hỏi, không tính lời khai do Story tự bổ sung.
+                // Chapter/nhân vật/vụ/ID được lưu sẵn trong Save. ID theo nhánh được kiểm tra bởi validator.
+                bool heard = GameSessionData.GetOriginalStatements(chapterId, req.characterId).Exists(s =>
+                    s.caseNumber == req.caseNumber &&
+                    string.Equals(s.questionId, req.questionId, StringComparison.OrdinalIgnoreCase));
+                if (!heard) return false;
+            }
+        return true;
     }
 
     // Cập nhật nội dung AnsewText
@@ -195,6 +330,7 @@ public class PanelQues : MonoBehaviour
             return;
         }
 
+        RefreshAvailableQuestions();
         selectedCharacterIndex = -1;
         selectedCharacterIsDead = isDead;
 
@@ -238,7 +374,10 @@ public class PanelQues : MonoBehaviour
 
         foreach (Transform child in questionContent)
         {
-            Destroy(child.gameObject);
+            {
+                child.gameObject.SetActive(false);
+                Destroy(child.gameObject);
+            }
         }
     }
 
@@ -285,7 +424,23 @@ public class PanelQues : MonoBehaviour
                 button.GetComponentInChildren<TMP_Text>(true);
 
             if (buttonText != null)
-                buttonText.text = question.questionText + (question.asked ? " (Đã hỏi)" : "");
+            {
+                bool previousCase = GameManager.Instance != null &&
+                    question.asked && question.caseNumber > 0 && question.caseNumber < CaseSessionData.CurrentCaseNumber;
+                string prefix = previousCase ? "[Vụ " + question.caseNumber + "] " : "";
+                string suffix = question.asked ? " (Đã hỏi)" : "";
+                string label = question.questionText ?? string.Empty;
+                {
+                    int limit = 65 - prefix.Length - suffix.Length;
+                    if (label.Length > limit)
+                    {
+                        int cut = label.LastIndexOf(' ', limit - 1);
+                        if (cut < limit / 2) cut = limit - 1;
+                        label = label.Substring(0, cut).TrimEnd() + "…";
+                    }
+                }
+                buttonText.text = prefix + label + suffix;
+            }
 
             // Nhân vật đã chết:
             // Chỉ câu hỏi từng được hỏi mới có thể bấm.
@@ -323,9 +478,9 @@ public class PanelQues : MonoBehaviour
         int characterIndex,
         int questionIndex)
     {
-        if (questionData == null ||
+        if (!questionSelectionEnabled || questionData == null ||
             characterIndex < 0 ||
-            characterIndex >= questionData.characters.Length)
+            characterIndex >= questionData.characters.Length || characterIndex != selectedCharacterIndex)
             return;
 
         QuestionInfo[] questions =
@@ -345,6 +500,7 @@ public class PanelQues : MonoBehaviour
         {
             question.asked = true;
             SetAnswerText(question.answerText);
+            OnQuestionAnswered?.Invoke();
             return;
         }
 
@@ -390,8 +546,11 @@ public class PanelQues : MonoBehaviour
 
         SetAnswerText(effectiveAnswer);
 
+        // Mở ngay câu hỏi tiếp nối trên cùng màn hình, cả nhân vật khác khi được chọn.
+        RefreshAvailableQuestions();
         GenerateQuestions();
         UpdateQuestionCount();
+        OnQuestionAnswered?.Invoke();
     }
 
     // Cập nhật số câu đã hỏi

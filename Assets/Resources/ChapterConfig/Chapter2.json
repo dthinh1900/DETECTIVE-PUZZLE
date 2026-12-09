@@ -1,31 +1,44 @@
 {
   "chapterId": 2,
   "chapterName": "DETECTIVE PUZZLE - CHƯƠNG 02",
-  "isPlayable": false,
-  "investigationCaseCount": 0,
-  "finalStoryCaseNumber": 0,
+  "isPlayable": true,
+  "investigationCaseCount": 4,
+  "finalStoryCaseNumber": 5,
   "branchCount": 3,
-  "evidencePoolCount": 0,
-  "correctEvidencePoolCount": 0,
-  "spawnCorrectCount": 0,
-  "spawnDecoyCount": 0,
-  "spawnCount": 0,
+  "evidencePoolCount": 20,
+  "correctEvidencePoolCount": 5,
+  "spawnCorrectCount": 3,
+  "spawnDecoyCount": 9,
+  "spawnCount": 12,
   "maxCollectedEvidencePerCase": 4,
   "questionsPerCharacterLimit": 3,
   "caseResourcePathPattern": "Chapters/Chapter02/Cases/C2_Vuan{1}",
   "charactersResourcePath": "Chapters/Chapter02/Characters",
   "questionsResourcePath": "Chapters/Chapter02/Questions",
   "storyResourcePath": "Chapters/Chapter02/Stories",
-  "mainStoryResourcePath": "",
-  "cipherResourcePath": "",
-  "deductionResourcePath": "",
+  "mainStoryResourcePath": "Chapters/Chapter02/MainStory",
+  "cipherResourcePath": "Chapters/Chapter02/Cipher",
+  "deductionResourcePath": "Chapters/Chapter02/Deduction",
   "introDialogueResourcePath": "Chapters/Chapter02/IntroDialogue",
   "introSummaryResourcePath": "Chapters/Chapter02/IntroSummary",
-  "timelineIntroResourcePath": "",
+  "timelineIntroResourcePath": "Chapters/Chapter02/IntroSummary",
   "branchIds": [
     "BR01",
     "BR02",
     "BR03"
   ],
-  "cipherRewardAfterCases": []
+  "cipherRewardAfterCases": [
+    "1",
+    "2",
+    "3"
+  ],
+  "evidenceVictimIds": [
+    "KHAI",
+    "TUAN",
+    "HANH",
+    "PHUC",
+    "SON",
+    "LINH"
+  ],
+  "testBranchId": ""
 }

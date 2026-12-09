@@ -2,308 +2,374 @@
   "dialogues": [
     {
       "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_Story1",
       "text": "Chết máy rồi... Đúng lúc trời sắp mưa nữa.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "THINH",
-      "backgroundId": "BG_Story1"
+      "backgroundIndex": -1
     },
     {
       "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_Story1",
       "text": "Sóng yếu quá. Phải tìm chỗ nào có người mới được.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "THINH"
+      "backgroundIndex": -1
     },
     {
       "speaker": "Giang",
-      "text": "Xe cậu gặp sự cố à?",
-      "backgroundIndex": -1,
       "speakerCharacterId": "GIANG",
-      "backgroundId": "BG_Story2"
+      "backgroundId": "BG_Story2",
+      "text": "Chào cậu, xe cậu gặp sự cố à?",
+      "backgroundIndex": -1
     },
     {
       "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_Story2",
       "text": "Vâng, tôi không khởi động lại được. Gần đây có chỗ nào trú mưa không?",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "THINH"
-    },
-    {
-      "speaker": "Giang",
-      "text": "Nhà nghỉ của gia đình tôi ở ngay phía trước. Cậu có thể ở nhờ một đêm.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "GIANG"
-    },
-    {
-      "speaker": "Thịnh",
-      "text": "Vậy phiền chị rồi.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "THINH"
-    },
-    {
-      "speaker": "Giang",
-      "text": "Không sao. Mà cậu tên gì?",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "GIANG"
-    },
-    {
-      "speaker": "Thịnh",
-      "text": "Tôi tên Thịnh.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "THINH"
-    },
-    {
-      "speaker": "Giang",
-      "text": "Còn tôi là Giang. Đi thôi, trời sắp mưa lớn rồi.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "GIANG"
-    },
-    {
-      "speaker": "Dũng",
-      "text": "Chị Giang! Sao giờ mới về thế?",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "DUNG",
-      "backgroundId": "BG_Story3"
-    },
-    {
-      "speaker": "Giang",
-      "text": "Xe của cậu ấy gặp sự cố giữa đường. Tối nay cậu ấy sẽ ở nhờ đây.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "GIANG"
-    },
-    {
-      "speaker": "Bảo",
-      "text": "Đưa đồ đây, tôi xách giúp cho.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "BAO"
-    },
-    {
-      "speaker": "Hải",
-      "text": "Thời tiết thế này mà còn đi đường rừng, đen thật đấy.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "HAI"
-    },
-    {
-      "speaker": "Chi",
-      "text": "Mọi người vào nhà đi, mưa rồi kìa.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "CHI"
-    },
-    {
-      "speaker": "Giang",
-      "text": "Minh đâu?",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "GIANG"
-    },
-    {
-      "speaker": "Bảo",
-      "text": "Cậu ấy đang sắp xếp lịch trình, giấy tờ chia phòng với chi phí chuyến đi. Cậu ấy bảo lát nữa sẽ ra.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "BAO"
-    },
-    {
-      "speaker": "Thịnh",
-      "text": "Mưa mỗi lúc một lớn. Mọi người đang tập trung ở phòng khách.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "THINH",
-      "backgroundId": "BG_IntroLivingRoom"
-    },
-    {
-      "speaker": "Giang",
-      "text": "Mọi người, chị vừa nhận được tin cây cầu dưới đường vào bị sập rồi.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "GIANG"
-    },
-    {
-      "speaker": "Dũng",
-      "text": "Thế còn đường nào khác không chị?",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "DUNG"
-    },
-    {
-      "speaker": "Giang",
-      "text": "Không có đường nào an toàn để ra ngoài trong thời tiết này.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "GIANG"
-    },
-    {
-      "speaker": "Hải",
-      "text": "Điện thoại cũng mất sóng rồi.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "HAI"
-    },
-    {
-      "speaker": "Bảo",
-      "text": "Đành chờ đến sáng thôi. Đồ ăn vẫn còn đủ mà.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "BAO"
+      "backgroundIndex": -1
     },
     {
       "speaker": "Giang",
       "speakerCharacterId": "GIANG",
-      "text": "Mưa thế này chắc không đi đâu được. Mọi người cứ nghỉ ngơi một lát rồi tập trung lại nhé.",
+      "backgroundId": "BG_Story2",
+      "text": "Xung quanh chỉ có biệt thự của tôi ở phía trước thôi. Nếu muốn cậu có thể tới đó cùng tôi.",
       "backgroundIndex": -1
     },
     {
       "speaker": "Thịnh",
       "speakerCharacterId": "THINH",
-      "text": "Một lúc sau, mọi người lại tập trung ở phòng khách. Hình như vẫn còn thiếu một người.",
+      "backgroundId": "BG_Story2",
+      "text": "Vậy phiền chị rồi.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Giang",
+      "speakerCharacterId": "GIANG",
+      "backgroundId": "BG_Story2",
+      "text": "Không sao. Mà cậu tên gì?",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_Story2",
+      "text": "Tôi là Thịnh, còn chị thì sao.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Giang",
+      "speakerCharacterId": "GIANG",
+      "backgroundId": "BG_Story2",
+      "text": "Tôi là Giang. Đi thôi, có vẻ trời sắp mưa lớn rồi.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Dũng",
+      "speakerCharacterId": "DUNG",
+      "backgroundId": "BG_Story3",
+      "text": "Chị Giang! Sao giờ mới về thế?",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Giang",
+      "speakerCharacterId": "GIANG",
+      "backgroundId": "BG_Story3",
+      "text": "Tôi gặp cậu bạn này, xe của cậu ấy gặp sự cố giữa đường. Tối nay cậu ấy sẽ ở đây cùng chúng ta.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Bảo",
+      "speakerCharacterId": "BAO",
+      "backgroundId": "BG_Story3",
+      "text": "Vậy ạ, chị đưa đồ đây, em xách giúp cho.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Hải",
+      "speakerCharacterId": "HAI",
+      "backgroundId": "BG_Story3",
+      "text": "Trời có vẻ sắp mưa lớn rồi, đen thật đấy.",
       "backgroundIndex": -1
     },
     {
       "speaker": "Chi",
-      "text": "Minh làm gì lâu thế nhỉ? Để em đi gọi.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "CHI"
-    },
-    {
-      "speaker": "Chi",
-      "text": "Á! Mọi người! Mau đến đây!",
-      "backgroundIndex": -1,
       "speakerCharacterId": "CHI",
-      "backgroundId": "BG_Story4"
-    },
-    {
-      "speaker": "Dũng",
-      "text": "Minh! Minh! Mày nghe tao nói không?",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "DUNG"
-    },
-    {
-      "speaker": "Bảo",
-      "text": "Cậu ấy không còn thở nữa...",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "BAO"
+      "backgroundId": "BG_Story3",
+      "text": "Mọi người vào nhà đi, trời bắt đầu mưa rồi kìa.",
+      "backgroundIndex": -1
     },
     {
       "speaker": "Giang",
-      "text": "Hải! Thử gọi cấp cứu đi!",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "GIANG"
+      "speakerCharacterId": "GIANG",
+      "backgroundId": "BG_Story3",
+      "text": "Mà Minh đâu?",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Bảo",
+      "speakerCharacterId": "BAO",
+      "backgroundId": "BG_Story3",
+      "text": "Cậu ấy bảo đang làm nốt mấy báo cáo trên phòng. Cậu ấy bảo lát nữa sẽ ra.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_IntroLivingRoom",
+      "text": "Mưa to thật đấy. Giang tập trung mọi người ở phòng khách như này không biết sắp có chuyện gì.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Giang",
+      "speakerCharacterId": "GIANG",
+      "backgroundId": "BG_IntroLivingRoom",
+      "text": "Mọi người ơi, chị vừa nghe tin cây cầu trên đường vào đây sập rồi.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Dũng",
+      "speakerCharacterId": "DUNG",
+      "backgroundId": "BG_IntroLivingRoom",
+      "text": "Thế còn đường nào khác để về thành phố không chị?",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Giang",
+      "speakerCharacterId": "GIANG",
+      "backgroundId": "BG_IntroLivingRoom",
+      "text": "Tiếc là không còn đường nào an toàn để di chuyển trong thời tiết này cả.",
+      "backgroundIndex": -1
     },
     {
       "speaker": "Hải",
-      "text": "Không được! Điện thoại vẫn không có sóng!",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "HAI"
+      "speakerCharacterId": "HAI",
+      "backgroundId": "BG_IntroLivingRoom",
+      "text": "Điện thoại cũng mất sóng hoàn toàn rồi.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Bảo",
+      "speakerCharacterId": "BAO",
+      "backgroundId": "BG_IntroLivingRoom",
+      "text": "Đành chờ đến sáng thôi. Mong mai chơi đẹp hơn.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Giang",
+      "speakerCharacterId": "GIANG",
+      "backgroundId": "BG_IntroLivingRoom",
+      "text": "Mưa thế này chắc không đi đâu được. Mọi người cứ nghỉ ngơi một lát rồi tý tập trung lại cùng chuẩn bị bữa tối nhé.",
+      "backgroundIndex": -1
     },
     {
       "speaker": "Thịnh",
-      "text": "Mọi người lùi lại một chút, để tôi kiểm tra.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "THINH"
-    },
-    {
-      "speaker": "Thịnh",
-      "text": "Trên cơ thể Minh không có thương tích nghiêm trọng.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "THINH"
-    },
-    {
-      "speaker": "Thịnh",
-      "text": "Khoan đã... Ở cổ cậu ấy có một dấu kim rất nhỏ.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "THINH"
-    },
-    {
-      "speaker": "Thịnh",
-      "text": "Tài liệu nằm rải rác trên sàn. Có vẻ căn phòng đã bị xáo trộn.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "THINH"
-    },
-    {
-      "speaker": "Thịnh",
-      "text": "Hiện tại vẫn chưa thể xác định chính xác nguyên nhân tử vong.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "THINH"
-    },
-    {
-      "speaker": "Thịnh",
-      "text": "Khoan đã... Có một phong thư chứa mật mã ở đây.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "THINH"
-    },
-    {
-      "speaker": "Thịnh",
-      "text": "Nội dung ghi là:\nMột năm đã qua. Đã đến lúc các người trả giá cho những gì mình từng làm.\nGiải được mật mã, các người sẽ biết ai là người tiếp theo.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "THINH"
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_IntroLivingRoom",
+      "text": "Mọi người tập trung ở bếp được một lúc rồi mà hình như vẫn thiếu một người.",
+      "backgroundIndex": -1
     },
     {
       "speaker": "Chi",
-      "text": "A...? Không lẽ là An?",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "CHI"
+      "speakerCharacterId": "CHI",
+      "backgroundId": "BG_IntroLivingRoom",
+      "text": "Minh làm gì lâu thế nhỉ? Để em đi gọi.",
+      "backgroundIndex": -1
     },
     {
-      "speaker": "Hải",
-      "text": "Vớ vẩn! An mất được một năm rồi!",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "HAI"
+      "speaker": "Chi",
+      "speakerCharacterId": "CHI",
+      "backgroundId": "BG_Story4",
+      "text": "Á! Mọi người ơi! Minh...Minh..cậu ấy...!",
+      "backgroundIndex": -1
     },
     {
       "speaker": "Dũng",
-      "text": "Ý mày là có người muốn giết tất cả chúng ta à?",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "DUNG"
-    },
-    {
-      "speaker": "Giang",
-      "text": "Bình tĩnh! Chưa chắc chuyện này đã liên quan đến An.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "GIANG"
-    },
-    {
-      "speaker": "Thịnh",
-      "text": "Nếu lời nhắn này là thật, chúng ta không thể cứ ngồi chờ đến sáng.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "THINH"
+      "speakerCharacterId": "DUNG",
+      "backgroundId": "BG_Story4",
+      "text": "Minh! Minh! Mày nghe tao nói không?",
+      "backgroundIndex": -1
     },
     {
       "speaker": "Bảo",
-      "text": "Cậu định làm gì?",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "BAO"
+      "speakerCharacterId": "BAO",
+      "backgroundId": "BG_Story4",
+      "text": "Mọi người mau gọi sẽ cấp cứu đi!",
+      "backgroundIndex": -1
     },
     {
-      "speaker": "Thịnh",
-      "text": "Tôi sẽ điều tra cái chết của Minh và tìm ra người để lại mật mã này.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "THINH"
+      "speaker": "Giang",
+      "speakerCharacterId": "GIANG",
+      "backgroundId": "BG_Story4",
+      "text": "Đúng rồi, Hải! Mau gọi cấp cứu đi!",
+      "backgroundIndex": -1
     },
     {
       "speaker": "Hải",
-      "text": "Khoan đã! Anh là ai mà chúng tôi phải nghe lời anh?",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "HAI"
+      "speakerCharacterId": "HAI",
+      "backgroundId": "BG_Story4",
+      "text": "Không gọi được! Điện thoại vẫn không có sóng!",
+      "backgroundIndex": -1
     },
     {
       "speaker": "Thịnh",
-      "text": "Tôi là điều tra viên ở Hà Nội, tình cờ đi ngang qua khu vực này.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "THINH"
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_Story4",
+      "text": "Mọi người lùi lại đi, không ai được động vào thi thể hay bất cứ gì trong phòng nữa!",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_Story4",
+      "text": "Tôi xin giới thiệu lại, tôi là Thịnh là một điều tra viên! Từ giờ mọi người không được động vào bất cứ gì trong phòng nếu không sẽ bị xét vào diện nghi phạm!",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_Story4",
+      "text": "Để xem nào, cơ thể không có thương tích nghiêm trọng. Ở cổ cậu ấy có một dấu kim rất nhỏ, môi thâm tím. Khả năng bị trúng độc vè hung khí là một vật nhọn như kim",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_Story4",
+      "text": "Căn phòng xáo trộn, cơ thể không có dấu vết chống cự khả năng đã bất tỉnh khi hung thủ ra tay.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_Story4",
+      "text": "Vậy đống tài liệu nằm rải rác trên sàn. Có vẻ là hung thủ đang tìm gi đó trong căn phòng này.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_Story4",
+      "text": "Kia là. Một phong thư? Là một lời nhắn kèm mật mã.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_Story4",
+      "text": "Nội dung ghi là: “Một năm đã qua. Đã đến lúc các người trả giá cho những gì mình từng làm. Ta sẽ cho các người manh mối về kẻ phải trả giá tiếp theo.”",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Chi",
+      "speakerCharacterId": "CHI",
+      "backgroundId": "BG_Story4",
+      "text": "Một năm... Không lẽ là An?",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Hải",
+      "speakerCharacterId": "HAI",
+      "backgroundId": "BG_Story4",
+      "text": "Á...! Là An! Hồn ma của nó về trả thù chúng ta rồi!",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Dũng",
+      "speakerCharacterId": "DUNG",
+      "backgroundId": "BG_Story4",
+      "text": "Mày nói linh tinh gì thế? Bình tĩnh lại đi!",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_Story4",
+      "text": "An? Câu ấy là ai?",
+      "backgroundIndex": -1
     },
     {
       "speaker": "Giang",
-      "text": "Nếu vậy, đành nhờ cậu giúp đỡ rồi.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "GIANG"
-    },
-    {
-      "speaker": "Thịnh",
-      "text": "Mọi người hãy về phòng, khóa cửa và không tự ý ra ngoài. Tôi sẽ kiểm tra hiện trường rồi thẩm vấn từng người.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "THINH"
+      "speakerCharacterId": "GIANG",
+      "backgroundId": "BG_Story4",
+      "text": "An là bạn cũ của bọn tôi. Hồi còn đi học, cả nhóm cùng sinh hoạt trong một câu lạc bộ.",
+      "backgroundIndex": -1
     },
     {
       "speaker": "Bảo",
-      "text": "Được, mọi người làm theo lời cậu ấy đi.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "BAO"
+      "speakerCharacterId": "BAO",
+      "backgroundId": "BG_Story4",
+      "text": "An cũng hay đi chơi với bọn tôi. Cậu ấy mất cách đây một năm rồi.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Hải",
+      "speakerCharacterId": "HAI",
+      "backgroundId": "BG_Story4",
+      "text": "Hôm nay... vừa tròn một năm câu ấy mất luôn.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Chi",
+      "speakerCharacterId": "CHI",
+      "backgroundId": "BG_Story4",
+      "text": "Hồi đó gặp khá nhiều chuyện. Nên bọn tôi cũng không muốn nhắc lại nữa...",
+      "backgroundIndex": -1
     },
     {
       "speaker": "Thịnh",
-      "text": "Nếu phát hiện điều gì bất thường, hãy báo ngay cho tôi.",
-      "backgroundIndex": -1,
-      "speakerCharacterId": "THINH"
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_Story4",
+      "text": "Tôi hiểu rồi. Mọi người bình tĩnh. Trên đời làm gì có ma quỷ, tôi sẽ tìm ra hung thủ nhanh thôi.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_Story4",
+      "text": "Hung thủ đã để lại lời nhắn ở đây. Nếu đó là thật thì người tiếp theo đang gặp nguy hiểm.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Bảo",
+      "speakerCharacterId": "BAO",
+      "backgroundId": "BG_Story4",
+      "text": "Vậy giờ chúng ta nên làm gì giờ?",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_Story4",
+      "text": "Tôi sẽ điều tra và tìm hung thủ, mọi người vui lòng về phòng và ở yên bên trong đi.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Giang",
+      "speakerCharacterId": "GIANG",
+      "backgroundId": "BG_Story4",
+      "text": "Vậy chúng tôi nhờ hết ở cậu. Mọi người về phòng thôi.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_Story4",
+      "text": "Nếu cần ra ngoài hoặc thấy có gì lạ, hãy báo tôi ngay. Khi có sóng, tôi sẽ thử liên lạc với bên ngoài.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Bảo",
+      "speakerCharacterId": "BAO",
+      "backgroundId": "BG_Story4",
+      "text": "Được.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_Story4",
+      "text": "Mình phải xem kỹ hiện trường. Có lẽ chuyện của An là đầu mối, nhưng trước hết phải biết chuyện gì đã xảy ra với Minh.",
+      "backgroundIndex": -1
     }
   ]
 }

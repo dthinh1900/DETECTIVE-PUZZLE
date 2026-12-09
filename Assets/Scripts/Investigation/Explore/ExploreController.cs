@@ -155,10 +155,9 @@ public class ExploreController : MonoBehaviour
             locations[i].locationButton.interactable = unlocked;
 
             // Chỉ đổi tên các hiện trường đã mở để không tiết lộ nạn nhân tiếp theo.
-            if (unlocked && GameManager.Instance != null &&
-                GameManager.Instance.SelectedChapter == 1)
+            if (unlocked && GameManager.Instance != null)
             {
-                if (TryGetChapter1Location(i + 1, out _, out string locationName))
+                if (TryGetVictimLocation(i + 1, out _, out string locationName))
                 {
                     TMP_Text label = locations[i].locationButton.GetComponentInChildren<TMP_Text>(true);
                     if (label != null)
@@ -236,15 +235,14 @@ public class ExploreController : MonoBehaviour
             ? "Hiện trường vụ án " + caseNumber
             : location.locationName;
 
-        // Chapter 1: ảnh và tên hiện trường theo nạn nhân, không theo số thứ tự cố định.
-        // Các Chapter khác tiếp tục dùng cơ chế cũ.
-        if (chapterId == 1)
+        // Ảnh và tên hiện trường của cả hai chương theo nạn nhân, không theo số thứ tự cố định.
         {
-            if (!TryGetChapter1Location(caseNumber, out backgroundId, out locationName))
+            if (!TryGetVictimLocation(caseNumber, out backgroundId, out locationName))
             {
                 // Không hiển thị nhầm hiện trường fake khi dữ liệu nhánh bị thiếu.
-                Debug.LogError("[EXPLORE] Không xác định được hiện trường Chapter 1, Branch " +
+                Debug.LogError("[EXPLORE] Không xác định được hiện trường, Branch " +
                     CaseSessionData.SelectedBranchId + ", Case " + caseNumber + ". Kiểm tra deathOrder trong MainStory.json.");
+                backgroundId = null;
                 locationName = "Hiện trường vụ án " + caseNumber;
             }
         }
@@ -277,14 +275,14 @@ public class ExploreController : MonoBehaviour
     // Case 1 điều tra cái chết của Minh trong Intro.
     // Case N (N > 1) điều tra nạn nhân xuất hiện ở MainStory sau Case N - 1.
     // Dùng caseNumber đang xem, không dùng CurrentCaseNumber (tiến trình cao nhất).
-    private static bool TryGetChapter1Location(int caseNumber, out string backgroundId, out string locationName)
+    private static bool TryGetVictimLocation(int caseNumber, out string backgroundId, out string locationName)
     {
         backgroundId = null;
         locationName = null;
         if (caseNumber < 1) return false;
 
         string victimId = caseNumber == 1
-            ? "MINH"
+            ? (GameManager.Instance.SelectedChapter == 1 ? "MINH" : "KHAI")
             : CaseSessionData.GetDeadCharacterAfterCase(caseNumber - 1);
 
         switch ((victimId ?? "").Trim().ToUpperInvariant())
@@ -313,6 +311,12 @@ public class ExploreController : MonoBehaviour
                 backgroundId = "BG_Explore_Bao";
                 locationName = "Nhà vệ sinh";
                 return true;
+            case "KHAI": backgroundId = "BG_Explore_KHAI"; locationName = "Phòng giám đốc"; return true;
+            case "TUAN": backgroundId = "BG_Explore_TUAN"; locationName = "Bãi đỗ xe"; return true;
+            case "HANH": backgroundId = "BG_Explore_HANH"; locationName = "Phòng lưu trữ"; return true;
+            case "PHUC": backgroundId = "BG_Explore_PHUC"; locationName = "Phòng an ninh"; return true;
+            case "SON": backgroundId = "BG_Explore_SON"; locationName = "Phòng họp pháp lý"; return true;
+            case "LINH": backgroundId = "BG_Explore_LINH"; locationName = "Phòng y tế"; return true;
             default:
                 return false;
         }
@@ -407,6 +411,7 @@ public class ExploreController : MonoBehaviour
         EvidenceItemData item = currentEvidence;
         bool isSpecial = IsCurrentViewingBranchSpecialEvidence(item);
 
+        int audioUnlockedBefore = AudioManager.CountUnlockedStories();
         if (!GameSessionData.CollectEvidence(item, caseNumber))
         {
             item.gameObject.SetActive(false);
@@ -415,6 +420,7 @@ public class ExploreController : MonoBehaviour
             return;
         }
 
+        AudioManager.EvidenceCollected(AudioManager.CountUnlockedStories() > audioUnlockedBefore);
         item.isCollected = true;
         item.gameObject.SetActive(false);
         UpdateEvidenceCount();
@@ -440,7 +446,7 @@ public class ExploreController : MonoBehaviour
         {
             GameSessionData.SetPendingSpecialEvidenceId(item.evidenceId);
             GameManager.Instance?.SaveGame();
-            SceneManager.LoadScene(STORY_SCENE_NAME);
+            SceneTransitionManager.Load(STORY_SCENE_NAME);
         }
     }
 
@@ -455,6 +461,6 @@ public class ExploreController : MonoBehaviour
     public void OnBack()
     {
         GameManager.Instance?.SaveGame();
-        SceneManager.LoadScene("Investigation");
+        SceneTransitionManager.Load("Investigation");
     }
 }

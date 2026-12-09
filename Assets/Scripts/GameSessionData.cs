@@ -83,6 +83,7 @@ public static class GameSessionData
 
         ActiveCipherId = id;
         Debug.Log("[CIPHER] Đã thu thập mật mã: " + id);
+        AudioManager.PlayEffect("SFX_Notification");
         AutoSave();
         return true;
     }
@@ -206,7 +207,7 @@ public static class GameSessionData
     {
         if (chapterId <= 0 || string.IsNullOrWhiteSpace(characterId) || string.IsNullOrWhiteSpace(question) || string.IsNullOrWhiteSpace(answer)) return;
         StatementInfo old = collectedStatements.Find(s => s.chapterId == chapterId && string.Equals(s.characterId, characterId, StringComparison.OrdinalIgnoreCase) &&
-            (string.IsNullOrEmpty(questionId) ? s.caseNumber == CaseSessionData.CurrentCaseNumber && string.Equals(s.question, question, StringComparison.OrdinalIgnoreCase) : string.Equals(s.questionId, questionId, StringComparison.OrdinalIgnoreCase)));
+            (string.IsNullOrEmpty(questionId) ? s.caseNumber == CaseSessionData.CurrentCaseNumber && string.Equals(s.question, question, StringComparison.OrdinalIgnoreCase) : s.caseNumber == CaseSessionData.CurrentCaseNumber && string.Equals(s.questionId, questionId, StringComparison.OrdinalIgnoreCase)));
         if (old == null)
             collectedStatements.Add(new StatementInfo { chapterId = chapterId, characterId = characterId, question = question, answer = answer, caseNumber = CaseSessionData.CurrentCaseNumber, questionId = questionId });
         MarkQuestionAsked(chapterId, characterId, question);
@@ -245,12 +246,12 @@ public static class GameSessionData
             return;
 
         StatementInfo previousOverride = storyStatementOverrides.Find(s =>
-            s.chapterId == chapterId && (chapterId != 1 || s.caseNumber == caseNumber) &&
+            s.chapterId == chapterId && (s.caseNumber == caseNumber) &&
             string.Equals(s.characterId, characterId, StringComparison.OrdinalIgnoreCase) &&
             string.Equals(s.question, question, StringComparison.OrdinalIgnoreCase));
 
         StatementInfo previouslyHeard = collectedStatements.Find(s =>
-            s.chapterId == chapterId && (chapterId != 1 || s.caseNumber == caseNumber) &&
+            s.chapterId == chapterId && (s.caseNumber == caseNumber) &&
             string.Equals(s.characterId, characterId, StringComparison.OrdinalIgnoreCase) &&
             string.Equals(s.question, question, StringComparison.OrdinalIgnoreCase));
 
@@ -407,9 +408,9 @@ public static class GameSessionData
     // Thứ tự ưu tiên: đáp án Story cập nhật > lời khai đã hỏi > JSON gốc.
     public static string GetEffectiveStatementAnswer(int chapterId, string characterId, string question, string originalAnswer, string questionId = null)
     {
-        StatementInfo update = storyStatementOverrides.Find(s => s.chapterId == chapterId && (chapterId != 1 || s.caseNumber == CaseSessionData.CurrentCaseNumber) && string.Equals(s.characterId, characterId, StringComparison.OrdinalIgnoreCase) && string.Equals(s.question, question, StringComparison.OrdinalIgnoreCase));
+        StatementInfo update = storyStatementOverrides.Find(s => s.chapterId == chapterId && (s.caseNumber == CaseSessionData.CurrentCaseNumber) && string.Equals(s.characterId, characterId, StringComparison.OrdinalIgnoreCase) && string.Equals(s.question, question, StringComparison.OrdinalIgnoreCase));
         if (update != null) return update.answer;
-        StatementInfo asked = collectedStatements.Find(s => s.chapterId == chapterId && string.Equals(s.characterId, characterId, StringComparison.OrdinalIgnoreCase) && (string.IsNullOrEmpty(questionId) ? (chapterId != 1 || s.caseNumber == CaseSessionData.CurrentCaseNumber) && string.Equals(s.question, question, StringComparison.OrdinalIgnoreCase) : string.Equals(s.questionId, questionId, StringComparison.OrdinalIgnoreCase)));
+        StatementInfo asked = collectedStatements.Find(s => s.chapterId == chapterId && string.Equals(s.characterId, characterId, StringComparison.OrdinalIgnoreCase) && (string.IsNullOrEmpty(questionId) ? (s.caseNumber == CaseSessionData.CurrentCaseNumber) && string.Equals(s.question, question, StringComparison.OrdinalIgnoreCase) : s.caseNumber == CaseSessionData.CurrentCaseNumber && string.Equals(s.questionId, questionId, StringComparison.OrdinalIgnoreCase)));
         return asked != null ? asked.answer : originalAnswer;
     }
 
@@ -432,7 +433,7 @@ public static class GameSessionData
         foreach (StatementInfo update in storyStatementOverrides)
         {
             if (update.chapterId != chapterId || !string.Equals(update.characterId, characterId, StringComparison.OrdinalIgnoreCase)) continue;
-            StatementInfo existing = result.Find(s => (chapterId != 1 || s.caseNumber == update.caseNumber) && string.Equals(s.question, update.question, StringComparison.OrdinalIgnoreCase));
+            StatementInfo existing = result.Find(s => (s.caseNumber == update.caseNumber) && string.Equals(s.question, update.question, StringComparison.OrdinalIgnoreCase));
             if (existing != null) existing.answer = update.answer;
             else result.Add(new StatementInfo { chapterId = update.chapterId, characterId = update.characterId, question = update.question, answer = update.answer });
         }
@@ -445,7 +446,7 @@ public static class GameSessionData
         foreach (StatementInfo update in storyStatementOverrides)
         {
             if (!string.Equals(update.characterId, characterId, StringComparison.OrdinalIgnoreCase)) continue;
-            StatementInfo existing = result.Find(s => s.chapterId == update.chapterId && (s.chapterId != 1 || s.caseNumber == update.caseNumber) && string.Equals(s.question, update.question, StringComparison.OrdinalIgnoreCase));
+            StatementInfo existing = result.Find(s => s.chapterId == update.chapterId && (s.caseNumber == update.caseNumber) && string.Equals(s.question, update.question, StringComparison.OrdinalIgnoreCase));
             if (existing != null) existing.answer = update.answer;
             else result.Add(new StatementInfo { chapterId = update.chapterId, characterId = update.characterId, question = update.question, answer = update.answer });
         }
@@ -652,7 +653,7 @@ public static class GameSessionData
         // Khôi phục Timeline cho Save cũ dựa trên Case đã mở.
         for (int completedCase = 1; completedCase <= caseCount; completedCase++)
         {
-            if (data.currentCaseNumber > completedCase || (data.chapterId != 1 && data.finalChancePending))
+            if (data.currentCaseNumber > completedCase)
                 completedTimelineCases.Add(completedCase);
         }
 
@@ -671,7 +672,6 @@ public static class GameSessionData
         }
 
         int progressDeathCount = Mathf.Clamp(data.currentCaseNumber - 1, 0, caseCount);
-        if (data.chapterId != 1 && data.finalChancePending) progressDeathCount = caseCount;
         int deathsToRestore = Mathf.Clamp(Math.Max(savedDeathCount, progressDeathCount), 0, caseCount);
         for (int completedCase = 1; completedCase <= deathsToRestore; completedCase++)
         {
@@ -715,6 +715,11 @@ public static class GameSessionData
                 if (c != null && c.spawnedEvidence != null && c.spawnedEvidence.Count == expectedSpawnCount)
                     spawnedByCase[c.caseNumber] = CloneSpawnData(c.spawnedEvidence);
         if (data.collectedEvidence != null)
+        {
+            // Tương thích Save cũ: khôi phục mô tả gốc của vật giả theo đúng Case/Branch.
+            var restoredCases = new Dictionary<int, ChapterData>();
+            ChapterDataLoader loader = GameManager.Instance != null
+                ? GameManager.Instance.GetComponent<ChapterDataLoader>() : null;
             foreach (CollectedEvidenceSaveData e in data.collectedEvidence)
                 if (e != null && !string.IsNullOrEmpty(e.evidenceId))
                     collectedEvidence[EvidenceKey(e.caseNumber, e.evidenceId)] = new CollectedEvidenceInfo
@@ -722,10 +727,48 @@ public static class GameSessionData
                         caseNumber = e.caseNumber,
                         evidenceId = e.evidenceId,
                         evidenceName = e.evidenceName,
-                        description = e.description,
+                        description = RestoreEvidenceDescription(data, e, loader, restoredCases),
                         imageResourcePath = e.imageResourcePath,
                         evidenceImage = null
                     };
+        }
+    }
+
+    // Không đổi thông tin phân tích đã lưu của vật đúng/đặc biệt.
+    // LoadCase chuẩn hóa ID theo thứ tự vụ và loại bỏ specialEvidenceId ở vụ 4.
+    private static string RestoreEvidenceDescription(
+        GameSaveData save, CollectedEvidenceSaveData evidence,
+        ChapterDataLoader loader, Dictionary<int, ChapterData> restoredCases)
+    {
+        if (!CaseSessionData.IsSessionStarted ||
+            evidence.caseNumber < 1 || evidence.caseNumber > CaseSessionData.CurrentCaseNumber)
+            return evidence.description;
+
+        if (!restoredCases.TryGetValue(evidence.caseNumber, out ChapterData chapter))
+        {
+            chapter = evidence.caseNumber == CaseSessionData.CurrentCaseNumber
+                ? CaseSessionData.CurrentChapter
+                : loader != null
+                    ? loader.LoadCase(save.chapterId, evidence.caseNumber, save.selectedBranchId)
+                    : null;
+            restoredCases[evidence.caseNumber] = chapter;
+        }
+        if (chapter == null || chapter.items == null || chapter.branches == null)
+            return evidence.description;
+
+        CaseBranchData branch = chapter.branches.Find(x => x != null &&
+            string.Equals(x.branchId, save.selectedBranchId, StringComparison.OrdinalIgnoreCase));
+        if (branch == null) return evidence.description;
+
+        bool correct = branch.correctEvidence != null && branch.correctEvidence.Exists(x =>
+            x != null && string.Equals(x.itemId, evidence.evidenceId, StringComparison.OrdinalIgnoreCase));
+        bool special = string.Equals(branch.specialEvidenceId, evidence.evidenceId,
+            StringComparison.OrdinalIgnoreCase);
+        if (correct || special) return evidence.description;
+
+        CaseItemData item = chapter.items.Find(x => x != null &&
+            string.Equals(x.itemId, evidence.evidenceId, StringComparison.OrdinalIgnoreCase));
+        return item != null ? item.description : evidence.description;
     }
 
     public static void ClearAllSessionData()

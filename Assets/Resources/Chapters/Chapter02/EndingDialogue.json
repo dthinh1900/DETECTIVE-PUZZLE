@@ -2,57 +2,116 @@
   "chapterId": 2,
   "caseExplanations": [
     {
-      "targetId": "BAO",
+      "targetId": "KHAI",
       "dialogues": [
         {
-          "speaker": "Thịnh",
+          "speaker": "@KILLER",
           "speakerCharacterId": "",
-          "backgroundId": "BG_Story2",
-          "text": "[CHƯA VIẾT NỘI DUNG] Đây là đoạn giải thích vụ án liên quan đến mục tiêu BAO. Hãy thay bằng lời giải thích chính thức. Đoạn này sẽ tự động được ghép theo deathOrder của nhánh."
+          "backgroundId": "BG_Past_KHAI",
+          "text": "Tôi đã gặp Khải để nói về hồ sơ. Tôi là người gây ra cái chết của họ.",
+          "backgroundIndex": -1
+        },
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "THINH",
+          "backgroundId": "BG_Explore_KHAI",
+          "text": "Kết quả khám nghiệm ghi nhận ngộ độc cấp tính. Lời khai này sẽ được kiểm chứng cùng dấu vết và dữ liệu độc lập.",
+          "backgroundIndex": -1
         }
       ]
     },
     {
-      "targetId": "GIANG",
+      "targetId": "TUAN",
       "dialogues": [
         {
-          "speaker": "Thịnh",
+          "speaker": "@KILLER",
           "speakerCharacterId": "",
-          "backgroundId": "BG_Story2",
-          "text": "[CHƯA VIẾT NỘI DUNG] Đây là đoạn giải thích vụ án liên quan đến mục tiêu GIANG. Hãy thay bằng lời giải thích chính thức. Đoạn này sẽ tự động được ghép theo deathOrder của nhánh."
+          "backgroundId": "BG_Past_TUAN",
+          "text": "Tôi đã gặp Tuấn để nói về hồ sơ. Tôi là người gây ra cái chết của họ.",
+          "backgroundIndex": -1
+        },
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "THINH",
+          "backgroundId": "BG_Explore_TUAN",
+          "text": "Kết quả khám nghiệm ghi nhận chấn thương do ngã. Lời khai này sẽ được kiểm chứng cùng dấu vết và dữ liệu độc lập.",
+          "backgroundIndex": -1
         }
       ]
     },
     {
-      "targetId": "HAI",
+      "targetId": "HANH",
       "dialogues": [
         {
-          "speaker": "Thịnh",
+          "speaker": "@KILLER",
           "speakerCharacterId": "",
-          "backgroundId": "BG_Story1",
-          "text": "[CHƯA VIẾT NỘI DUNG] Đây là đoạn giải thích vụ án liên quan đến mục tiêu HAI. Hãy thay bằng lời giải thích chính thức. Đoạn này sẽ tự động được ghép theo deathOrder của nhánh."
+          "backgroundId": "BG_Past_HANH",
+          "text": "Tôi đã gặp Hạnh để nói về hồ sơ. Tôi là người gây ra cái chết của họ.",
+          "backgroundIndex": -1
+        },
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "THINH",
+          "backgroundId": "BG_Explore_HANH",
+          "text": "Kết quả khám nghiệm ghi nhận chấn thương vùng đầu. Lời khai này sẽ được kiểm chứng cùng dấu vết và dữ liệu độc lập.",
+          "backgroundIndex": -1
         }
       ]
     },
     {
-      "targetId": "DUNG",
+      "targetId": "PHUC",
       "dialogues": [
         {
-          "speaker": "Thịnh",
+          "speaker": "@KILLER",
           "speakerCharacterId": "",
-          "backgroundId": "BG_Story2",
-          "text": "[CHƯA VIẾT NỘI DUNG] Đây là đoạn giải thích vụ án liên quan đến mục tiêu DUNG. Hãy thay bằng lời giải thích chính thức. Đoạn này sẽ tự động được ghép theo deathOrder của nhánh."
+          "backgroundId": "BG_Past_PHUC",
+          "text": "Tôi đã gặp Phúc để nói về hồ sơ. Tôi là người gây ra cái chết của họ.",
+          "backgroundIndex": -1
+        },
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "THINH",
+          "backgroundId": "BG_Explore_PHUC",
+          "text": "Kết quả khám nghiệm ghi nhận điện giật. Lời khai này sẽ được kiểm chứng cùng dấu vết và dữ liệu độc lập.",
+          "backgroundIndex": -1
         }
       ]
     },
     {
-      "targetId": "CHI",
+      "targetId": "SON",
       "dialogues": [
         {
-          "speaker": "Thịnh",
+          "speaker": "@KILLER",
           "speakerCharacterId": "",
-          "backgroundId": "BG_Story2",
-          "text": "[CHƯA VIẾT NỘI DUNG] Đây là đoạn giải thích vụ án liên quan đến mục tiêu CHI. Hãy thay bằng lời giải thích chính thức. Đoạn này sẽ tự động được ghép theo deathOrder của nhánh."
+          "backgroundId": "BG_Past_SON",
+          "text": "Tôi đã gặp Sơn để nói về hồ sơ. Tôi là người gây ra cái chết của họ.",
+          "backgroundIndex": -1
+        },
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "THINH",
+          "backgroundId": "BG_Explore_SON",
+          "text": "Kết quả khám nghiệm ghi nhận ngạt cơ học. Lời khai này sẽ được kiểm chứng cùng dấu vết và dữ liệu độc lập.",
+          "backgroundIndex": -1
+        }
+      ]
+    },
+    {
+      "targetId": "LINH",
+      "dialogues": [
+        {
+          "speaker": "@KILLER",
+          "speakerCharacterId": "",
+          "backgroundId": "BG_Past_LINH",
+          "text": "Tôi đã gặp Linh để nói về hồ sơ. Tôi là người gây ra cái chết của họ.",
+          "backgroundIndex": -1
+        },
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "THINH",
+          "backgroundId": "BG_Explore_LINH",
+          "text": "Kết quả khám nghiệm ghi nhận chấn thương gây mất máu. Lời khai này sẽ được kiểm chứng cùng dấu vết và dữ liệu độc lập.",
+          "backgroundIndex": -1
         }
       ]
     }
@@ -60,31 +119,312 @@
   "deductionFinalDialogues": [
     {
       "speaker": "Thịnh",
-      "speakerCharacterId": "",
-      "backgroundId": "BG_Story2",
-      "text": "[CHƯA VIẾT NỘI DUNG] Đây là đoạn chốt hung thủ sau khi đã giải thích các vụ án. Có thể dùng speaker @KILLER để hiển thị tên và ảnh hung thủ."
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_PlayerRoom",
+      "text": "Người đứng sau chuỗi vụ án là @KILLER_NAME.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_PlayerRoom",
+      "text": "@EVIDENCE_NAME là căn cứ quan trọng khi đối chiếu với hồ sơ và lời khai. Một mâu thuẫn cá nhân không đủ để kết tội, nhưng dấu vết được xác minh đã nối các sự việc lại.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_PlayerRoom",
+      "text": "Tôi yêu cầu cậu dừng lại và hợp tác với lực lượng điều tra.",
+      "backgroundIndex": -1
     }
   ],
   "cipherTrapDialogues": [
     {
       "speaker": "Thịnh",
-      "speakerCharacterId": "",
-      "backgroundId": "BG_Story2",
-      "text": "[CHƯA VIẾT NỘI DUNG] Mở đầu kết thúc Cipher: đội điều tra đã giăng bẫy dựa trên manh mối mật mã và chuẩn bị bắt hung thủ."
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_PlayerRoom",
+      "text": "Mình đã biết mục tiêu tiếp theo. Phải báo lực lượng hỗ trợ bảo vệ người đó ngay."
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_PlayerRoom",
+      "text": "Dừng lại! Mọi người đã ở đây, cậu không thể tiếp tục nữa."
     },
     {
       "speaker": "@KILLER",
       "speakerCharacterId": "",
-      "backgroundId": "BG_Story2",
-      "text": "[CHƯA VIẾT NỘI DUNG] Đoạn đối thoại khi hung thủ bị bắt trong cái bẫy."
+      "backgroundId": "BG_PlayerRoom",
+      "text": "Sao... anh lại biết tôi sẽ đến?"
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_PlayerRoom",
+      "text": "Tôi đã giải được mật mã. Bây giờ hãy nói cho tôi biết vì sao cậu làm vậy."
     }
   ],
   "loseDialogues": [
     {
       "speaker": "Thịnh",
-      "speakerCharacterId": "",
-      "backgroundId": "BG_Story1",
-      "text": "[CHƯA VIẾT NỘI DUNG] Đây là đoạn hội thoại kết thúc khi người chơi thất bại. Sau đoạn này hệ thống sẽ hiện Panel_Lose."
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_PlayerRoom",
+      "text": "Mình đã không kịp ngăn vụ án tiếp theo. Còn quá nhiều điều chưa được làm rõ."
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_PlayerRoom",
+      "text": "Phải bàn giao toàn bộ những gì đã xác minh cho đồng nghiệp."
+    }
+  ],
+  "branchLoseDialogues": [
+    {
+      "branchId": "BR01",
+      "dialogues": [
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "THINH",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Chỉ còn hai người. Mình vẫn chưa có kết luận chắc chắn."
+        },
+        {
+          "speaker": "Vy",
+          "speakerCharacterId": "VY",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Anh Thịnh, anh phải bảo vệ tôi! Người đó vẫn ở đây!"
+        },
+        {
+          "speaker": "Lâm",
+          "speakerCharacterId": "LAM",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Anh đã gần tìm ra sự thật rồi, nhưng anh không kịp ngăn tôi."
+        },
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "THINH",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Không... Mình đã để hung thủ có thêm cơ hội."
+        }
+      ]
+    },
+    {
+      "branchId": "BR02",
+      "dialogues": [
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "THINH",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Chỉ còn hai người. Mình vẫn chưa có kết luận chắc chắn."
+        },
+        {
+          "speaker": "Quân",
+          "speakerCharacterId": "QUAN",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Anh Thịnh, anh phải bảo vệ tôi! Người đó vẫn ở đây!"
+        },
+        {
+          "speaker": "Vy",
+          "speakerCharacterId": "VY",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Anh đã gần tìm ra sự thật rồi, nhưng anh không kịp ngăn tôi."
+        },
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "THINH",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Không... Mình đã để hung thủ có thêm cơ hội."
+        }
+      ]
+    },
+    {
+      "branchId": "BR03",
+      "dialogues": [
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "THINH",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Chỉ còn hai người. Mình vẫn chưa có kết luận chắc chắn."
+        },
+        {
+          "speaker": "Lâm",
+          "speakerCharacterId": "LAM",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Anh Thịnh, anh phải bảo vệ tôi! Người đó vẫn ở đây!"
+        },
+        {
+          "speaker": "Quân",
+          "speakerCharacterId": "QUAN",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Anh đã gần tìm ra sự thật rồi, nhưng anh không kịp ngăn tôi."
+        },
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "THINH",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Không... Mình đã để hung thủ có thêm cơ hội."
+        }
+      ]
+    }
+  ],
+  "branchWinDialogues": [
+    {
+      "branchId": "BR01",
+      "dialogues": [
+        {
+          "speaker": "Lâm",
+          "speakerCharacterId": "LAM",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Là tôi.",
+          "backgroundIndex": -1
+        },
+        {
+          "speaker": "Lâm",
+          "speakerCharacterId": "LAM",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Tôi đã nghĩ những người bỏ qua cảnh báo của chị phải trả giá. Khi Khải hẹn giao hồ sơ, tôi lại chọn trả thù thay vì chờ sự thật được xác minh.",
+          "backgroundIndex": -1
+        },
+        {
+          "speaker": "Lâm",
+          "speakerCharacterId": "LAM",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Vy từng ký chứng từ. Tôi đã nhầm việc một người có chữ ký với trách nhiệm của tất cả những người đứng sau.",
+          "backgroundIndex": -1
+        },
+        {
+          "speaker": "Lâm",
+          "speakerCharacterId": "LAM",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Tôi muốn mọi người biết đến Yến, nhưng chính tôi đã khiến những người còn sống không thể nói nữa.",
+          "backgroundIndex": -1
+        },
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "THINH",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Vụ tai nạn của Yến phải được điều tra lại bằng chứng cứ. Còn những cái chết hôm nay, cậu phải chịu trách nhiệm.",
+          "backgroundIndex": -1
+        },
+        {
+          "speaker": "Lâm",
+          "speakerCharacterId": "LAM",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Tôi sẽ hợp tác.",
+          "backgroundIndex": -1
+        }
+      ]
+    },
+    {
+      "branchId": "BR02",
+      "dialogues": [
+        {
+          "speaker": "Vy",
+          "speakerCharacterId": "VY",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Là tôi.",
+          "backgroundIndex": -1
+        },
+        {
+          "speaker": "Vy",
+          "speakerCharacterId": "VY",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Tôi đã bị ép ký rồi bị đẩy trách nhiệm. Tôi nghĩ nếu những người biết chuyện không còn nữa, họ sẽ không thể tiếp tục đổ lỗi cho tôi.",
+          "backgroundIndex": -1
+        },
+        {
+          "speaker": "Vy",
+          "speakerCharacterId": "VY",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Quân từng xác nhận báo cáo. Tôi muốn anh ấy phải trả giá, dù việc đó không thể sửa lại những gì đã xảy ra.",
+          "backgroundIndex": -1
+        },
+        {
+          "speaker": "Vy",
+          "speakerCharacterId": "VY",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Yến đã cố giúp tôi. Tôi đã biến nỗi sợ và sự căm hận thành lý do làm hại người khác.",
+          "backgroundIndex": -1
+        },
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "THINH",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Vụ tai nạn của Yến phải được điều tra lại bằng chứng cứ. Còn những cái chết hôm nay, cậu phải chịu trách nhiệm.",
+          "backgroundIndex": -1
+        },
+        {
+          "speaker": "Vy",
+          "speakerCharacterId": "VY",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Tôi sẽ hợp tác.",
+          "backgroundIndex": -1
+        }
+      ]
+    },
+    {
+      "branchId": "BR03",
+      "dialogues": [
+        {
+          "speaker": "Quân",
+          "speakerCharacterId": "QUAN",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Là tôi.",
+          "backgroundIndex": -1
+        },
+        {
+          "speaker": "Quân",
+          "speakerCharacterId": "QUAN",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Tôi biết bản báo cáo mình xác nhận không phản ánh bản lưu. Tôi sợ những người biết chuyện sẽ buộc tôi phải chịu trách nhiệm.",
+          "backgroundIndex": -1
+        },
+        {
+          "speaker": "Quân",
+          "speakerCharacterId": "QUAN",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Lâm muốn công bố hồ sơ của chị mình. Tôi đã coi anh ấy là mối đe dọa thay vì thừa nhận sai phạm.",
+          "backgroundIndex": -1
+        },
+        {
+          "speaker": "Quân",
+          "speakerCharacterId": "QUAN",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Tôi càng tìm cách che giấu, càng gây thêm tội lỗi. Bản gốc vẫn còn, và những gì tôi làm không thể thay đổi sự thật.",
+          "backgroundIndex": -1
+        },
+        {
+          "speaker": "Thịnh",
+          "speakerCharacterId": "THINH",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Vụ tai nạn của Yến phải được điều tra lại bằng chứng cứ. Còn những cái chết hôm nay, cậu phải chịu trách nhiệm.",
+          "backgroundIndex": -1
+        },
+        {
+          "speaker": "Quân",
+          "speakerCharacterId": "QUAN",
+          "backgroundId": "BG_PlayerRoom",
+          "text": "Tôi sẽ hợp tác.",
+          "backgroundIndex": -1
+        }
+      ]
+    }
+  ],
+  "winClosingDialogues": [
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_PlayerRoom",
+      "text": "Toàn bộ hồ sơ, vật chứng và lời khai sẽ được bàn giao. Vụ tai nạn của Yến cần được xem xét độc lập với chuỗi vụ án hôm nay.",
+      "backgroundIndex": -1
+    },
+    {
+      "speaker": "Thịnh",
+      "speakerCharacterId": "THINH",
+      "backgroundId": "BG_PlayerRoom",
+      "text": "Sự thật không phải thứ để trả thù hay che giấu. Nó là điều những người đã mất và những người còn sống đều có quyền được biết.",
+      "backgroundIndex": -1
     }
   ]
 }

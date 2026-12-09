@@ -10,7 +10,7 @@
     {
       "characterId": "CHI",
       "characterName": "Chi",
-      "characterDescription": "Từng là người yêu của An. Ít nói, nhạy cảm và sống nội tâm.",
+      "characterDescription": "Người yêu cũ của An. Ít nói, nhạy cảm và sống nội tâm.",
       "isDead": false,
       "portraitResourcePath": "CharacterPortraits/Chapter1/CHI"
     },
@@ -24,14 +24,14 @@
     {
       "characterId": "GIANG",
       "characterName": "Giang",
-      "characterDescription": "Cựu chủ nhiệm câu lạc bộ. Quyết đoán, coi trọng danh tiếng. Căn nhà nghỉ thuộc sở hữu gia đình cô.",
+      "characterDescription": "Từng là chủ nhiệm câu lạc bộ. Tính cách quyết đoán và coi trọng danh tiếng. Biệt thự này là của gia đình chị.",
       "isDead": false,
       "portraitResourcePath": "CharacterPortraits/Chapter1/GIANG"
     },
     {
       "characterId": "HAI",
       "characterName": "Hải",
-      "characterDescription": "Bạn cùng câu lạc bộ với An. Hoạt ngôn, tò mò và thích bàn chuyện người khác.",
+      "characterDescription": "Bạn cùng câu lạc bộ với An. Hải hay nói, tò mò và thích bàn chuyện người khác.",
       "isDead": false,
       "portraitResourcePath": "CharacterPortraits/Chapter1/HAI"
     }

@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -16,6 +16,14 @@ public class CaseFileController : MonoBehaviour
     public Button btnCipher;
     public Button btnTimeline;
 
+    private bool audioTabsReady;
+
+    public bool IsPageTab(Button button)
+    {
+        return button != null && (button == btnEvidence || button == btnStatements ||
+            button == btnCipher || button == btnTimeline);
+    }
+
     private void Start()
     {
         if (btnEvidence != null) btnEvidence.onClick.AddListener(ShowEvidence);
@@ -24,6 +32,7 @@ public class CaseFileController : MonoBehaviour
         if (btnTimeline != null) btnTimeline.onClick.AddListener(ShowTimeline);
 
         ShowEvidence();
+        audioTabsReady = true;
     }
 
     public void ShowEvidence()
@@ -65,6 +74,8 @@ public class CaseFileController : MonoBehaviour
 
     private void ShowPanel(GameObject selectedPanel)
     {
+        if (audioTabsReady && selectedPanel != null && !selectedPanel.activeSelf)
+            AudioManager.PlayPage();
         if (panelEvidence != null) panelEvidence.SetActive(selectedPanel == panelEvidence);
         if (panelStatements != null) panelStatements.SetActive(selectedPanel == panelStatements);
         if (panelCipher != null) panelCipher.SetActive(selectedPanel == panelCipher);
@@ -73,6 +84,6 @@ public class CaseFileController : MonoBehaviour
 
     public void OnBack()
     {
-        SceneManager.LoadScene("Investigation");
+        SceneTransitionManager.Load("Investigation");
     }
 }

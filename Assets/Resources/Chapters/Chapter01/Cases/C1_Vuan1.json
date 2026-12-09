@@ -5,31 +5,31 @@
       "itemId": "A001",
       "itemName": "Ảnh dấu kim ở cổ",
       "description": "Ảnh chụp cận cảnh vùng cổ của Minh, có một dấu kim rất nhỏ.",
-      "decoyDetail": "Có vẻ nguyên nhân tử vong là vết kim nhỏ này."
+      "decoyDetail": "Vết kim nhỏ này có thể là manh mối để tìm ra nguyên nhân tử vong."
     },
     {
       "itemId": "A002",
       "itemName": "Khăn tay có mùi lạ",
       "description": "Chiếc khăn tay hơi nhàu, có mùi lạ, được tìm thấy gần bàn làm việc.",
-      "decoyDetail": "Chiếc khăn này có vẻ là đã được tẩm thuốc ngủ."
+      "decoyDetail": "Chiếc khăn có mùi lạ, chưa xác định được chất bám trên khăn."
     },
     {
       "itemId": "A003",
       "itemName": "Bút bi trong rác",
       "description": "Một cây bút bi nằm trong thùng rác.",
-      "decoyDetail": "Cây bút này nặng hơn bình thường hình như bên trong có gì đó. Là một cây kim!"
+      "decoyDetail": "Cây bút này nặng hơn bình thường. Hình như bên trong có gì đó... Một cây kim!"
     },
     {
       "itemId": "A004",
       "itemName": "Lịch của Minh",
-      "description": "Cuốn lịch có đánh dấu một cuộc hẹn đặc biệt vào ngày hôm nay.",
-      "decoyDetail": "Cuộc hẹn đặc biệt vào ngày hôm này, rốt cuộc hôm này có gì đặc biệt."
+      "description": "Trên lịch có đánh dấu một cuộc hẹn vào hôm nay.",
+      "decoyDetail": "Một cuộc hẹn được đánh dấu vào hôm nay. Rốt cuộc Minh định gặp ai?"
     },
     {
       "itemId": "A005",
       "itemName": "Mảnh ghi chú lạ",
-      "description": "Một mảnh giấy ghi một ngôn ngữ kỳ lạ.",
-      "decoyDetail": "Hóa ra đó là lời hẹn gặp của hung thủ với Minh."
+      "description": "Một mảnh giấy có nội dung khó hiểu.",
+      "decoyDetail": "Mảnh ghi chú được tìm thấy trong phòng Minh, chưa rõ người viết."
     },
     {
       "itemId": "A006",
@@ -53,13 +53,13 @@
       "itemId": "A009",
       "itemName": "Thẻ thành viên CLB",
       "description": "Thẻ thành viên cũ có ghi chức vụ thư ký.",
-      "decoyDetail": "Xác nhận Minh từng giữ chức vụ thư ký câu lạc bộ."
+      "decoyDetail": "Tấm thẻ xác nhận Minh từng là thư ký câu lạc bộ."
     },
     {
       "itemId": "A010",
       "itemName": "Tài liệu mất trang",
-      "description": "Tập tài liệu cũ có số trang không liên tục.",
-      "decoyDetail": "Không có căn cứ cho thấy những trang tài liệu bị mất trong đêm xảy ra vụ án."
+      "description": "Một tập tài liệu cũ bị thiếu vài trang.",
+      "decoyDetail": "Chưa biết những trang này bị mất từ trước hay trong đêm xảy ra vụ án."
     },
     {
       "itemId": "A011",
@@ -129,7 +129,7 @@
       "correctEvidence": [
         {
           "itemId": "A001",
-          "killerInfo": "Dấu kim nhỏ ở cổ là dấu vết quan trọng cần được làm rõ khi xác định nguyên nhân tử vong."
+          "killerInfo": "Vết kim nhỏ ở cổ là manh mối quan trọng để xác định nguyên nhân tử vong."
         },
         {
           "itemId": "A002",
@@ -137,7 +137,7 @@
         },
         {
           "itemId": "A003",
-          "killerInfo": "Trọng lượng bất thường của cây bút là một chi tiết cần đối chiếu với những dấu vết trên thi thể."
+          "killerInfo": "Trong thân bút có một cây kim nhỏ. Cần đối chiếu với dấu vết trên thi thể Minh."
         },
         {
           "itemId": "A004",
@@ -145,7 +145,7 @@
         },
         {
           "itemId": "A005",
-          "killerInfo": "Ghi chú nhắc đến một kỷ niệm từ thời trung học. Cần đối chiếu với lời khai của người từng học cùng An."
+          "killerInfo": "Mảnh giấy cũ ghi một loại ngôn ngữ kỳ lạ."
         }
       ],
       "significantEvidenceId": "A005"
@@ -156,7 +156,7 @@
       "correctEvidence": [
         {
           "itemId": "A001",
-          "killerInfo": "Dấu kim nhỏ ở cổ là dấu vết quan trọng cần được làm rõ khi xác định nguyên nhân tử vong."
+          "killerInfo": "Vết kim nhỏ ở cổ là manh mối quan trọng để xác định nguyên nhân tử vong."
         },
         {
           "itemId": "A002",
@@ -164,7 +164,7 @@
         },
         {
           "itemId": "A003",
-          "killerInfo": "Trọng lượng bất thường của cây bút là một chi tiết cần đối chiếu với những dấu vết trên thi thể."
+          "killerInfo": "Trong thân bút có một cây kim nhỏ. Cần đối chiếu với dấu vết trên thi thể Minh."
         },
         {
           "itemId": "A004",
@@ -172,7 +172,7 @@
         },
         {
           "itemId": "A005",
-          "killerInfo": "Ghi chú đề cập đến chuyện gia đình của An. Chi tiết này có thể đối chiếu với lời khai về cuộc gặp riêng."
+          "killerInfo": "Nội dung đề cập đến địa chỉ của một cơ sở cờ bạc ngầm."
         }
       ],
       "significantEvidenceId": "A005"
@@ -183,7 +183,7 @@
       "correctEvidence": [
         {
           "itemId": "A001",
-          "killerInfo": "Dấu kim nhỏ ở cổ là dấu vết quan trọng cần được làm rõ khi xác định nguyên nhân tử vong."
+          "killerInfo": "Vết kim nhỏ ở cổ là manh mối quan trọng để xác định nguyên nhân tử vong."
         },
         {
           "itemId": "A002",
@@ -191,7 +191,7 @@
         },
         {
           "itemId": "A003",
-          "killerInfo": "Trọng lượng bất thường của cây bút là một chi tiết cần đối chiếu với những dấu vết trên thi thể."
+          "killerInfo": "Trong thân bút có một cây kim nhỏ. Cần đối chiếu với dấu vết trên thi thể Minh."
         },
         {
           "itemId": "A004",
@@ -199,7 +199,7 @@
         },
         {
           "itemId": "A005",
-          "killerInfo": "Ghi chú đề cập đến những lá thư cũ của An. Nội dung có thể đối chiếu với lời khai về cuộc gặp riêng."
+          "killerInfo": "Mảnh giấy cũ ghi tên một địa điểm."
         }
       ],
       "significantEvidenceId": "A005"

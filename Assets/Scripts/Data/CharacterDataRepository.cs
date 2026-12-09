@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,6 +7,9 @@ public static class CharacterDataRepository
 {
     private static readonly Dictionary<int, CaseCharacterListData> Cache = new Dictionary<int, CaseCharacterListData>();
     private static readonly Dictionary<int, string> CacheText = new Dictionary<int, string>();
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetCache() { ClearCache(); }
 
     public static CaseCharacterListData Load(int chapterId, bool forceReload = false)
     {
@@ -17,7 +20,7 @@ public static class CharacterDataRepository
         if (config == null || string.IsNullOrWhiteSpace(config.charactersResourcePath))
             return null;
 
-        TextAsset json = Resources.Load<TextAsset>(config.charactersResourcePath);
+        TextAsset json = GameResourceCache.Load<TextAsset>(config.charactersResourcePath);
         if (json == null)
         {
             Debug.LogError("[CHARACTERS] Không tìm thấy Resources/" + config.charactersResourcePath + ".json");

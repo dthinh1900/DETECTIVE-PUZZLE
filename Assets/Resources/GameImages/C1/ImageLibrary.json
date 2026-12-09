@@ -109,6 +109,51 @@
       "id": "BG_Explore_Bao",
       "file": "BG_Explore_Bao",
       "group": "Story"
+    },
+    {
+      "id": "BG_Recon_Minh",
+      "file": "BG_Recon_Minh",
+      "group": "Story"
+    },
+    {
+      "id": "BG_Recon_Giang",
+      "file": "BG_Recon_Giang",
+      "group": "Story"
+    },
+    {
+      "id": "BG_Recon_Bao",
+      "file": "BG_Recon_Bao",
+      "group": "Story"
+    },
+    {
+      "id": "BG_Recon_Hai",
+      "file": "BG_Recon_Hai",
+      "group": "Story"
+    },
+    {
+      "id": "BG_Past_CLB",
+      "file": "BG_Past_CLB",
+      "group": "Story"
+    },
+    {
+      "id": "BG_Past_SchoolYard",
+      "file": "BG_Past_SchoolYard",
+      "group": "Story"
+    },
+    {
+      "id": "BG_Past_SchoolHall",
+      "file": "BG_Past_SchoolHall",
+      "group": "Story"
+    },
+    {
+      "id": "BG_Past_Chat",
+      "file": "BG_Past_Chat",
+      "group": "Story"
+    },
+    {
+      "id": "BG_Recon_Fade",
+      "file": "BG_Recon_Fade",
+      "group": "Story"
     }
   ],
   "characters": [
@@ -171,8 +216,8 @@
     },
     {
       "sourceId": "A003",
-      "imageId": "EVD_005",
-      "file": "EVD_005"
+      "imageId": "EVD_003",
+      "file": "EVD_003"
     },
     {
       "sourceId": "A004",
@@ -181,8 +226,8 @@
     },
     {
       "sourceId": "A005",
-      "imageId": "EVD_010",
-      "file": "EVD_010"
+      "imageId": "EVD_005",
+      "file": "EVD_005"
     },
     {
       "sourceId": "A006",
@@ -206,8 +251,8 @@
     },
     {
       "sourceId": "A010",
-      "imageId": "EVD_003",
-      "file": "EVD_003"
+      "imageId": "EVD_010",
+      "file": "EVD_010"
     },
     {
       "sourceId": "A011",

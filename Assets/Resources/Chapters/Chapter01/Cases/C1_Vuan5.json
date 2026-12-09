@@ -28,14 +28,14 @@
     {
       "itemId": "E005",
       "itemName": "Hóa đơn hóa chất",
-      "description": "Một tờ hóa đơn mua hóa chất đã bị xé mất một phần.",
-      "decoyDetail": "Phần thông tin người mua không còn nguyên vẹn."
+      "description": "Một tờ hóa đơn bị xé mất một phần, vẫn còn địa chỉ cửa hàng và số hóa đơn.",
+      "decoyDetail": "Phần tên người mua đã bị xé mất."
     },
     {
       "itemId": "E006",
       "itemName": "Tường trình Bảo",
       "description": "Một bản tường trình cũ được gấp lại và cất trong túi đồ cá nhân của Bảo, đề cập đến sự việc liên quan đến An một năm trước.",
-      "decoyDetail": "Tài liệu đề cập đến vai trò của Bảo trong sự việc năm trước; nội dung chi tiết sẽ được làm rõ trong Story đặc biệt."
+      "decoyDetail": "Tài liệu nhắc đến những việc Bảo đã làm trong sự việc năm trước. Nội dung chi tiết nằm trong Story đặc biệt."
     },
     {
       "itemId": "E007",
@@ -47,13 +47,13 @@
       "itemId": "E008",
       "itemName": "Chai sữa tắm",
       "description": "Một chai sữa tắm đặt cạnh bồn rửa.",
-      "decoyDetail": "Chưa có căn cứ liên hệ chai sữa tắm với vụ án."
+      "decoyDetail": "Chưa thấy dấu hiệu chai sữa tắm có liên quan đến vụ án."
     },
     {
       "itemId": "E009",
       "itemName": "Bánh xà phòng",
       "description": "Một bánh xà phòng còn ướt.",
-      "decoyDetail": "Dấu hiệu ẩm ướt phù hợp với môi trường nhà vệ sinh."
+      "decoyDetail": "Bánh xà phòng ướt là chuyện bình thường trong nhà vệ sinh."
     },
     {
       "itemId": "E010",
@@ -129,15 +129,15 @@
       "correctEvidence": [
         {
           "itemId": "E001",
-          "killerInfo": "Kết quả phân tích độc chất trong game xác nhận Bảo tử vong do ngộ độc xyanua. Các dấu hiệu bên ngoài không đủ để xác định chất độc."
+          "killerInfo": "Những dấu hiệu trên cơ thể Bảo khiến mình nghi cậu ấy bị ngộ độc, nhưng chưa thể xác định đó là chất gì."
         },
         {
           "itemId": "E002",
-          "killerInfo": "Kết quả phân tích trong game xác nhận vật chứng có dấu vết chất độc."
+          "killerInfo": "Tuýp kem đã qua sử dụng có dấu hiệu bất thường, cần giám định để xác định thành phần."
         },
         {
           "itemId": "E003",
-          "killerInfo": "Kết quả phân tích trong game cho thấy vật chứng có liên quan đến chất độc tại hiện trường. Chưa xác định được người sở hữu chiếc túi."
+          "killerInfo": "Chưa rõ thành phần của các hạt trắng, cũng chưa biết chiếc túi thuộc về ai. Cần đối chiếu với hiện trường và lời khai."
         },
         {
           "itemId": "E004",
@@ -145,7 +145,7 @@
         },
         {
           "itemId": "E005",
-          "killerInfo": "Phần ghi tên người mua đã bị xé mất, chỉ còn tên cửa hàng và một phần địa chỉ hư cấu. Cần đối chiếu với lời khai của các nghi phạm. Dữ liệu tạm: hiện trường Bảo không áp dụng trong BR01; sẽ đồng bộ ở mục 3.4."
+          "killerInfo": "Vật chứng cần được đối chiếu với những dấu vết khác và lời khai."
         }
       ],
       "significantEvidenceId": "E005"
@@ -156,15 +156,15 @@
       "correctEvidence": [
         {
           "itemId": "E001",
-          "killerInfo": "Kết quả phân tích độc chất trong game xác nhận Bảo tử vong do ngộ độc xyanua. Các dấu hiệu bên ngoài không đủ để xác định chất độc."
+          "killerInfo": "Những dấu hiệu trên cơ thể Bảo khiến mình nghi cậu ấy bị ngộ độc, nhưng chưa thể xác định đó là chất gì."
         },
         {
           "itemId": "E002",
-          "killerInfo": "Kết quả phân tích trong game xác nhận vật chứng có dấu vết chất độc."
+          "killerInfo": "Tuýp kem đã qua sử dụng có dấu hiệu bất thường, cần giám định để xác định thành phần."
         },
         {
           "itemId": "E003",
-          "killerInfo": "Kết quả phân tích trong game cho thấy vật chứng có liên quan đến chất độc tại hiện trường. Chưa xác định được người sở hữu chiếc túi."
+          "killerInfo": "Chưa rõ thành phần của các hạt trắng, cũng chưa biết chiếc túi thuộc về ai. Cần đối chiếu với hiện trường và lời khai."
         },
         {
           "itemId": "E004",
@@ -172,7 +172,7 @@
         },
         {
           "itemId": "E005",
-          "killerInfo": "Phần ghi tên người mua đã bị xé mất, chỉ còn tên cửa hàng và một phần địa chỉ hư cấu. Cần đối chiếu với lời khai của các nghi phạm."
+          "killerInfo": "Hóa đơn còn địa chỉ cửa hàng và số hóa đơn, phần tên người mua bị rách."
         }
       ],
       "significantEvidenceId": "E005"
@@ -183,15 +183,15 @@
       "correctEvidence": [
         {
           "itemId": "E001",
-          "killerInfo": "Kết quả phân tích độc chất trong game xác nhận Bảo tử vong do ngộ độc xyanua. Các dấu hiệu bên ngoài không đủ để xác định chất độc."
+          "killerInfo": "Những dấu hiệu trên cơ thể Bảo khiến mình nghi cậu ấy bị ngộ độc, nhưng chưa thể xác định đó là chất gì."
         },
         {
           "itemId": "E002",
-          "killerInfo": "Kết quả phân tích trong game xác nhận vật chứng có dấu vết chất độc."
+          "killerInfo": "Tuýp kem đã qua sử dụng có dấu hiệu bất thường, cần giám định để xác định thành phần."
         },
         {
           "itemId": "E003",
-          "killerInfo": "Kết quả phân tích trong game cho thấy vật chứng có liên quan đến chất độc tại hiện trường. Chưa xác định được người sở hữu chiếc túi."
+          "killerInfo": "Chưa rõ thành phần của các hạt trắng, cũng chưa biết chiếc túi thuộc về ai. Cần đối chiếu với hiện trường và lời khai."
         },
         {
           "itemId": "E004",
@@ -199,7 +199,7 @@
         },
         {
           "itemId": "E005",
-          "killerInfo": "Phần ghi tên người mua đã bị xé mất, chỉ còn tên cửa hàng và một phần địa chỉ hư cấu. Cần đối chiếu với lời khai của các nghi phạm."
+          "killerInfo": "Hóa đơn còn địa chỉ cửa hàng và số hóa đơn, phần tên người mua bị rách."
         }
       ],
       "significantEvidenceId": "E005"

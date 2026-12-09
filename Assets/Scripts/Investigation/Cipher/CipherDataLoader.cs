@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,11 +7,14 @@ public static class CipherDataLoader
     private static readonly Dictionary<int, CipherChapterData> Cache = new Dictionary<int, CipherChapterData>();
     private static readonly Dictionary<int, string> CacheText = new Dictionary<int, string>();
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetCache() { Cache.Clear(); CacheText.Clear(); }
+
     public static CipherChapterData LoadChapterData(int chapterId, bool forceReload = false)
     {
         ChapterDefinition config = ChapterDefinition.Load(chapterId, true);
         if (config == null || string.IsNullOrWhiteSpace(config.cipherResourcePath)) return null;
-        TextAsset json = Resources.Load<TextAsset>(config.cipherResourcePath);
+        TextAsset json = GameResourceCache.Load<TextAsset>(config.cipherResourcePath);
         if (json == null)
         {
             Debug.LogError("[CIPHER] Không tìm thấy Resources/" + config.cipherResourcePath + ".json");
@@ -112,7 +115,7 @@ public static class CipherDataLoader
     public static Sprite LoadCipherImage(int chapterId, CipherEntryData cipher)
     {
         if (cipher == null || string.IsNullOrWhiteSpace(cipher.imageResourcePath)) return null;
-        Sprite sprite = Resources.Load<Sprite>(cipher.imageResourcePath.Trim());
+        Sprite sprite = GameResourceCache.Load<Sprite>(cipher.imageResourcePath.Trim());
         if (sprite == null) Debug.LogWarning("[CIPHER] Không tìm thấy Sprite tại Resources/" + cipher.imageResourcePath);
         return sprite;
     }

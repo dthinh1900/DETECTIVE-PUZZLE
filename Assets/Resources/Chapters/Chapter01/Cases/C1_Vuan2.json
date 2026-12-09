@@ -5,31 +5,31 @@
       "itemId": "B001",
       "itemName": "Ảnh vũng nước",
       "description": "Một vũng nước được phát hiện trên nền nhà kho.",
-      "decoyDetail": "Vũng nước lớn ở giữa phòng nơi nước mưa hắt không tới."
+      "decoyDetail": "Vũng nước nằm giữa kho, ở chỗ nước mưa khó hắt tới."
     },
     {
       "itemId": "B002",
       "itemName": "Dây điện hở",
       "description": "Đoạn dây điện có phần vỏ cách điện bị hỏng.",
-      "decoyDetail": "Một đoạn dây điện bị hỏng được có tình sắp đặt 1 đầu cắm điện 1 đầu nối vào vũng nước."
+      "decoyDetail": "Đoạn dây điện bị hỏng nằm ở vị trí bất thường, có thể liên quan đến sự cố điện."
     },
     {
       "itemId": "B003",
       "itemName": "Quả cân kim loại",
       "description": "Một quả cân kim loại được tìm thấy trong nhà kho.",
-      "decoyDetail": "Một quả cân kỹ lạ nằm ngay dưới cầu dao."
+      "decoyDetail": "Quả cân nằm ở một vị trí khá lạ trong kho."
     },
     {
       "itemId": "B004",
       "itemName": "Mảnh dây buộc",
-      "description": "Một đoạn dây nằm cạch quả cân.",
-      "decoyDetail": "Một đoạn dây có 2 đầu kỳ lạ, 1 đầu đc móc vào quả cân."
+      "description": "Một đoạn dây nằm cạnh quả cân.",
+      "decoyDetail": "Đoạn dây có dấu hiệu đã được buộc vào một vật khác."
     },
     {
       "itemId": "B005",
       "itemName": "Vết dầu trên tường",
       "description": "Một vết dầu còn mới trên tường nhà kho.",
-      "decoyDetail": "Vết dầu chưa khô mà trên người Giang không có vết dầu nào."
+      "decoyDetail": "Vết dầu vẫn chưa khô, nhưng trên người Giang không có vết dầu nào."
     },
     {
       "itemId": "B006",
@@ -77,7 +77,7 @@
       "itemId": "B013",
       "itemName": "Chai nước uống",
       "description": "Chai nước đã được uống một phần.",
-      "decoyDetail": "Chưa phát hiện liên hệ với vụ án."
+      "decoyDetail": "Chưa thấy dấu hiệu liên quan đến vụ án."
     },
     {
       "itemId": "B014",
@@ -95,13 +95,13 @@
       "itemId": "B016",
       "itemName": "Giẻ lau dính dầu",
       "description": "Mảnh giẻ có vết dầu được tìm thấy trong kho.",
-      "decoyDetail": "Có thể đã được dùng để lau dầu, nhưng riêng mảnh giẻ chưa đủ để xác định ai đã lau."
+      "decoyDetail": "Có thể ai đó đã dùng giẻ để lau dầu, nhưng chưa biết là ai."
     },
     {
       "itemId": "B017",
       "itemName": "Sổ kiểm kê nhà kho",
       "description": "Cuốn sổ ghi danh sách đồ đạc trong kho.",
-      "decoyDetail": "Nội dung chủ yếu là thông tin kiểm kê."
+      "decoyDetail": "Cuốn sổ chủ yếu ghi lại đồ đạc trong kho."
     },
     {
       "itemId": "B018",
@@ -129,7 +129,7 @@
       "correctEvidence": [
         {
           "itemId": "B001",
-          "killerInfo": "Vũng nước có nguồn gốc chưa được giải thích; cần đối chiếu với các dấu vết khác tại hiện trường."
+          "killerInfo": "Chưa rõ vũng nước này xuất hiện từ đâu, cần đối chiếu với những dấu vết khác tại hiện trường."
         },
         {
           "itemId": "B002",
@@ -137,15 +137,15 @@
         },
         {
           "itemId": "B003",
-          "killerInfo": "Quả cân là vật chứng cần đối chiếu khi tái hiện diễn biến mất điện."
+          "killerInfo": "Vị trí của quả cân khá bất thường, cần đối chiếu với những dấu vết khác trong kho."
         },
         {
           "itemId": "B004",
-          "killerInfo": "Mảnh dây là dấu vết cần xem xét cùng các vật chứng khác để làm rõ sự cố."
+          "killerInfo": "Đoạn dây có dấu hiệu đã được sử dụng, cần đối chiếu với các vật chứng khác."
         },
         {
           "itemId": "B005",
-          "killerInfo": "Dầu được cất trong nhà kho, nơi ít người lui tới. Vết dầu còn mới và giẻ lau dính dầu gợi ý có người vừa lau dọn. Nếu phát hiện vết dầu mới trên trang phục của người phủ nhận đã vào kho, lời khai của họ trở nên đáng nghi. Đây là căn cứ nghi ngờ, chưa đủ kết luận người đó là hung thủ."
+          "killerInfo": "Một vết dầu khá mới trên tường nhà kho."
         }
       ],
       "significantEvidenceId": "B005"
@@ -156,7 +156,7 @@
       "correctEvidence": [
         {
           "itemId": "B001",
-          "killerInfo": "Vũng nước có nguồn gốc chưa được giải thích; cần đối chiếu với các dấu vết khác tại hiện trường."
+          "killerInfo": "Chưa rõ vũng nước này xuất hiện từ đâu, cần đối chiếu với những dấu vết khác tại hiện trường."
         },
         {
           "itemId": "B002",
@@ -164,15 +164,15 @@
         },
         {
           "itemId": "B003",
-          "killerInfo": "Quả cân là vật chứng cần đối chiếu khi tái hiện diễn biến mất điện."
+          "killerInfo": "Vị trí của quả cân khá bất thường, cần đối chiếu với những dấu vết khác trong kho."
         },
         {
           "itemId": "B004",
-          "killerInfo": "Mảnh dây là dấu vết cần xem xét cùng các vật chứng khác để làm rõ sự cố."
+          "killerInfo": "Đoạn dây có dấu hiệu đã được sử dụng, cần đối chiếu với các vật chứng khác."
         },
         {
           "itemId": "B005",
-          "killerInfo": "Dầu được cất trong nhà kho, nơi ít người lui tới. Vết dầu còn mới và giẻ lau dính dầu gợi ý có người vừa lau dọn. Nếu phát hiện vết dầu mới trên trang phục của người phủ nhận đã vào kho, lời khai của họ trở nên đáng nghi. Đây là căn cứ nghi ngờ, chưa đủ kết luận người đó là hung thủ."
+          "killerInfo": "Vết dầu trên tường còn mới, có màu giống vết bẩn trên tay áo Dũng."
         }
       ],
       "significantEvidenceId": "B005"
@@ -183,7 +183,7 @@
       "correctEvidence": [
         {
           "itemId": "B001",
-          "killerInfo": "Vũng nước có nguồn gốc chưa được giải thích; cần đối chiếu với các dấu vết khác tại hiện trường."
+          "killerInfo": "Chưa rõ vũng nước này xuất hiện từ đâu, cần đối chiếu với những dấu vết khác tại hiện trường."
         },
         {
           "itemId": "B002",
@@ -191,15 +191,15 @@
         },
         {
           "itemId": "B003",
-          "killerInfo": "Quả cân là vật chứng cần đối chiếu khi tái hiện diễn biến mất điện."
+          "killerInfo": "Vị trí của quả cân khá bất thường, cần đối chiếu với những dấu vết khác trong kho."
         },
         {
           "itemId": "B004",
-          "killerInfo": "Mảnh dây là dấu vết cần xem xét cùng các vật chứng khác để làm rõ sự cố."
+          "killerInfo": "Đoạn dây có dấu hiệu đã được sử dụng, cần đối chiếu với các vật chứng khác."
         },
         {
           "itemId": "B005",
-          "killerInfo": "Dầu được cất trong nhà kho, nơi ít người lui tới. Vết dầu còn mới và giẻ lau dính dầu gợi ý có người vừa lau dọn. Nếu phát hiện vết dầu mới trên trang phục của người phủ nhận đã vào kho, lời khai của họ trở nên đáng nghi. Đây là căn cứ nghi ngờ, chưa đủ kết luận người đó là hung thủ."
+          "killerInfo": "Vết dầu mới trên tường có màu giống vết bẩn trên tay áo Chi."
         }
       ],
       "significantEvidenceId": "B005"

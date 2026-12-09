@@ -1,4 +1,4 @@
-﻿
+
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -16,6 +16,12 @@ public class ListCharacter : MonoBehaviour
 
     private CaseCharacterListData characterListData;
     private int currentChapterId;
+    private bool characterSelectionEnabled;
+
+    public void SetCharacterSelectionEnabled(bool enabled)
+    {
+        characterSelectionEnabled = enabled;
+    }
 
     // Khởi tạo theo chương hiện tại
     public void Initialize(int chapterId)
@@ -30,19 +36,43 @@ public class ListCharacter : MonoBehaviour
     // Chọn JSON theo chương
     private void LoadCharacterData(int chapterId)
     {
-        characterListData = CharacterDataRepository.Load(chapterId);
+        CaseCharacterListData source = CharacterDataRepository.Load(chapterId);
+        characterListData = null;
 
-        if (characterListData == null || characterListData.characters == null)
+        if (source == null || source.characters == null)
         {
             Debug.LogError("[LIST CHARACTER] Không tải được Characters.json của Chapter " + chapterId);
             return;
         }
 
-        foreach (CaseCharacterInfo character in characterListData.characters)
+        // Danh sách riêng cho Thẩm vấn, không sửa Cache dùng chung.
+        // Giữ thứ tự JSON trong mỗi nhóm: còn sống trước, đã mất sau.
+        var alive = new List<CaseCharacterInfo>();
+        var dead = new List<CaseCharacterInfo>();
+        var cleared = ChapterTwoSuspects.GetCleared(chapterId);
+
+        foreach (CaseCharacterInfo character in source.characters)
         {
-            if (character == null) continue;
-            character.isDead = GameSessionData.IsCharacterDead(chapterId, character.characterId);
+            if (character == null || string.IsNullOrWhiteSpace(character.characterId))
+                continue;
+
+            var runtimeCharacter = new CaseCharacterInfo
+            {
+                characterId = character.characterId,
+                characterName = character.characterName,
+                portraitResourcePath = character.portraitResourcePath,
+                characterDescription = character.characterDescription,
+                isDead = GameSessionData.IsCharacterDead(chapterId, character.characterId)
+            };
+
+            if (runtimeCharacter.isDead)
+                dead.Add(runtimeCharacter);
+            else if (!cleared.Contains(runtimeCharacter.characterId))
+                alive.Add(runtimeCharacter);
         }
+
+        alive.AddRange(dead);
+        characterListData = new CaseCharacterListData { characters = alive.ToArray() };
 
         Debug.Log("[LIST CHARACTER] Đã tải " + characterListData.characters.Length +
             " nhân vật từ dữ liệu Chapter " + chapterId + ".");
@@ -106,7 +136,8 @@ public class ListCharacter : MonoBehaviour
 
             button.onClick.AddListener(() =>
             {
-                SelectCharacter(selectedCharacter);
+                if (characterSelectionEnabled)
+                    SelectCharacter(selectedCharacter);
             });
         }
     }

@@ -76,7 +76,7 @@ public class StoryController : MonoBehaviour
         ChapterDefinition config = ChapterDefinition.Load(chapterId, true);
         if (config == null || string.IsNullOrWhiteSpace(config.storyResourcePath)) return false;
 
-        TextAsset json = Resources.Load<TextAsset>(config.storyResourcePath);
+        TextAsset json = GameResourceCache.Load<TextAsset>(config.storyResourcePath);
         if (json == null)
         {
             Debug.LogError("StoryController: Không tìm thấy Story JSON tại " + config.storyResourcePath);
@@ -177,6 +177,27 @@ public class StoryController : MonoBehaviour
                     ? story.storyId
                     : story.title;
 
+            Sprite unlockedBackground = null;
+            if (GameManager.Instance != null)
+            {
+                bool special = string.Equals(story.storyType, "special", StringComparison.OrdinalIgnoreCase);
+                title = (special ? "Story đặc biệt " : "Story ") + story.caseNumber;
+                if (unlocked)
+                {
+                    string imageId = story.previewImageId;
+                    string path = "GameImages/C" + GameManager.Instance.SelectedChapter + "/Backgrounds/" + imageId;
+                    if (!string.IsNullOrWhiteSpace(imageId))
+                        unlockedBackground = GameResourceCache.Load<Sprite>(path);
+                    if (unlockedBackground == null && !string.IsNullOrWhiteSpace(imageId))
+                    {
+                        Sprite[] sprites = GameResourceCache.LoadSprites(path);
+                        if (sprites.Length > 0) unlockedBackground = sprites[0];
+                    }
+                    if (unlockedBackground == null)
+                        Debug.LogWarning("[STORY] Thiếu ảnh nút: " + path);
+                }
+            }
+
             storyButton.Setup(
                 title,
                 icons[0],
@@ -185,7 +206,9 @@ public class StoryController : MonoBehaviour
                 unlocked,
                 lockedColor,
                 unlockedColor,
-                () => OpenStory(story)
+                () => OpenStory(story),
+                unlockedBackground,
+                GameManager.Instance != null
             );
         }
     }
@@ -393,6 +416,6 @@ public class StoryController : MonoBehaviour
 
     public void OnBack()
     {
-        SceneManager.LoadScene("Investigation");
+        SceneTransitionManager.Load("Investigation");
     }
 }

@@ -22,6 +22,7 @@ public class SettingsPanelController : MonoBehaviour
         if (GameManager.Instance != null && GameManager.Instance.IsMandatoryDeduction) return;
         if (settingsPanel != null)
         {
+            AudioSettings.Bind(settingsPanel);
             settingsPanel.SetActive(true);
         }
     }
@@ -39,6 +40,6 @@ public class SettingsPanelController : MonoBehaviour
     public void ReturnToMainMenu()
     {
         if (GameManager.Instance != null && GameManager.Instance.IsMandatoryDeduction) return;
-        SceneManager.LoadScene("MainMenu");
+        SceneTransitionManager.Load("MainMenu");
     }
 }

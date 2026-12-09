@@ -4,247 +4,435 @@
       "characterId": "BAO",
       "questions": [
         {
-          "questionText": "Anh đã ở đâu khi vụ án xảy ra?",
-          "answerText": "Tôi ở phòng khách vào thời điểm đó.",
-          "caseNumber": 1,
-          "questionId": "BAO_01_01"
-        },
-        {
-          "questionText": "Anh có quen nạn nhân không?",
-          "answerText": "Tôi đã quen nạn nhân nhiều năm.",
-          "caseNumber": 1,
-          "questionId": "BAO_01_02"
-        },
-        {
-          "questionText": "Anh có nghe thấy tiếng động gì không?",
-          "answerText": "Tôi nghe thấy tiếng động từ tầng trên.",
-          "caseNumber": 1,
-          "questionId": "BAO_01_03"
-        },
-        {
-          "questionText": "Anh gặp nạn nhân lần cuối khi nào?",
-          "answerText": "Tôi gặp nạn nhân vào buổi chiều.",
-          "caseNumber": 1,
-          "questionId": "BAO_01_04"
-        },
-        {
-          "questionText": "Anh có rời khỏi phòng khách trong buổi tối không?",
-          "answerText": "[TEST - GOC] Không, tôi ở phòng khách gần như suốt buổi tối.",
-          "caseNumber": 1,
-          "questionId": "BAO_01_05"
-        },
-        {
-          "questionText": "Anh có biết chiếc chìa khóa dự phòng được cất ở đâu không?",
-          "answerText": "[TEST - GOC] Tôi nghĩ nó thường được để trong ngăn kéo gần cửa.",
-          "caseNumber": 1,
-          "questionId": "BAO_01_06"
-        },
-        {
-          "questionText": "Trước khi vụ án xảy ra, anh có tranh cãi với nạn nhân không?",
-          "answerText": "[TEST - GOC] Chúng tôi chỉ bất đồng về một chuyện nhỏ, không có gì nghiêm trọng.",
-          "caseNumber": 1,
-          "questionId": "BAO_01_07"
-        },
-        {
-          "questionId": "BR01_2_BAO_1",
-          "caseNumber": 2,
-          "branchId": "BR01",
-          "questionText": "Lần cuối anh gặp Giang là khi nào?",
-          "answerText": "[TEST] Bảo – BR01, vụ 2, câu 1. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR01_2_BAO_2",
-          "caseNumber": 2,
-          "branchId": "BR01",
-          "questionText": "Anh ở đâu trước khi phát hiện Giang?",
-          "answerText": "[TEST] Bảo – BR01, vụ 2, câu 2. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR01_2_BAO_3",
-          "caseNumber": 2,
-          "branchId": "BR01",
-          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Giang không?",
-          "answerText": "[TEST] Bảo – BR01, vụ 2, câu 3. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR01_2_BAO_4",
-          "caseNumber": 2,
-          "branchId": "BR01",
-          "questionText": "Anh biết gì về mối quan hệ giữa Giang và An?",
-          "answerText": "[TEST] Bảo – BR01, vụ 2, câu 4. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR01_2_BAO_5",
-          "caseNumber": 2,
-          "branchId": "BR01",
-          "questionText": "Anh đã gặp ai trước khi phát hiện Giang?",
-          "answerText": "[TEST] Bảo – BR01, vụ 2, câu 5. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR01_3_BAO_1",
-          "caseNumber": 3,
-          "branchId": "BR01",
-          "questionText": "Lần cuối anh gặp Hải là khi nào?",
-          "answerText": "[TEST] Bảo – BR01, vụ 3, câu 1. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR01_3_BAO_2",
-          "caseNumber": 3,
-          "branchId": "BR01",
-          "questionText": "Anh ở đâu trước khi phát hiện Hải?",
-          "answerText": "[TEST] Bảo – BR01, vụ 3, câu 2. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR01_3_BAO_3",
-          "caseNumber": 3,
-          "branchId": "BR01",
-          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Hải không?",
-          "answerText": "[TEST] Bảo – BR01, vụ 3, câu 3. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR01_3_BAO_4",
-          "caseNumber": 3,
-          "branchId": "BR01",
-          "questionText": "Anh biết gì về mối quan hệ giữa Hải và An?",
-          "answerText": "[TEST] Bảo – BR01, vụ 3, câu 4. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR01_3_BAO_5",
-          "caseNumber": 3,
-          "branchId": "BR01",
-          "questionText": "Anh đã gặp ai trước khi phát hiện Hải?",
-          "answerText": "[TEST] Bảo – BR01, vụ 3, câu 5. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR01_4_BAO_1",
-          "caseNumber": 4,
-          "branchId": "BR01",
-          "questionText": "Lần cuối anh gặp Dũng là khi nào?",
-          "answerText": "[TEST] Bảo – BR01, vụ 4, câu 1. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR01_4_BAO_2",
-          "caseNumber": 4,
-          "branchId": "BR01",
-          "questionText": "Anh ở đâu trước khi phát hiện Dũng?",
-          "answerText": "[TEST] Bảo – BR01, vụ 4, câu 2. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR01_4_BAO_3",
-          "caseNumber": 4,
-          "branchId": "BR01",
-          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Dũng không?",
-          "answerText": "[TEST] Bảo – BR01, vụ 4, câu 3. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR01_4_BAO_4",
-          "caseNumber": 4,
-          "branchId": "BR01",
-          "questionText": "Anh biết gì về mối quan hệ giữa Dũng và An?",
-          "answerText": "[TEST] Bảo – BR01, vụ 4, câu 4. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR01_4_BAO_5",
-          "caseNumber": 4,
-          "branchId": "BR01",
-          "questionText": "Anh đã gặp ai trước khi phát hiện Dũng?",
-          "answerText": "[TEST] Bảo – BR01, vụ 4, câu 5. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR01_1_GATED_1",
+          "questionId": "BR01_V1_MD01",
           "caseNumber": 1,
           "branchId": "BR01",
-          "questionText": "[TEST] Thông tin 1 mở khóa sau khi điều tra Minh?",
-          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "questionText": "Trước khi phát hiện Minh, lúc đó đang ở đâu?",
+          "answerText": "Tôi ở khu sinh hoạt trước lúc mọi người tập trung chuẩn bị bữa tối. Tôi cũng có về phòng, không nhớ chính xác lúc nào."
+        },
+        {
+          "questionId": "BR01_V1_MD02",
+          "caseNumber": 1,
+          "branchId": "BR01",
+          "questionText": "Có quan hệ thế nào với Minh?",
+          "answerText": "Minh là bạn cùng câu lạc bộ. Tôi quen An từ cấp ba rồi mới chơi chung với cả nhóm."
+        },
+        {
+          "questionId": "BR01_V1_MD03",
+          "caseNumber": 1,
+          "branchId": "BR01",
+          "questionText": "Lần cuối gặp hoặc nghe tin về Minh là khi nào?",
+          "answerText": "Trước bữa tối, Minh bảo tôi cậu ấy còn làm báo cáo trên phòng, lát nữa sẽ xuống. Đó là lần tôi nghe tin trực tiếp từ Minh."
+        },
+        {
+          "questionId": "BR01_V1_A005",
+          "caseNumber": 1,
+          "branchId": "BR01",
+          "questionText": "Cậu biết loại chữ trên mảnh giấy này không?",
+          "answerText": "Tôi nhìn qua rồi, nhưng không biết chi tiết này có liên quan đến ai.",
           "requiredEvidenceId": "A005"
         },
         {
-          "questionId": "BR01_1_GATED_2",
+          "questionId": "BR01_V1_A001",
           "caseNumber": 1,
           "branchId": "BR01",
-          "questionText": "[TEST] Thông tin 2 mở khóa sau khi điều tra Minh?",
-          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
-          "requiredStoryKey": "1|BR01|C1_CASE1_BR01_NORMAL"
+          "questionText": "Theo cậu, vật nhọn nào có thể gây ra vết này?",
+          "answerText": "Kim khâu chẳng hạn, nhưng tôi không biết trong nhà có cái nào.",
+          "requiredEvidenceId": "A001"
         },
         {
-          "questionId": "BR01_2_GATED_1",
+          "questionId": "BR01_V1_A003",
+          "caseNumber": 1,
+          "branchId": "BR01",
+          "questionText": "Cậu có từng thấy cây kim này không?",
+          "answerText": "Chưa. Nhỏ thế này thì tôi cũng khó để ý.",
+          "requiredEvidenceId": "A003"
+        },
+        {
+          "questionId": "BR01_V1_A004",
+          "caseNumber": 1,
+          "branchId": "BR01",
+          "questionText": "Minh có hẹn hôm nay. Cậu biết Minh hẹn ai không?",
+          "answerText": "Minh có dặn cả nhóm tập trung, còn hẹn riêng ai thì tôi không biết.",
+          "requiredEvidenceId": "A004"
+        },
+        {
+          "questionId": "BR01_V1_006",
+          "caseNumber": 1,
+          "branchId": "BR01",
+          "questionText": "Chuyện mất tiền quỹ hồi đó là thế nào?",
+          "answerText": "Tôi chỉ nghe mọi người nói An lấy tiền. Lúc đó tôi cũng tin như vậy.",
+          "requiredEvidenceId": "A006",
+          "requiredStoryKey": "1|BR01|C1_CASE1_BR01_SPECIAL"
+        },
+        {
+          "questionId": "BR01_V2_MD01",
           "caseNumber": 2,
           "branchId": "BR01",
-          "questionText": "[TEST] Thông tin 1 mở khóa sau khi điều tra Giang?",
-          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "questionText": "Sau vụ Minh, lịch trình di chuyển như thế nào?",
+          "answerText": "Sau khi nghe anh yêu cầu mọi người về phòng, tôi có quay về phòng mình. Tôi không thể xác nhận tất cả những lần đi lại sau đó."
+        },
+        {
+          "questionId": "BR01_V2_MD02",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Ai có thể xác nhận lịch trình vừa khai?",
+          "answerText": "Mọi người có thể xác nhận lúc tôi ở khu sinh hoạt. Còn khi ở một mình thì tôi không có ai làm chứng."
+        },
+        {
+          "questionId": "BR01_V2_MD03",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Biết gì về tranh chấp trong câu lạc bộ?",
+          "answerText": "Tôi từng nghe An bị nghi lấy tiền quỹ. Tôi không tận mắt thấy An lấy tiền và cũng không biết ai đã kiểm tra sổ quỹ."
+        },
+        {
+          "questionId": "BR01_V2_A005",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Cậu biết gì về ký hiệu lạ trong phòng Minh?",
+          "answerText": "Tôi nhìn qua rồi, nhưng không biết chi tiết này có liên quan đến ai.",
+          "requiredEvidenceId": "A005",
+          "followUpQuestionText": "Cậu có nhớ thêm gì về mảnh ghi chú này không?",
+          "followUpQuestionIds": [
+            "BR01_V1_A005"
+          ]
+        },
+        {
+          "questionId": "BR01_V2_B005",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Cậu biết gì về vết dầu mới trong nhà kho?",
+          "answerText": "Tôi nhìn qua rồi, nhưng không biết chi tiết này có liên quan đến ai.",
           "requiredEvidenceId": "B005"
         },
         {
-          "questionId": "BR01_2_GATED_2",
+          "questionId": "BR01_V2_B001",
           "caseNumber": 2,
           "branchId": "BR01",
-          "questionText": "[TEST] Thông tin 2 mở khóa sau khi điều tra Giang?",
-          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
-          "requiredStoryKey": "1|BR01|C1_CASE2_BR01_NORMAL"
+          "questionText": "Nền kho có nước. Bình thường có hay ướt không?",
+          "answerText": "Tôi nghĩ do trời mưa to nên nước hắt vô đấy. Mà cửa sổ cách xa vậy nên cũng không chắc.",
+          "requiredEvidenceId": "B001"
         },
         {
-          "questionId": "BR01_3_GATED_1",
+          "questionId": "BR01_V2_B002",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Giang có từng nói về chuyện mất điện ở đây không?",
+          "answerText": "Tôi không được nghe nhắc gì cả.",
+          "requiredEvidenceId": "B002"
+        },
+        {
+          "questionId": "BR01_V2_B004",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Cậu từng thấy ai dùng đoạn dây này chưa?",
+          "answerText": "Tôi thấy dưới kho có nhiều lắm chắc là đồ trong kho.",
+          "requiredEvidenceId": "B004"
+        },
+        {
+          "questionId": "BR01_V2_006",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Vì sao Giang bắt Minh im lặng về chuyện của An?",
+          "answerText": "Chị ấy biết mà vẫn giấu à? Tôi không ngờ chuyện lại như vậy.",
+          "requiredEvidenceId": "B006",
+          "requiredStoryKey": "1|BR01|C1_CASE2_BR01_SPECIAL"
+        },
+        {
+          "questionId": "BR01_V3_MD01",
           "caseNumber": 3,
           "branchId": "BR01",
-          "questionText": "[TEST] Thông tin 1 mở khóa sau khi điều tra Hải?",
-          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "questionText": "Trước khi phát hiện nạn nhân mới, lúc đó đang làm gì?",
+          "answerText": "Tôi chủ yếu ở trong nhà. Sau những chuyện vừa xảy ra, tôi không muốn tách khỏi mọi người, nhưng vẫn có lúc ở một mình."
+        },
+        {
+          "questionId": "BR01_V3_MD02",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Có tận mắt thấy điều gì bất thường không?",
+          "answerText": "Tôi chỉ biết những gì mọi người thông báo. Tôi không tận mắt thấy cuộc đối đầu nào với nạn nhân."
+        },
+        {
+          "questionId": "BR01_V3_MD03",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Đã làm gì khi An bị nghi ngờ năm trước?",
+          "answerText": "An là bạn thân của tôi. Tôi muốn giúp cậu ấy làm rõ chuyện tiền quỹ, nhưng tôi không có chứng cứ để bác bỏ lời buộc tội."
+        },
+        {
+          "questionId": "BR01_V3_A005",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Cậu biết gì về ký hiệu lạ trong phòng Minh?",
+          "answerText": "Tôi nhìn qua rồi, nhưng không biết chi tiết này có liên quan đến ai.",
+          "requiredEvidenceId": "A005",
+          "followUpQuestionText": "Cậu có nhớ thêm gì về loại chữ trên giấy không?",
+          "followUpQuestionIds": [
+            "BR01_V1_A005",
+            "BR01_V2_A005"
+          ]
+        },
+        {
+          "questionId": "BR01_V3_B005",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Cậu biết gì về vết dầu tìm thấy trong nhà kho?",
+          "answerText": "Tôi nhìn qua rồi, nhưng không biết chi tiết này có liên quan đến ai.",
+          "requiredEvidenceId": "B005",
+          "followUpQuestionText": "Cậu nhớ thêm gì về vết dầu trong kho không?",
+          "followUpQuestionIds": [
+            "BR01_V2_B005"
+          ]
+        },
+        {
+          "questionId": "BR01_V3_C005",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Cậu có nhận ra chiếc cúc áo này không?",
+          "answerText": "Tôi nhìn qua rồi, nhưng không biết chi tiết này có liên quan đến ai.",
           "requiredEvidenceId": "C005"
         },
         {
-          "questionId": "BR01_3_GATED_2",
+          "questionId": "BR01_V3_C001",
           "caseNumber": 3,
           "branchId": "BR01",
-          "questionText": "[TEST] Thông tin 2 mở khóa sau khi điều tra Hải?",
-          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
-          "requiredStoryKey": "1|BR01|C1_CASE3_BR01_NORMAL"
+          "questionText": "Cậu biết vì sao Hải ra sân không?",
+          "answerText": "Tôi không thấy ai gọi Hải ra sân.",
+          "requiredEvidenceId": "C001"
         },
         {
-          "questionId": "BR01_4_GATED_1",
+          "questionId": "BR01_V3_006",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Vì sao mọi người tin lời Hải về tiền quỹ?",
+          "answerText": "Hồi đó tôi tin lời Hải. An có tìm tôi giải thích, nhưng tôi không chịu nghe nó.",
+          "requiredEvidenceId": "C006",
+          "requiredStoryKey": "1|BR01|C1_CASE3_BR01_SPECIAL"
+        },
+        {
+          "questionId": "BR01_V4_MD01",
           "caseNumber": 4,
           "branchId": "BR01",
-          "questionText": "[TEST] Thông tin 1 mở khóa sau khi điều tra Dũng?",
-          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "questionText": "Có khoảng thời gian nào trong lời khai chưa được xác minh?",
+          "answerText": "Từ lúc mọi người tách về phòng, có những lúc không ai ở cùng tôi. Anh cần kiểm tra khoảng đó."
+        },
+        {
+          "questionId": "BR01_V4_MD02",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Có mâu thuẫn gì với những người đã mất?",
+          "answerText": "Chúng tôi từng bất đồng vì chuyện của An. Tôi không muốn xem lời đồn năm ấy là sự thật nữa."
+        },
+        {
+          "questionId": "BR01_V4_MD03",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Có thể giúp tôi kiểm chứng lời khai bằng cách nào?",
+          "answerText": "Anh có thể hỏi những người còn lại về lúc tôi có mặt ở khu sinh hoạt. Những đoạn không ai thấy tôi thì tôi không thể tự chứng minh."
+        },
+        {
+          "questionId": "BR01_V4_A005",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Cậu biết gì về ký hiệu lạ trong phòng Minh?",
+          "answerText": "Tôi nhìn qua rồi, nhưng không biết chi tiết này có liên quan đến ai.",
+          "requiredEvidenceId": "A005",
+          "followUpQuestionText": "Cậu còn nhớ gì về mảnh ghi chú này?",
+          "followUpQuestionIds": [
+            "BR01_V1_A005",
+            "BR01_V2_A005",
+            "BR01_V3_A005"
+          ]
+        },
+        {
+          "questionId": "BR01_V4_B005",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Cậu biết gì về vết dầu tìm thấy trong nhà kho?",
+          "answerText": "Tôi nhìn qua rồi, nhưng không biết chi tiết này có liên quan đến ai.",
+          "requiredEvidenceId": "B005",
+          "followUpQuestionText": "Cậu còn nhớ gì về vết dầu trong nhà kho không?",
+          "followUpQuestionIds": [
+            "BR01_V2_B005",
+            "BR01_V3_B005"
+          ]
+        },
+        {
+          "questionId": "BR01_V4_C005",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Cậu nhận ra chiếc cúc áo ngoài sân không?",
+          "answerText": "Tôi nhìn qua rồi, nhưng không biết chi tiết này có liên quan đến ai.",
+          "requiredEvidenceId": "C005",
+          "followUpQuestionText": "Cậu nghĩ chiếc cúc này thuộc áo của ai?",
+          "followUpQuestionIds": [
+            "BR01_V3_C005"
+          ]
+        },
+        {
+          "questionId": "BR01_V4_D005",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Cậu nhận ra giọng nói trong đoạn ghi âm không?",
+          "answerText": "Tôi nhìn qua rồi, nhưng không biết chi tiết này có liên quan đến ai.",
           "requiredEvidenceId": "D005"
         },
         {
-          "questionId": "BR01_4_GATED_2",
+          "questionId": "BR01_V4_D001",
           "caseNumber": 4,
           "branchId": "BR01",
-          "questionText": "[TEST] Thông tin 2 mở khóa sau khi điều tra Dũng?",
-          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
-          "requiredStoryKey": "1|BR01|C1_CASE3_BR01_NORMAL"
+          "questionText": "Cậu nghe tiếng động lạ từ phòng Dũng không?",
+          "answerText": "Tôi chẳng nghe thấy tiếng gì khác.",
+          "requiredEvidenceId": "D001"
         },
         {
-          "questionId": "BR02_1_GATED_1",
+          "questionId": "BR01_V4_D002",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Dũng từng dùng máy cassette này không?",
+          "answerText": "Nó hay vào phòng này nghe nhạc. Tôi không biết cuộn băng hỏng lúc nào.",
+          "requiredEvidenceId": "D002"
+        },
+        {
+          "questionId": "BR01_V4_D003",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Chiếc khăn có mùi lạ. Cậu nhận ra nó không?",
+          "answerText": "Không phải khăn của tôi.",
+          "requiredEvidenceId": "D003"
+        },
+        {
+          "questionId": "BR01_V4_D004",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Cây bút chì này thường được để ở đâu?",
+          "answerText": "Trên bàn có đồ linh tinh, tôi không để ý cây bút.",
+          "requiredEvidenceId": "D004"
+        },
+        {
+          "questionId": "BR02_V1_MD01",
           "caseNumber": 1,
           "branchId": "BR02",
-          "questionText": "[TEST] Thông tin 1 mở khóa sau khi điều tra Minh?",
-          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "questionText": "Trước khi phát hiện Minh, lúc đó đang ở đâu?",
+          "answerText": "Tôi ở khu sinh hoạt trước lúc mọi người tập trung chuẩn bị bữa tối. Tôi cũng có về phòng, không nhớ chính xác lúc nào."
+        },
+        {
+          "questionId": "BR02_V1_MD02",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Có quan hệ thế nào với Minh?",
+          "answerText": "Minh là bạn cùng câu lạc bộ. Tôi quen An từ cấp ba rồi mới chơi chung với cả nhóm."
+        },
+        {
+          "questionId": "BR02_V1_MD03",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Lần cuối gặp hoặc nghe tin về Minh là khi nào?",
+          "answerText": "Trước bữa tối, Minh bảo tôi cậu ấy còn làm báo cáo trên phòng, lát nữa sẽ xuống. Đó là lần tôi nghe tin trực tiếp từ Minh."
+        },
+        {
+          "questionId": "BR02_V1_A005",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Cậu có nhận ra địa chỉ trên mảnh giấy này không?",
+          "answerText": "Tôi nhìn qua rồi, nhưng không biết chi tiết này có liên quan đến ai.",
           "requiredEvidenceId": "A005"
         },
         {
-          "questionId": "BR02_1_GATED_2",
+          "questionId": "BR02_V1_A001",
           "caseNumber": 1,
           "branchId": "BR02",
-          "questionText": "[TEST] Thông tin 2 mở khóa sau khi điều tra Minh?",
-          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
-          "requiredStoryKey": "1|BR02|C1_CASE1_BR02_NORMAL"
+          "questionText": "Theo cậu, vật nhọn nào có thể gây ra vết này?",
+          "answerText": "Kim khâu chẳng hạn, nhưng tôi không biết trong nhà có cái nào.",
+          "requiredEvidenceId": "A001"
         },
         {
-          "questionId": "BR03_1_GATED_1",
+          "questionId": "BR02_V1_A003",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Cậu có từng thấy cây kim này không?",
+          "answerText": "Chưa. Nhỏ thế này thì tôi cũng khó để ý.",
+          "requiredEvidenceId": "A003"
+        },
+        {
+          "questionId": "BR02_V1_A004",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Minh có hẹn hôm nay. Cậu biết Minh hẹn ai không?",
+          "answerText": "Minh có dặn cả nhóm tập trung, còn hẹn riêng ai thì tôi không biết.",
+          "requiredEvidenceId": "A004"
+        },
+        {
+          "questionId": "BR02_V1_006",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Chuyện mất tiền quỹ hồi đó là thế nào?",
+          "answerText": "Tôi chỉ nghe mọi người nói An lấy tiền. Lúc đó tôi cũng tin như vậy.",
+          "requiredEvidenceId": "A006",
+          "requiredStoryKey": "1|BR02|C1_CASE1_BR02_SPECIAL"
+        },
+        {
+          "questionId": "BR03_V1_MD01",
           "caseNumber": 1,
           "branchId": "BR03",
-          "questionText": "[TEST] Thông tin 1 mở khóa sau khi điều tra Minh?",
-          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "questionText": "Trước khi phát hiện Minh, lúc đó đang ở đâu?",
+          "answerText": "Tôi ở khu sinh hoạt trước lúc mọi người tập trung chuẩn bị bữa tối. Tôi cũng có về phòng, không nhớ chính xác lúc nào."
+        },
+        {
+          "questionId": "BR03_V1_MD02",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Có quan hệ thế nào với Minh?",
+          "answerText": "Minh là bạn cùng câu lạc bộ. Tôi quen An từ cấp ba rồi mới chơi chung với cả nhóm."
+        },
+        {
+          "questionId": "BR03_V1_MD03",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Lần cuối gặp hoặc nghe tin về Minh là khi nào?",
+          "answerText": "Trước bữa tối, Minh bảo tôi cậu ấy còn làm báo cáo trên phòng, lát nữa sẽ xuống. Đó là lần tôi nghe tin trực tiếp từ Minh."
+        },
+        {
+          "questionId": "BR03_V1_A005",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Cậu nhận ra địa điểm ghi trên mảnh giấy không?",
+          "answerText": "Tôi nhìn qua rồi, nhưng không biết chi tiết này có liên quan đến ai.",
           "requiredEvidenceId": "A005"
         },
         {
-          "questionId": "BR03_1_GATED_2",
+          "questionId": "BR03_V1_A001",
           "caseNumber": 1,
           "branchId": "BR03",
-          "questionText": "[TEST] Thông tin 2 mở khóa sau khi điều tra Minh?",
-          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
-          "requiredStoryKey": "1|BR03|C1_CASE1_BR03_NORMAL"
+          "questionText": "Theo cậu, vật nhọn nào có thể gây ra vết này?",
+          "answerText": "Kim khâu chẳng hạn, nhưng tôi không biết trong nhà có cái nào.",
+          "requiredEvidenceId": "A001"
+        },
+        {
+          "questionId": "BR03_V1_A003",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Cậu có từng thấy cây kim này không?",
+          "answerText": "Chưa. Nhỏ thế này thì tôi cũng khó để ý.",
+          "requiredEvidenceId": "A003"
+        },
+        {
+          "questionId": "BR03_V1_A004",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Minh có hẹn hôm nay. Cậu biết Minh hẹn ai không?",
+          "answerText": "Minh có dặn cả nhóm tập trung, còn hẹn riêng ai thì tôi không biết.",
+          "requiredEvidenceId": "A004"
+        },
+        {
+          "questionId": "BR03_V1_006",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Chuyện mất tiền quỹ hồi đó là thế nào?",
+          "answerText": "Tôi chỉ nghe mọi người nói An lấy tiền. Lúc đó tôi cũng tin như vậy.",
+          "requiredEvidenceId": "A006",
+          "requiredStoryKey": "1|BR03|C1_CASE1_BR03_SPECIAL"
         }
       ]
     },
@@ -252,400 +440,914 @@
       "characterId": "CHI",
       "questions": [
         {
-          "questionText": "Lần cuối cô gặp nạn nhân là khi nào?",
-          "answerText": "Tôi gặp nạn nhân vào buổi chiều.",
+          "questionId": "BR01_V1_MD01",
           "caseNumber": 1,
-          "questionId": "CHI_01_01"
+          "branchId": "BR01",
+          "questionText": "Trước khi phát hiện Minh, lúc đó đang ở đâu?",
+          "answerText": "Tôi ở cùng mọi người lúc chuẩn bị bữa tối. Khi thấy Minh vẫn chưa xuống, tôi lên gọi cậu ấy."
         },
         {
-          "questionText": "Cô có thấy ai đi vào phòng không?",
-          "answerText": "Tôi thấy một người đi về phía hành lang.",
+          "questionId": "BR01_V1_MD02",
           "caseNumber": 1,
-          "questionId": "CHI_01_02"
+          "branchId": "BR01",
+          "questionText": "Có quan hệ thế nào với Minh?",
+          "answerText": "Minh là bạn trong nhóm. Tôi từng quen An, nhưng sau khi chia tay tôi ít tâm sự với mọi người hơn."
         },
         {
-          "questionText": "Cô có thấy ai sử dụng chiếc điều khiển này không?",
-          "answerText": "[TEST - GOC] Tôi không nhớ rõ chi tiết này. Tôi chưa có gì thêm để khai báo.",
+          "questionId": "BR01_V1_MD03",
           "caseNumber": 1,
-          "questionId": "CHI_01_03"
+          "branchId": "BR01",
+          "questionText": "Lần cuối gặp hoặc nghe tin về Minh là khi nào?",
+          "answerText": "Tôi lên phòng gọi Minh xuống ăn. Khi tới nơi, tôi thấy cậu ấy bất động nên gọi mọi người."
         },
         {
-          "questionText": "Cô có nghe thấy tiếng bước chân ở hành lang không?",
-          "answerText": "[TEST - GOC] Tôi nghe thấy tiếng bước chân nhưng không xác định được là của ai.",
+          "questionId": "BR01_V1_A005",
           "caseNumber": 1,
-          "questionId": "CHI_01_04"
+          "branchId": "BR01",
+          "questionText": "Cậu biết loại chữ trên mảnh giấy này không?",
+          "answerText": "An từng thích dùng ký hiệu riêng khi ghi chép. Nét chữ này làm tôi nhớ đến mấy ký hiệu đó, nhưng tôi chưa biết nó có phải cùng một loại không.",
+          "requiredEvidenceId": "A005"
         },
         {
-          "questionText": "Cô có biết ai thường sử dụng bật lửa kim loại không?",
-          "answerText": "[TEST - GOC] Tôi không để ý ai thường mang theo bật lửa đó.",
+          "questionId": "BR01_V1_A001",
           "caseNumber": 1,
-          "questionId": "CHI_01_05"
+          "branchId": "BR01",
+          "questionText": "Theo cậu, vật nhọn nào có thể gây ra vết này?",
+          "answerText": "Lúc thấy Minh, tôi sợ quá, đâu có nhìn kỹ vết thương.",
+          "requiredEvidenceId": "A001"
         },
         {
-          "questionText": "Cô có vào phòng nạn nhân trong ngày xảy ra vụ án không?",
-          "answerText": "[TEST - GOC] Tôi có đi ngang qua nhưng không ở lại lâu.",
+          "questionId": "BR01_V1_A002",
           "caseNumber": 1,
-          "questionId": "CHI_01_06"
+          "branchId": "BR01",
+          "questionText": "Khăn này có mùi lạ. Cậu thấy ai dùng nó chưa?",
+          "answerText": "Tôi không nhận ra chiếc khăn này.",
+          "requiredEvidenceId": "A002"
         },
         {
-          "questionId": "BR01_2_CHI_1",
+          "questionId": "BR01_V1_006",
+          "caseNumber": 1,
+          "branchId": "BR01",
+          "questionText": "Chuyện mất tiền quỹ hồi đó là thế nào?",
+          "answerText": "Tôi cũng nghe người ta nói An lấy tiền. Nếu Minh nói vậy thì... hồi đó tôi đã hiểu lầm An.",
+          "requiredEvidenceId": "A006",
+          "requiredStoryKey": "1|BR01|C1_CASE1_BR01_SPECIAL"
+        },
+        {
+          "questionId": "BR01_V2_MD01",
           "caseNumber": 2,
           "branchId": "BR01",
-          "questionText": "Lần cuối cô gặp Giang là khi nào?",
-          "answerText": "[TEST] Chi – BR01, vụ 2, câu 1. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Sau vụ Minh, lịch trình di chuyển như thế nào?",
+          "answerText": "Tôi có về phòng riêng sau vụ Minh. Tôi không để ý giờ mỗi lần đi ra hành lang."
         },
         {
-          "questionId": "BR01_2_CHI_2",
+          "questionId": "BR01_V2_MD02",
           "caseNumber": 2,
           "branchId": "BR01",
-          "questionText": "Cô ở đâu trước khi phát hiện Giang?",
-          "answerText": "[TEST] Chi – BR01, vụ 2, câu 2. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Ai có thể xác nhận lịch trình vừa khai?",
+          "answerText": "Mọi người biết tôi đã lên gọi Minh trước đó. Còn những lúc ở phòng riêng, không có ai đi cùng tôi."
         },
         {
-          "questionId": "BR01_2_CHI_3",
+          "questionId": "BR01_V2_MD03",
           "caseNumber": 2,
           "branchId": "BR01",
-          "questionText": "Cô có nhận thấy điều gì bất thường liên quan đến Giang không?",
-          "answerText": "[TEST] Chi – BR01, vụ 2, câu 3. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Biết gì về tranh chấp trong câu lạc bộ?",
+          "answerText": "Tôi từng nghe những lời kể bất lợi về An và đã tin một số chuyện mà không hỏi lại cậu ấy."
         },
         {
-          "questionId": "BR01_2_CHI_4",
+          "questionId": "BR01_V2_A005",
           "caseNumber": 2,
           "branchId": "BR01",
-          "questionText": "Cô biết gì về mối quan hệ giữa Giang và An?",
-          "answerText": "[TEST] Chi – BR01, vụ 2, câu 4. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Cậu biết gì về ký hiệu lạ trong phòng Minh?",
+          "answerText": "An từng cho tôi xem vài ký hiệu riêng. Tôi chưa nhớ được ai cùng An sử dụng chúng.",
+          "requiredEvidenceId": "A005",
+          "followUpQuestionText": "Cậu có nhớ thêm gì về mảnh ghi chú này không?",
+          "followUpQuestionIds": [
+            "BR01_V1_A005"
+          ]
         },
         {
-          "questionId": "BR01_2_CHI_5",
+          "questionId": "BR01_V2_B005",
           "caseNumber": 2,
           "branchId": "BR01",
-          "questionText": "Cô đã gặp ai trước khi phát hiện Giang?",
-          "answerText": "[TEST] Chi – BR01, vụ 2, câu 5. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR01_3_CHI_1",
-          "caseNumber": 3,
-          "branchId": "BR01",
-          "questionText": "Lần cuối cô gặp Hải là khi nào?",
-          "answerText": "[TEST] Chi – BR01, vụ 3, câu 1. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR01_3_CHI_2",
-          "caseNumber": 3,
-          "branchId": "BR01",
-          "questionText": "Cô ở đâu trước khi phát hiện Hải?",
-          "answerText": "[TEST] Chi – BR01, vụ 3, câu 2. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR01_3_CHI_3",
-          "caseNumber": 3,
-          "branchId": "BR01",
-          "questionText": "Cô có nhận thấy điều gì bất thường liên quan đến Hải không?",
-          "answerText": "[TEST] Chi – BR01, vụ 3, câu 3. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR01_3_CHI_4",
-          "caseNumber": 3,
-          "branchId": "BR01",
-          "questionText": "Cô biết gì về mối quan hệ giữa Hải và An?",
-          "answerText": "[TEST] Chi – BR01, vụ 3, câu 4. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR01_3_CHI_5",
-          "caseNumber": 3,
-          "branchId": "BR01",
-          "questionText": "Cô đã gặp ai trước khi phát hiện Hải?",
-          "answerText": "[TEST] Chi – BR01, vụ 3, câu 5. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR01_4_CHI_1",
-          "caseNumber": 4,
-          "branchId": "BR01",
-          "questionText": "Lần cuối cô gặp Dũng là khi nào?",
-          "answerText": "[TEST] Chi – BR01, vụ 4, câu 1. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR01_4_CHI_2",
-          "caseNumber": 4,
-          "branchId": "BR01",
-          "questionText": "Cô ở đâu trước khi phát hiện Dũng?",
-          "answerText": "[TEST] Chi – BR01, vụ 4, câu 2. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR01_4_CHI_3",
-          "caseNumber": 4,
-          "branchId": "BR01",
-          "questionText": "Cô có nhận thấy điều gì bất thường liên quan đến Dũng không?",
-          "answerText": "[TEST] Chi – BR01, vụ 4, câu 3. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR01_4_CHI_4",
-          "caseNumber": 4,
-          "branchId": "BR01",
-          "questionText": "Cô biết gì về mối quan hệ giữa Dũng và An?",
-          "answerText": "[TEST] Chi – BR01, vụ 4, câu 4. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR01_4_CHI_5",
-          "caseNumber": 4,
-          "branchId": "BR01",
-          "questionText": "Cô đã gặp ai trước khi phát hiện Dũng?",
-          "answerText": "[TEST] Chi – BR01, vụ 4, câu 5. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR02_2_CHI_1",
-          "caseNumber": 2,
-          "branchId": "BR02",
-          "questionText": "Lần cuối cô gặp Bảo là khi nào?",
-          "answerText": "[TEST] Chi – BR02, vụ 2, câu 1. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR02_2_CHI_2",
-          "caseNumber": 2,
-          "branchId": "BR02",
-          "questionText": "Cô ở đâu trước khi phát hiện Bảo?",
-          "answerText": "[TEST] Chi – BR02, vụ 2, câu 2. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR02_2_CHI_3",
-          "caseNumber": 2,
-          "branchId": "BR02",
-          "questionText": "Cô có nhận thấy điều gì bất thường liên quan đến Bảo không?",
-          "answerText": "[TEST] Chi – BR02, vụ 2, câu 3. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR02_2_CHI_4",
-          "caseNumber": 2,
-          "branchId": "BR02",
-          "questionText": "Cô biết gì về mối quan hệ giữa Bảo và An?",
-          "answerText": "[TEST] Chi – BR02, vụ 2, câu 4. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR02_2_CHI_5",
-          "caseNumber": 2,
-          "branchId": "BR02",
-          "questionText": "Cô đã gặp ai trước khi phát hiện Bảo?",
-          "answerText": "[TEST] Chi – BR02, vụ 2, câu 5. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR02_3_CHI_1",
-          "caseNumber": 3,
-          "branchId": "BR02",
-          "questionText": "Lần cuối cô gặp Giang là khi nào?",
-          "answerText": "[TEST] Chi – BR02, vụ 3, câu 1. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR02_3_CHI_2",
-          "caseNumber": 3,
-          "branchId": "BR02",
-          "questionText": "Cô ở đâu trước khi phát hiện Giang?",
-          "answerText": "[TEST] Chi – BR02, vụ 3, câu 2. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR02_3_CHI_3",
-          "caseNumber": 3,
-          "branchId": "BR02",
-          "questionText": "Cô có nhận thấy điều gì bất thường liên quan đến Giang không?",
-          "answerText": "[TEST] Chi – BR02, vụ 3, câu 3. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR02_3_CHI_4",
-          "caseNumber": 3,
-          "branchId": "BR02",
-          "questionText": "Cô biết gì về mối quan hệ giữa Giang và An?",
-          "answerText": "[TEST] Chi – BR02, vụ 3, câu 4. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR02_3_CHI_5",
-          "caseNumber": 3,
-          "branchId": "BR02",
-          "questionText": "Cô đã gặp ai trước khi phát hiện Giang?",
-          "answerText": "[TEST] Chi – BR02, vụ 3, câu 5. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR03_2_CHI_1",
-          "caseNumber": 2,
-          "branchId": "BR03",
-          "questionText": "Lần cuối cô gặp Bảo là khi nào?",
-          "answerText": "[TEST] Chi – BR03, vụ 2, câu 1. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR03_2_CHI_2",
-          "caseNumber": 2,
-          "branchId": "BR03",
-          "questionText": "Cô ở đâu trước khi phát hiện Bảo?",
-          "answerText": "[TEST] Chi – BR03, vụ 2, câu 2. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR03_2_CHI_3",
-          "caseNumber": 2,
-          "branchId": "BR03",
-          "questionText": "Cô có nhận thấy điều gì bất thường liên quan đến Bảo không?",
-          "answerText": "[TEST] Chi – BR03, vụ 2, câu 3. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR03_2_CHI_4",
-          "caseNumber": 2,
-          "branchId": "BR03",
-          "questionText": "Cô biết gì về mối quan hệ giữa Bảo và An?",
-          "answerText": "[TEST] Chi – BR03, vụ 2, câu 4. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR03_2_CHI_5",
-          "caseNumber": 2,
-          "branchId": "BR03",
-          "questionText": "Cô đã gặp ai trước khi phát hiện Bảo?",
-          "answerText": "[TEST] Chi – BR03, vụ 2, câu 5. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR03_3_CHI_1",
-          "caseNumber": 3,
-          "branchId": "BR03",
-          "questionText": "Lần cuối cô gặp Hải là khi nào?",
-          "answerText": "[TEST] Chi – BR03, vụ 3, câu 1. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR03_3_CHI_2",
-          "caseNumber": 3,
-          "branchId": "BR03",
-          "questionText": "Cô ở đâu trước khi phát hiện Hải?",
-          "answerText": "[TEST] Chi – BR03, vụ 3, câu 2. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR03_3_CHI_3",
-          "caseNumber": 3,
-          "branchId": "BR03",
-          "questionText": "Cô có nhận thấy điều gì bất thường liên quan đến Hải không?",
-          "answerText": "[TEST] Chi – BR03, vụ 3, câu 3. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR03_3_CHI_4",
-          "caseNumber": 3,
-          "branchId": "BR03",
-          "questionText": "Cô biết gì về mối quan hệ giữa Hải và An?",
-          "answerText": "[TEST] Chi – BR03, vụ 3, câu 4. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR03_3_CHI_5",
-          "caseNumber": 3,
-          "branchId": "BR03",
-          "questionText": "Cô đã gặp ai trước khi phát hiện Hải?",
-          "answerText": "[TEST] Chi – BR03, vụ 3, câu 5. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR03_4_CHI_1",
-          "caseNumber": 4,
-          "branchId": "BR03",
-          "questionText": "Lần cuối cô gặp Giang là khi nào?",
-          "answerText": "[TEST] Chi – BR03, vụ 4, câu 1. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR03_4_CHI_2",
-          "caseNumber": 4,
-          "branchId": "BR03",
-          "questionText": "Cô ở đâu trước khi phát hiện Giang?",
-          "answerText": "[TEST] Chi – BR03, vụ 4, câu 2. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR03_4_CHI_3",
-          "caseNumber": 4,
-          "branchId": "BR03",
-          "questionText": "Cô có nhận thấy điều gì bất thường liên quan đến Giang không?",
-          "answerText": "[TEST] Chi – BR03, vụ 4, câu 3. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR03_4_CHI_4",
-          "caseNumber": 4,
-          "branchId": "BR03",
-          "questionText": "Cô biết gì về mối quan hệ giữa Giang và An?",
-          "answerText": "[TEST] Chi – BR03, vụ 4, câu 4. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR03_4_CHI_5",
-          "caseNumber": 4,
-          "branchId": "BR03",
-          "questionText": "Cô đã gặp ai trước khi phát hiện Giang?",
-          "answerText": "[TEST] Chi – BR03, vụ 4, câu 5. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR02_2_GATED_1",
-          "caseNumber": 2,
-          "branchId": "BR02",
-          "questionText": "[TEST] Thông tin 1 mở khóa sau khi điều tra Bảo?",
-          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "questionText": "Cậu biết gì về vết dầu mới trong nhà kho?",
+          "answerText": "Màu này nhìn khá quen, nhưng tôi không nhớ đã thấy ở đâu.",
           "requiredEvidenceId": "B005"
         },
         {
-          "questionId": "BR02_2_GATED_2",
+          "questionId": "BR01_V2_B001",
           "caseNumber": 2,
-          "branchId": "BR02",
-          "questionText": "[TEST] Thông tin 2 mở khóa sau khi điều tra Bảo?",
-          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
-          "requiredStoryKey": "1|BR02|C1_CASE2_BR02_NORMAL"
+          "branchId": "BR01",
+          "questionText": "Nền kho có nước. Bình thường có hay ướt không?",
+          "answerText": "Tôi ít xuống kho lắm nên không rõ.",
+          "requiredEvidenceId": "B001"
         },
         {
-          "questionId": "BR02_3_GATED_1",
+          "questionId": "BR01_V2_B002",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Giang có từng nói về chuyện mất điện ở đây không?",
+          "answerText": "Tôi chỉ nghe chị ấy nói sẽ xuống kiểm tra điện.",
+          "requiredEvidenceId": "B002"
+        },
+        {
+          "questionId": "BR01_V2_B003",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Cậu có nhận ra quả cân kim loại này không?",
+          "answerText": "Tôi không biết chị Giang để nó ở đây làm gì.",
+          "requiredEvidenceId": "B003"
+        },
+        {
+          "questionId": "BR01_V2_B004",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Cậu từng thấy ai dùng đoạn dây này chưa?",
+          "answerText": "Chưa. Trong kho chắc cũng có nhiều đoạn dây như thế.",
+          "requiredEvidenceId": "B004"
+        },
+        {
+          "questionId": "BR01_V2_006",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Vì sao Giang bắt Minh im lặng về chuyện của An?",
+          "answerText": "Tôi chỉ nghe mọi người nói An lấy tiền. Chẳng ai nói với tôi chuyện chị Giang biết sự thật.",
+          "requiredEvidenceId": "B006",
+          "requiredStoryKey": "1|BR01|C1_CASE2_BR01_SPECIAL"
+        },
+        {
+          "questionId": "BR01_V3_MD01",
           "caseNumber": 3,
-          "branchId": "BR02",
-          "questionText": "[TEST] Thông tin 1 mở khóa sau khi điều tra Giang?",
-          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "branchId": "BR01",
+          "questionText": "Trước khi phát hiện nạn nhân mới, lúc đó đang làm gì?",
+          "answerText": "Tôi ở trong nhà, có lúc ở phòng riêng. Tôi không thể nhớ chính xác từng mốc giờ."
+        },
+        {
+          "questionId": "BR01_V3_MD02",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Có tận mắt thấy điều gì bất thường không?",
+          "answerText": "Tôi không tận mắt thấy ai tấn công nạn nhân. Tôi không muốn biến một tiếng động hay một lời kể thành chứng cứ."
+        },
+        {
+          "questionId": "BR01_V3_MD03",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Đã làm gì khi An bị nghi ngờ năm trước?",
+          "answerText": "Tôi đã tin lời người khác về An mà chưa kiểm tra. Đó là điều tôi vẫn hối tiếc."
+        },
+        {
+          "questionId": "BR01_V3_A005",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Cậu biết gì về ký hiệu lạ trong phòng Minh?",
+          "answerText": "Tôi nhớ An từng cho tôi xem vài ký hiệu lạ. Nhưng có phải cái này không thì tôi chưa chắc.",
+          "requiredEvidenceId": "A005",
+          "followUpQuestionText": "Cậu có nhớ thêm gì về loại chữ trên giấy không?",
+          "followUpQuestionIds": [
+            "BR01_V1_A005",
+            "BR01_V2_A005"
+          ]
+        },
+        {
+          "questionId": "BR01_V3_B005",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Cậu biết gì về vết dầu tìm thấy trong nhà kho?",
+          "answerText": "Tôi nhớ từng thấy một vết bẩn màu giống thế này, nhưng chưa nhớ ra ở đâu.",
+          "requiredEvidenceId": "B005",
+          "followUpQuestionText": "Cậu nhớ thêm gì về vết dầu trong kho không?",
+          "followUpQuestionIds": [
+            "BR01_V2_B005"
+          ]
+        },
+        {
+          "questionId": "BR01_V3_C005",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Cậu có nhận ra chiếc cúc áo này không?",
+          "answerText": "Lúc gặp Bảo trước khi Hải mất tích, áo cậu ấy vẫn còn đủ cúc. Sau đó tôi thấy thiếu một chiếc.",
           "requiredEvidenceId": "C005"
         },
         {
-          "questionId": "BR02_3_GATED_2",
+          "questionId": "BR01_V3_C001",
           "caseNumber": 3,
-          "branchId": "BR02",
-          "questionText": "[TEST] Thông tin 2 mở khóa sau khi điều tra Giang?",
-          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
-          "requiredStoryKey": "1|BR02|C1_CASE3_BR02_NORMAL"
+          "branchId": "BR01",
+          "questionText": "Cậu biết vì sao Hải ra sân không?",
+          "answerText": "Tôi không biết Hải hẹn ai.",
+          "requiredEvidenceId": "C001"
         },
         {
-          "questionId": "BR03_2_GATED_1",
-          "caseNumber": 2,
-          "branchId": "BR03",
-          "questionText": "[TEST] Thông tin 1 mở khóa sau khi điều tra Bảo?",
-          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
-          "requiredEvidenceId": "B005"
-        },
-        {
-          "questionId": "BR03_2_GATED_2",
-          "caseNumber": 2,
-          "branchId": "BR03",
-          "questionText": "[TEST] Thông tin 2 mở khóa sau khi điều tra Bảo?",
-          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
-          "requiredStoryKey": "1|BR03|C1_CASE2_BR03_NORMAL"
-        },
-        {
-          "questionId": "BR03_3_GATED_1",
+          "questionId": "BR01_V3_C002",
           "caseNumber": 3,
-          "branchId": "BR03",
-          "questionText": "[TEST] Thông tin 1 mở khóa sau khi điều tra Hải?",
-          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
-          "requiredEvidenceId": "C005"
+          "branchId": "BR01",
+          "questionText": "Cậu biết vì sao Hải hay nhắc chuyện của An không?",
+          "answerText": "Hải là người kể cho tôi chuyện An bị nghi lấy tiền. Tôi không biết ai gửi giấy này.",
+          "requiredEvidenceId": "C002"
         },
         {
-          "questionId": "BR03_3_GATED_2",
+          "questionId": "BR01_V3_C003",
           "caseNumber": 3,
-          "branchId": "BR03",
-          "questionText": "[TEST] Thông tin 2 mở khóa sau khi điều tra Hải?",
-          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
-          "requiredStoryKey": "1|BR03|C1_CASE3_BR03_NORMAL"
+          "branchId": "BR01",
+          "questionText": "Cậu có nhận ra con dao tìm thấy ngoài sân không?",
+          "answerText": "Tôi không biết nó từ đâu ra.",
+          "requiredEvidenceId": "C003"
         },
         {
-          "questionId": "BR03_4_GATED_1",
+          "questionId": "BR01_V3_C004",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Cậu thấy ai dùng chiếc khăn ngoài sân chưa?",
+          "answerText": "Tôi không nhận ra.",
+          "requiredEvidenceId": "C004"
+        },
+        {
+          "questionId": "BR01_V3_006",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Vì sao mọi người tin lời Hải về tiền quỹ?",
+          "answerText": "Lúc đó tôi đang giận An. Nghe Hải nói vậy, tôi tin luôn. Giờ nghĩ lại, tôi chẳng có bằng chứng gì cả.",
+          "requiredEvidenceId": "C006",
+          "requiredStoryKey": "1|BR01|C1_CASE3_BR01_SPECIAL"
+        },
+        {
+          "questionId": "BR01_V4_MD01",
           "caseNumber": 4,
-          "branchId": "BR03",
-          "questionText": "[TEST] Thông tin 1 mở khóa sau khi điều tra Giang?",
-          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "branchId": "BR01",
+          "questionText": "Có khoảng thời gian nào trong lời khai chưa được xác minh?",
+          "answerText": "Những lúc tôi ở một mình trong phòng là phần khó xác minh nhất. Tôi không thể đưa ra một người làm chứng cho cả buổi."
+        },
+        {
+          "questionId": "BR01_V4_MD02",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Có mâu thuẫn gì với những người đã mất?",
+          "answerText": "Tôi từng có những bất đồng với nhóm liên quan đến An. Tôi không muốn tiếp tục dựa vào lời đồn để quy lỗi cho ai."
+        },
+        {
+          "questionId": "BR01_V4_MD03",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Có thể giúp tôi kiểm chứng lời khai bằng cách nào?",
+          "answerText": "Anh có thể đối chiếu những lần mọi người gặp tôi. Còn chuyện tôi nghe kể từ người khác thì cần hỏi chính người đã chứng kiến."
+        },
+        {
+          "questionId": "BR01_V4_A005",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Cậu biết gì về ký hiệu lạ trong phòng Minh?",
+          "answerText": "Tôi nhớ rồi! An từng cho tôi xem mấy ký hiệu giống thế này. An bảo đó là mật ngữ riêng của An và Bảo, chỉ hai người họ đọc được. Tôi không đọc được. Gần đây Bảo hay hỏi tôi về chuyện tiền quỹ và lần An cầu cứu. Cậu ấy nói cả nhóm đã đối xử với An quá bất công.",
+          "requiredEvidenceId": "A005",
+          "followUpQuestionText": "Cậu còn nhớ gì về mảnh ghi chú này?",
+          "followUpQuestionIds": [
+            "BR01_V1_A005",
+            "BR01_V2_A005",
+            "BR01_V3_A005"
+          ]
+        },
+        {
+          "questionId": "BR01_V4_B005",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Cậu biết gì về vết dầu tìm thấy trong nhà kho?",
+          "answerText": "Tôi nhớ rồi! Màu này giống vết bẩn trên tay áo Bảo trước khi cả nhóm xuống kho tìm chị Giang. Tôi không biết cậu ấy dính ở đâu.",
+          "requiredEvidenceId": "B005",
+          "followUpQuestionText": "Cậu còn nhớ gì về vết dầu trong nhà kho không?",
+          "followUpQuestionIds": [
+            "BR01_V2_B005",
+            "BR01_V3_B005"
+          ]
+        },
+        {
+          "questionId": "BR01_V4_C005",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Cậu nhận ra chiếc cúc áo ngoài sân không?",
+          "answerText": "Tôi thấy áo Bảo còn đủ cúc trước vụ Hải. Sau đó thì thiếu một cái. Tôi chỉ biết đến thế thôi.",
+          "requiredEvidenceId": "C005",
+          "followUpQuestionText": "Cậu nghĩ chiếc cúc này thuộc áo của ai?",
+          "followUpQuestionIds": [
+            "BR01_V3_C005"
+          ]
+        },
+        {
+          "questionId": "BR01_V4_D005",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Cậu nhận ra giọng nói trong đoạn ghi âm không?",
+          "answerText": "Giọng đó nghe rất giống Bảo. Tôi từng nghe Bảo nói chuyện về An với Dũng, nhưng không có mặt lúc hai người gặp nhau.",
           "requiredEvidenceId": "D005"
         },
         {
-          "questionId": "BR03_4_GATED_2",
+          "questionId": "BR01_V4_D001",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Cậu nghe tiếng động lạ từ phòng Dũng không?",
+          "answerText": "Không. Lúc tôi đến chỉ nghe thấy nhạc.",
+          "requiredEvidenceId": "D001"
+        },
+        {
+          "questionId": "BR01_V4_D002",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Dũng từng dùng máy cassette này không?",
+          "answerText": "Tôi không rành máy này, chỉ biết phòng vẫn có nhạc.",
+          "requiredEvidenceId": "D002"
+        },
+        {
+          "questionId": "BR01_V4_D003",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Chiếc khăn có mùi lạ. Cậu nhận ra nó không?",
+          "answerText": "Không. Tôi chưa thấy Dũng dùng chiếc này.",
+          "requiredEvidenceId": "D003"
+        },
+        {
+          "questionId": "BR01_V4_D004",
+          "caseNumber": 4,
+          "branchId": "BR01",
+          "questionText": "Cây bút chì này thường được để ở đâu?",
+          "answerText": "Tôi không nhớ đã thấy ai dùng nó chưa.",
+          "requiredEvidenceId": "D004"
+        },
+        {
+          "questionId": "BR02_V1_MD01",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Trước khi phát hiện Minh, lúc đó đang ở đâu?",
+          "answerText": "Tôi ở cùng mọi người lúc chuẩn bị bữa tối. Khi thấy Minh vẫn chưa xuống, tôi lên gọi cậu ấy."
+        },
+        {
+          "questionId": "BR02_V1_MD02",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Có quan hệ thế nào với Minh?",
+          "answerText": "Minh là bạn trong nhóm. Tôi từng quen An, nhưng sau khi chia tay tôi ít tâm sự với mọi người hơn."
+        },
+        {
+          "questionId": "BR02_V1_MD03",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Lần cuối gặp hoặc nghe tin về Minh là khi nào?",
+          "answerText": "Tôi lên phòng gọi Minh xuống ăn. Khi tới nơi, tôi thấy cậu ấy bất động nên gọi mọi người."
+        },
+        {
+          "questionId": "BR02_V1_A005",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Cậu có nhận ra địa chỉ trên mảnh giấy này không?",
+          "answerText": "Tôi không nhận ra được. Tôi không muốn nói bừa khi chưa chắc chắn.",
+          "requiredEvidenceId": "A005"
+        },
+        {
+          "questionId": "BR02_V1_A001",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Theo cậu, vật nhọn nào có thể gây ra vết này?",
+          "answerText": "Lúc thấy Minh, tôi sợ quá, đâu có nhìn kỹ vết thương.",
+          "requiredEvidenceId": "A001"
+        },
+        {
+          "questionId": "BR02_V1_A002",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Khăn này có mùi lạ. Cậu thấy ai dùng nó chưa?",
+          "answerText": "Tôi không nhận ra chiếc khăn này.",
+          "requiredEvidenceId": "A002"
+        },
+        {
+          "questionId": "BR02_V1_006",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Chuyện mất tiền quỹ hồi đó là thế nào?",
+          "answerText": "Tôi cũng nghe người ta nói An lấy tiền. Nếu Minh nói vậy thì... hồi đó tôi đã hiểu lầm An.",
+          "requiredEvidenceId": "A006",
+          "requiredStoryKey": "1|BR02|C1_CASE1_BR02_SPECIAL"
+        },
+        {
+          "questionId": "BR02_V2_MD01",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Sau vụ Minh, lịch trình di chuyển như thế nào?",
+          "answerText": "Tôi có về phòng riêng sau vụ Minh. Tôi không để ý giờ mỗi lần đi ra hành lang."
+        },
+        {
+          "questionId": "BR02_V2_MD02",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Ai có thể xác nhận lịch trình vừa khai?",
+          "answerText": "Mọi người biết tôi đã lên gọi Minh trước đó. Còn những lúc ở phòng riêng, không có ai đi cùng tôi."
+        },
+        {
+          "questionId": "BR02_V2_MD03",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Biết gì về tranh chấp trong câu lạc bộ?",
+          "answerText": "Tôi từng nghe những lời kể bất lợi về An và đã tin một số chuyện mà không hỏi lại cậu ấy."
+        },
+        {
+          "questionId": "BR02_V2_A005",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Cậu biết gì về địa chỉ ghi trên giấy của Minh?",
+          "answerText": "Tôi không nhận ra được. Tôi không muốn nói bừa khi chưa chắc chắn.",
+          "requiredEvidenceId": "A005",
+          "followUpQuestionText": "Cậu có nhớ thêm gì về mảnh ghi chú này không?",
+          "followUpQuestionIds": [
+            "BR02_V1_A005"
+          ]
+        },
+        {
+          "questionId": "BR02_V2_B005",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Cậu nhận ra địa chỉ trên hóa đơn không?",
+          "answerText": "Tôi không nhận ra được. Tôi không muốn nói bừa khi chưa chắc chắn.",
+          "requiredEvidenceId": "B005"
+        },
+        {
+          "questionId": "BR02_V2_B001",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Trước đó Bảo có than mệt hay khó chịu không?",
+          "answerText": "Tôi không gặp Bảo ngay trước lúc đó.",
+          "requiredEvidenceId": "B001"
+        },
+        {
+          "questionId": "BR02_V2_B002",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Bảo có mang đồ vệ sinh riêng không?",
+          "answerText": "Tôi không biết cái tuýp này có phải của Bảo không.",
+          "requiredEvidenceId": "B002"
+        },
+        {
+          "questionId": "BR02_V2_B003",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Cậu biết chiếc túi nhỏ này của ai không?",
+          "answerText": "Tôi không nhận ra chiếc túi.",
+          "requiredEvidenceId": "B003"
+        },
+        {
+          "questionId": "BR02_V2_B004",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Lần cuối cậu thấy Bảo đeo đồng hồ là lúc nào?",
+          "answerText": "Tôi không nhớ.",
+          "requiredEvidenceId": "B004"
+        },
+        {
+          "questionId": "BR02_V2_006",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Bảo từng làm ngơ với An và Dũng. Vì sao vậy?",
+          "answerText": "Tôi không biết An đã tìm Bảo. Tôi có thấy mấy lần Dũng bị ép trả tiền, nhưng lúc đó tôi không hỏi.",
+          "requiredEvidenceId": "B006",
+          "requiredStoryKey": "1|BR02|C1_CASE2_BR02_SPECIAL"
+        },
+        {
+          "questionId": "BR02_V3_MD01",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Trước khi phát hiện nạn nhân mới, lúc đó đang làm gì?",
+          "answerText": "Tôi ở trong nhà, có lúc ở phòng riêng. Tôi không thể nhớ chính xác từng mốc giờ."
+        },
+        {
+          "questionId": "BR02_V3_MD02",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Có tận mắt thấy điều gì bất thường không?",
+          "answerText": "Tôi không tận mắt thấy ai tấn công nạn nhân. Tôi không muốn biến một tiếng động hay một lời kể thành chứng cứ."
+        },
+        {
+          "questionId": "BR02_V3_MD03",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Đã làm gì khi An bị nghi ngờ năm trước?",
+          "answerText": "Tôi đã tin lời người khác về An mà chưa kiểm tra. Đó là điều tôi vẫn hối tiếc."
+        },
+        {
+          "questionId": "BR02_V3_A005",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Cậu biết gì về địa chỉ ghi trên giấy của Minh?",
+          "answerText": "Tôi không nhận ra được. Tôi không muốn nói bừa khi chưa chắc chắn.",
+          "requiredEvidenceId": "A005",
+          "followUpQuestionText": "Cậu nhớ thêm gì về địa chỉ này không?",
+          "followUpQuestionIds": [
+            "BR02_V1_A005",
+            "BR02_V2_A005"
+          ]
+        },
+        {
+          "questionId": "BR02_V3_B005",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Cậu nhận ra địa chỉ trên hóa đơn không?",
+          "answerText": "Tôi không nhận ra được. Tôi không muốn nói bừa khi chưa chắc chắn.",
+          "requiredEvidenceId": "B005",
+          "followUpQuestionText": "Cậu có nhớ thêm gì về địa chỉ trên hóa đơn không?",
+          "followUpQuestionIds": [
+            "BR02_V2_B005"
+          ]
+        },
+        {
+          "questionId": "BR02_V3_C005",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Cậu biết gì về vết dầu mới trong kho?",
+          "answerText": "Tôi không nhận ra được. Tôi không muốn nói bừa khi chưa chắc chắn.",
+          "requiredEvidenceId": "C005"
+        },
+        {
+          "questionId": "BR02_V3_C001",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Nền kho có nước. Bình thường có hay ướt không?",
+          "answerText": "Tôi ít xuống kho lắm nên không rõ.",
+          "requiredEvidenceId": "C001"
+        },
+        {
+          "questionId": "BR02_V3_C002",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Giang có từng nói về chuyện mất điện ở đây không?",
+          "answerText": "Tôi chỉ nghe chị ấy nói sẽ xuống kiểm tra điện.",
+          "requiredEvidenceId": "C002"
+        },
+        {
+          "questionId": "BR02_V3_C003",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Cậu có nhận ra quả cân kim loại này không?",
+          "answerText": "Tôi không biết chị Giang để nó ở đây làm gì.",
+          "requiredEvidenceId": "C003"
+        },
+        {
+          "questionId": "BR02_V3_C004",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Cậu từng thấy ai dùng đoạn dây này chưa?",
+          "answerText": "Chưa. Trong kho chắc cũng có nhiều đoạn dây như thế.",
+          "requiredEvidenceId": "C004"
+        },
+        {
+          "questionId": "BR02_V3_006",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Vì sao Giang bắt Minh im lặng về chuyện của An?",
+          "answerText": "Tôi chỉ nghe mọi người nói An lấy tiền. Chẳng ai nói với tôi chuyện chị Giang biết sự thật.",
+          "requiredEvidenceId": "C006",
+          "requiredStoryKey": "1|BR02|C1_CASE3_BR02_SPECIAL"
+        },
+        {
+          "questionId": "BR03_V1_MD01",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Trước khi phát hiện Minh, lúc đó đang ở đâu?",
+          "answerText": "Tôi ở cùng mọi người lúc chuẩn bị bữa tối. Khi thấy Minh vẫn chưa xuống, tôi lên gọi cậu ấy."
+        },
+        {
+          "questionId": "BR03_V1_MD02",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Có quan hệ thế nào với Minh?",
+          "answerText": "Minh là bạn trong nhóm. Tôi từng quen An, nhưng sau khi chia tay tôi ít tâm sự với mọi người hơn."
+        },
+        {
+          "questionId": "BR03_V1_MD03",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Lần cuối gặp hoặc nghe tin về Minh là khi nào?",
+          "answerText": "Tôi lên phòng gọi Minh xuống ăn. Khi tới nơi, tôi thấy cậu ấy bất động nên gọi mọi người."
+        },
+        {
+          "questionId": "BR03_V1_A005",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Cậu nhận ra địa điểm ghi trên mảnh giấy không?",
+          "answerText": "Tôi không nhận ra được. Tôi không muốn nói bừa khi chưa chắc chắn.",
+          "requiredEvidenceId": "A005"
+        },
+        {
+          "questionId": "BR03_V1_A001",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Theo cậu, vật nhọn nào có thể gây ra vết này?",
+          "answerText": "Lúc thấy Minh, tôi sợ quá, đâu có nhìn kỹ vết thương.",
+          "requiredEvidenceId": "A001"
+        },
+        {
+          "questionId": "BR03_V1_A002",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Khăn này có mùi lạ. Cậu thấy ai dùng nó chưa?",
+          "answerText": "Tôi không nhận ra chiếc khăn này.",
+          "requiredEvidenceId": "A002"
+        },
+        {
+          "questionId": "BR03_V1_006",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Chuyện mất tiền quỹ hồi đó là thế nào?",
+          "answerText": "Tôi cũng nghe người ta nói An lấy tiền. Nếu Minh nói vậy thì... hồi đó tôi đã hiểu lầm An.",
+          "requiredEvidenceId": "A006",
+          "requiredStoryKey": "1|BR03|C1_CASE1_BR03_SPECIAL"
+        },
+        {
+          "questionId": "BR03_V2_MD01",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Sau vụ Minh, lịch trình di chuyển như thế nào?",
+          "answerText": "Tôi có về phòng riêng sau vụ Minh. Tôi không để ý giờ mỗi lần đi ra hành lang."
+        },
+        {
+          "questionId": "BR03_V2_MD02",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Ai có thể xác nhận lịch trình vừa khai?",
+          "answerText": "Mọi người biết tôi đã lên gọi Minh trước đó. Còn những lúc ở phòng riêng, không có ai đi cùng tôi."
+        },
+        {
+          "questionId": "BR03_V2_MD03",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Biết gì về tranh chấp trong câu lạc bộ?",
+          "answerText": "Tôi từng nghe những lời kể bất lợi về An và đã tin một số chuyện mà không hỏi lại cậu ấy."
+        },
+        {
+          "questionId": "BR03_V2_A005",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Cậu biết gì về địa điểm ghi trên giấy của Minh?",
+          "answerText": "Tôi không nhận ra được. Tôi không muốn nói bừa khi chưa chắc chắn.",
+          "requiredEvidenceId": "A005",
+          "followUpQuestionText": "Cậu có nhớ thêm gì về mảnh ghi chú này không?",
+          "followUpQuestionIds": [
+            "BR03_V1_A005"
+          ]
+        },
+        {
+          "questionId": "BR03_V2_B005",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Cậu nhận ra địa chỉ trên hóa đơn không?",
+          "answerText": "Tôi không nhận ra được. Tôi không muốn nói bừa khi chưa chắc chắn.",
+          "requiredEvidenceId": "B005"
+        },
+        {
+          "questionId": "BR03_V2_B001",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Trước đó Bảo có than mệt hay khó chịu không?",
+          "answerText": "Tôi không gặp Bảo ngay trước lúc đó.",
+          "requiredEvidenceId": "B001"
+        },
+        {
+          "questionId": "BR03_V2_B002",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Bảo có mang đồ vệ sinh riêng không?",
+          "answerText": "Tôi không biết cái tuýp này có phải của Bảo không.",
+          "requiredEvidenceId": "B002"
+        },
+        {
+          "questionId": "BR03_V2_B003",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Cậu biết chiếc túi nhỏ này của ai không?",
+          "answerText": "Tôi không nhận ra chiếc túi.",
+          "requiredEvidenceId": "B003"
+        },
+        {
+          "questionId": "BR03_V2_B004",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Lần cuối cậu thấy Bảo đeo đồng hồ là lúc nào?",
+          "answerText": "Tôi không nhớ.",
+          "requiredEvidenceId": "B004"
+        },
+        {
+          "questionId": "BR03_V2_006",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Bảo từng làm ngơ với An và Dũng. Vì sao vậy?",
+          "answerText": "Tôi không biết An đã tìm Bảo. Tôi có thấy mấy lần Dũng bị ép trả tiền, nhưng lúc đó tôi không hỏi.",
+          "requiredEvidenceId": "B006",
+          "requiredStoryKey": "1|BR03|C1_CASE2_BR03_SPECIAL"
+        },
+        {
+          "questionId": "BR03_V3_MD01",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Trước khi phát hiện nạn nhân mới, lúc đó đang làm gì?",
+          "answerText": "Tôi ở trong nhà, có lúc ở phòng riêng. Tôi không thể nhớ chính xác từng mốc giờ."
+        },
+        {
+          "questionId": "BR03_V3_MD02",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Có tận mắt thấy điều gì bất thường không?",
+          "answerText": "Tôi không tận mắt thấy ai tấn công nạn nhân. Tôi không muốn biến một tiếng động hay một lời kể thành chứng cứ."
+        },
+        {
+          "questionId": "BR03_V3_MD03",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Đã làm gì khi An bị nghi ngờ năm trước?",
+          "answerText": "Tôi đã tin lời người khác về An mà chưa kiểm tra. Đó là điều tôi vẫn hối tiếc."
+        },
+        {
+          "questionId": "BR03_V3_A005",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Cậu biết gì về địa điểm ghi trên giấy của Minh?",
+          "answerText": "Tôi không nhận ra được. Tôi không muốn nói bừa khi chưa chắc chắn.",
+          "requiredEvidenceId": "A005",
+          "followUpQuestionText": "Cậu nhớ thêm gì về địa điểm trên giấy không?",
+          "followUpQuestionIds": [
+            "BR03_V1_A005",
+            "BR03_V2_A005"
+          ]
+        },
+        {
+          "questionId": "BR03_V3_B005",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Cậu nhận ra địa chỉ trên hóa đơn không?",
+          "answerText": "Tôi không nhận ra được. Tôi không muốn nói bừa khi chưa chắc chắn.",
+          "requiredEvidenceId": "B005",
+          "followUpQuestionText": "Cậu có nhớ thêm gì về địa chỉ trên hóa đơn không?",
+          "followUpQuestionIds": [
+            "BR03_V2_B005"
+          ]
+        },
+        {
+          "questionId": "BR03_V3_C005",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Cậu có nhận ra chiếc cúc áo này không?",
+          "answerText": "Tôi không nhận ra được. Tôi không muốn nói bừa khi chưa chắc chắn.",
+          "requiredEvidenceId": "C005"
+        },
+        {
+          "questionId": "BR03_V3_C001",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Cậu biết vì sao Hải ra sân không?",
+          "answerText": "Tôi không biết Hải hẹn ai.",
+          "requiredEvidenceId": "C001"
+        },
+        {
+          "questionId": "BR03_V3_C002",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Cậu biết vì sao Hải hay nhắc chuyện của An không?",
+          "answerText": "Hải là người kể cho tôi chuyện An bị nghi lấy tiền. Tôi không biết ai gửi giấy này.",
+          "requiredEvidenceId": "C002"
+        },
+        {
+          "questionId": "BR03_V3_C003",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Cậu có nhận ra con dao tìm thấy ngoài sân không?",
+          "answerText": "Tôi không biết nó từ đâu ra.",
+          "requiredEvidenceId": "C003"
+        },
+        {
+          "questionId": "BR03_V3_C004",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Cậu thấy ai dùng chiếc khăn ngoài sân chưa?",
+          "answerText": "Tôi không nhận ra.",
+          "requiredEvidenceId": "C004"
+        },
+        {
+          "questionId": "BR03_V3_006",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Vì sao mọi người tin lời Hải về tiền quỹ?",
+          "answerText": "Lúc đó tôi đang giận An. Nghe Hải nói vậy, tôi tin luôn. Giờ nghĩ lại, tôi chẳng có bằng chứng gì cả.",
+          "requiredEvidenceId": "C006",
+          "requiredStoryKey": "1|BR03|C1_CASE3_BR03_SPECIAL"
+        },
+        {
+          "questionId": "BR03_V4_MD01",
           "caseNumber": 4,
           "branchId": "BR03",
-          "questionText": "[TEST] Thông tin 2 mở khóa sau khi điều tra Giang?",
-          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
-          "requiredStoryKey": "1|BR03|C1_CASE3_BR03_NORMAL"
+          "questionText": "Có khoảng thời gian nào trong lời khai chưa được xác minh?",
+          "answerText": "Những lúc tôi ở một mình trong phòng là phần khó xác minh nhất. Tôi không thể đưa ra một người làm chứng cho cả buổi."
+        },
+        {
+          "questionId": "BR03_V4_MD02",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Có mâu thuẫn gì với những người đã mất?",
+          "answerText": "Tôi từng có những bất đồng với nhóm liên quan đến An. Tôi không muốn tiếp tục dựa vào lời đồn để quy lỗi cho ai."
+        },
+        {
+          "questionId": "BR03_V4_MD03",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Có thể giúp tôi kiểm chứng lời khai bằng cách nào?",
+          "answerText": "Anh có thể đối chiếu những lần mọi người gặp tôi. Còn chuyện tôi nghe kể từ người khác thì cần hỏi chính người đã chứng kiến."
+        },
+        {
+          "questionId": "BR03_V4_A005",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Cậu biết gì về địa điểm ghi trên giấy của Minh?",
+          "answerText": "Tôi không nhận ra được. Tôi không muốn nói bừa khi chưa chắc chắn.",
+          "requiredEvidenceId": "A005",
+          "followUpQuestionText": "Cậu còn nhớ gì về mảnh ghi chú này?",
+          "followUpQuestionIds": [
+            "BR03_V1_A005",
+            "BR03_V2_A005",
+            "BR03_V3_A005"
+          ]
+        },
+        {
+          "questionId": "BR03_V4_B005",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Cậu có biết thêm gì về hóa đơn này không?",
+          "answerText": "Tôi không nhận ra được. Tôi không muốn nói bừa khi chưa chắc chắn.",
+          "requiredEvidenceId": "B005",
+          "requiredStatements": [
+            {
+              "characterId": "DUNG",
+              "questionId": "BR03_V3_B005",
+              "caseNumber": 3
+            }
+          ]
+        },
+        {
+          "questionId": "BR03_V4_C005",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Cậu nhận ra chiếc cúc áo ngoài sân không?",
+          "answerText": "Tôi không nhận ra được. Tôi không muốn nói bừa khi chưa chắc chắn.",
+          "requiredEvidenceId": "C005",
+          "followUpQuestionText": "Cậu nghĩ chiếc cúc này thuộc áo của ai?",
+          "followUpQuestionIds": [
+            "BR03_V3_C005"
+          ]
+        },
+        {
+          "questionId": "BR03_V4_D005",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Cậu biết gì về vết dầu mới trong kho?",
+          "answerText": "Tôi không nhận ra được. Tôi không muốn nói bừa khi chưa chắc chắn.",
+          "requiredEvidenceId": "D005"
+        },
+        {
+          "questionId": "BR03_V4_D001",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Nền kho có nước. Bình thường có hay ướt không?",
+          "answerText": "Tôi ít xuống kho lắm nên không rõ.",
+          "requiredEvidenceId": "D001"
+        },
+        {
+          "questionId": "BR03_V4_D002",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Giang có từng nói về chuyện mất điện ở đây không?",
+          "answerText": "Tôi chỉ nghe chị ấy nói sẽ xuống kiểm tra điện.",
+          "requiredEvidenceId": "D002"
+        },
+        {
+          "questionId": "BR03_V4_D003",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Cậu có nhận ra quả cân kim loại này không?",
+          "answerText": "Tôi không biết chị Giang để nó ở đây làm gì.",
+          "requiredEvidenceId": "D003"
+        },
+        {
+          "questionId": "BR03_V4_D004",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Cậu từng thấy ai dùng đoạn dây này chưa?",
+          "answerText": "Chưa. Trong kho chắc cũng có nhiều đoạn dây như thế.",
+          "requiredEvidenceId": "D004"
+        },
+        {
+          "questionId": "BR03_V4_DIARY",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Cậu biết gì về cuốn nhật ký của An?",
+          "answerText": "Tôi không nhận ra được. Tôi không muốn nói bừa khi chưa chắc chắn.",
+          "requiredEvidenceId": "A005",
+          "requiredStatements": [
+            {
+              "characterId": "DUNG",
+              "questionId": "BR03_V4_A005",
+              "caseNumber": 4
+            }
+          ]
         }
       ]
     },
@@ -653,330 +1355,916 @@
       "characterId": "DUNG",
       "questions": [
         {
-          "questionText": "Anh có biết ai đã sử dụng quyển sổ tay này không?",
-          "answerText": "[TEST - GOC] Tôi không nhớ rõ chi tiết này. Tôi chưa có gì thêm để khai báo.",
+          "questionId": "BR01_V1_MD01",
           "caseNumber": 1,
-          "questionId": "DUNG_01_01"
+          "branchId": "BR01",
+          "questionText": "Trước khi phát hiện Minh, lúc đó đang ở đâu?",
+          "answerText": "Tôi có mặt ở nhà khi chị Giang trở về, rồi cùng mọi người tập trung chuẩn bị bữa tối. Trước đó tôi cũng đi lại trong nhà."
         },
         {
-          "questionText": "Anh có biết bức ảnh trong khung này được chụp khi nào không?",
-          "answerText": "[TEST - GOC] Tôi không nhớ rõ chi tiết này. Tôi chưa có gì thêm để khai báo.",
+          "questionId": "BR01_V1_MD02",
           "caseNumber": 1,
-          "questionId": "DUNG_01_02"
+          "branchId": "BR01",
+          "questionText": "Có quan hệ thế nào với Minh?",
+          "answerText": "Minh là bạn trong nhóm, còn An là em họ tôi. Chúng tôi quen nhau qua những buổi sinh hoạt chung."
         },
         {
-          "questionText": "Anh có thường xuyên gặp nạn nhân không?",
-          "answerText": "[TEST - GOC] Tôi chỉ gặp nạn nhân khi có việc cần trao đổi.",
+          "questionId": "BR01_V1_MD03",
           "caseNumber": 1,
-          "questionId": "DUNG_01_03"
+          "branchId": "BR01",
+          "questionText": "Lần cuối gặp hoặc nghe tin về Minh là khi nào?",
+          "answerText": "Tôi biết Minh còn ở trên phòng khi mọi người chuẩn bị ăn. Tôi chỉ chạy lên khi nghe Chi gọi."
         },
         {
-          "questionText": "Anh có biết quyển sổ tay được cất ở đâu không?",
-          "answerText": "[TEST - GOC] Tôi không rõ, có thể nó được để trên bàn làm việc.",
+          "questionId": "BR01_V1_A005",
           "caseNumber": 1,
-          "questionId": "DUNG_01_04"
+          "branchId": "BR01",
+          "questionText": "Cậu biết loại chữ trên mảnh giấy này không?",
+          "answerText": "Tôi không rõ. Chỉ nhìn thứ này thì tôi không biết nó liên quan đến người nào.",
+          "requiredEvidenceId": "A005"
         },
         {
-          "questionText": "Tối hôm đó anh có nhìn thấy ai rời khỏi hiện trường không?",
-          "answerText": "[TEST - GOC] Tôi thấy một bóng người đi về phía hành lang.",
+          "questionId": "BR01_V1_A002",
           "caseNumber": 1,
-          "questionId": "DUNG_01_05"
+          "branchId": "BR01",
+          "questionText": "Khăn này có mùi lạ. Cậu thấy ai dùng nó chưa?",
+          "answerText": "Không phải khăn của tôi.",
+          "requiredEvidenceId": "A002"
         },
         {
-          "questionId": "BR01_2_DUNG_1",
+          "questionId": "BR01_V1_A003",
+          "caseNumber": 1,
+          "branchId": "BR01",
+          "questionText": "Cậu có từng thấy cây kim này không?",
+          "answerText": "Một cây kim bé tí thế này thì làm sao biết được của ai.",
+          "requiredEvidenceId": "A003"
+        },
+        {
+          "questionId": "BR01_V1_006",
+          "caseNumber": 1,
+          "branchId": "BR01",
+          "questionText": "Chuyện mất tiền quỹ hồi đó là thế nào?",
+          "answerText": "Hồi đó có chuyện thiếu tiền quỹ, nhưng tôi không giữ sổ. Minh biết rõ hơn tôi.",
+          "requiredEvidenceId": "A006",
+          "requiredStoryKey": "1|BR01|C1_CASE1_BR01_SPECIAL"
+        },
+        {
+          "questionId": "BR01_V2_MD01",
           "caseNumber": 2,
           "branchId": "BR01",
-          "questionText": "Lần cuối anh gặp Giang là khi nào?",
-          "answerText": "[TEST] Dũng – BR01, vụ 2, câu 1. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Sau vụ Minh, lịch trình di chuyển như thế nào?",
+          "answerText": "Tôi đi lại trong nhà và có lúc về phòng sau khi anh yêu cầu mọi người tản ra. Tôi không nhớ từng lần đi qua hành lang."
         },
         {
-          "questionId": "BR01_2_DUNG_2",
+          "questionId": "BR01_V2_MD02",
           "caseNumber": 2,
           "branchId": "BR01",
-          "questionText": "Anh ở đâu trước khi phát hiện Giang?",
-          "answerText": "[TEST] Dũng – BR01, vụ 2, câu 2. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Ai có thể xác nhận lịch trình vừa khai?",
+          "answerText": "Những lúc gặp mọi người thì họ có thể xác nhận. Khi ở phòng một mình, tôi không có người làm chứng."
         },
         {
-          "questionId": "BR01_2_DUNG_3",
+          "questionId": "BR01_V2_MD03",
           "caseNumber": 2,
           "branchId": "BR01",
-          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Giang không?",
-          "answerText": "[TEST] Dũng – BR01, vụ 2, câu 3. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Biết gì về tranh chấp trong câu lạc bộ?",
+          "answerText": "Tôi từng rủ An đi chơi. Có chuyện giữa hai anh em mà tôi đã không muốn nhắc lại trước cả nhóm."
         },
         {
-          "questionId": "BR01_2_DUNG_4",
+          "questionId": "BR01_V2_A005",
           "caseNumber": 2,
           "branchId": "BR01",
-          "questionText": "Anh biết gì về mối quan hệ giữa Giang và An?",
-          "answerText": "[TEST] Dũng – BR01, vụ 2, câu 4. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Cậu biết gì về ký hiệu lạ trong phòng Minh?",
+          "answerText": "Tôi không rõ. Chỉ nhìn thứ này thì tôi không biết nó liên quan đến người nào.",
+          "requiredEvidenceId": "A005",
+          "followUpQuestionText": "Cậu có nhớ thêm gì về mảnh ghi chú này không?",
+          "followUpQuestionIds": [
+            "BR01_V1_A005"
+          ]
         },
         {
-          "questionId": "BR01_2_DUNG_5",
+          "questionId": "BR01_V2_B005",
           "caseNumber": 2,
           "branchId": "BR01",
-          "questionText": "Anh đã gặp ai trước khi phát hiện Giang?",
-          "answerText": "[TEST] Dũng – BR01, vụ 2, câu 5. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Cậu biết gì về vết dầu mới trong nhà kho?",
+          "answerText": "Tôi không rõ. Chỉ nhìn thứ này thì tôi không biết nó liên quan đến người nào.",
+          "requiredEvidenceId": "B005"
         },
         {
-          "questionId": "BR01_3_DUNG_1",
+          "questionId": "BR01_V2_B001",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Nền kho có nước. Bình thường có hay ướt không?",
+          "answerText": "Tôi không nhớ lần trước xuống kho nền có ướt không.",
+          "requiredEvidenceId": "B001"
+        },
+        {
+          "questionId": "BR01_V2_B002",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Giang có từng nói về chuyện mất điện ở đây không?",
+          "answerText": "Chị ấy có bảo nhà đôi lúc mất điện khi mưa, còn dây này thì tôi không biết.",
+          "requiredEvidenceId": "B002"
+        },
+        {
+          "questionId": "BR01_V2_B003",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Cậu có nhận ra quả cân kim loại này không?",
+          "answerText": "Trông như đồ để lâu trong kho. Tôi không dùng nó.",
+          "requiredEvidenceId": "B003"
+        },
+        {
+          "questionId": "BR01_V2_B004",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Cậu từng thấy ai dùng đoạn dây này chưa?",
+          "answerText": "Tôi không biết nó của ai.",
+          "requiredEvidenceId": "B004"
+        },
+        {
+          "questionId": "BR01_V2_006",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Vì sao Giang bắt Minh im lặng về chuyện của An?",
+          "answerText": "Tôi biết hồi đó quỹ có vấn đề, còn sổ sách thế nào thì tôi không rõ.",
+          "requiredEvidenceId": "B006",
+          "requiredStoryKey": "1|BR01|C1_CASE2_BR01_SPECIAL"
+        },
+        {
+          "questionId": "BR01_V3_MD01",
           "caseNumber": 3,
           "branchId": "BR01",
-          "questionText": "Lần cuối anh gặp Hải là khi nào?",
-          "answerText": "[TEST] Dũng – BR01, vụ 3, câu 1. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Trước khi phát hiện nạn nhân mới, lúc đó đang làm gì?",
+          "answerText": "Tôi ở trong nhà. Tôi có đi qua những khu sinh hoạt chung nhưng không ghi lại giờ giấc."
         },
         {
-          "questionId": "BR01_3_DUNG_2",
+          "questionId": "BR01_V3_MD02",
           "caseNumber": 3,
           "branchId": "BR01",
-          "questionText": "Anh ở đâu trước khi phát hiện Hải?",
-          "answerText": "[TEST] Dũng – BR01, vụ 3, câu 2. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Có tận mắt thấy điều gì bất thường không?",
+          "answerText": "Tôi không trực tiếp chứng kiến nạn nhân bị tấn công. Những gì nghe người khác nói tôi không dám khẳng định."
         },
         {
-          "questionId": "BR01_3_DUNG_3",
+          "questionId": "BR01_V3_MD03",
           "caseNumber": 3,
           "branchId": "BR01",
-          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Hải không?",
-          "answerText": "[TEST] Dũng – BR01, vụ 3, câu 3. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Đã làm gì khi An bị nghi ngờ năm trước?",
+          "answerText": "Tôi từng có những hành động thiếu suy nghĩ đối với An. Khi ấy tôi đã không cân nhắc hậu quả của chúng."
         },
         {
-          "questionId": "BR01_3_DUNG_4",
+          "questionId": "BR01_V3_A005",
           "caseNumber": 3,
           "branchId": "BR01",
-          "questionText": "Anh biết gì về mối quan hệ giữa Hải và An?",
-          "answerText": "[TEST] Dũng – BR01, vụ 3, câu 4. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Cậu biết gì về ký hiệu lạ trong phòng Minh?",
+          "answerText": "Tôi không rõ. Chỉ nhìn thứ này thì tôi không biết nó liên quan đến người nào.",
+          "requiredEvidenceId": "A005",
+          "followUpQuestionText": "Cậu có nhớ thêm gì về loại chữ trên giấy không?",
+          "followUpQuestionIds": [
+            "BR01_V1_A005",
+            "BR01_V2_A005"
+          ]
         },
         {
-          "questionId": "BR01_3_DUNG_5",
+          "questionId": "BR01_V3_B005",
           "caseNumber": 3,
           "branchId": "BR01",
-          "questionText": "Anh đã gặp ai trước khi phát hiện Hải?",
-          "answerText": "[TEST] Dũng – BR01, vụ 3, câu 5. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Cậu biết gì về vết dầu tìm thấy trong nhà kho?",
+          "answerText": "Tôi không rõ. Chỉ nhìn thứ này thì tôi không biết nó liên quan đến người nào.",
+          "requiredEvidenceId": "B005",
+          "followUpQuestionText": "Cậu nhớ thêm gì về vết dầu trong kho không?",
+          "followUpQuestionIds": [
+            "BR01_V2_B005"
+          ]
         },
         {
-          "questionId": "BR02_2_DUNG_1",
+          "questionId": "BR01_V3_C005",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Cậu có nhận ra chiếc cúc áo này không?",
+          "answerText": "Tôi không rõ. Chỉ nhìn thứ này thì tôi không biết nó liên quan đến người nào.",
+          "requiredEvidenceId": "C005"
+        },
+        {
+          "questionId": "BR01_V3_C001",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Cậu biết vì sao Hải ra sân không?",
+          "answerText": "Nó không nói với tôi. Mưa thế này mà ra ngoài thì lạ thật.",
+          "requiredEvidenceId": "C001"
+        },
+        {
+          "questionId": "BR01_V3_C002",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Cậu biết vì sao Hải hay nhắc chuyện của An không?",
+          "answerText": "Hồi trước Hải nói nhiều về chuyện An. Có lẽ nó sợ có người hỏi lại.",
+          "requiredEvidenceId": "C002"
+        },
+        {
+          "questionId": "BR01_V3_C003",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Cậu có nhận ra con dao tìm thấy ngoài sân không?",
+          "answerText": "Không. Tôi chưa từng dùng con dao đó.",
+          "requiredEvidenceId": "C003"
+        },
+        {
+          "questionId": "BR01_V3_C004",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Cậu thấy ai dùng chiếc khăn ngoài sân chưa?",
+          "answerText": "Không. Khăn thế này ai cũng có thể mang theo.",
+          "requiredEvidenceId": "C004"
+        },
+        {
+          "questionId": "BR01_V3_006",
+          "caseNumber": 3,
+          "branchId": "BR01",
+          "questionText": "Vì sao mọi người tin lời Hải về tiền quỹ?",
+          "answerText": "Tôi biết An đang thiếu tiền. Còn chuyện lấy quỹ thì tôi không biết thật.",
+          "requiredEvidenceId": "C006",
+          "requiredStoryKey": "1|BR01|C1_CASE3_BR01_SPECIAL"
+        },
+        {
+          "questionId": "BR02_V1_MD01",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Trước khi phát hiện Minh, lúc đó đang ở đâu?",
+          "answerText": "Tôi có mặt ở nhà khi chị Giang trở về, rồi cùng mọi người tập trung chuẩn bị bữa tối. Trước đó tôi cũng đi lại trong nhà."
+        },
+        {
+          "questionId": "BR02_V1_MD02",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Có quan hệ thế nào với Minh?",
+          "answerText": "Minh là bạn trong nhóm, còn An là em họ tôi. Chúng tôi quen nhau qua những buổi sinh hoạt chung."
+        },
+        {
+          "questionId": "BR02_V1_MD03",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Lần cuối gặp hoặc nghe tin về Minh là khi nào?",
+          "answerText": "Tôi biết Minh còn ở trên phòng khi mọi người chuẩn bị ăn. Tôi chỉ chạy lên khi nghe Chi gọi."
+        },
+        {
+          "questionId": "BR02_V1_A005",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Cậu có nhận ra địa chỉ trên mảnh giấy này không?",
+          "answerText": "Tôi không rõ. Chỉ nhìn thứ này thì tôi không biết nó liên quan đến người nào.",
+          "requiredEvidenceId": "A005"
+        },
+        {
+          "questionId": "BR02_V1_A002",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Khăn này có mùi lạ. Cậu thấy ai dùng nó chưa?",
+          "answerText": "Không phải khăn của tôi.",
+          "requiredEvidenceId": "A002"
+        },
+        {
+          "questionId": "BR02_V1_A003",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Cậu có từng thấy cây kim này không?",
+          "answerText": "Một cây kim bé tí thế này thì làm sao biết được của ai.",
+          "requiredEvidenceId": "A003"
+        },
+        {
+          "questionId": "BR02_V1_006",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Chuyện mất tiền quỹ hồi đó là thế nào?",
+          "answerText": "Hồi đó có chuyện thiếu tiền quỹ, nhưng tôi không giữ sổ. Minh biết rõ hơn tôi.",
+          "requiredEvidenceId": "A006",
+          "requiredStoryKey": "1|BR02|C1_CASE1_BR02_SPECIAL"
+        },
+        {
+          "questionId": "BR02_V2_MD01",
           "caseNumber": 2,
           "branchId": "BR02",
-          "questionText": "Lần cuối anh gặp Bảo là khi nào?",
-          "answerText": "[TEST] Dũng – BR02, vụ 2, câu 1. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Sau vụ Minh, lịch trình di chuyển như thế nào?",
+          "answerText": "Tôi đi lại trong nhà và có lúc về phòng sau khi anh yêu cầu mọi người tản ra. Tôi không nhớ từng lần đi qua hành lang."
         },
         {
-          "questionId": "BR02_2_DUNG_2",
+          "questionId": "BR02_V2_MD02",
           "caseNumber": 2,
           "branchId": "BR02",
-          "questionText": "Anh ở đâu trước khi phát hiện Bảo?",
-          "answerText": "[TEST] Dũng – BR02, vụ 2, câu 2. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Ai có thể xác nhận lịch trình vừa khai?",
+          "answerText": "Những lúc gặp mọi người thì họ có thể xác nhận. Khi ở phòng một mình, tôi không có người làm chứng."
         },
         {
-          "questionId": "BR02_2_DUNG_3",
+          "questionId": "BR02_V2_MD03",
           "caseNumber": 2,
           "branchId": "BR02",
-          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Bảo không?",
-          "answerText": "[TEST] Dũng – BR02, vụ 2, câu 3. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Biết gì về tranh chấp trong câu lạc bộ?",
+          "answerText": "Tôi từng rủ An đi chơi. Có chuyện giữa hai anh em mà tôi đã không muốn nhắc lại trước cả nhóm."
         },
         {
-          "questionId": "BR02_2_DUNG_4",
+          "questionId": "BR02_V2_A005",
           "caseNumber": 2,
           "branchId": "BR02",
-          "questionText": "Anh biết gì về mối quan hệ giữa Bảo và An?",
-          "answerText": "[TEST] Dũng – BR02, vụ 2, câu 4. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Cậu biết gì về địa chỉ ghi trên giấy của Minh?",
+          "answerText": "Tôi không rõ. Chỉ nhìn thứ này thì tôi không biết nó liên quan đến người nào.",
+          "requiredEvidenceId": "A005",
+          "followUpQuestionText": "Cậu có nhớ thêm gì về mảnh ghi chú này không?",
+          "followUpQuestionIds": [
+            "BR02_V1_A005"
+          ]
         },
         {
-          "questionId": "BR02_2_DUNG_5",
+          "questionId": "BR02_V2_B005",
           "caseNumber": 2,
           "branchId": "BR02",
-          "questionText": "Anh đã gặp ai trước khi phát hiện Bảo?",
-          "answerText": "[TEST] Dũng – BR02, vụ 2, câu 5. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Cậu nhận ra địa chỉ trên hóa đơn không?",
+          "answerText": "Tôi không rõ. Chỉ nhìn thứ này thì tôi không biết nó liên quan đến người nào.",
+          "requiredEvidenceId": "B005"
         },
         {
-          "questionId": "BR02_3_DUNG_1",
-          "caseNumber": 3,
-          "branchId": "BR02",
-          "questionText": "Lần cuối anh gặp Giang là khi nào?",
-          "answerText": "[TEST] Dũng – BR02, vụ 3, câu 1. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR02_3_DUNG_2",
-          "caseNumber": 3,
-          "branchId": "BR02",
-          "questionText": "Anh ở đâu trước khi phát hiện Giang?",
-          "answerText": "[TEST] Dũng – BR02, vụ 3, câu 2. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR02_3_DUNG_3",
-          "caseNumber": 3,
-          "branchId": "BR02",
-          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Giang không?",
-          "answerText": "[TEST] Dũng – BR02, vụ 3, câu 3. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR02_3_DUNG_4",
-          "caseNumber": 3,
-          "branchId": "BR02",
-          "questionText": "Anh biết gì về mối quan hệ giữa Giang và An?",
-          "answerText": "[TEST] Dũng – BR02, vụ 3, câu 4. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR02_3_DUNG_5",
-          "caseNumber": 3,
-          "branchId": "BR02",
-          "questionText": "Anh đã gặp ai trước khi phát hiện Giang?",
-          "answerText": "[TEST] Dũng – BR02, vụ 3, câu 5. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR02_4_DUNG_1",
-          "caseNumber": 4,
-          "branchId": "BR02",
-          "questionText": "Lần cuối anh gặp Chi là khi nào?",
-          "answerText": "[TEST] Dũng – BR02, vụ 4, câu 1. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR02_4_DUNG_2",
-          "caseNumber": 4,
-          "branchId": "BR02",
-          "questionText": "Anh ở đâu trước khi phát hiện Chi?",
-          "answerText": "[TEST] Dũng – BR02, vụ 4, câu 2. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR02_4_DUNG_3",
-          "caseNumber": 4,
-          "branchId": "BR02",
-          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Chi không?",
-          "answerText": "[TEST] Dũng – BR02, vụ 4, câu 3. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR02_4_DUNG_4",
-          "caseNumber": 4,
-          "branchId": "BR02",
-          "questionText": "Anh biết gì về mối quan hệ giữa Chi và An?",
-          "answerText": "[TEST] Dũng – BR02, vụ 4, câu 4. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR02_4_DUNG_5",
-          "caseNumber": 4,
-          "branchId": "BR02",
-          "questionText": "Anh đã gặp ai trước khi phát hiện Chi?",
-          "answerText": "[TEST] Dũng – BR02, vụ 4, câu 5. Nội dung lời khai sẽ được duyệt sau."
-        },
-        {
-          "questionId": "BR03_2_DUNG_1",
+          "questionId": "BR02_V2_B001",
           "caseNumber": 2,
-          "branchId": "BR03",
-          "questionText": "Lần cuối anh gặp Bảo là khi nào?",
-          "answerText": "[TEST] Dũng – BR03, vụ 2, câu 1. Nội dung lời khai sẽ được duyệt sau."
+          "branchId": "BR02",
+          "questionText": "Trước đó Bảo có than mệt hay khó chịu không?",
+          "answerText": "Tôi không nghe nó than mệt.",
+          "requiredEvidenceId": "B001"
         },
         {
-          "questionId": "BR03_2_DUNG_2",
+          "questionId": "BR02_V2_B002",
           "caseNumber": 2,
-          "branchId": "BR03",
-          "questionText": "Anh ở đâu trước khi phát hiện Bảo?",
-          "answerText": "[TEST] Dũng – BR03, vụ 2, câu 2. Nội dung lời khai sẽ được duyệt sau."
+          "branchId": "BR02",
+          "questionText": "Bảo có mang đồ vệ sinh riêng không?",
+          "answerText": "Tôi không dùng chung đồ của nó.",
+          "requiredEvidenceId": "B002"
         },
         {
-          "questionId": "BR03_2_DUNG_3",
+          "questionId": "BR02_V2_B003",
           "caseNumber": 2,
-          "branchId": "BR03",
-          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Bảo không?",
-          "answerText": "[TEST] Dũng – BR03, vụ 2, câu 3. Nội dung lời khai sẽ được duyệt sau."
+          "branchId": "BR02",
+          "questionText": "Cậu biết chiếc túi nhỏ này của ai không?",
+          "answerText": "Không phải của tôi.",
+          "requiredEvidenceId": "B003"
         },
         {
-          "questionId": "BR03_2_DUNG_4",
+          "questionId": "BR02_V2_B004",
           "caseNumber": 2,
-          "branchId": "BR03",
-          "questionText": "Anh biết gì về mối quan hệ giữa Bảo và An?",
-          "answerText": "[TEST] Dũng – BR03, vụ 2, câu 4. Nội dung lời khai sẽ được duyệt sau."
+          "branchId": "BR02",
+          "questionText": "Lần cuối cậu thấy Bảo đeo đồng hồ là lúc nào?",
+          "answerText": "Tôi không để ý tay nó.",
+          "requiredEvidenceId": "B004"
         },
         {
-          "questionId": "BR03_2_DUNG_5",
+          "questionId": "BR02_V2_006",
           "caseNumber": 2,
-          "branchId": "BR03",
-          "questionText": "Anh đã gặp ai trước khi phát hiện Bảo?",
-          "answerText": "[TEST] Dũng – BR03, vụ 2, câu 5. Nội dung lời khai sẽ được duyệt sau."
+          "branchId": "BR02",
+          "questionText": "Bảo từng làm ngơ với An và Dũng. Vì sao vậy?",
+          "answerText": "Bảo biết chuyện của tôi mà cứ làm ngơ. Nhắc lại làm gì nữa?",
+          "requiredEvidenceId": "B006",
+          "requiredStoryKey": "1|BR02|C1_CASE2_BR02_SPECIAL"
         },
         {
-          "questionId": "BR03_3_DUNG_1",
+          "questionId": "BR02_V3_MD01",
           "caseNumber": 3,
-          "branchId": "BR03",
-          "questionText": "Lần cuối anh gặp Hải là khi nào?",
-          "answerText": "[TEST] Dũng – BR03, vụ 3, câu 1. Nội dung lời khai sẽ được duyệt sau."
+          "branchId": "BR02",
+          "questionText": "Trước khi phát hiện nạn nhân mới, lúc đó đang làm gì?",
+          "answerText": "Tôi ở trong nhà. Tôi có đi qua những khu sinh hoạt chung nhưng không ghi lại giờ giấc."
         },
         {
-          "questionId": "BR03_3_DUNG_2",
+          "questionId": "BR02_V3_MD02",
           "caseNumber": 3,
-          "branchId": "BR03",
-          "questionText": "Anh ở đâu trước khi phát hiện Hải?",
-          "answerText": "[TEST] Dũng – BR03, vụ 3, câu 2. Nội dung lời khai sẽ được duyệt sau."
+          "branchId": "BR02",
+          "questionText": "Có tận mắt thấy điều gì bất thường không?",
+          "answerText": "Tôi không trực tiếp chứng kiến nạn nhân bị tấn công. Những gì nghe người khác nói tôi không dám khẳng định."
         },
         {
-          "questionId": "BR03_3_DUNG_3",
+          "questionId": "BR02_V3_MD03",
           "caseNumber": 3,
-          "branchId": "BR03",
-          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Hải không?",
-          "answerText": "[TEST] Dũng – BR03, vụ 3, câu 3. Nội dung lời khai sẽ được duyệt sau."
+          "branchId": "BR02",
+          "questionText": "Đã làm gì khi An bị nghi ngờ năm trước?",
+          "answerText": "Tôi từng có những hành động thiếu suy nghĩ đối với An. Khi ấy tôi đã không cân nhắc hậu quả của chúng."
         },
         {
-          "questionId": "BR03_3_DUNG_4",
+          "questionId": "BR02_V3_A005",
           "caseNumber": 3,
-          "branchId": "BR03",
-          "questionText": "Anh biết gì về mối quan hệ giữa Hải và An?",
-          "answerText": "[TEST] Dũng – BR03, vụ 3, câu 4. Nội dung lời khai sẽ được duyệt sau."
+          "branchId": "BR02",
+          "questionText": "Cậu biết gì về địa chỉ ghi trên giấy của Minh?",
+          "answerText": "Tôi không rõ. Chỉ nhìn thứ này thì tôi không biết nó liên quan đến người nào.",
+          "requiredEvidenceId": "A005",
+          "followUpQuestionText": "Cậu nhớ thêm gì về địa chỉ này không?",
+          "followUpQuestionIds": [
+            "BR02_V1_A005",
+            "BR02_V2_A005"
+          ]
         },
         {
-          "questionId": "BR03_3_DUNG_5",
+          "questionId": "BR02_V3_B005",
           "caseNumber": 3,
-          "branchId": "BR03",
-          "questionText": "Anh đã gặp ai trước khi phát hiện Hải?",
-          "answerText": "[TEST] Dũng – BR03, vụ 3, câu 5. Nội dung lời khai sẽ được duyệt sau."
+          "branchId": "BR02",
+          "questionText": "Cậu nhận ra địa chỉ trên hóa đơn không?",
+          "answerText": "Tôi không rõ. Chỉ nhìn thứ này thì tôi không biết nó liên quan đến người nào.",
+          "requiredEvidenceId": "B005",
+          "followUpQuestionText": "Cậu có nhớ thêm gì về địa chỉ trên hóa đơn không?",
+          "followUpQuestionIds": [
+            "BR02_V2_B005"
+          ]
         },
         {
-          "questionId": "BR03_4_DUNG_1",
-          "caseNumber": 4,
-          "branchId": "BR03",
-          "questionText": "Lần cuối anh gặp Giang là khi nào?",
-          "answerText": "[TEST] Dũng – BR03, vụ 4, câu 1. Nội dung lời khai sẽ được duyệt sau."
+          "questionId": "BR02_V3_C005",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Cậu biết gì về vết dầu mới trong kho?",
+          "answerText": "Tôi không rõ. Chỉ nhìn thứ này thì tôi không biết nó liên quan đến người nào.",
+          "requiredEvidenceId": "C005"
         },
         {
-          "questionId": "BR03_4_DUNG_2",
-          "caseNumber": 4,
-          "branchId": "BR03",
-          "questionText": "Anh ở đâu trước khi phát hiện Giang?",
-          "answerText": "[TEST] Dũng – BR03, vụ 4, câu 2. Nội dung lời khai sẽ được duyệt sau."
+          "questionId": "BR02_V3_C001",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Nền kho có nước. Bình thường có hay ướt không?",
+          "answerText": "Tôi không nhớ lần trước xuống kho nền có ướt không.",
+          "requiredEvidenceId": "C001"
         },
         {
-          "questionId": "BR03_4_DUNG_3",
-          "caseNumber": 4,
-          "branchId": "BR03",
-          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Giang không?",
-          "answerText": "[TEST] Dũng – BR03, vụ 4, câu 3. Nội dung lời khai sẽ được duyệt sau."
+          "questionId": "BR02_V3_C002",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Giang có từng nói về chuyện mất điện ở đây không?",
+          "answerText": "Chị ấy có bảo nhà đôi lúc mất điện khi mưa, còn dây này thì tôi không biết.",
+          "requiredEvidenceId": "C002"
         },
         {
-          "questionId": "BR03_4_DUNG_4",
-          "caseNumber": 4,
-          "branchId": "BR03",
-          "questionText": "Anh biết gì về mối quan hệ giữa Giang và An?",
-          "answerText": "[TEST] Dũng – BR03, vụ 4, câu 4. Nội dung lời khai sẽ được duyệt sau."
+          "questionId": "BR02_V3_C003",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Cậu có nhận ra quả cân kim loại này không?",
+          "answerText": "Trông như đồ để lâu trong kho. Tôi không dùng nó.",
+          "requiredEvidenceId": "C003"
         },
         {
-          "questionId": "BR03_4_DUNG_5",
-          "caseNumber": 4,
-          "branchId": "BR03",
-          "questionText": "Anh đã gặp ai trước khi phát hiện Giang?",
-          "answerText": "[TEST] Dũng – BR03, vụ 4, câu 5. Nội dung lời khai sẽ được duyệt sau."
+          "questionId": "BR02_V3_C004",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Cậu từng thấy ai dùng đoạn dây này chưa?",
+          "answerText": "Tôi không biết nó của ai.",
+          "requiredEvidenceId": "C004"
         },
         {
-          "questionId": "BR02_4_GATED_1",
+          "questionId": "BR02_V3_006",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Vì sao Giang bắt Minh im lặng về chuyện của An?",
+          "answerText": "Tôi biết hồi đó quỹ có vấn đề, còn sổ sách thế nào thì tôi không rõ.",
+          "requiredEvidenceId": "C006",
+          "requiredStoryKey": "1|BR02|C1_CASE3_BR02_SPECIAL"
+        },
+        {
+          "questionId": "BR02_V4_MD01",
           "caseNumber": 4,
           "branchId": "BR02",
-          "questionText": "[TEST] Thông tin 1 mở khóa sau khi điều tra Chi?",
-          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
+          "questionText": "Có khoảng thời gian nào trong lời khai chưa được xác minh?",
+          "answerText": "Có những đoạn tôi đi lại một mình. Tôi không thể chứng minh mình ở một nơi suốt cả thời gian đó."
+        },
+        {
+          "questionId": "BR02_V4_MD02",
+          "caseNumber": 4,
+          "branchId": "BR02",
+          "questionText": "Có mâu thuẫn gì với những người đã mất?",
+          "answerText": "Chúng tôi từng cãi nhau về chuyện của An. Tôi cũng có phần trách nhiệm trong chuyện năm ấy."
+        },
+        {
+          "questionId": "BR02_V4_MD03",
+          "caseNumber": 4,
+          "branchId": "BR02",
+          "questionText": "Có thể giúp tôi kiểm chứng lời khai bằng cách nào?",
+          "answerText": "Anh cứ đối chiếu lời tôi với người từng gặp tôi. Chuyện cũ thì phải dựa vào những gì thực sự xảy ra, không chỉ lời tôi."
+        },
+        {
+          "questionId": "BR02_V4_A005",
+          "caseNumber": 4,
+          "branchId": "BR02",
+          "questionText": "Cậu biết gì về địa chỉ ghi trên giấy của Minh?",
+          "answerText": "Tôi không rõ. Chỉ nhìn thứ này thì tôi không biết nó liên quan đến người nào.",
+          "requiredEvidenceId": "A005",
+          "followUpQuestionText": "Cậu còn nhớ gì về mảnh ghi chú này?",
+          "followUpQuestionIds": [
+            "BR02_V1_A005",
+            "BR02_V2_A005",
+            "BR02_V3_A005"
+          ]
+        },
+        {
+          "questionId": "BR02_V4_B005",
+          "caseNumber": 4,
+          "branchId": "BR02",
+          "questionText": "Cậu có biết thêm gì về hóa đơn này không?",
+          "answerText": "Tôi không rõ. Chỉ nhìn thứ này thì tôi không biết nó liên quan đến người nào.",
+          "requiredEvidenceId": "B005",
+          "requiredStatements": [
+            {
+              "characterId": "HAI",
+              "questionId": "BR02_V3_B005",
+              "caseNumber": 3
+            }
+          ]
+        },
+        {
+          "questionId": "BR02_V4_C005",
+          "caseNumber": 4,
+          "branchId": "BR02",
+          "questionText": "Cậu biết gì về vết dầu tìm thấy trong nhà kho?",
+          "answerText": "Tôi không rõ. Chỉ nhìn thứ này thì tôi không biết nó liên quan đến người nào.",
+          "requiredEvidenceId": "C005",
+          "followUpQuestionText": "Vết bẩn trên áo Dũng có từ khi nào?",
+          "followUpQuestionIds": [
+            "BR02_V3_C005"
+          ]
+        },
+        {
+          "questionId": "BR02_V4_D005",
+          "caseNumber": 4,
+          "branchId": "BR02",
+          "questionText": "Cậu nghĩ những nét chữ Chi để lại có nghĩa gì?",
+          "answerText": "Tôi không rõ. Chỉ nhìn thứ này thì tôi không biết nó liên quan đến người nào.",
           "requiredEvidenceId": "D005"
         },
         {
-          "questionId": "BR02_4_GATED_2",
+          "questionId": "BR02_V4_D001",
           "caseNumber": 4,
           "branchId": "BR02",
-          "questionText": "[TEST] Thông tin 2 mở khóa sau khi điều tra Chi?",
-          "answerText": "[TEST] Đã mở khóa câu hỏi có điều kiện.",
-          "requiredStoryKey": "1|BR02|C1_CASE3_BR02_NORMAL"
+          "questionText": "Cậu nghe tiếng động lạ trong thư viện không?",
+          "answerText": "Tôi không nghe tiếng gì từ thư viện.",
+          "requiredEvidenceId": "D001"
+        },
+        {
+          "questionId": "BR02_V4_D002",
+          "caseNumber": 4,
+          "branchId": "BR02",
+          "questionText": "Cậu nhận ra thanh kim loại này không?",
+          "answerText": "Tôi không biết ai đã chạm vào nó.",
+          "requiredEvidenceId": "D002"
+        },
+        {
+          "questionId": "BR02_V4_D003",
+          "caseNumber": 4,
+          "branchId": "BR02",
+          "questionText": "Cậu biết Chi muốn tìm hiểu chuyện gì về An không?",
+          "answerText": "Tôi không biết, cô ấy không nói với tôi.",
+          "requiredEvidenceId": "D003"
+        },
+        {
+          "questionId": "BR02_V4_D004",
+          "caseNumber": 4,
+          "branchId": "BR02",
+          "questionText": "Chi ngồi ở bàn có vết máu này từ lúc nào?",
+          "answerText": "Tôi không biết cô ấy ngồi đó từ lúc nào.",
+          "requiredEvidenceId": "D004"
+        },
+        {
+          "questionId": "BR03_V1_MD01",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Trước khi phát hiện Minh, lúc đó đang ở đâu?",
+          "answerText": "Tôi có mặt ở nhà khi chị Giang trở về, rồi cùng mọi người tập trung chuẩn bị bữa tối. Trước đó tôi cũng đi lại trong nhà."
+        },
+        {
+          "questionId": "BR03_V1_MD02",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Có quan hệ thế nào với Minh?",
+          "answerText": "Minh là bạn trong nhóm, còn An là em họ tôi. Chúng tôi quen nhau qua những buổi sinh hoạt chung."
+        },
+        {
+          "questionId": "BR03_V1_MD03",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Lần cuối gặp hoặc nghe tin về Minh là khi nào?",
+          "answerText": "Tôi biết Minh còn ở trên phòng khi mọi người chuẩn bị ăn. Tôi chỉ chạy lên khi nghe Chi gọi."
+        },
+        {
+          "questionId": "BR03_V1_A005",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Cậu nhận ra địa điểm ghi trên mảnh giấy không?",
+          "answerText": "Tôi có cảm giác An từng nhắc đến địa điểm này trong một câu chuyện riêng, nhưng chưa nhớ rõ.",
+          "requiredEvidenceId": "A005"
+        },
+        {
+          "questionId": "BR03_V1_A002",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Khăn này có mùi lạ. Cậu thấy ai dùng nó chưa?",
+          "answerText": "Không phải khăn của tôi.",
+          "requiredEvidenceId": "A002"
+        },
+        {
+          "questionId": "BR03_V1_A003",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Cậu có từng thấy cây kim này không?",
+          "answerText": "Một cây kim bé tí thế này thì làm sao biết được của ai.",
+          "requiredEvidenceId": "A003"
+        },
+        {
+          "questionId": "BR03_V1_006",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Chuyện mất tiền quỹ hồi đó là thế nào?",
+          "answerText": "Hồi đó có chuyện thiếu tiền quỹ, nhưng tôi không giữ sổ. Minh biết rõ hơn tôi.",
+          "requiredEvidenceId": "A006",
+          "requiredStoryKey": "1|BR03|C1_CASE1_BR03_SPECIAL"
+        },
+        {
+          "questionId": "BR03_V2_MD01",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Sau vụ Minh, lịch trình di chuyển như thế nào?",
+          "answerText": "Tôi đi lại trong nhà và có lúc về phòng sau khi anh yêu cầu mọi người tản ra. Tôi không nhớ từng lần đi qua hành lang."
+        },
+        {
+          "questionId": "BR03_V2_MD02",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Ai có thể xác nhận lịch trình vừa khai?",
+          "answerText": "Những lúc gặp mọi người thì họ có thể xác nhận. Khi ở phòng một mình, tôi không có người làm chứng."
+        },
+        {
+          "questionId": "BR03_V2_MD03",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Biết gì về tranh chấp trong câu lạc bộ?",
+          "answerText": "Tôi từng rủ An đi chơi. Có chuyện giữa hai anh em mà tôi đã không muốn nhắc lại trước cả nhóm."
+        },
+        {
+          "questionId": "BR03_V2_A005",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Cậu biết gì về địa điểm ghi trên giấy của Minh?",
+          "answerText": "An từng kể về một cuộc hẹn ở nơi này. Tôi chưa nhớ được tờ giấy đó do ai viết.",
+          "requiredEvidenceId": "A005",
+          "followUpQuestionText": "Cậu có nhớ thêm gì về mảnh ghi chú này không?",
+          "followUpQuestionIds": [
+            "BR03_V1_A005"
+          ]
+        },
+        {
+          "questionId": "BR03_V2_B005",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Cậu nhận ra địa chỉ trên hóa đơn không?",
+          "answerText": "Hình như tôi từng thấy ở đâu đó, nhưng chưa nhớ ra.",
+          "requiredEvidenceId": "B005"
+        },
+        {
+          "questionId": "BR03_V2_B001",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Trước đó Bảo có than mệt hay khó chịu không?",
+          "answerText": "Tôi không nghe nó than mệt.",
+          "requiredEvidenceId": "B001"
+        },
+        {
+          "questionId": "BR03_V2_B002",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Bảo có mang đồ vệ sinh riêng không?",
+          "answerText": "Tôi không dùng chung đồ của nó.",
+          "requiredEvidenceId": "B002"
+        },
+        {
+          "questionId": "BR03_V2_B003",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Cậu biết chiếc túi nhỏ này của ai không?",
+          "answerText": "Không phải của tôi.",
+          "requiredEvidenceId": "B003"
+        },
+        {
+          "questionId": "BR03_V2_B004",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Lần cuối cậu thấy Bảo đeo đồng hồ là lúc nào?",
+          "answerText": "Tôi không để ý tay nó.",
+          "requiredEvidenceId": "B004"
+        },
+        {
+          "questionId": "BR03_V2_006",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Bảo từng làm ngơ với An và Dũng. Vì sao vậy?",
+          "answerText": "Bảo biết chuyện của tôi mà cứ làm ngơ. Nhắc lại làm gì nữa?",
+          "requiredEvidenceId": "B006",
+          "requiredStoryKey": "1|BR03|C1_CASE2_BR03_SPECIAL"
+        },
+        {
+          "questionId": "BR03_V3_MD01",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Trước khi phát hiện nạn nhân mới, lúc đó đang làm gì?",
+          "answerText": "Tôi ở trong nhà. Tôi có đi qua những khu sinh hoạt chung nhưng không ghi lại giờ giấc."
+        },
+        {
+          "questionId": "BR03_V3_MD02",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Có tận mắt thấy điều gì bất thường không?",
+          "answerText": "Tôi không trực tiếp chứng kiến nạn nhân bị tấn công. Những gì nghe người khác nói tôi không dám khẳng định."
+        },
+        {
+          "questionId": "BR03_V3_MD03",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Đã làm gì khi An bị nghi ngờ năm trước?",
+          "answerText": "Tôi từng có những hành động thiếu suy nghĩ đối với An. Khi ấy tôi đã không cân nhắc hậu quả của chúng."
+        },
+        {
+          "questionId": "BR03_V3_A005",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Cậu biết gì về địa điểm ghi trên giấy của Minh?",
+          "answerText": "An từng kể có hẹn ở chỗ này. Còn tờ giấy thì tôi chưa nhớ ra.",
+          "requiredEvidenceId": "A005",
+          "followUpQuestionText": "Cậu nhớ thêm gì về địa điểm trên giấy không?",
+          "followUpQuestionIds": [
+            "BR03_V1_A005",
+            "BR03_V2_A005"
+          ]
+        },
+        {
+          "questionId": "BR03_V3_B005",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Cậu nhận ra địa chỉ trên hóa đơn không?",
+          "answerText": "À, hình như là một cửa hàng dược phẩm. Tôi nhớ có lưu số ở đâu đó. Để tôi tìm rồi gọi hỏi thử khi có sóng.",
+          "requiredEvidenceId": "B005",
+          "followUpQuestionText": "Cậu có nhớ thêm gì về địa chỉ trên hóa đơn không?",
+          "followUpQuestionIds": [
+            "BR03_V2_B005"
+          ]
+        },
+        {
+          "questionId": "BR03_V3_C005",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Cậu có nhận ra chiếc cúc áo này không?",
+          "answerText": "Lần cuối gặp Chi trước khi Hải mất tích, áo cô ấy còn đủ cúc. Sau đó tôi thấy thiếu một chiếc.",
+          "requiredEvidenceId": "C005"
+        },
+        {
+          "questionId": "BR03_V3_C001",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Cậu biết vì sao Hải ra sân không?",
+          "answerText": "Nó không nói với tôi. Mưa thế này mà ra ngoài thì lạ thật.",
+          "requiredEvidenceId": "C001"
+        },
+        {
+          "questionId": "BR03_V3_C002",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Cậu biết vì sao Hải hay nhắc chuyện của An không?",
+          "answerText": "Hồi trước Hải nói nhiều về chuyện An. Có lẽ nó sợ có người hỏi lại.",
+          "requiredEvidenceId": "C002"
+        },
+        {
+          "questionId": "BR03_V3_C003",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Cậu có nhận ra con dao tìm thấy ngoài sân không?",
+          "answerText": "Không. Tôi chưa từng dùng con dao đó.",
+          "requiredEvidenceId": "C003"
+        },
+        {
+          "questionId": "BR03_V3_C004",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Cậu thấy ai dùng chiếc khăn ngoài sân chưa?",
+          "answerText": "Không. Khăn thế này ai cũng có thể mang theo.",
+          "requiredEvidenceId": "C004"
+        },
+        {
+          "questionId": "BR03_V3_006",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Vì sao mọi người tin lời Hải về tiền quỹ?",
+          "answerText": "Tôi biết An đang thiếu tiền. Còn chuyện lấy quỹ thì tôi không biết thật.",
+          "requiredEvidenceId": "C006",
+          "requiredStoryKey": "1|BR03|C1_CASE3_BR03_SPECIAL"
+        },
+        {
+          "questionId": "BR03_V4_MD01",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Có khoảng thời gian nào trong lời khai chưa được xác minh?",
+          "answerText": "Có những đoạn tôi đi lại một mình. Tôi không thể chứng minh mình ở một nơi suốt cả thời gian đó."
+        },
+        {
+          "questionId": "BR03_V4_MD02",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Có mâu thuẫn gì với những người đã mất?",
+          "answerText": "Chúng tôi từng cãi nhau về chuyện của An. Tôi cũng có phần trách nhiệm trong chuyện năm ấy."
+        },
+        {
+          "questionId": "BR03_V4_MD03",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Có thể giúp tôi kiểm chứng lời khai bằng cách nào?",
+          "answerText": "Anh cứ đối chiếu lời tôi với người từng gặp tôi. Chuyện cũ thì phải dựa vào những gì thực sự xảy ra, không chỉ lời tôi."
+        },
+        {
+          "questionId": "BR03_V4_A005",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Cậu biết gì về địa điểm ghi trên giấy của Minh?",
+          "answerText": "Tôi nhớ rồi! Tờ này Chi viết cho An. Hồi đó An cho tôi xem rồi kẹp nó vào nhật ký. Có khi Chi đã tìm được cuốn nhật ký ấy. Nếu cô ấy vẫn còn yêu An, có lẽ cô ấy đang trả thù! Gần đây Chi nói cô ấy đã hiểu lầm An, rồi trách cả nhóm khiến An khổ sở. Có lẽ chuyện đó vẫn ám ảnh cô ấy.",
+          "requiredEvidenceId": "A005",
+          "followUpQuestionText": "Cậu còn nhớ gì về mảnh ghi chú này?",
+          "followUpQuestionIds": [
+            "BR03_V1_A005",
+            "BR03_V2_A005",
+            "BR03_V3_A005"
+          ]
+        },
+        {
+          "questionId": "BR03_V4_B005",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Cậu có biết thêm gì về hóa đơn này không?",
+          "answerText": "Tôi tìm được số cửa hàng rồi. Vừa có sóng là tôi gọi hỏi ngay. Họ tra số hóa đơn và bảo người mua là Chi. Hóa đơn có ghi thuốc gây mê và hóa chất độc hại. Anh đừng để tôi chết!",
+          "requiredEvidenceId": "B005",
+          "requiredStatements": [
+            {
+              "characterId": "DUNG",
+              "questionId": "BR03_V3_B005",
+              "caseNumber": 3
+            }
+          ]
+        },
+        {
+          "questionId": "BR03_V4_C005",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Cậu nhận ra chiếc cúc áo ngoài sân không?",
+          "answerText": "Trước vụ Hải, áo Chi còn đủ cúc. Sau đó thiếu một cái. Tôi không tận mắt thấy cô ấy làm rơi.",
+          "requiredEvidenceId": "C005",
+          "followUpQuestionText": "Cậu nghĩ chiếc cúc này thuộc áo của ai?",
+          "followUpQuestionIds": [
+            "BR03_V3_C005"
+          ]
+        },
+        {
+          "questionId": "BR03_V4_D005",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Cậu biết gì về vết dầu mới trong kho?",
+          "answerText": "Lúc gặp Chi trước khi mất điện, tay áo cô ấy chưa bẩn. Khi tập trung đi tìm chị Giang thì tôi thấy có vết, trước cả lúc xuống kho.",
+          "requiredEvidenceId": "D005"
+        },
+        {
+          "questionId": "BR03_V4_D001",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Nền kho có nước. Bình thường có hay ướt không?",
+          "answerText": "Tôi không nhớ lần trước xuống kho nền có ướt không.",
+          "requiredEvidenceId": "D001"
+        },
+        {
+          "questionId": "BR03_V4_D002",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Giang có từng nói về chuyện mất điện ở đây không?",
+          "answerText": "Chị ấy có bảo nhà đôi lúc mất điện khi mưa, còn dây này thì tôi không biết.",
+          "requiredEvidenceId": "D002"
+        },
+        {
+          "questionId": "BR03_V4_D003",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Cậu có nhận ra quả cân kim loại này không?",
+          "answerText": "Trông như đồ để lâu trong kho. Tôi không dùng nó.",
+          "requiredEvidenceId": "D003"
+        },
+        {
+          "questionId": "BR03_V4_D004",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Cậu từng thấy ai dùng đoạn dây này chưa?",
+          "answerText": "Tôi không biết nó của ai.",
+          "requiredEvidenceId": "D004"
+        },
+        {
+          "questionId": "BR03_V4_DIARY",
+          "caseNumber": 4,
+          "branchId": "BR03",
+          "questionText": "Cậu biết gì về cuốn nhật ký của An?",
+          "answerText": "An hay ghi lại chuyện của mình. Hồi đó bọn tôi để nó bị vu oan, bị người ta nói xấu. Nó từng tâm sự với tôi là nó chia tay Chi vì không muốn cô ấy bị liên lụy. Nếu Chi vẫn còn yêu An và đã đọc được cuốn nhật ký, có khi cô ấy muốn trả thù bọn tôi. Anh cứu tôi với!",
+          "requiredEvidenceId": "A005",
+          "requiredStatements": [
+            {
+              "characterId": "DUNG",
+              "questionId": "BR03_V4_A005",
+              "caseNumber": 4
+            }
+          ]
         }
       ]
     },
@@ -984,139 +2272,425 @@
       "characterId": "GIANG",
       "questions": [
         {
-          "questionText": "Cô có nhận ra chiếc lược này không?",
-          "answerText": "[TEST - GOC] Tôi không nhớ rõ chi tiết này. Tôi chưa có gì thêm để khai báo.",
+          "questionId": "BR01_V1_MD01",
           "caseNumber": 1,
-          "questionId": "GIANG_01_01"
+          "branchId": "BR01",
+          "questionText": "Trước khi phát hiện Minh, lúc đó đang ở đâu?",
+          "answerText": "Chị đưa cậu về biệt thự, rồi tập trung mọi người để báo chuyện cầu sập. Sau đó chị có đi kiểm tra việc chuẩn bị bữa tối."
         },
         {
-          "questionText": "Cô có biết ai đã đọc cuốn tạp chí này không?",
-          "answerText": "[TEST - GOC] Tôi không nhớ rõ chi tiết này. Tôi chưa có gì thêm để khai báo.",
+          "questionId": "BR01_V1_MD02",
           "caseNumber": 1,
-          "questionId": "GIANG_01_02"
+          "branchId": "BR01",
+          "questionText": "Có quan hệ thế nào với Minh?",
+          "answerText": "Minh từng sinh hoạt trong câu lạc bộ do chị phụ trách. Biệt thự này là của gia đình chị."
         },
         {
-          "questionText": "Cô có từng vào phòng nghỉ trước khi vụ án xảy ra không?",
-          "answerText": "[TEST - GOC] Tôi có vào đó một lần để tìm đồ cá nhân.",
+          "questionId": "BR01_V1_MD03",
           "caseNumber": 1,
-          "questionId": "GIANG_01_03"
+          "branchId": "BR01",
+          "questionText": "Lần cuối gặp hoặc nghe tin về Minh là khi nào?",
+          "answerText": "Lúc về đến nhà chị hỏi Minh đâu, Bảo nói cậu ấy còn làm báo cáo trên phòng. Chị không gặp riêng Minh sau đó."
         },
         {
-          "questionText": "Cô có nhận thấy ai mang theo túi đồ lạ không?",
-          "answerText": "[TEST - GOC] Tôi thấy một chiếc túi đặt gần cửa nhưng không biết của ai.",
+          "questionId": "BR01_V1_A005",
           "caseNumber": 1,
-          "questionId": "GIANG_01_04"
+          "branchId": "BR01",
+          "questionText": "Cậu biết loại chữ trên mảnh giấy này không?",
+          "answerText": "Chị không có thông tin chắc chắn về chi tiết đó.",
+          "requiredEvidenceId": "A005"
         },
         {
-          "questionText": "Cô có nghe mọi người nhắc đến cuốn tạp chí không?",
-          "answerText": "[TEST - GOC] Tôi nghe nhắc đến nó nhưng không biết ai là người đọc.",
+          "questionId": "BR01_V1_A001",
           "caseNumber": 1,
-          "questionId": "GIANG_01_05"
+          "branchId": "BR01",
+          "questionText": "Theo cậu, vật nhọn nào có thể gây ra vết này?",
+          "answerText": "Chị không để ý những thứ nhỏ như thế.",
+          "requiredEvidenceId": "A001"
         },
         {
-          "questionId": "BR02_2_GIANG_1",
+          "questionId": "BR01_V1_A003",
+          "caseNumber": 1,
+          "branchId": "BR01",
+          "questionText": "Cậu có từng thấy cây kim này không?",
+          "answerText": "Chị chưa từng thấy nó.",
+          "requiredEvidenceId": "A003"
+        },
+        {
+          "questionId": "BR01_V1_A004",
+          "caseNumber": 1,
+          "branchId": "BR01",
+          "questionText": "Minh có hẹn hôm nay. Cậu biết Minh hẹn ai không?",
+          "answerText": "Chị chỉ biết Minh phụ trách lịch trình.",
+          "requiredEvidenceId": "A004"
+        },
+        {
+          "questionId": "BR01_V1_006",
+          "caseNumber": 1,
+          "branchId": "BR01",
+          "questionText": "Chuyện mất tiền quỹ hồi đó là thế nào?",
+          "answerText": "Hồi đó quỹ thiếu một khoản. Chuyện đã qua lâu rồi, chị không muốn nhắc lại nữa.",
+          "requiredEvidenceId": "A006",
+          "requiredStoryKey": "1|BR01|C1_CASE1_BR01_SPECIAL"
+        },
+        {
+          "questionId": "BR02_V1_MD01",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Trước khi phát hiện Minh, lúc đó đang ở đâu?",
+          "answerText": "Chị đưa cậu về biệt thự, rồi tập trung mọi người để báo chuyện cầu sập. Sau đó chị có đi kiểm tra việc chuẩn bị bữa tối."
+        },
+        {
+          "questionId": "BR02_V1_MD02",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Có quan hệ thế nào với Minh?",
+          "answerText": "Minh từng sinh hoạt trong câu lạc bộ do chị phụ trách. Biệt thự này là của gia đình chị."
+        },
+        {
+          "questionId": "BR02_V1_MD03",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Lần cuối gặp hoặc nghe tin về Minh là khi nào?",
+          "answerText": "Lúc về đến nhà chị hỏi Minh đâu, Bảo nói cậu ấy còn làm báo cáo trên phòng. Chị không gặp riêng Minh sau đó."
+        },
+        {
+          "questionId": "BR02_V1_A005",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Cậu có nhận ra địa chỉ trên mảnh giấy này không?",
+          "answerText": "Chị không có thông tin chắc chắn về chi tiết đó.",
+          "requiredEvidenceId": "A005"
+        },
+        {
+          "questionId": "BR02_V1_A001",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Theo cậu, vật nhọn nào có thể gây ra vết này?",
+          "answerText": "Chị không để ý những thứ nhỏ như thế.",
+          "requiredEvidenceId": "A001"
+        },
+        {
+          "questionId": "BR02_V1_A003",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Cậu có từng thấy cây kim này không?",
+          "answerText": "Chị chưa từng thấy nó.",
+          "requiredEvidenceId": "A003"
+        },
+        {
+          "questionId": "BR02_V1_A004",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Minh có hẹn hôm nay. Cậu biết Minh hẹn ai không?",
+          "answerText": "Chị chỉ biết Minh phụ trách lịch trình.",
+          "requiredEvidenceId": "A004"
+        },
+        {
+          "questionId": "BR02_V1_006",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Chuyện mất tiền quỹ hồi đó là thế nào?",
+          "answerText": "Hồi đó quỹ thiếu một khoản. Chuyện đã qua lâu rồi, chị không muốn nhắc lại nữa.",
+          "requiredEvidenceId": "A006",
+          "requiredStoryKey": "1|BR02|C1_CASE1_BR02_SPECIAL"
+        },
+        {
+          "questionId": "BR02_V2_MD01",
           "caseNumber": 2,
           "branchId": "BR02",
-          "questionText": "Lần cuối cô gặp Bảo là khi nào?",
-          "answerText": "[TEST] Giang – BR02, vụ 2, câu 1. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Sau vụ Minh, lịch trình di chuyển như thế nào?",
+          "answerText": "Chị có kiểm tra các khu sinh hoạt và quay về phòng sau vụ Minh. Chị không ghi lại thời gian từng lần đi lại."
         },
         {
-          "questionId": "BR02_2_GIANG_2",
+          "questionId": "BR02_V2_MD02",
           "caseNumber": 2,
           "branchId": "BR02",
-          "questionText": "Cô ở đâu trước khi phát hiện Bảo?",
-          "answerText": "[TEST] Giang – BR02, vụ 2, câu 2. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Ai có thể xác nhận lịch trình vừa khai?",
+          "answerText": "Mọi người có thể xác nhận lúc chị tập trung cả nhóm. Các đoạn chị đi kiểm tra một mình thì khó xác nhận."
         },
         {
-          "questionId": "BR02_2_GIANG_3",
+          "questionId": "BR02_V2_MD03",
           "caseNumber": 2,
           "branchId": "BR02",
-          "questionText": "Cô có nhận thấy điều gì bất thường liên quan đến Bảo không?",
-          "answerText": "[TEST] Giang – BR02, vụ 2, câu 3. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Biết gì về tranh chấp trong câu lạc bộ?",
+          "answerText": "Chị từng phụ trách câu lạc bộ. Vụ nghi ngờ An liên quan đến tiền quỹ là chuyện cần làm rõ bằng hồ sơ chứ không phải lời đồn."
         },
         {
-          "questionId": "BR02_2_GIANG_4",
+          "questionId": "BR02_V2_A005",
           "caseNumber": 2,
           "branchId": "BR02",
-          "questionText": "Cô biết gì về mối quan hệ giữa Bảo và An?",
-          "answerText": "[TEST] Giang – BR02, vụ 2, câu 4. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Cậu biết gì về địa chỉ ghi trên giấy của Minh?",
+          "answerText": "Chị không có thông tin chắc chắn về chi tiết đó.",
+          "requiredEvidenceId": "A005",
+          "followUpQuestionText": "Cậu có nhớ thêm gì về mảnh ghi chú này không?",
+          "followUpQuestionIds": [
+            "BR02_V1_A005"
+          ]
         },
         {
-          "questionId": "BR02_2_GIANG_5",
+          "questionId": "BR02_V2_B005",
           "caseNumber": 2,
           "branchId": "BR02",
-          "questionText": "Cô đã gặp ai trước khi phát hiện Bảo?",
-          "answerText": "[TEST] Giang – BR02, vụ 2, câu 5. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Cậu nhận ra địa chỉ trên hóa đơn không?",
+          "answerText": "Chị không có thông tin chắc chắn về chi tiết đó.",
+          "requiredEvidenceId": "B005"
         },
         {
-          "questionId": "BR03_2_GIANG_1",
+          "questionId": "BR02_V2_B001",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Trước đó Bảo có than mệt hay khó chịu không?",
+          "answerText": "Không. Lúc chị đi tìm thì cậu ấy đã bất động rồi.",
+          "requiredEvidenceId": "B001"
+        },
+        {
+          "questionId": "BR02_V2_B002",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Bảo có mang đồ vệ sinh riêng không?",
+          "answerText": "Chị không biết cậu ấy mang những món nào.",
+          "requiredEvidenceId": "B002"
+        },
+        {
+          "questionId": "BR02_V2_B003",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Cậu biết chiếc túi nhỏ này của ai không?",
+          "answerText": "Chị không biết ai để nó ở đây.",
+          "requiredEvidenceId": "B003"
+        },
+        {
+          "questionId": "BR02_V2_B004",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Lần cuối cậu thấy Bảo đeo đồng hồ là lúc nào?",
+          "answerText": "Chị chỉ thấy chiếc đồng hồ lúc đi tìm Bảo.",
+          "requiredEvidenceId": "B004"
+        },
+        {
+          "questionId": "BR02_V2_006",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Bảo từng làm ngơ với An và Dũng. Vì sao vậy?",
+          "answerText": "Lúc An tìm Bảo, chị không có mặt. Còn chuyện Dũng... cũng lâu rồi.",
+          "requiredEvidenceId": "B006",
+          "requiredStoryKey": "1|BR02|C1_CASE2_BR02_SPECIAL"
+        },
+        {
+          "questionId": "BR03_V1_MD01",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Trước khi phát hiện Minh, lúc đó đang ở đâu?",
+          "answerText": "Chị đưa cậu về biệt thự, rồi tập trung mọi người để báo chuyện cầu sập. Sau đó chị có đi kiểm tra việc chuẩn bị bữa tối."
+        },
+        {
+          "questionId": "BR03_V1_MD02",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Có quan hệ thế nào với Minh?",
+          "answerText": "Minh từng sinh hoạt trong câu lạc bộ do chị phụ trách. Biệt thự này là của gia đình chị."
+        },
+        {
+          "questionId": "BR03_V1_MD03",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Lần cuối gặp hoặc nghe tin về Minh là khi nào?",
+          "answerText": "Lúc về đến nhà chị hỏi Minh đâu, Bảo nói cậu ấy còn làm báo cáo trên phòng. Chị không gặp riêng Minh sau đó."
+        },
+        {
+          "questionId": "BR03_V1_A005",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Cậu nhận ra địa điểm ghi trên mảnh giấy không?",
+          "answerText": "Chị không có thông tin chắc chắn về chi tiết đó.",
+          "requiredEvidenceId": "A005"
+        },
+        {
+          "questionId": "BR03_V1_A001",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Theo cậu, vật nhọn nào có thể gây ra vết này?",
+          "answerText": "Chị không để ý những thứ nhỏ như thế.",
+          "requiredEvidenceId": "A001"
+        },
+        {
+          "questionId": "BR03_V1_A003",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Cậu có từng thấy cây kim này không?",
+          "answerText": "Chị chưa từng thấy nó.",
+          "requiredEvidenceId": "A003"
+        },
+        {
+          "questionId": "BR03_V1_A004",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Minh có hẹn hôm nay. Cậu biết Minh hẹn ai không?",
+          "answerText": "Chị chỉ biết Minh phụ trách lịch trình.",
+          "requiredEvidenceId": "A004"
+        },
+        {
+          "questionId": "BR03_V1_006",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Chuyện mất tiền quỹ hồi đó là thế nào?",
+          "answerText": "Hồi đó quỹ thiếu một khoản. Chuyện đã qua lâu rồi, chị không muốn nhắc lại nữa.",
+          "requiredEvidenceId": "A006",
+          "requiredStoryKey": "1|BR03|C1_CASE1_BR03_SPECIAL"
+        },
+        {
+          "questionId": "BR03_V2_MD01",
           "caseNumber": 2,
           "branchId": "BR03",
-          "questionText": "Lần cuối cô gặp Bảo là khi nào?",
-          "answerText": "[TEST] Giang – BR03, vụ 2, câu 1. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Sau vụ Minh, lịch trình di chuyển như thế nào?",
+          "answerText": "Chị có kiểm tra các khu sinh hoạt và quay về phòng sau vụ Minh. Chị không ghi lại thời gian từng lần đi lại."
         },
         {
-          "questionId": "BR03_2_GIANG_2",
+          "questionId": "BR03_V2_MD02",
           "caseNumber": 2,
           "branchId": "BR03",
-          "questionText": "Cô ở đâu trước khi phát hiện Bảo?",
-          "answerText": "[TEST] Giang – BR03, vụ 2, câu 2. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Ai có thể xác nhận lịch trình vừa khai?",
+          "answerText": "Mọi người có thể xác nhận lúc chị tập trung cả nhóm. Các đoạn chị đi kiểm tra một mình thì khó xác nhận."
         },
         {
-          "questionId": "BR03_2_GIANG_3",
+          "questionId": "BR03_V2_MD03",
           "caseNumber": 2,
           "branchId": "BR03",
-          "questionText": "Cô có nhận thấy điều gì bất thường liên quan đến Bảo không?",
-          "answerText": "[TEST] Giang – BR03, vụ 2, câu 3. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Biết gì về tranh chấp trong câu lạc bộ?",
+          "answerText": "Chị từng phụ trách câu lạc bộ. Vụ nghi ngờ An liên quan đến tiền quỹ là chuyện cần làm rõ bằng hồ sơ chứ không phải lời đồn."
         },
         {
-          "questionId": "BR03_2_GIANG_4",
+          "questionId": "BR03_V2_A005",
           "caseNumber": 2,
           "branchId": "BR03",
-          "questionText": "Cô biết gì về mối quan hệ giữa Bảo và An?",
-          "answerText": "[TEST] Giang – BR03, vụ 2, câu 4. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Cậu biết gì về địa điểm ghi trên giấy của Minh?",
+          "answerText": "Chị không có thông tin chắc chắn về chi tiết đó.",
+          "requiredEvidenceId": "A005",
+          "followUpQuestionText": "Cậu có nhớ thêm gì về mảnh ghi chú này không?",
+          "followUpQuestionIds": [
+            "BR03_V1_A005"
+          ]
         },
         {
-          "questionId": "BR03_2_GIANG_5",
+          "questionId": "BR03_V2_B005",
           "caseNumber": 2,
           "branchId": "BR03",
-          "questionText": "Cô đã gặp ai trước khi phát hiện Bảo?",
-          "answerText": "[TEST] Giang – BR03, vụ 2, câu 5. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Cậu nhận ra địa chỉ trên hóa đơn không?",
+          "answerText": "Chị không có thông tin chắc chắn về chi tiết đó.",
+          "requiredEvidenceId": "B005"
         },
         {
-          "questionId": "BR03_3_GIANG_1",
-          "caseNumber": 3,
+          "questionId": "BR03_V2_B001",
+          "caseNumber": 2,
           "branchId": "BR03",
-          "questionText": "Lần cuối cô gặp Hải là khi nào?",
-          "answerText": "[TEST] Giang – BR03, vụ 3, câu 1. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Trước đó Bảo có than mệt hay khó chịu không?",
+          "answerText": "Không. Lúc chị đi tìm thì cậu ấy đã bất động rồi.",
+          "requiredEvidenceId": "B001"
         },
         {
-          "questionId": "BR03_3_GIANG_2",
-          "caseNumber": 3,
+          "questionId": "BR03_V2_B002",
+          "caseNumber": 2,
           "branchId": "BR03",
-          "questionText": "Cô ở đâu trước khi phát hiện Hải?",
-          "answerText": "[TEST] Giang – BR03, vụ 3, câu 2. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Bảo có mang đồ vệ sinh riêng không?",
+          "answerText": "Chị không biết cậu ấy mang những món nào.",
+          "requiredEvidenceId": "B002"
         },
         {
-          "questionId": "BR03_3_GIANG_3",
-          "caseNumber": 3,
+          "questionId": "BR03_V2_B003",
+          "caseNumber": 2,
           "branchId": "BR03",
-          "questionText": "Cô có nhận thấy điều gì bất thường liên quan đến Hải không?",
-          "answerText": "[TEST] Giang – BR03, vụ 3, câu 3. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Cậu biết chiếc túi nhỏ này của ai không?",
+          "answerText": "Chị không biết ai để nó ở đây.",
+          "requiredEvidenceId": "B003"
         },
         {
-          "questionId": "BR03_3_GIANG_4",
-          "caseNumber": 3,
+          "questionId": "BR03_V2_B004",
+          "caseNumber": 2,
           "branchId": "BR03",
-          "questionText": "Cô biết gì về mối quan hệ giữa Hải và An?",
-          "answerText": "[TEST] Giang – BR03, vụ 3, câu 4. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Lần cuối cậu thấy Bảo đeo đồng hồ là lúc nào?",
+          "answerText": "Chị chỉ thấy chiếc đồng hồ lúc đi tìm Bảo.",
+          "requiredEvidenceId": "B004"
         },
         {
-          "questionId": "BR03_3_GIANG_5",
+          "questionId": "BR03_V2_006",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Bảo từng làm ngơ với An và Dũng. Vì sao vậy?",
+          "answerText": "Lúc An tìm Bảo, chị không có mặt. Còn chuyện Dũng... cũng lâu rồi.",
+          "requiredEvidenceId": "B006",
+          "requiredStoryKey": "1|BR03|C1_CASE2_BR03_SPECIAL"
+        },
+        {
+          "questionId": "BR03_V3_MD01",
           "caseNumber": 3,
           "branchId": "BR03",
-          "questionText": "Cô đã gặp ai trước khi phát hiện Hải?",
-          "answerText": "[TEST] Giang – BR03, vụ 3, câu 5. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Trước khi phát hiện nạn nhân mới, lúc đó đang làm gì?",
+          "answerText": "Chị vẫn ở trong nhà. Chị có việc kiểm tra các khu vực sinh hoạt, nhưng không có ai đi cùng suốt thời gian đó."
+        },
+        {
+          "questionId": "BR03_V3_MD02",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Có tận mắt thấy điều gì bất thường không?",
+          "answerText": "Chị không có quan sát trực tiếp đủ rõ để xác định người gây án."
+        },
+        {
+          "questionId": "BR03_V3_MD03",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Đã làm gì khi An bị nghi ngờ năm trước?",
+          "answerText": "Chị là người phụ trách câu lạc bộ khi chuyện An xảy ra. Chị đã không giải quyết được những nghi ngờ trong nhóm."
+        },
+        {
+          "questionId": "BR03_V3_A005",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Cậu biết gì về địa điểm ghi trên giấy của Minh?",
+          "answerText": "Chị không có thông tin chắc chắn về chi tiết đó.",
+          "requiredEvidenceId": "A005",
+          "followUpQuestionText": "Cậu nhớ thêm gì về địa điểm trên giấy không?",
+          "followUpQuestionIds": [
+            "BR03_V1_A005",
+            "BR03_V2_A005"
+          ]
+        },
+        {
+          "questionId": "BR03_V3_B005",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Cậu nhận ra địa chỉ trên hóa đơn không?",
+          "answerText": "Chị không có thông tin chắc chắn về chi tiết đó.",
+          "requiredEvidenceId": "B005",
+          "followUpQuestionText": "Cậu có nhớ thêm gì về địa chỉ trên hóa đơn không?",
+          "followUpQuestionIds": [
+            "BR03_V2_B005"
+          ]
+        },
+        {
+          "questionId": "BR03_V3_C005",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Cậu có nhận ra chiếc cúc áo này không?",
+          "answerText": "Chị không có thông tin chắc chắn về chi tiết đó.",
+          "requiredEvidenceId": "C005"
+        },
+        {
+          "questionId": "BR03_V3_C002",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Cậu biết vì sao Hải hay nhắc chuyện của An không?",
+          "answerText": "Hải từng nhắc nhiều đến An, nhưng chị không biết ai hẹn cậu ấy.",
+          "requiredEvidenceId": "C002"
+        },
+        {
+          "questionId": "BR03_V3_006",
+          "caseNumber": 3,
+          "branchId": "BR03",
+          "questionText": "Vì sao mọi người tin lời Hải về tiền quỹ?",
+          "answerText": "Chị biết mọi người đồn vậy, nhưng không lên tiếng. Lúc đó chị chỉ sợ chuyện câu lạc bộ ầm lên.",
+          "requiredEvidenceId": "C006",
+          "requiredStoryKey": "1|BR03|C1_CASE3_BR03_SPECIAL"
         }
       ]
     },
@@ -1124,215 +2698,577 @@
       "characterId": "HAI",
       "questions": [
         {
-          "questionText": "Anh có từng nhìn thấy chiếc đồng hồ này trước đây không?",
-          "answerText": "[TEST - GOC] Tôi không nhớ rõ chi tiết này. Tôi chưa có gì thêm để khai báo.",
+          "questionId": "BR01_V1_MD01",
           "caseNumber": 1,
-          "questionId": "HAI_01_01"
+          "branchId": "BR01",
+          "questionText": "Trước khi phát hiện Minh, lúc đó đang ở đâu?",
+          "answerText": "Tôi có mặt ở nhà khi chị Giang trở về. Sau đó tôi ở khu sinh hoạt cùng mọi người và có lúc đi ra ngoài phòng."
         },
         {
-          "questionText": "Anh có nhận ra chiếc cốc thủy tinh này không?",
-          "answerText": "[TEST - GOC] Tôi không nhớ rõ chi tiết này. Tôi chưa có gì thêm để khai báo.",
+          "questionId": "BR01_V1_MD02",
           "caseNumber": 1,
-          "questionId": "HAI_01_02"
+          "branchId": "BR01",
+          "questionText": "Có quan hệ thế nào với Minh?",
+          "answerText": "Minh và An đều là bạn cùng câu lạc bộ. Bọn tôi thường gặp nhau trong các buổi sinh hoạt."
         },
         {
-          "questionText": "Anh có tham dự buổi gặp mặt trước đó không?",
-          "answerText": "[TEST - GOC] Có, tôi chỉ ở lại một lúc rồi rời đi.",
+          "questionId": "BR01_V1_MD03",
           "caseNumber": 1,
-          "questionId": "HAI_01_03"
+          "branchId": "BR01",
+          "questionText": "Lần cuối gặp hoặc nghe tin về Minh là khi nào?",
+          "answerText": "Tôi biết Minh còn ở trên phòng khi chuẩn bị bữa tối. Sau khi Chi kêu cứu, tôi mới biết chuyện và thử gọi cấp cứu."
         },
         {
-          "questionText": "Anh có nhìn thấy chiếc cốc thủy tinh trên bàn không?",
-          "answerText": "[TEST - GOC] Tôi có thấy nó nhưng không để ý ai đã sử dụng.",
+          "questionId": "BR01_V1_A005",
           "caseNumber": 1,
-          "questionId": "HAI_01_04"
+          "branchId": "BR01",
+          "questionText": "Cậu biết loại chữ trên mảnh giấy này không?",
+          "answerText": "Tôi không nhớ rõ chuyện này. Tôi không có gì chắc chắn để nói thêm.",
+          "requiredEvidenceId": "A005"
         },
         {
-          "questionText": "Anh có biết ai sở hữu chiếc đồng hồ này không?",
-          "answerText": "[TEST - GOC] Tôi không chắc, nhưng hình như đã thấy nó ở buổi gặp mặt.",
+          "questionId": "BR01_V1_A002",
           "caseNumber": 1,
-          "questionId": "HAI_01_05"
+          "branchId": "BR01",
+          "questionText": "Khăn này có mùi lạ. Cậu thấy ai dùng nó chưa?",
+          "answerText": "Chưa, khăn kiểu này nhìn cái nào cũng giống nhau.",
+          "requiredEvidenceId": "A002"
         },
         {
-          "questionId": "HAI_01_06",
+          "questionId": "BR01_V1_A004",
           "caseNumber": 1,
-          "questionText": "Trước đây Minh và chị Giang có mâu thuẫn gì không?",
-          "answerText": "[TEST] Tôi biết chị Giang từng đe dọa Minh, nhưng chưa rõ vì sao."
+          "branchId": "BR01",
+          "questionText": "Minh có hẹn hôm nay. Cậu biết Minh hẹn ai không?",
+          "answerText": "Hôm nay cũng là ngày An mất một năm trước. Tôi vừa nghĩ đến chuyện đó, nhưng không biết Minh hẹn ai.",
+          "requiredEvidenceId": "A004"
         },
         {
-          "questionId": "BR01_2_HAI_1",
+          "questionId": "BR01_V1_006",
+          "caseNumber": 1,
+          "branchId": "BR01",
+          "questionText": "Chuyện mất tiền quỹ hồi đó là thế nào?",
+          "answerText": "Tôi nghe nói quỹ bị thiếu tiền. Lúc đó ai cũng bàn tán, tôi cũng chẳng biết thực hư thế nào.",
+          "requiredEvidenceId": "A006",
+          "requiredStoryKey": "1|BR01|C1_CASE1_BR01_SPECIAL"
+        },
+        {
+          "questionId": "BR01_V2_MD01",
           "caseNumber": 2,
           "branchId": "BR01",
-          "questionText": "Lần cuối anh gặp Giang là khi nào?",
-          "answerText": "[TEST] Hải – BR01, vụ 2, câu 1. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Sau vụ Minh, lịch trình di chuyển như thế nào?",
+          "answerText": "Tôi có về phòng rồi ra khu sinh hoạt. Tôi không nhớ chính xác giờ của từng lần đi lại."
         },
         {
-          "questionId": "BR01_2_HAI_2",
+          "questionId": "BR01_V2_MD02",
           "caseNumber": 2,
           "branchId": "BR01",
-          "questionText": "Anh ở đâu trước khi phát hiện Giang?",
-          "answerText": "[TEST] Hải – BR01, vụ 2, câu 2. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Ai có thể xác nhận lịch trình vừa khai?",
+          "answerText": "Những ai gặp tôi ở khu sinh hoạt có thể xác nhận lúc đó. Tôi không có người đi cùng suốt buổi."
         },
         {
-          "questionId": "BR01_2_HAI_3",
+          "questionId": "BR01_V2_MD03",
           "caseNumber": 2,
           "branchId": "BR01",
-          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Giang không?",
-          "answerText": "[TEST] Hải – BR01, vụ 2, câu 3. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Biết gì về tranh chấp trong câu lạc bộ?",
+          "answerText": "Tôi từng nghe nhiều chuyện về An và kể lại cho người khác. Không phải chuyện nào tôi cũng tự chứng kiến."
         },
         {
-          "questionId": "BR01_2_HAI_4",
+          "questionId": "BR01_V2_A005",
           "caseNumber": 2,
           "branchId": "BR01",
-          "questionText": "Anh biết gì về mối quan hệ giữa Giang và An?",
-          "answerText": "[TEST] Hải – BR01, vụ 2, câu 4. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Cậu biết gì về ký hiệu lạ trong phòng Minh?",
+          "answerText": "Tôi không nhớ rõ chuyện này. Tôi không có gì chắc chắn để nói thêm.",
+          "requiredEvidenceId": "A005",
+          "followUpQuestionText": "Cậu có nhớ thêm gì về mảnh ghi chú này không?",
+          "followUpQuestionIds": [
+            "BR01_V1_A005"
+          ]
         },
         {
-          "questionId": "BR01_2_HAI_5",
+          "questionId": "BR01_V2_B005",
           "caseNumber": 2,
           "branchId": "BR01",
-          "questionText": "Anh đã gặp ai trước khi phát hiện Giang?",
-          "answerText": "[TEST] Hải – BR01, vụ 2, câu 5. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Cậu biết gì về vết dầu mới trong nhà kho?",
+          "answerText": "Tôi không nhớ rõ chuyện này. Tôi không có gì chắc chắn để nói thêm.",
+          "requiredEvidenceId": "B005"
         },
         {
-          "questionId": "BR02_2_HAI_1",
+          "questionId": "BR01_V2_B001",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Nền kho có nước. Bình thường có hay ướt không?",
+          "answerText": "Mưa lớn thế này thì tôi cũng chẳng biết nước từ đâu ra.",
+          "requiredEvidenceId": "B001"
+        },
+        {
+          "questionId": "BR01_V2_B003",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Cậu có nhận ra quả cân kim loại này không?",
+          "answerText": "Tôi chưa thấy ai sử dụng.",
+          "requiredEvidenceId": "B003"
+        },
+        {
+          "questionId": "BR01_V2_006",
+          "caseNumber": 2,
+          "branchId": "BR01",
+          "questionText": "Vì sao Giang bắt Minh im lặng về chuyện của An?",
+          "answerText": "Tôi có xem sổ quỹ đâu. Hồi đó nghe nói An cần tiền, tôi cứ tưởng An lấy thật.",
+          "requiredEvidenceId": "B006",
+          "requiredStoryKey": "1|BR01|C1_CASE2_BR01_SPECIAL"
+        },
+        {
+          "questionId": "BR02_V1_MD01",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Trước khi phát hiện Minh, lúc đó đang ở đâu?",
+          "answerText": "Tôi có mặt ở nhà khi chị Giang trở về. Sau đó tôi ở khu sinh hoạt cùng mọi người và có lúc đi ra ngoài phòng."
+        },
+        {
+          "questionId": "BR02_V1_MD02",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Có quan hệ thế nào với Minh?",
+          "answerText": "Minh và An đều là bạn cùng câu lạc bộ. Bọn tôi thường gặp nhau trong các buổi sinh hoạt."
+        },
+        {
+          "questionId": "BR02_V1_MD03",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Lần cuối gặp hoặc nghe tin về Minh là khi nào?",
+          "answerText": "Tôi biết Minh còn ở trên phòng khi chuẩn bị bữa tối. Sau khi Chi kêu cứu, tôi mới biết chuyện và thử gọi cấp cứu."
+        },
+        {
+          "questionId": "BR02_V1_A005",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Cậu có nhận ra địa chỉ trên mảnh giấy này không?",
+          "answerText": "Địa chỉ này khiến tôi nhớ đến một nơi An từng nhắc với nhóm. Tôi chưa nhớ được người đi cùng cậu ấy.",
+          "requiredEvidenceId": "A005"
+        },
+        {
+          "questionId": "BR02_V1_A002",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Khăn này có mùi lạ. Cậu thấy ai dùng nó chưa?",
+          "answerText": "Chưa, khăn kiểu này nhìn cái nào cũng giống nhau.",
+          "requiredEvidenceId": "A002"
+        },
+        {
+          "questionId": "BR02_V1_A004",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Minh có hẹn hôm nay. Cậu biết Minh hẹn ai không?",
+          "answerText": "Hôm nay cũng là ngày An mất một năm trước. Tôi vừa nghĩ đến chuyện đó, nhưng không biết Minh hẹn ai.",
+          "requiredEvidenceId": "A004"
+        },
+        {
+          "questionId": "BR02_V1_006",
+          "caseNumber": 1,
+          "branchId": "BR02",
+          "questionText": "Chuyện mất tiền quỹ hồi đó là thế nào?",
+          "answerText": "Tôi nghe nói quỹ bị thiếu tiền. Lúc đó ai cũng bàn tán, tôi cũng chẳng biết thực hư thế nào.",
+          "requiredEvidenceId": "A006",
+          "requiredStoryKey": "1|BR02|C1_CASE1_BR02_SPECIAL"
+        },
+        {
+          "questionId": "BR02_V2_MD01",
           "caseNumber": 2,
           "branchId": "BR02",
-          "questionText": "Lần cuối anh gặp Bảo là khi nào?",
-          "answerText": "[TEST] Hải – BR02, vụ 2, câu 1. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Sau vụ Minh, lịch trình di chuyển như thế nào?",
+          "answerText": "Tôi có về phòng rồi ra khu sinh hoạt. Tôi không nhớ chính xác giờ của từng lần đi lại."
         },
         {
-          "questionId": "BR02_2_HAI_2",
+          "questionId": "BR02_V2_MD02",
           "caseNumber": 2,
           "branchId": "BR02",
-          "questionText": "Anh ở đâu trước khi phát hiện Bảo?",
-          "answerText": "[TEST] Hải – BR02, vụ 2, câu 2. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Ai có thể xác nhận lịch trình vừa khai?",
+          "answerText": "Những ai gặp tôi ở khu sinh hoạt có thể xác nhận lúc đó. Tôi không có người đi cùng suốt buổi."
         },
         {
-          "questionId": "BR02_2_HAI_3",
+          "questionId": "BR02_V2_MD03",
           "caseNumber": 2,
           "branchId": "BR02",
-          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Bảo không?",
-          "answerText": "[TEST] Hải – BR02, vụ 2, câu 3. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Biết gì về tranh chấp trong câu lạc bộ?",
+          "answerText": "Tôi từng nghe nhiều chuyện về An và kể lại cho người khác. Không phải chuyện nào tôi cũng tự chứng kiến."
         },
         {
-          "questionId": "BR02_2_HAI_4",
+          "questionId": "BR02_V2_A005",
           "caseNumber": 2,
           "branchId": "BR02",
-          "questionText": "Anh biết gì về mối quan hệ giữa Bảo và An?",
-          "answerText": "[TEST] Hải – BR02, vụ 2, câu 4. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Cậu biết gì về địa chỉ ghi trên giấy của Minh?",
+          "answerText": "Tôi nhớ Dũng từng rủ An đi chơi ở ngoài. Tôi cần xem lại địa chỉ trước khi nói chắc.",
+          "requiredEvidenceId": "A005",
+          "followUpQuestionText": "Cậu có nhớ thêm gì về mảnh ghi chú này không?",
+          "followUpQuestionIds": [
+            "BR02_V1_A005"
+          ]
         },
         {
-          "questionId": "BR02_2_HAI_5",
+          "questionId": "BR02_V2_B005",
           "caseNumber": 2,
           "branchId": "BR02",
-          "questionText": "Anh đã gặp ai trước khi phát hiện Bảo?",
-          "answerText": "[TEST] Hải – BR02, vụ 2, câu 5. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Cậu nhận ra địa chỉ trên hóa đơn không?",
+          "answerText": "Hình như tôi từng nghe địa chỉ này rồi. Để tôi nhớ lại xem.",
+          "requiredEvidenceId": "B005"
         },
         {
-          "questionId": "BR02_3_HAI_1",
+          "questionId": "BR02_V2_B001",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Trước đó Bảo có than mệt hay khó chịu không?",
+          "answerText": "Lúc gặp nó trước đó, tôi chẳng thấy nó có gì khác lạ.",
+          "requiredEvidenceId": "B001"
+        },
+        {
+          "questionId": "BR02_V2_B002",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Bảo có mang đồ vệ sinh riêng không?",
+          "answerText": "Bảo có túi đồ cá nhân, tôi không nhìn bên trong.",
+          "requiredEvidenceId": "B002"
+        },
+        {
+          "questionId": "BR02_V2_B003",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Cậu biết chiếc túi nhỏ này của ai không?",
+          "answerText": "Không. Tôi chưa từng thấy nó.",
+          "requiredEvidenceId": "B003"
+        },
+        {
+          "questionId": "BR02_V2_B004",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Lần cuối cậu thấy Bảo đeo đồng hồ là lúc nào?",
+          "answerText": "Lúc gặp nó trước đó tôi không để ý đồng hồ.",
+          "requiredEvidenceId": "B004"
+        },
+        {
+          "questionId": "BR02_V2_006",
+          "caseNumber": 2,
+          "branchId": "BR02",
+          "questionText": "Bảo từng làm ngơ với An và Dũng. Vì sao vậy?",
+          "answerText": "Tôi không biết An đã tìm Bảo. Còn chuyện Dũng thì... thôi, đừng nhắc nữa.",
+          "requiredEvidenceId": "B006",
+          "requiredStoryKey": "1|BR02|C1_CASE2_BR02_SPECIAL"
+        },
+        {
+          "questionId": "BR02_V3_MD01",
           "caseNumber": 3,
           "branchId": "BR02",
-          "questionText": "Lần cuối anh gặp Giang là khi nào?",
-          "answerText": "[TEST] Hải – BR02, vụ 3, câu 1. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Trước khi phát hiện nạn nhân mới, lúc đó đang làm gì?",
+          "answerText": "Tôi có lúc ở phòng, có lúc ra khu sinh hoạt. Tôi không muốn nói một giờ cụ thể nếu không nhớ chắc."
         },
         {
-          "questionId": "BR02_3_HAI_2",
+          "questionId": "BR02_V3_MD02",
           "caseNumber": 3,
           "branchId": "BR02",
-          "questionText": "Anh ở đâu trước khi phát hiện Giang?",
-          "answerText": "[TEST] Hải – BR02, vụ 3, câu 2. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Có tận mắt thấy điều gì bất thường không?",
+          "answerText": "Tôi không tận mắt thấy vụ tấn công. Nếu có chuyện nghe từ người khác, anh nên hỏi trực tiếp họ."
         },
         {
-          "questionId": "BR02_3_HAI_3",
+          "questionId": "BR02_V3_MD03",
           "caseNumber": 3,
           "branchId": "BR02",
-          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Giang không?",
-          "answerText": "[TEST] Hải – BR02, vụ 3, câu 3. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Đã làm gì khi An bị nghi ngờ năm trước?",
+          "answerText": "Tôi đã kể lại những lời đồn về An mà chưa kiểm tra nguồn. Lúc đó tôi không nghĩ việc ấy sẽ gây hậu quả lớn."
         },
         {
-          "questionId": "BR02_3_HAI_4",
+          "questionId": "BR02_V3_A005",
           "caseNumber": 3,
           "branchId": "BR02",
-          "questionText": "Anh biết gì về mối quan hệ giữa Giang và An?",
-          "answerText": "[TEST] Hải – BR02, vụ 3, câu 4. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Cậu biết gì về địa chỉ ghi trên giấy của Minh?",
+          "answerText": "Sau khi An mất, Minh với chị Giang hay nhắc chuyện cờ bạc với Dũng. Tôi cũng có mặt. Hồi đó tôi đâu nghĩ mọi chuyện thành ra thế này.",
+          "requiredEvidenceId": "A005",
+          "followUpQuestionText": "Cậu nhớ thêm gì về địa chỉ này không?",
+          "followUpQuestionIds": [
+            "BR02_V1_A005",
+            "BR02_V2_A005"
+          ]
         },
         {
-          "questionId": "BR02_3_HAI_5",
+          "questionId": "BR02_V3_B005",
           "caseNumber": 3,
           "branchId": "BR02",
-          "questionText": "Anh đã gặp ai trước khi phát hiện Giang?",
-          "answerText": "[TEST] Hải – BR02, vụ 3, câu 5. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Cậu nhận ra địa chỉ trên hóa đơn không?",
+          "answerText": "Khoan, hình như là một cửa hàng dược phẩm. Tôi nhớ có lưu số của họ ở đâu đó. Để tôi tìm rồi gọi hỏi thử khi có sóng.",
+          "requiredEvidenceId": "B005",
+          "followUpQuestionText": "Cậu có nhớ thêm gì về địa chỉ trên hóa đơn không?",
+          "followUpQuestionIds": [
+            "BR02_V2_B005"
+          ]
         },
         {
-          "questionId": "BR02_4_HAI_1",
+          "questionId": "BR02_V3_C005",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Cậu biết gì về vết dầu mới trong kho?",
+          "answerText": "Tôi nhớ trước khi xuống kho, tay áo Dũng có một vết bẩn. Màu của nó cũng giống vết này.",
+          "requiredEvidenceId": "C005"
+        },
+        {
+          "questionId": "BR02_V3_C001",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Nền kho có nước. Bình thường có hay ướt không?",
+          "answerText": "Mưa lớn thế này thì tôi cũng chẳng biết nước từ đâu ra.",
+          "requiredEvidenceId": "C001"
+        },
+        {
+          "questionId": "BR02_V3_C003",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Cậu có nhận ra quả cân kim loại này không?",
+          "answerText": "Tôi chưa thấy ai sử dụng.",
+          "requiredEvidenceId": "C003"
+        },
+        {
+          "questionId": "BR02_V3_006",
+          "caseNumber": 3,
+          "branchId": "BR02",
+          "questionText": "Vì sao Giang bắt Minh im lặng về chuyện của An?",
+          "answerText": "Tôi có xem sổ quỹ đâu. Hồi đó nghe nói An cần tiền, tôi cứ tưởng An lấy thật.",
+          "requiredEvidenceId": "C006",
+          "requiredStoryKey": "1|BR02|C1_CASE3_BR02_SPECIAL"
+        },
+        {
+          "questionId": "BR02_V4_MD01",
           "caseNumber": 4,
           "branchId": "BR02",
-          "questionText": "Lần cuối anh gặp Chi là khi nào?",
-          "answerText": "[TEST] Hải – BR02, vụ 4, câu 1. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Có khoảng thời gian nào trong lời khai chưa được xác minh?",
+          "answerText": "Tôi không có người chứng kiến những đoạn ở một mình. Những lần gặp mọi người thì có thể đối chiếu."
         },
         {
-          "questionId": "BR02_4_HAI_2",
+          "questionId": "BR02_V4_MD02",
           "caseNumber": 4,
           "branchId": "BR02",
-          "questionText": "Anh ở đâu trước khi phát hiện Chi?",
-          "answerText": "[TEST] Hải – BR02, vụ 4, câu 2. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Có mâu thuẫn gì với những người đã mất?",
+          "answerText": "Tôi từng nói những điều thiếu suy nghĩ về An. Tôi không có căn cứ để nói những lời đồn đó là sự thật."
         },
         {
-          "questionId": "BR02_4_HAI_3",
+          "questionId": "BR02_V4_MD03",
           "caseNumber": 4,
           "branchId": "BR02",
-          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Chi không?",
-          "answerText": "[TEST] Hải – BR02, vụ 4, câu 3. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Có thể giúp tôi kiểm chứng lời khai bằng cách nào?",
+          "answerText": "Anh có thể hỏi những ai đã gặp tôi. Với chuyện năm trước, tôi sẽ phân biệt điều mình tận mắt thấy và điều mình nghe kể."
         },
         {
-          "questionId": "BR02_4_HAI_4",
+          "questionId": "BR02_V4_A005",
           "caseNumber": 4,
           "branchId": "BR02",
-          "questionText": "Anh biết gì về mối quan hệ giữa Chi và An?",
-          "answerText": "[TEST] Hải – BR02, vụ 4, câu 4. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Cậu biết gì về địa chỉ ghi trên giấy của Minh?",
+          "answerText": "Tôi nhớ ra rồi! Tờ giấy này là An viết cho Dũng. Hồi An còn sống, tôi từng thấy và hỏi nó về tờ giấy đó. Lúc đầu tôi không nhận ra. Sau khi An mất, tôi cùng Minh và chị Giang từng gây sức ép với Dũng vì chuyện cờ bạc. Tôi nghĩ đó là điều cậu ấy vẫn căm giận.",
+          "requiredEvidenceId": "A005",
+          "followUpQuestionText": "Cậu còn nhớ gì về mảnh ghi chú này?",
+          "followUpQuestionIds": [
+            "BR02_V1_A005",
+            "BR02_V2_A005",
+            "BR02_V3_A005"
+          ]
         },
         {
-          "questionId": "BR02_4_HAI_5",
+          "questionId": "BR02_V4_B005",
           "caseNumber": 4,
           "branchId": "BR02",
-          "questionText": "Anh đã gặp ai trước khi phát hiện Chi?",
-          "answerText": "[TEST] Hải – BR02, vụ 4, câu 5. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Cậu có biết thêm gì về hóa đơn này không?",
+          "answerText": "Tôi tìm được số rồi. Vừa có sóng là tôi gọi hỏi. Họ kiểm tra hóa đơn và bảo người mua là Dũng. Hóa đơn có ghi thuốc gây mê và hóa chất độc hại. Anh phải bảo vệ tôi!",
+          "requiredEvidenceId": "B005",
+          "requiredStatements": [
+            {
+              "characterId": "HAI",
+              "questionId": "BR02_V3_B005",
+              "caseNumber": 3
+            }
+          ]
         },
         {
-          "questionId": "BR03_2_HAI_1",
-          "caseNumber": 2,
-          "branchId": "BR03",
-          "questionText": "Lần cuối anh gặp Bảo là khi nào?",
-          "answerText": "[TEST] Hải – BR03, vụ 2, câu 1. Nội dung lời khai sẽ được duyệt sau."
+          "questionId": "BR02_V4_C005",
+          "caseNumber": 4,
+          "branchId": "BR02",
+          "questionText": "Cậu biết gì về vết dầu tìm thấy trong nhà kho?",
+          "answerText": "Tôi thấy vết bẩn trên áo Dũng trước khi cả nhóm xuống kho. Còn nó dính ở đâu thì tôi không biết.",
+          "requiredEvidenceId": "C005",
+          "followUpQuestionText": "Vết bẩn trên áo Dũng có từ khi nào?",
+          "followUpQuestionIds": [
+            "BR02_V3_C005"
+          ]
         },
         {
-          "questionId": "BR03_2_HAI_2",
-          "caseNumber": 2,
-          "branchId": "BR03",
-          "questionText": "Anh ở đâu trước khi phát hiện Bảo?",
-          "answerText": "[TEST] Hải – BR03, vụ 2, câu 2. Nội dung lời khai sẽ được duyệt sau."
+          "questionId": "BR02_V4_D005",
+          "caseNumber": 4,
+          "branchId": "BR02",
+          "questionText": "Cậu nghĩ những nét chữ Chi để lại có nghĩa gì?",
+          "answerText": "Trông giống chữ “Dũ...”. Có khi Chi định viết tên Dũng, nhưng tôi không dám chắc.",
+          "requiredEvidenceId": "D005"
         },
         {
-          "questionId": "BR03_2_HAI_3",
-          "caseNumber": 2,
-          "branchId": "BR03",
-          "questionText": "Anh có nhận thấy điều gì bất thường liên quan đến Bảo không?",
-          "answerText": "[TEST] Hải – BR03, vụ 2, câu 3. Nội dung lời khai sẽ được duyệt sau."
+          "questionId": "BR02_V4_D001",
+          "caseNumber": 4,
+          "branchId": "BR02",
+          "questionText": "Cậu nghe tiếng động lạ trong thư viện không?",
+          "answerText": "Không. Lúc tôi vào tìm Chi thì cô ấy đã nằm đó.",
+          "requiredEvidenceId": "D001"
         },
         {
-          "questionId": "BR03_2_HAI_4",
-          "caseNumber": 2,
-          "branchId": "BR03",
-          "questionText": "Anh biết gì về mối quan hệ giữa Bảo và An?",
-          "answerText": "[TEST] Hải – BR03, vụ 2, câu 4. Nội dung lời khai sẽ được duyệt sau."
+          "questionId": "BR02_V4_D002",
+          "caseNumber": 4,
+          "branchId": "BR02",
+          "questionText": "Cậu nhận ra thanh kim loại này không?",
+          "answerText": "Hình như là đồ chặn sách trong phòng, nhưng tôi không biết ai cầm nó.",
+          "requiredEvidenceId": "D002"
         },
         {
-          "questionId": "BR03_2_HAI_5",
+          "questionId": "BR02_V4_D003",
+          "caseNumber": 4,
+          "branchId": "BR02",
+          "questionText": "Cậu biết Chi muốn tìm hiểu chuyện gì về An không?",
+          "answerText": "Gần đây Chi hay hỏi lại chuyện năm trước. Tôi không biết cô ấy tìm cụ thể cái gì.",
+          "requiredEvidenceId": "D003"
+        },
+        {
+          "questionId": "BR02_V4_D004",
+          "caseNumber": 4,
+          "branchId": "BR02",
+          "questionText": "Chi ngồi ở bàn có vết máu này từ lúc nào?",
+          "answerText": "Tôi không thấy Chi vào thư viện lúc nào. Đến khi đi tìm mới biết cô ấy ở đó.",
+          "requiredEvidenceId": "D004"
+        },
+        {
+          "questionId": "BR03_V1_MD01",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Trước khi phát hiện Minh, lúc đó đang ở đâu?",
+          "answerText": "Tôi có mặt ở nhà khi chị Giang trở về. Sau đó tôi ở khu sinh hoạt cùng mọi người và có lúc đi ra ngoài phòng."
+        },
+        {
+          "questionId": "BR03_V1_MD02",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Có quan hệ thế nào với Minh?",
+          "answerText": "Minh và An đều là bạn cùng câu lạc bộ. Bọn tôi thường gặp nhau trong các buổi sinh hoạt."
+        },
+        {
+          "questionId": "BR03_V1_MD03",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Lần cuối gặp hoặc nghe tin về Minh là khi nào?",
+          "answerText": "Tôi biết Minh còn ở trên phòng khi chuẩn bị bữa tối. Sau khi Chi kêu cứu, tôi mới biết chuyện và thử gọi cấp cứu."
+        },
+        {
+          "questionId": "BR03_V1_A005",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Cậu nhận ra địa điểm ghi trên mảnh giấy không?",
+          "answerText": "Tôi không nhớ rõ chuyện này. Tôi không có gì chắc chắn để nói thêm.",
+          "requiredEvidenceId": "A005"
+        },
+        {
+          "questionId": "BR03_V1_A002",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Khăn này có mùi lạ. Cậu thấy ai dùng nó chưa?",
+          "answerText": "Chưa, khăn kiểu này nhìn cái nào cũng giống nhau.",
+          "requiredEvidenceId": "A002"
+        },
+        {
+          "questionId": "BR03_V1_A004",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Minh có hẹn hôm nay. Cậu biết Minh hẹn ai không?",
+          "answerText": "Hôm nay cũng là ngày An mất một năm trước. Tôi vừa nghĩ đến chuyện đó, nhưng không biết Minh hẹn ai.",
+          "requiredEvidenceId": "A004"
+        },
+        {
+          "questionId": "BR03_V1_006",
+          "caseNumber": 1,
+          "branchId": "BR03",
+          "questionText": "Chuyện mất tiền quỹ hồi đó là thế nào?",
+          "answerText": "Tôi nghe nói quỹ bị thiếu tiền. Lúc đó ai cũng bàn tán, tôi cũng chẳng biết thực hư thế nào.",
+          "requiredEvidenceId": "A006",
+          "requiredStoryKey": "1|BR03|C1_CASE1_BR03_SPECIAL"
+        },
+        {
+          "questionId": "BR03_V2_MD01",
           "caseNumber": 2,
           "branchId": "BR03",
-          "questionText": "Anh đã gặp ai trước khi phát hiện Bảo?",
-          "answerText": "[TEST] Hải – BR03, vụ 2, câu 5. Nội dung lời khai sẽ được duyệt sau."
+          "questionText": "Sau vụ Minh, lịch trình di chuyển như thế nào?",
+          "answerText": "Tôi có về phòng rồi ra khu sinh hoạt. Tôi không nhớ chính xác giờ của từng lần đi lại."
+        },
+        {
+          "questionId": "BR03_V2_MD02",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Ai có thể xác nhận lịch trình vừa khai?",
+          "answerText": "Những ai gặp tôi ở khu sinh hoạt có thể xác nhận lúc đó. Tôi không có người đi cùng suốt buổi."
+        },
+        {
+          "questionId": "BR03_V2_MD03",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Biết gì về tranh chấp trong câu lạc bộ?",
+          "answerText": "Tôi từng nghe nhiều chuyện về An và kể lại cho người khác. Không phải chuyện nào tôi cũng tự chứng kiến."
+        },
+        {
+          "questionId": "BR03_V2_A005",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Cậu biết gì về địa điểm ghi trên giấy của Minh?",
+          "answerText": "Tôi không nhớ rõ chuyện này. Tôi không có gì chắc chắn để nói thêm.",
+          "requiredEvidenceId": "A005",
+          "followUpQuestionText": "Cậu có nhớ thêm gì về mảnh ghi chú này không?",
+          "followUpQuestionIds": [
+            "BR03_V1_A005"
+          ]
+        },
+        {
+          "questionId": "BR03_V2_B005",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Cậu nhận ra địa chỉ trên hóa đơn không?",
+          "answerText": "Tôi không nhớ rõ chuyện này. Tôi không có gì chắc chắn để nói thêm.",
+          "requiredEvidenceId": "B005"
+        },
+        {
+          "questionId": "BR03_V2_B001",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Trước đó Bảo có than mệt hay khó chịu không?",
+          "answerText": "Lúc gặp nó trước đó, tôi chẳng thấy nó có gì khác lạ.",
+          "requiredEvidenceId": "B001"
+        },
+        {
+          "questionId": "BR03_V2_B002",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Bảo có mang đồ vệ sinh riêng không?",
+          "answerText": "Bảo có túi đồ cá nhân, tôi không nhìn bên trong.",
+          "requiredEvidenceId": "B002"
+        },
+        {
+          "questionId": "BR03_V2_B003",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Cậu biết chiếc túi nhỏ này của ai không?",
+          "answerText": "Không. Tôi chưa từng thấy nó.",
+          "requiredEvidenceId": "B003"
+        },
+        {
+          "questionId": "BR03_V2_B004",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Lần cuối cậu thấy Bảo đeo đồng hồ là lúc nào?",
+          "answerText": "Lúc gặp nó trước đó tôi không để ý đồng hồ.",
+          "requiredEvidenceId": "B004"
+        },
+        {
+          "questionId": "BR03_V2_006",
+          "caseNumber": 2,
+          "branchId": "BR03",
+          "questionText": "Bảo từng làm ngơ với An và Dũng. Vì sao vậy?",
+          "answerText": "Tôi không biết An đã tìm Bảo. Còn chuyện Dũng thì... thôi, đừng nhắc nữa.",
+          "requiredEvidenceId": "B006",
+          "requiredStoryKey": "1|BR03|C1_CASE2_BR03_SPECIAL"
         }
       ]
     }

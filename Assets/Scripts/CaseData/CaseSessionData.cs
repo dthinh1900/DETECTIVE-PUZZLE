@@ -261,9 +261,17 @@ public static class CaseSessionData
         CorrectEvidenceData correct = branch.correctEvidence?.Find(
             x => x != null && x.itemId == itemId);
 
-        if (correct != null && !string.IsNullOrWhiteSpace(correct.killerInfo))
-            return correct.killerInfo;
+        // Đúng (kể cả xác đáng): chỉ dùng thông tin phân tích đã khai báo.
+        if (correct != null)
+            return string.IsNullOrWhiteSpace(correct.killerInfo)
+                ? item.description : correct.killerInfo;
 
-        return item.decoyDetail;
+        // Đặc biệt: decoyDetail đang chứa nội dung phân tích của tài liệu quá khứ.
+        if (string.Equals(branch.specialEvidenceId, itemId, StringComparison.OrdinalIgnoreCase))
+            return string.IsNullOrWhiteSpace(item.decoyDetail)
+                ? item.description : item.decoyDetail;
+
+        // Vật giả: giữ nguyên mô tả trước khi thu thập, không tiết lộ phân loại.
+        return item.description;
     }
 }

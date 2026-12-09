@@ -5,31 +5,31 @@
       "itemId": "C001",
       "itemName": "Ảnh vết thương",
       "description": "Ảnh ghi lại vết thương phía sau lưng Hải.",
-      "decoyDetail": "Vết thương khá gọn và nằm ở phía sau, có vẻ Hải đã bị đâm từ phía sau bằng vật sắc nhọn"
+      "decoyDetail": "Vết thương ở sau lưng khá gọn, có thể do một vật sắc nhọn gây ra."
     },
     {
       "itemId": "C002",
       "itemName": "Mảnh giấy hẹn gặp",
-      "description": "Mảnh giấy bị ướt và chỉ còn đọc được phần nội dung.",
-      "decoyDetail": "Mảnh giấy có đề cập đến 'hẹn gặp' và 'ở sân'."
+      "description": "Mảnh giấy bị ướt, chỉ còn đọc được một phần nội dung.",
+      "decoyDetail": "Trên giấy còn đọc được hai cụm từ “hẹn gặp” và “ở sân”."
     },
     {
       "itemId": "C003",
       "itemName": "Con dao dính bùn",
       "description": "Một con dao dính bùn được tìm thấy gần hiện trường.",
-      "decoyDetail": "Một con dao dính máu, đây chắc chắn là hung khí. Nhưng không có dấu vân tay."
+      "decoyDetail": "Con dao có dấu vết đáng ngờ, cần đối chiếu với vết thương để xác định có phải hung khí hay không."
     },
     {
       "itemId": "C004",
       "itemName": "Khăn tay",
       "description": "Chiếc khăn tay ẩm có mùi lạ.",
-      "decoyDetail": "Có vẻ nạn nhân đã bất tỉnh trước khi bị sát hại."
+      "decoyDetail": "Có khả năng nạn nhân đã mất ý thức trước khi tử vong."
     },
     {
       "itemId": "C005",
       "itemName": "Chiếc cúc áo",
       "description": "Một chiếc cúc áo bị đứt, được tìm thấy trong bàn tay đang nắm chặt của Hải.",
-      "decoyDetail": "Có vẻ là cúc áo của hung thủ."
+      "decoyDetail": "Chiếc cúc áo có thể liên quan đến người đã gặp Hải."
     },
     {
       "itemId": "C006",
@@ -64,8 +64,8 @@
     {
       "itemId": "C011",
       "itemName": "Bao thuốc lá",
-      "description": "Bao thuốc lá rỗng đã bị thấm nước.",
-      "decoyDetail": "Không có thông tin nhận dạng người sử dụng."
+      "description": "Bao thuốc lá rỗng đã ướt sũng.",
+      "decoyDetail": "Chưa có dấu hiệu nào giúp nhận ra người đã dùng nó."
     },
     {
       "itemId": "C012",
@@ -77,7 +77,7 @@
       "itemId": "C013",
       "itemName": "Chiếc lá dính bùn",
       "description": "Một chiếc lá lớn có dấu hiệu bị giẫm lên.",
-      "decoyDetail": "Không xác định được thời điểm bị giẫm."
+      "decoyDetail": "Chưa biết chiếc lá bị giẫm từ lúc nào."
     },
     {
       "itemId": "C014",
@@ -137,15 +137,15 @@
         },
         {
           "itemId": "C003",
-          "killerInfo": "Đặc điểm của con dao phù hợp với hung khí nghi vấn, cần đối chiếu với vết thương."
+          "killerInfo": "Con dao có thể liên quan đến vụ án, cần đối chiếu với vết thương."
         },
         {
           "itemId": "C004",
-          "killerInfo": "Chiếc khăn là manh mối về khả năng Hải bị suy giảm khả năng chống cự, không khẳng định Hải đã bất tỉnh."
+          "killerInfo": "Chiếc khăn là một manh mối đáng chú ý, nhưng chưa đủ để kết luận Hải đã bất tỉnh."
         },
         {
           "itemId": "C005",
-          "killerInfo": "Chiếc cúc trong tay Hải gợi ý đã có sự chống cự. Cần đối chiếu cúc áo với trang phục và lời khai của các nghi phạm."
+          "killerInfo": "Chiếc cúc trong tay Hải cùng loại với cúc trên áo khoác của Bảo."
         }
       ],
       "significantEvidenceId": "C005"
@@ -164,15 +164,15 @@
         },
         {
           "itemId": "C003",
-          "killerInfo": "Đặc điểm của con dao phù hợp với hung khí nghi vấn, cần đối chiếu với vết thương."
+          "killerInfo": "Con dao có thể liên quan đến vụ án, cần đối chiếu với vết thương."
         },
         {
           "itemId": "C004",
-          "killerInfo": "Chiếc khăn là manh mối về khả năng Hải bị suy giảm khả năng chống cự, không khẳng định Hải đã bất tỉnh."
+          "killerInfo": "Chiếc khăn là một manh mối đáng chú ý, nhưng chưa đủ để kết luận Hải đã bất tỉnh."
         },
         {
           "itemId": "C005",
-          "killerInfo": "Chiếc cúc trong tay Hải gợi ý đã có sự chống cự. Cần đối chiếu cúc áo với trang phục và lời khai của các nghi phạm."
+          "killerInfo": "Vật chứng cần được đối chiếu với những dấu vết khác và lời khai."
         }
       ],
       "significantEvidenceId": "C005"
@@ -191,15 +191,15 @@
         },
         {
           "itemId": "C003",
-          "killerInfo": "Đặc điểm của con dao phù hợp với hung khí nghi vấn, cần đối chiếu với vết thương."
+          "killerInfo": "Con dao có thể liên quan đến vụ án, cần đối chiếu với vết thương."
         },
         {
           "itemId": "C004",
-          "killerInfo": "Chiếc khăn là manh mối về khả năng Hải bị suy giảm khả năng chống cự, không khẳng định Hải đã bất tỉnh."
+          "killerInfo": "Chiếc khăn là một manh mối đáng chú ý, nhưng chưa đủ để kết luận Hải đã bất tỉnh."
         },
         {
           "itemId": "C005",
-          "killerInfo": "Chiếc cúc trong tay Hải gợi ý đã có sự chống cự. Cần đối chiếu cúc áo với trang phục và lời khai của các nghi phạm."
+          "killerInfo": "Chiếc cúc trong tay Hải cùng loại với cúc trên áo khoác của Chi."
         }
       ],
       "significantEvidenceId": "C005"

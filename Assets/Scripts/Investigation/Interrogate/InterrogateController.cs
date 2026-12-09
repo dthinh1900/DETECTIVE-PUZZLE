@@ -1,4 +1,4 @@
-﻿
+
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -89,9 +89,12 @@ public class InterrogateController : MonoBehaviour
         listCharacter.OnCharacterSelected += HandleCharacterSelected;
 
         // Khởi tạo dữ liệu câu hỏi
+        panelQues.OnQuestionAnswered += CloseQues;
+        panelQues.SetQuestionSelectionEnabled(false);
         panelQues.Initialize();
 
         // Initialize sẽ tự chọn nhân vật đầu tiên
+        listCharacter.SetCharacterSelectionEnabled(false);
         listCharacter.Initialize(currentChapterId);
 
         // Đăng ký nút
@@ -162,6 +165,9 @@ public class InterrogateController : MonoBehaviour
             character.characterId,
             character.isDead
         );
+
+        // Tự đóng danh sách bằng hiệu ứng trượt hiện có.
+        CloseCharacterList();
     }
 
     // Tìm ảnh theo chương và mã nhân vật
@@ -201,6 +207,7 @@ public class InterrogateController : MonoBehaviour
             return;
 
         isListOpen = true;
+        listCharacter.SetCharacterSelectionEnabled(true);
         UpdateCharacterListButtons();
 
         StopSlide(ref listSlideCoroutine);
@@ -217,6 +224,7 @@ public class InterrogateController : MonoBehaviour
             return;
 
         isListOpen = false;
+        listCharacter.SetCharacterSelectionEnabled(false);
         UpdateCharacterListButtons();
 
         StopSlide(ref listSlideCoroutine);
@@ -251,6 +259,7 @@ public class InterrogateController : MonoBehaviour
         }
 
         isQuestionOpen = true;
+        panelQues.SetQuestionSelectionEnabled(true);
 
         StopSlide(ref questionSlideCoroutine);
 
@@ -266,6 +275,7 @@ public class InterrogateController : MonoBehaviour
             return;
 
         isQuestionOpen = false;
+        panelQues.SetQuestionSelectionEnabled(false);
 
         StopSlide(ref questionSlideCoroutine);
 
@@ -343,11 +353,13 @@ public class InterrogateController : MonoBehaviour
     // Quay lại màn hình điều tra
     public void OnBack()
     {
-        SceneManager.LoadScene("Investigation");
+        SceneTransitionManager.Load("Investigation");
     }
 
     private void OnDestroy()
     {
+        if (panelQues != null)
+            panelQues.OnQuestionAnswered -= CloseQues;
         if (listCharacter != null)
             listCharacter.OnCharacterSelected -= HandleCharacterSelected;
 

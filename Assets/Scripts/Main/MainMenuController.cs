@@ -1,4 +1,6 @@
-﻿using UnityEngine;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -22,10 +24,18 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] private Button receiveInfoButton;
     [SerializeField] private Image secretInfoImage;
 
+    [Header("Thông báo Chơi tiếp")]
+    [SerializeField] private GameObject noSavePanel;
+    [SerializeField] private TMP_Text noSaveDescription;
+    [SerializeField] private Button noSaveContinueButton;
+
     private void Awake()
     {
         if (receiveInfoButton != null)
             receiveInfoButton.onClick.AddListener(OnClaimSecretInfo);
+        if (noSavePanel != null) noSavePanel.SetActive(false);
+        if (noSaveContinueButton != null)
+            noSaveContinueButton.onClick.AddListener(CloseNoSaveNotice);
         RefreshCollectionPanel();
     }
 
@@ -33,6 +43,8 @@ public class MainMenuController : MonoBehaviour
     {
         if (receiveInfoButton != null)
             receiveInfoButton.onClick.RemoveListener(OnClaimSecretInfo);
+        if (noSaveContinueButton != null)
+            noSaveContinueButton.onClick.RemoveListener(CloseNoSaveNotice);
     }
 
     public void OnNewGame()
@@ -42,20 +54,58 @@ public class MainMenuController : MonoBehaviour
         else
             Debug.LogWarning("[NEW GAME] Không tìm thấy GameManager; thời gian sẽ được reset khi chọn Chapter.");
 
-        SceneManager.LoadScene("ChapterSelect");
+        SceneTransitionManager.Load("ChapterSelect");
     }
 
     public void OnContinue()
     {
-        if (GameManager.Instance == null || !GameSaveManager.HasSave())
+        if (SceneTransitionManager.IsBusy || (noSavePanel != null && noSavePanel.activeSelf)) return;
+        // ContinueGame đọc và kiểm tra Save một lần; không cần HasSave() rồi đọc lại.
+        if (GameManager.Instance == null)
         {
-            Debug.LogWarning("[CONTINUE] Chưa có dữ liệu để tiếp tục.");
+            ShowNoSaveNotice("Không thể khôi phục lượt chơi trước.");
             return;
         }
-        if (!GameManager.Instance.ContinueGame()) Debug.LogError("[CONTINUE] Không thể khôi phục Save.");
+
+        if (!GameManager.Instance.ContinueGame(OnContinuePreparationFailed))
+            ShowNoSaveNotice("Không có dữ liệu về lượt chơi trước.");
     }
 
-    public void OnSettings() { if (settingPanel != null) settingPanel.SetActive(true); }
+    private void OnContinuePreparationFailed()
+    {
+        // Có thể được gọi sau khi Loading đã hủy. Không hiển thị ở Scene khác.
+        if (this == null || !isActiveAndEnabled || SceneManager.GetActiveScene().name != "MainMenu") return;
+        ShowNoSaveNotice("Không thể khôi phục lượt chơi trước.\nDữ liệu hoặc tài nguyên không phù hợp.");
+    }
+
+    private void ShowNoSaveNotice(string message)
+    {
+        if (noSavePanel == null || noSaveContinueButton == null)
+        {
+            Debug.LogWarning("[CONTINUE] " + message);
+            return;
+        }
+
+        if (noSaveDescription != null) noSaveDescription.text = message;
+        noSavePanel.transform.SetAsLastSibling();
+        noSavePanel.SetActive(true);
+        if (EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(noSaveContinueButton.gameObject);
+    }
+
+    private void CloseNoSaveNotice()
+    {
+        if (noSavePanel != null) noSavePanel.SetActive(false);
+        if (EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(null);
+    }
+
+    public void OnSettings()
+    {
+        if (settingPanel == null) return;
+        AudioSettings.Bind(settingPanel);
+        settingPanel.SetActive(true);
+    }
     public void OnHowToPlay() { if (guidePanel != null) guidePanel.SetActive(true); }
 
     public void OnCollection()
@@ -96,7 +146,7 @@ public class MainMenuController : MonoBehaviour
         }
         string name = CollectionProgress.HasBadge(chapterId, branchId)
             ? "C" + chapterId + "_" + branchId : "Badge_Locked";
-        Sprite sprite = Resources.Load<Sprite>("Collection/Badges/" + name);
+        Sprite sprite = GameResourceCache.Load<Sprite>("Collection/Badges/" + name);
         if (sprite == null)
         {
             Debug.LogError("[COLLECTION] Khong tim thay Sprite: " + name);

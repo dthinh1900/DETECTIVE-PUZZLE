@@ -56,14 +56,14 @@ public class ChapterDefinition
     public static ChapterDefinition Load(int chapterId, bool requirePlayable = false)
     {
         if (chapterId <= 0) return null;
-        TextAsset json = Resources.Load<TextAsset>("ChapterConfig/Chapter" + chapterId);
+        TextAsset json = GameResourceCache.Load<TextAsset>("ChapterConfig/Chapter" + chapterId);
         if (json == null)
         {
             Debug.LogError("[CHAPTER CONFIG] Không tìm thấy Resources/ChapterConfig/Chapter" + chapterId + ".json");
             return null;
         }
 
-        ChapterDefinition config = JsonUtility.FromJson<ChapterDefinition>(json.text);
+        ChapterDefinition config = GameResourceCache.ReadOnlyJson<ChapterDefinition>(json);
         if (config == null || config.chapterId != chapterId)
         {
             Debug.LogError("[CHAPTER CONFIG] JSON Chapter" + chapterId + " không hợp lệ hoặc chapterId không khớp.");

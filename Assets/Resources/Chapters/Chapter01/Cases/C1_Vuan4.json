@@ -94,7 +94,7 @@
     {
       "itemId": "D016",
       "itemName": "Gối tựa sofa",
-      "description": "Một chiếc gối tựa nằm lệch khỏi vị trí ban đầu.",
+      "description": "Một chiếc gối tựa nằm lệch trên ghế.",
       "decoyDetail": "Chưa phát hiện dấu vết bất thường trên gối."
     },
     {
@@ -133,7 +133,7 @@
         },
         {
           "itemId": "D002",
-          "killerInfo": "Những vết xước bất thường trên băng từ cho thấy cuộn băng có liên quan đến diễn biến vụ án."
+          "killerInfo": "Những vết xước lạ trên cuộn băng là dấu vết cần kiểm tra thêm."
         },
         {
           "itemId": "D003",
@@ -145,7 +145,7 @@
         },
         {
           "itemId": "D005",
-          "killerInfo": "Điện thoại lưu bản ghi âm cuộc hội thoại cuối cùng giữa Dũng và Bảo."
+          "killerInfo": "Điện thoại lưu đoạn ghi âm cuộc nói chuyện cuối cùng của Dũng, trong đó có một giọng nói rất giống Bảo. Dũng nói chuyện của An không phải chỉ do mình, còn người kia nhắc đến những gì An đã phải chịu. Đoạn ghi âm bị ngắt."
         }
       ],
       "significantEvidenceId": "D005"
@@ -160,7 +160,7 @@
         },
         {
           "itemId": "D002",
-          "killerInfo": "Những vết xước bất thường trên băng từ cho thấy cuộn băng có liên quan đến diễn biến vụ án."
+          "killerInfo": "Những vết xước lạ trên cuộn băng là dấu vết cần kiểm tra thêm."
         },
         {
           "itemId": "D003",
@@ -172,7 +172,7 @@
         },
         {
           "itemId": "D005",
-          "killerInfo": "Dữ liệu tạm thời, chưa áp dụng cho hiện trường Dũng vì Dũng là hung thủ trong nhánh này."
+          "killerInfo": "Vật chứng cần được đối chiếu với những dấu vết khác và lời khai."
         }
       ],
       "significantEvidenceId": "D005"
@@ -187,7 +187,7 @@
         },
         {
           "itemId": "D002",
-          "killerInfo": "Những vết xước bất thường trên băng từ cho thấy cuộn băng có liên quan đến diễn biến vụ án."
+          "killerInfo": "Những vết xước lạ trên cuộn băng là dấu vết cần kiểm tra thêm."
         },
         {
           "itemId": "D003",
@@ -199,7 +199,7 @@
         },
         {
           "itemId": "D005",
-          "killerInfo": "Điện thoại lưu bản ghi âm cuộc hội thoại cuối cùng giữa Dũng và Chi."
+          "killerInfo": "Vật chứng cần được đối chiếu với những dấu vết khác và lời khai."
         }
       ],
       "significantEvidenceId": "D005"

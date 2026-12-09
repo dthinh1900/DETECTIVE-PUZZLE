@@ -9,7 +9,7 @@ using UnityEngine.Events;
 /// <summary>
 /// Điều khiển màn hình suy luận cuối cùng.
 /// Dữ liệu nghi phạm, vật chứng, động cơ và đáp án được đọc từ Deduction JSON.
-/// UI được tạo thủ công trong Scene Deduction bằng 3 TMP_Dropdown xếp dọc.
+/// UI dùng 3 TMP_Dropdown gốc cùng Template và BG được thiết kế trong Scene.
 /// </summary>
 public class DeductionController : MonoBehaviour
 {
@@ -17,6 +17,13 @@ public class DeductionController : MonoBehaviour
     [SerializeField] private GameObject winPanel;
     [SerializeField] private GameObject losePanel;
     [SerializeField] private GameObject deductionChoicesPanel;
+
+    [Header("Thông báo suy luận sai")]
+    [SerializeField] private GameObject wrongDeductionPanel;
+    [SerializeField] private TMP_Text wrongDeductionDescription;
+    [SerializeField] private Button continueAfterWrongButton;
+    private bool wrongNoticeOpen;
+    private bool resumeAfterNotice;
 
     [Header("Ba khu vực lựa chọn (xếp dọc trong Unity)")]
     [SerializeField] private TMP_Dropdown suspectDropdown;
@@ -40,6 +47,7 @@ public class DeductionController : MonoBehaviour
     private bool IsMandatory => GameManager.Instance != null && GameManager.Instance.IsMandatoryDeduction;
     private bool isGameOver;
     private bool deductionDataReady;
+    private bool hasAnyCorrectEvidence;
     private string deductionDataError;
     private int chapterId;
     private DeductionBranchData selectedBranchData;
@@ -61,6 +69,9 @@ public class DeductionController : MonoBehaviour
     {
         isGameOver = false;
         ResolveSceneReferences();
+        if (wrongDeductionPanel != null) wrongDeductionPanel.SetActive(false);
+        if (continueAfterWrongButton != null)
+            continueAfterWrongButton.onClick.AddListener(CloseWrongDeductionNotice);
 
         // Win/Lose Panel đã được chuyển sang MainStory. Deduction chỉ còn xử lý lựa chọn suy luận.
         if (deductionChoicesPanel != null) deductionChoicesPanel.SetActive(true);
@@ -76,6 +87,7 @@ public class DeductionController : MonoBehaviour
         chapterId = GameManager.Instance.SelectedChapter;
         LoadDeductionData();
         BuildChoiceOptions();
+        if (IsMandatory) hasAnyCorrectEvidence = HasAnyCollectedCorrectEvidence();
         ValidateLoadedAnswerOptions();
         PopulateSelectionDropdowns();
         BindDropdownEvents();
@@ -84,7 +96,7 @@ public class DeductionController : MonoBehaviour
         {
             // Không có bất kỳ vật chứng đúng nào: kết thúc ngay.
             // Chỉ áp dụng khi đã tải được cấu hình của nhánh hiện tại.
-            if (selectedBranchData != null && evidenceOptions.Count == 0)
+            if (selectedBranchData != null && !hasAnyCorrectEvidence)
             {
                 isGameOver = true;
                 SetSubmitInteractable(false);
@@ -140,14 +152,17 @@ public class DeductionController : MonoBehaviour
         if (mandatoryTimerText == null) return;
         int seconds = Mathf.Max(0, Mathf.CeilToInt(remaining));
         mandatoryTimerText.text = "SUY LUẬN CUỐI  " + (seconds / 60).ToString("00") + ":" + (seconds % 60).ToString("00");
-        if (evidenceOptions.Count == 0) mandatoryTimerText.text += "\nThiếu vật chứng đúng.";
+        if (!hasAnyCorrectEvidence) mandatoryTimerText.text += "\nThiếu vật chứng đúng.";
         mandatoryTimerText.color = seconds <= 10 ? new Color(1f, 0.35f, 0.3f) : new Color(1f, 0.78f, 0.28f);
     }
 
     private void OnDestroy()
     {
+        if (continueAfterWrongButton != null)
+            continueAfterWrongButton.onClick.RemoveListener(CloseWrongDeductionNotice);
         if (GameManager.Instance != null)
             GameManager.Instance.OnTimerUpdated -= UpdateMandatoryTimer;
+        if (evidenceGrayMaterial != null) Destroy(evidenceGrayMaterial);
     }
 
     private void ResolveSceneReferences()
@@ -252,7 +267,7 @@ public class DeductionController : MonoBehaviour
     public void BackToMainMenu()
     {
         if (IsMandatory) return;
-        SceneManager.LoadScene("MainMenu");
+        SceneTransitionManager.Load("MainMenu");
     }
 
     public void StartChapter2()
@@ -275,7 +290,7 @@ public class DeductionController : MonoBehaviour
             return;
         }
 
-        TextAsset json = Resources.Load<TextAsset>(config.deductionResourcePath);
+        TextAsset json = GameResourceCache.Load<TextAsset>(config.deductionResourcePath);
         if (json == null)
         {
             SetDataError("Không tìm thấy Deduction JSON: " + config.deductionResourcePath);
@@ -338,7 +353,7 @@ public class DeductionController : MonoBehaviour
         for (int caseNumber = 1; caseNumber <= config.investigationCaseCount; caseNumber++)
         {
             string path = config.GetInvestigationResourcePath(caseNumber, branchId);
-            TextAsset json = string.IsNullOrWhiteSpace(path) ? null : Resources.Load<TextAsset>(path);
+            TextAsset json = string.IsNullOrWhiteSpace(path) ? null : GameResourceCache.Load<TextAsset>(path);
             if (json == null)
             {
                 Debug.LogError("[DEDUCTION] Không tìm thấy dữ liệu hiện trường: " + path);
@@ -357,6 +372,13 @@ public class DeductionController : MonoBehaviour
         return result;
     }
 
+    private bool HasAnyCollectedCorrectEvidence()
+    {
+        HashSet<string> correctIds = GetAllCorrectEvidenceIds();
+        return GameSessionData.GetCollectedEvidence().Exists(e =>
+            e != null && !string.IsNullOrWhiteSpace(e.evidenceId) && correctIds.Contains(e.evidenceId.Trim()));
+    }
+
     private void BuildChoiceOptions()
     {
         suspectOptions.Clear();
@@ -369,6 +391,7 @@ public class DeductionController : MonoBehaviour
         if (suspectIds == null || suspectIds.Count == 0)
             suspectIds = CharacterDataRepository.GetCharacterIds(chapterId);
 
+        var cleared = ChapterTwoSuspects.GetCleared(chapterId);
         HashSet<string> seenSuspects = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (string id in suspectIds)
         {
@@ -379,7 +402,7 @@ public class DeductionController : MonoBehaviour
             }
 
             // Chỉ hiển thị nghi phạm còn sống trong phiên chơi hiện tại.
-            if (GameSessionData.IsCharacterDead(chapterId, id))
+            if (cleared.Contains(id) || GameSessionData.IsCharacterDead(chapterId, id))
             {
                 Debug.Log("[DEDUCTION] Ẩn nghi phạm đã chết: " + id);
                 continue;
@@ -402,21 +425,16 @@ public class DeductionController : MonoBehaviour
             });
         }
 
-        // 2. Suy luận thường: giữ danh sách xác đáng như cũ.
-        // Suy luận bắt buộc: hiển thị mọi vật chứng đúng đã thu thập.
+        // Chapter 1: mọi vật chứng đã thu thập đều là lựa chọn, không tiết lộ phân loại.
         List<CollectedEvidenceInfo> collected = GameSessionData.GetCollectedEvidence();
-        HashSet<string> seenEvidence = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        HashSet<string> correctEvidenceSet = IsMandatory
-            ? GetAllCorrectEvidenceIds()
-            : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        if (!IsMandatory && selectedBranchData.correctEvidenceIds != null)
+        collected.Sort((a, b) =>
         {
-            foreach (string correctId in selectedBranchData.correctEvidenceIds)
-            {
-                if (!string.IsNullOrWhiteSpace(correctId))
-                    correctEvidenceSet.Add(correctId.Trim());
-            }
-        }
+            if (a == null) return b == null ? 0 : 1;
+            if (b == null) return -1;
+            int order = a.caseNumber.CompareTo(b.caseNumber);
+            return order != 0 ? order : string.Compare(a.evidenceId, b.evidenceId, StringComparison.OrdinalIgnoreCase);
+        });
+        HashSet<string> seenEvidence = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
         foreach (CollectedEvidenceInfo evidence in collected)
         {
@@ -424,15 +442,18 @@ public class DeductionController : MonoBehaviour
                 !seenEvidence.Add(evidence.evidenceId.Trim()))
                 continue;
 
-            // Không đưa vật chứng nhiễu hoặc vật chứng của Branch khác vào Dropdown.
-            if (!correctEvidenceSet.Contains(evidence.evidenceId.Trim()))
-                continue;
-
-            // Nếu JSON có khai báo evidenceOptionIds thì tiếp tục áp dụng giới hạn đó.
-            if (!IsMandatory && selectedBranchData.evidenceOptionIds != null && selectedBranchData.evidenceOptionIds.Count > 0 &&
-                !selectedBranchData.evidenceOptionIds.Exists(id =>
-                    string.Equals(id, evidence.evidenceId, StringComparison.OrdinalIgnoreCase)))
-                continue;
+            // Giữ quy tắc dữ liệu cũ cho các chương khác.
+            if (chapterId != 1 && chapterId != 2)
+            {
+                if (selectedBranchData.correctEvidenceIds == null ||
+                    !selectedBranchData.correctEvidenceIds.Exists(id =>
+                        string.Equals(id, evidence.evidenceId, StringComparison.OrdinalIgnoreCase)))
+                    continue;
+                if (selectedBranchData.evidenceOptionIds != null && selectedBranchData.evidenceOptionIds.Count > 0 &&
+                    !selectedBranchData.evidenceOptionIds.Exists(id =>
+                        string.Equals(id, evidence.evidenceId, StringComparison.OrdinalIgnoreCase)))
+                    continue;
+            }
 
             Sprite evidenceSprite = evidence.evidenceImage != null
                 ? evidence.evidenceImage
@@ -462,7 +483,7 @@ public class DeductionController : MonoBehaviour
 
                 Sprite motiveSprite = string.IsNullOrWhiteSpace(motive.imageResourcePath)
                     ? null
-                    : Resources.Load<Sprite>(motive.imageResourcePath.Trim());
+                    : GameResourceCache.Load<Sprite>(motive.imageResourcePath.Trim());
 
                 motiveOptions.Add(new ChoiceOption
                 {
@@ -508,17 +529,6 @@ public class DeductionController : MonoBehaviour
         {
             SetDataError("Deduction JSON chưa cấu hình correctEvidenceIds.");
             Debug.LogError("[DEDUCTION] Chưa cấu hình correctEvidenceIds cho " + selectedBranchData.branchId + ".");
-            return;
-        }
-
-        bool hasCollectedCorrectEvidence = evidenceOptions.Exists(option =>
-            selectedBranchData.correctEvidenceIds.Exists(id =>
-                string.Equals(id, option.id, StringComparison.OrdinalIgnoreCase)));
-        // Ở lượt cuối, có vật chứng đúng là đủ để được đưa ra lựa chọn.
-        // Đáp án thắng vẫn kiểm tra correctEvidenceIds trong SubmitFinalDeduction.
-        if (!IsMandatory && !hasCollectedCorrectEvidence)
-        {
-            SetDataError("Bạn chưa thu thập được vật chứng cần thiết để chứng minh kết luận. Hãy quay lại điều tra.");
             return;
         }
 
@@ -588,6 +598,239 @@ public class DeductionController : MonoBehaviour
         dropdown.value = 0;
         dropdown.RefreshShownValue();
         dropdown.interactable = options != null && options.Count > 0;
+        dropdown.enabled = true;
+        if (dropdown == evidenceDropdown) ApplyEvidenceDisabledVisual();
+    }
+
+
+    // TMP_Dropdown của Unity tự tạo Dropdown List, Item, Toggle và Blocker.
+    // Chỉ căn lại danh sách đã được Unity tạo; không Instantiate/AddComponent UI.
+    private readonly Dictionary<TMP_Dropdown, RectTransform> styledLists =
+        new Dictionary<TMP_Dropdown, RectTransform>();
+    private Material evidenceGrayMaterial;
+    private static readonly Color RowGoldLight = new Color32(250, 230, 188, 255);
+    private static readonly Color RowGoldDark = new Color32(240, 213, 161, 255);
+    private static readonly Color RowGoldSelected = new Color32(225, 190, 125, 255);
+    private const float NativePopupInset = 8f;
+
+    private void LateUpdate()
+    {
+        StyleNativeDropdown(suspectDropdown);
+        StyleNativeDropdown(evidenceDropdown);
+        StyleNativeDropdown(motiveDropdown);
+    }
+
+    private void ApplyEvidenceDisabledVisual()
+    {
+        if (evidenceDropdown == null || evidenceDropdown.interactable) return;
+        Shader shader = GameResourceCache.Load<Shader>("UI/DropdownGrayscale");
+        if (shader != null && shader.isSupported)
+        {
+            evidenceGrayMaterial = new Material(shader);
+            foreach (Image image in evidenceDropdown.GetComponentsInChildren<Image>(true))
+            {
+                if (evidenceDropdown.template != null &&
+                    (image.transform == evidenceDropdown.template ||
+                     image.transform.IsChildOf(evidenceDropdown.template)))
+                    continue;
+                image.material = evidenceGrayMaterial;
+            }
+        }
+        else
+        {
+            // Fallback if the existing shader is not available on the target.
+            if (evidenceDropdown.targetGraphic != null)
+                evidenceDropdown.targetGraphic.color = new Color32(120, 125, 145, 255);
+            Transform arrow = evidenceDropdown.transform.Find("Arrow");
+            Image arrowImage = arrow != null ? arrow.GetComponent<Image>() : null;
+            if (arrowImage != null) arrowImage.color = new Color32(128, 128, 128, 255);
+        }
+        if (evidenceDropdown.captionText != null)
+            evidenceDropdown.captionText.color = new Color32(75, 75, 75, 255);
+    }
+
+    private void StyleNativeDropdown(TMP_Dropdown dropdown)
+    {
+        if (dropdown == null || dropdown.template == null) return;
+
+        // The stock TMP_Dropdown creates this child synchronously on Show().
+        RectTransform list = dropdown.transform.Find("Dropdown List") as RectTransform;
+        if (list == null || !list.gameObject.activeInHierarchy)
+        {
+            styledLists.Remove(dropdown);
+            return;
+        }
+        if (styledLists.TryGetValue(dropdown, out RectTransform styled) && styled == list)
+            return;
+
+        ScrollRect scroll = list.GetComponent<ScrollRect>();
+        RectTransform field = dropdown.transform as RectTransform;
+        Canvas canvas = dropdown.GetComponentInParent<Canvas>();
+        RectTransform root = canvas != null ? canvas.rootCanvas.transform as RectTransform : null;
+        if (scroll == null || scroll.content == null || scroll.viewport == null ||
+            field == null || root == null) return;
+
+        // The inactive source item may still exist until Unity's deferred Destroy.
+        // Only process active Toggle items created by TMP, preserving their order
+        // and onValueChanged listeners.
+        List<RectTransform> rows = new List<RectTransform>();
+        foreach (Transform child in scroll.content)
+        {
+            if (child.gameObject.activeSelf && child is RectTransform row &&
+                child.GetComponent<Toggle>() != null)
+                rows.Add(row);
+        }
+        if (rows.Count != dropdown.options.Count || rows.Count == 0) return;
+
+        Toggle templateToggle = dropdown.itemText != null
+            ? dropdown.itemText.GetComponentInParent<Toggle>(true) : null;
+        RectTransform templateItem = templateToggle != null ? templateToggle.transform as RectTransform : null;
+        float rowHeight = templateItem != null ? templateItem.rect.height : 30f;
+        rowHeight = Mathf.Max(24f, rowHeight);
+        float contentHeight = rows.Count * rowHeight;
+        float padding = NativePopupInset;
+        float desiredHeight = contentHeight + 2f * padding;
+
+        // Work in the original field's local coordinates, so CanvasScaler and
+        // the existing scale of 2.3 are respected.
+        Vector3[] canvasCorners = new Vector3[4];
+        root.GetWorldCorners(canvasCorners);
+        float low = float.PositiveInfinity;
+        float high = float.NegativeInfinity;
+        for (int i = 0; i < canvasCorners.Length; i++)
+        {
+            float y = field.InverseTransformPoint(canvasCorners[i]).y;
+            low = Mathf.Min(low, y);
+            high = Mathf.Max(high, y);
+        }
+        low += 3f;
+        high -= 3f;
+        if (high <= low) return;
+
+        // Use the canvas, not the authored Template height, as the limit.
+        // Prefer a downward opening that covers the field. If the list would
+        // extend past the bottom edge, shift it upward just enough to fit.
+        float available = high - low;
+        float height = Mathf.Min(desiredHeight, available);
+        if (height <= 2f * padding) return;
+        // Show complete rows initially whenever at least one row fits.
+        float wholeRows = Mathf.Floor((height - 2f * padding) / rowHeight);
+        if (wholeRows >= 1f) height = wholeRows * rowHeight + 2f * padding;
+
+        bool needsScroll = contentHeight > height - 2f * padding + 0.01f;
+        float top = Mathf.Clamp(field.rect.yMax, low + height, high);
+        list.anchorMin = list.anchorMax = new Vector2(0f, 1f);
+        list.pivot = new Vector2(0f, 1f);
+        list.localScale = Vector3.one;
+        list.sizeDelta = new Vector2(field.rect.width, height);
+        list.anchoredPosition = new Vector2(0f, top - field.rect.yMax);
+
+        // Preserve the authored Sliced BG, including its scale and visual insets.
+        // Only compensate its unscaled size for the runtime popup size change.
+        RectTransform bg = list.Find("BG") as RectTransform;
+        RectTransform authoredBg = dropdown.template.Find("BG") as RectTransform;
+        if (bg != null && authoredBg != null)
+            ResizeAuthoredDropdownBackground(bg, authoredBg, dropdown.template, list);
+
+        // The transparent frame must follow the BG exactly, including scale.
+        // Its Image is decorative: never let it intercept clicks or wheel input.
+        RectTransform khung = list.Find("Khung") as RectTransform;
+        if (khung != null)
+        {
+            RectTransform frameReference = authoredBg != null
+                ? authoredBg : dropdown.template.Find("Khung") as RectTransform;
+            if (frameReference != null)
+                ResizeAuthoredDropdownBackground(khung, frameReference, dropdown.template, list);
+            Image frameImage = khung.GetComponent<Image>();
+            if (frameImage != null) frameImage.raycastTarget = false;
+        }
+
+        RectTransform viewport = scroll.viewport;
+        // Scrolling remains enabled, but no visible scrollbar or reserved gutter.
+        StretchNativeRect(viewport, padding, padding, padding, padding);
+        RectTransform content = scroll.content;
+        content.anchorMin = new Vector2(0f, 1f);
+        content.anchorMax = new Vector2(1f, 1f);
+        content.pivot = new Vector2(0.5f, 1f);
+        content.anchoredPosition = Vector2.zero;
+        content.sizeDelta = new Vector2(0f, contentHeight);
+
+        for (int i = 0; i < rows.Count; i++)
+        {
+            RectTransform row = rows[i];
+            row.anchorMin = new Vector2(0f, 1f);
+            row.anchorMax = new Vector2(1f, 1f);
+            row.pivot = new Vector2(0.5f, 1f);
+            row.anchoredPosition = new Vector2(0f, -i * rowHeight);
+            row.sizeDelta = new Vector2(0f, rowHeight);
+
+            Toggle toggle = row.GetComponent<Toggle>();
+            Image background = toggle != null ? toggle.targetGraphic as Image : null;
+            if (background != null)
+                background.color = i == dropdown.value ? RowGoldSelected
+                    : (i % 2 == 0 ? RowGoldDark : RowGoldLight);
+        }
+
+        scroll.horizontal = false;
+        scroll.vertical = needsScroll;
+        scroll.movementType = ScrollRect.MovementType.Clamped;
+        scroll.inertia = false;
+        // Keep the authored Scrollbar in the Scene, but never show it.
+        Scrollbar hiddenBar = scroll.verticalScrollbar;
+        scroll.verticalScrollbar = null;
+        if (hiddenBar != null) hiddenBar.gameObject.SetActive(false);
+        Transform barObject = list.Find("Scrollbar");
+        if (barObject != null) barObject.gameObject.SetActive(false);
+        scroll.scrollSensitivity = rowHeight;
+
+        Canvas.ForceUpdateCanvases();
+        scroll.StopMovement();
+        float visibleHeight = height - 2f * padding;
+        float travel = Mathf.Max(0f, contentHeight - visibleHeight);
+        // Keep the current choice visible when reopening a long list.
+        float selectedOffset = Mathf.Clamp((dropdown.value + 1) * rowHeight - visibleHeight, 0f, travel);
+        scroll.verticalNormalizedPosition = travel > 0f ? 1f - selectedOffset / travel : 1f;
+        styledLists[dropdown] = list;
+    }
+
+    private static void ResizeAuthoredDropdownBackground(RectTransform bg,
+        RectTransform authoredBg, RectTransform authoredTemplate, RectTransform popup)
+    {
+        // Template/BG in Deduction uses centered pivots and stretch anchors.
+        // Keep the scale (e.g. 0.3) so the Sliced sprite border retains its thickness.
+        bg.anchorMin = authoredBg.anchorMin;
+        bg.anchorMax = authoredBg.anchorMax;
+        bg.pivot = authoredBg.pivot;
+        bg.localScale = authoredBg.localScale;
+        bg.localRotation = authoredBg.localRotation;
+        bg.anchoredPosition3D = authoredBg.anchoredPosition3D;
+
+        Vector2 parentChange = popup.rect.size - authoredTemplate.rect.size;
+        Vector2 anchorSpan = authoredBg.anchorMax - authoredBg.anchorMin;
+        Vector3 scale = authoredBg.localScale;
+        float sx = Mathf.Abs(scale.x);
+        float sy = Mathf.Abs(scale.y);
+        if (sx < 0.0001f || sy < 0.0001f)
+        {
+            bg.sizeDelta = authoredBg.sizeDelta;
+            return;
+        }
+
+        // A parent size change of d needs an unscaled BG change of d/scale.
+        // Subtract the change already supplied by its stretch anchors.
+        bg.sizeDelta = authoredBg.sizeDelta + new Vector2(
+            parentChange.x * (1f / sx - anchorSpan.x),
+            parentChange.y * (1f / sy - anchorSpan.y));
+    }
+
+    private static void StretchNativeRect(RectTransform rect, float left, float right, float top, float bottom)
+    {
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.localScale = Vector3.one;
+        rect.offsetMin = new Vector2(left, bottom);
+        rect.offsetMax = new Vector2(-right, -top);
     }
 
     private void BindDropdownEvents()
@@ -650,12 +893,12 @@ public class DeductionController : MonoBehaviour
             !string.IsNullOrWhiteSpace(GetSelectedId(suspectDropdown, suspectOptions)) &&
             !string.IsNullOrWhiteSpace(GetSelectedId(evidenceDropdown, evidenceOptions)) &&
             !string.IsNullOrWhiteSpace(GetSelectedId(motiveDropdown, motiveOptions));
-        submitButton.interactable = !isGameOver && deductionDataReady && hasAllSelections;
+        submitButton.interactable = !isGameOver && !wrongNoticeOpen && deductionDataReady && hasAllSelections;
     }
 
     public void SubmitFinalDeduction()
     {
-        if (isGameOver) return;
+        if (isGameOver || wrongNoticeOpen || SceneTransitionManager.IsBusy) return;
         if (IsMandatory && GameManager.Instance.RemainingTime <= 0f)
         {
             isGameOver = true;
@@ -694,12 +937,19 @@ public class DeductionController : MonoBehaviour
 
         if (suspectCorrect && evidenceCorrect && motiveCorrect)
         {
+            AudioManager.PlayEffect("SFX_Correct");
             isGameOver = true;
-            if (GameManager.Instance != null) GameManager.Instance.WinImmediatelyFromFinalDeduction();
+            if (GameManager.Instance != null)
+            {
+                ChoiceOption selectedEvidence = evidenceOptions.Find(option => string.Equals(option.id, evidenceId, StringComparison.OrdinalIgnoreCase));
+                GameManager.Instance.WinImmediatelyFromFinalDeduction(selectedEvidence != null ? selectedEvidence.label : null);
+            }
             return;
         }
 
-        // Ở các lượt thông thường, suy luận sai chỉ giảm 50% thời gian còn lại.
+        AudioManager.PlayEffect("SFX_Wrong");
+
+        // Ở các lượt thông thường, suy luận sai giảm mốc thời gian cả chương.
         // Chỉ lượt cuối sau MainStory mới kết thúc game và hiện Lose Panel.
         if (IsMandatory)
         {
@@ -709,14 +959,56 @@ public class DeductionController : MonoBehaviour
         }
         if (GameManager.Instance != null && !GameManager.Instance.IsFinalChancePending)
         {
-            GameManager.Instance.ApplyWrongDeductionPenalty();
-            SetFeedback("Suy luận chưa chính xác. Thời gian còn lại đã giảm một nửa. Hãy thử lại.");
+            GameManager gm = GameManager.Instance;
+            float beforeLimit = gm.MaxTimerPerStageSeconds;
+            gm.ApplyWrongDeductionPenalty();
+            ShowWrongDeductionNotice(beforeLimit, gm.MaxTimerPerStageSeconds, gm.RemainingTime);
             UpdateSubmitButton();
             return;
         }
 
         isGameOver = true;
         if (GameManager.Instance != null) GameManager.Instance.LoseImmediately();
+    }
+
+    private void ShowWrongDeductionNotice(float beforeLimit, float afterLimit, float remaining)
+    {
+        if (wrongDeductionPanel == null || continueAfterWrongButton == null)
+        {
+            SetFeedback("Suy luận chưa chính xác. Mốc thời gian cả chương: " + FormatNoticeTime(afterLimit));
+            return;
+        }
+        wrongNoticeOpen = true;
+        GameManager gm = GameManager.Instance;
+        resumeAfterNotice = gm != null && gm.IsTimerRunning;
+        if (resumeAfterNotice) gm.PauseAndSaveTimer();
+
+        if (wrongDeductionDescription != null)
+            wrongDeductionDescription.text = "Suy luận chưa chính xác.\n"
+                + (beforeLimit > afterLimit
+                    ? "Mốc thời gian: " + FormatNoticeTime(beforeLimit) + " xuống " + FormatNoticeTime(afterLimit)
+                    : "Mốc thời gian vẫn là " + FormatNoticeTime(afterLimit))
+                + "\nÁp dụng đến hết chương. Còn lại: " + FormatNoticeTime(remaining);
+        wrongDeductionPanel.transform.SetAsLastSibling();
+        wrongDeductionPanel.SetActive(true);
+        if (UnityEngine.EventSystems.EventSystem.current != null)
+            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(continueAfterWrongButton.gameObject);
+    }
+
+    private void CloseWrongDeductionNotice()
+    {
+        if (!wrongNoticeOpen) return;
+        wrongNoticeOpen = false;
+        if (wrongDeductionPanel != null) wrongDeductionPanel.SetActive(false);
+        if (resumeAfterNotice && GameManager.Instance != null) GameManager.Instance.ResumeTimer();
+        resumeAfterNotice = false;
+        UpdateSubmitButton();
+    }
+
+    private static string FormatNoticeTime(float seconds)
+    {
+        int s = Mathf.Max(0, Mathf.CeilToInt(seconds));
+        return (s / 60).ToString("00") + ":" + (s % 60).ToString("00");
     }
 
     // Giữ tương thích với OnClick cũ của BTN_Chot trong Deduction.unity.
@@ -727,7 +1019,7 @@ public class DeductionController : MonoBehaviour
 
     public void BackToInvestigation()
     {
-        if (isGameOver || IsMandatory) return;
+        if (isGameOver || wrongNoticeOpen || IsMandatory) return;
 
         if (GameManager.Instance != null)
         {
@@ -737,7 +1029,7 @@ public class DeductionController : MonoBehaviour
             GameManager.Instance.SaveGame("Investigation");
         }
 
-        SceneManager.LoadScene("Investigation");
+        SceneTransitionManager.Load("Investigation");
     }
 
     private void SetSubmitInteractable(bool interactable)

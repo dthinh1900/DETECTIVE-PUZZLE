@@ -1,109 +1,74 @@
 {
   "characters": [
     {
-      "characterId": "BAO",
-      "characterName": "Bảo",
-      "characterDescription": "Tôi tên là Bảo. Tôi là bạn thân của nạn nhân và hiện đang làm nhân viên thiết kế đồ họa.",
+      "characterId": "LAM",
+      "characterName": "Lâm",
+      "characterDescription": "28 tuổi. Kiến trúc sư, em trai của Yến. Trầm tính, luôn muốn làm rõ cái chết của chị.",
       "isDead": false,
-      "portraitResourcePath": "CharacterPortraits/Chapter2/BAO"
+      "portraitResourcePath": "GameImages/C2/Characters/CHAR_001"
     },
     {
-      "characterId": "CHI",
-      "characterName": "Chi",
-      "characterDescription": "Tôi tên là Chi. Tôi là sinh viên năm cuối ngành Công nghệ thông tin.",
+      "characterId": "VY",
+      "characterName": "Vy",
+      "characterDescription": "27 tuổi. Cựu kế toán dự án. Thận trọng, từng bị ép ký chứng từ sai.",
       "isDead": false,
-      "portraitResourcePath": "CharacterPortraits/Chapter2/CHI"
+      "portraitResourcePath": "GameImages/C2/Characters/CHAR_002"
     },
     {
-      "characterId": "DUNG",
-      "characterName": "Dũng",
-      "characterDescription": "Tôi tên là Dũng. Tôi làm quản lý tại một khách sạn và đã quen nạn nhân nhiều năm.",
+      "characterId": "QUAN",
+      "characterName": "Quân",
+      "characterDescription": "32 tuổi. Kiểm toán viên. Nói năng mạch lạc, từng rà soát hồ sơ dự án.",
       "isDead": false,
-      "portraitResourcePath": "CharacterPortraits/Chapter2/DUNG"
+      "portraitResourcePath": "GameImages/C2/Characters/CHAR_003"
     },
     {
-      "characterId": "GIANG",
-      "characterName": "Giang",
-      "characterDescription": "Tôi tên là Giang. Tôi là bác sĩ tại một bệnh viện tư nhân.",
+      "characterId": "TUAN",
+      "characterName": "Tuấn",
+      "characterDescription": "35 tuổi. Quản lý công trình. Thẳng tính, từng phụ trách dự án xảy ra tai nạn.",
       "isDead": false,
-      "portraitResourcePath": "CharacterPortraits/Chapter2/GIANG"
+      "portraitResourcePath": "GameImages/C2/Characters/CHAR_004"
     },
     {
-      "characterId": "HAI",
-      "characterName": "Hải",
-      "characterDescription": "Tôi tên là Hải. Tôi là chủ một cửa hàng kinh doanh đồ cổ.",
+      "characterId": "HANH",
+      "characterName": "Hạnh",
+      "characterDescription": "34 tuổi. Trưởng phòng hành chính. Quyết đoán, chịu trách nhiệm lưu trữ hồ sơ.",
       "isDead": false,
-      "portraitResourcePath": "CharacterPortraits/Chapter2/HAI"
+      "portraitResourcePath": "GameImages/C2/Characters/CHAR_005"
     },
     {
-      "characterId": "ANH",
-      "characterName": "Anh",
-      "characterDescription": "Tôi tên là Anh. Tôi là em họ của nạn nhân và hiện đang học ngành Luật.",
+      "characterId": "PHUC",
+      "characterName": "Phúc",
+      "characterDescription": "30 tuổi. Trưởng bộ phận an ninh. Nắm rõ lịch ra vào tòa nhà.",
       "isDead": false,
-      "portraitResourcePath": "CharacterPortraits/Chapter2/ANH"
+      "portraitResourcePath": "GameImages/C2/Characters/CHAR_006"
     },
     {
-      "characterId": "BINH",
-      "characterName": "Bình",
-      "characterDescription": "Tôi tên là Bình. Tôi làm kỹ thuật viên sửa chữa thiết bị điện tử.",
+      "characterId": "MAI",
+      "characterName": "Mai",
+      "characterDescription": "25 tuổi. Phóng viên. Theo đuổi hồ sơ vụ tai nạn trong ba năm qua.",
       "isDead": false,
-      "portraitResourcePath": "CharacterPortraits/Chapter2/BINH"
+      "portraitResourcePath": "GameImages/C2/Characters/CHAR_007"
     },
     {
-      "characterId": "CUONG",
-      "characterName": "Cường",
-      "characterDescription": "Tôi tên là Cường. Tôi là nhân viên bảo vệ tại khu nhà nơi xảy ra vụ án.",
+      "characterId": "KHOA",
+      "characterName": "Khoa",
+      "characterDescription": "26 tuổi. Kỹ thuật viên IT. Từng hỗ trợ khôi phục dữ liệu dự án.",
       "isDead": false,
-      "portraitResourcePath": "CharacterPortraits/Chapter2/CUONG"
-    },
-    {
-      "characterId": "DUC",
-      "characterName": "Đức",
-      "characterDescription": "Tôi tên là Đức. Tôi là phóng viên chuyên viết về các vụ án hình sự.",
-      "isDead": false,
-      "portraitResourcePath": "CharacterPortraits/Chapter2/DUC"
-    },
-    {
-      "characterId": "HUNG",
-      "characterName": "Hùng",
-      "characterDescription": "Tôi tên là Hùng. Tôi làm đầu bếp tại một nhà hàng trong thành phố.",
-      "isDead": false,
-      "portraitResourcePath": "CharacterPortraits/Chapter2/HUNG"
-    },
-    {
-      "characterId": "LAN",
-      "characterName": "Lan",
-      "characterDescription": "Tôi tên là Lan. Tôi là giáo viên dạy Văn tại một trường trung học.",
-      "isDead": false,
-      "portraitResourcePath": "CharacterPortraits/Chapter2/LAN"
+      "portraitResourcePath": "GameImages/C2/Characters/CHAR_008"
     },
     {
       "characterId": "LINH",
       "characterName": "Linh",
-      "characterDescription": "Tôi tên là Linh. Tôi là nhân viên kế toán của công ty nơi nạn nhân từng làm việc.",
+      "characterDescription": "29 tuổi. Bác sĩ, bạn thân của Yến. Từng nghe Yến kể về áp lực ở công ty.",
       "isDead": false,
-      "portraitResourcePath": "CharacterPortraits/Chapter2/LINH"
+      "portraitResourcePath": "GameImages/C2/Characters/CHAR_009"
     },
     {
-      "characterId": "MINH",
-      "characterName": "Minh",
-      "characterDescription": "Tôi tên là Minh. Tôi là kiến trúc sư và từng tham gia thiết kế căn nhà xảy ra vụ án.",
+      "characterId": "SON",
+      "characterName": "Sơn",
+      "characterDescription": "42 tuổi. Cố vấn pháp lý. Từng xử lý các thủ tục sau vụ tai nạn.",
       "isDead": false,
-      "portraitResourcePath": "CharacterPortraits/Chapter2/MINH"
-    },
-    {
-      "characterId": "NAM",
-      "characterName": "Nam",
-      "characterDescription": "Tôi tên là Nam. Tôi là sinh viên ngành Tâm lý học và có quen biết với nạn nhân.",
-      "isDead": false,
-      "portraitResourcePath": "CharacterPortraits/Chapter2/NAM"
-    },
-    {
-      "characterId": "PHUONG",
-      "characterName": "Phương",
-      "characterDescription": "Tôi tên là Phương. Tôi làm nhân viên lễ tân và là người cuối cùng tiếp xúc với nạn nhân tại khách sạn.",
-      "isDead": false,
-      "portraitResourcePath": "CharacterPortraits/Chapter2/PHUONG"
+      "portraitResourcePath": "GameImages/C2/Characters/CHAR_010"
     }
   ]
 }

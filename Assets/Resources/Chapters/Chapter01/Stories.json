@@ -6,45 +6,91 @@
       "stories": [
         {
           "storyId": "C1_CASE1_BR01_SPECIAL",
-          "title": "Vụ án 1 - Story đặc biệt",
+          "title": "Vụ 1 – Lá thư chưa gửi",
           "storyType": "special",
           "requiredEvidenceId": "A006",
           "requiredEvidenceCount": 1,
           "candidateEvidenceIds": [],
-          "statementUpdates": [
-            {
-              "characterId": "BAO",
-              "question": "Anh đã ở đâu khi vụ án xảy ra?",
-              "answer": "[TEST] Tôi nói mình ở phòng khách, nhưng thực ra đã đi xuống khu bếp lấy nước. Tôi không muốn mọi người biết vì lúc đó tôi nghe thấy tiếng động lạ."
-            }
-          ],
+          "statementUpdates": [],
           "dialogues": [
             {
               "speaker": "Thịnh",
-              "text": "Mọi người đã trở về nhà nghỉ và đang chuẩn bị cho buổi tối. Mình nên để ý những chuyện xảy ra lúc đó.",
-              "backgroundIndex": 0,
-              "backgroundId": "BG_Story1",
-              "speakerCharacterId": "THINH"
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Minh",
+              "text": "Một lá thư viết dở của Minh. Người nhận là An. Có lẽ những dòng này sẽ giúp mình hiểu chuyện năm trước.",
+              "backgroundIndex": -1
             },
             {
-              "speaker": "Bảo",
-              "text": "Mọi người cứ nghỉ ngơi đi. Tôi sẽ kiểm tra lại đồ đạc.",
-              "backgroundIndex": -1,
-              "speakerCharacterId": "BAO"
+              "speaker": "An",
+              "speakerCharacterId": "AN",
+              "backgroundId": "BG_Past_CLB",
+              "text": "Minh, cậu xem lại sổ quỹ giúp tôi được không? Tôi không lấy số tiền đó.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Minh",
+              "speakerCharacterId": "MINH",
+              "backgroundId": "BG_Past_CLB",
+              "text": "Tôi biết. Tôi đã xem lại giấy tờ rồi nhưng không có bằng chứng chưng minh cậu trong sạch.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "An",
+              "speakerCharacterId": "AN",
+              "backgroundId": "BG_Past_CLB",
+              "text": "Vậy cậu nói giúp tôi với mọi người được không? Giờ ai cũng nghĩ tôi là kẻ ăn cắp.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Minh",
+              "speakerCharacterId": "MINH",
+              "backgroundId": "BG_Past_CLB",
+              "text": "An, cho tôi thêm chút thời gian tìm bằng chứng. Giờ tôi mà nói ra thì mọi chuyện sẽ rối hơn mất.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "An",
+              "speakerCharacterId": "AN",
+              "backgroundId": "BG_Past_CLB",
+              "text": "Vậy sao, cảm ơn cậu.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Minh",
+              "speakerCharacterId": "MINH",
+              "backgroundId": "BG_Past_CLB",
+              "text": "... Tôi xin lỗi. Giờ tôi chưa giúp cậu được.",
+              "backgroundIndex": -1
             },
             {
               "speaker": "Thịnh",
-              "text": "Có điều gì đó không ổn. Mình cần quan sát kỹ hơn.",
-              "backgroundIndex": 1,
-              "backgroundId": "BG_Story2",
-              "speakerCharacterId": "THINH"
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Minh",
+              "text": "Trong thư, Minh viết lời xin lỗi dành cho An có vẻ chưa kịp gửi thì An đã tự tử",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Minh",
+              "text": "Việc không có bằng chứng nghe thật vô lý, khi chỉ cần công khai sổ sách là được.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Minh",
+              "text": "Chỉ có thể là Minh bị đe dọa hoặc đã bị mua chuộc thôi. Mình phải tìm hiểu vì sao.",
+              "backgroundIndex": -1
             }
           ],
-          "caseNumber": 1
+          "caseNumber": 1,
+          "previewImageId": "StoryPreview_Minh_special",
+          "summary": "Minh biết An không lấy tiền quỹ, nhưng vẫn im lặng khi mọi người nghi ngờ An. Lá thư viết dở cho thấy Minh rất day dứt về chuyện đó."
         },
         {
           "storyId": "C1_CASE1_BR01_NORMAL",
-          "title": "Vụ án 1 - Story thường",
+          "title": "Vụ 1 – Cuộc gặp cuối của Minh",
           "storyType": "normal",
           "requiredEvidenceId": "",
           "requiredEvidenceCount": 3,
@@ -62,59 +108,151 @@
             {
               "speaker": "Thịnh",
               "speakerCharacterId": "THINH",
-              "text": "[TEST] Những vật chứng thu được cho thấy cái chết của Minh có nhiều điểm bất thường. Mình cần đối chiếu với lời khai của mọi người. Nội dung Story chính thức sẽ bổ sung ở mục 3.7.",
-              "backgroundIndex": 0,
-              "backgroundId": "BG_Explore_Minh"
+              "backgroundId": "BG_Explore_Minh",
+              "text": "Dựa vào những gì tìm được ở hiện trường, mình thử hình dung chuyện đã xảy ra với Minh.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Minh",
+              "text": "Có lẽ Minh đang sắp xếp đồ đạc trong phòng thì nghe thấy tiếng gõ cửa.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Minh",
+              "speakerCharacterId": "MINH",
+              "backgroundId": "BG_Recon_Minh",
+              "text": "Ai đấy? Chờ tôi một chút, tôi ra ngay.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Recon_Minh",
+              "text": "Minh mở cửa. Có thể cậu ấy đã bị tấn công bất ngờ và không kịp phản ứng.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Recon_Fade",
+              "text": "Cũng có khả năng Minh đã bị làm cho bất tỉnh.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Recon_Fade",
+              "text": "Vết kim ở cổ khiến mình nghi Minh đã bị đầu độc. Nhưng chỉ nhìn vết thương thì chưa thể biết được đó là chất gì.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Minh",
+              "text": "Khi Chi phát hiện Minh, hung thủ đã rời đi. Tại hiện trường còn một phong thư chứa mật mã.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Minh",
+              "text": "Nếu giả thuyết này đúng, Minh đã không có cơ hội chống trả. Mình vẫn cần thêm manh mối để xác định hung thủ.",
+              "backgroundIndex": -1
             }
           ],
-          "caseNumber": 1
+          "caseNumber": 1,
+          "previewImageId": "StoryPreview_Minh_normal",
+          "summary": "Minh có thể đang ở trong phòng thì có người đến. Vết thương ở cổ và các dấu vết tại hiện trường cho thấy cậu ấy có thể đã bị tấn công bất ngờ. Chưa đủ căn cứ để xác định hung thủ hay loại chất độc."
         },
         {
           "storyId": "C1_CASE2_BR01_SPECIAL",
-          "title": "Vụ án 2 - Story đặc biệt",
+          "title": "Vụ 2 – Sự im lặng của người chủ nhiệm",
           "storyType": "special",
           "requiredEvidenceId": "B006",
           "requiredEvidenceCount": 1,
           "candidateEvidenceIds": [],
-          "statementUpdates": [
-            {
-              "characterId": "BAO",
-              "question": "[TEST] Thông tin bổ sung về Giang?",
-              "answer": "[TEST] Lời khai bổ sung sau Story."
-            }
-          ],
+          "statementUpdates": [],
           "dialogues": [
             {
               "speaker": "Thịnh",
-              "text": "Đây là nhật ký của Giang. Có lẽ bên trong còn những chuyện mà cô ấy chưa từng kể với mọi người.",
-              "backgroundIndex": 0,
               "speakerCharacterId": "THINH",
-              "backgroundId": "BG_Explore_Giang"
+              "backgroundId": "BG_Explore_Giang",
+              "text": "Đây là nhật ký của chị Giang, có đoạn viết về thời còn làm chủ nhiệm câu lạc bộ.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "An",
+              "speakerCharacterId": "AN",
+              "backgroundId": "BG_Past_CLB",
+              "text": "Chị Giang, em nghe mọi người nói em lấy tiền quỹ. Chị có thể kiểm tra lại giúp em không?",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Giang",
+              "speakerCharacterId": "GIANG",
+              "backgroundId": "BG_Past_CLB",
+              "text": "Chị đang xem lại. Em cứ để chị giải quyết, đừng nói thêm với mọi người lúc này.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "An",
+              "speakerCharacterId": "AN",
+              "backgroundId": "BG_Past_CLB",
+              "text": "Nhưng họ không chịu nghe em. Chỉ cần chị nói rõ là em không lấy tiền thôi mà.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Giang",
+              "speakerCharacterId": "GIANG",
+              "backgroundId": "BG_Past_CLB",
+              "text": "Chị không thể nói gì khi chưa có bằng chứng được. Em về trước đi.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Minh",
+              "speakerCharacterId": "MINH",
+              "backgroundId": "BG_Past_CLB",
+              "text": "Chị Giang, em xem sổ rồi. Chuyện thiếu quỹ không phải do An.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Giang",
+              "speakerCharacterId": "GIANG",
+              "backgroundId": "BG_Past_CLB",
+              "text": "Chị biết. Nhưng em đừng làm lớn chuyện. Chị sẽ tự giải quyết.",
+              "backgroundIndex": -1
             },
             {
               "speaker": "Thịnh",
-              "text": "Những ghi chép về An cho thấy chuyện xảy ra năm đó vẫn khiến Giang bận lòng.",
-              "backgroundIndex": -1,
-              "speakerCharacterId": "THINH"
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Giang",
+              "text": "Trong nhật ký, Giang viết: “Quỹ thiếu tiền là do mình quản lý không tốt. An không lấy tiền. Minh đã biết chuyện và muốn nói ra.”",
+              "backgroundIndex": -1
             },
             {
               "speaker": "Thịnh",
-              "text": "Liệu những chuyện trong quá khứ có liên quan đến cái chết của Minh và Giang không?",
-              "backgroundIndex": -1,
-              "speakerCharacterId": "THINH"
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Giang",
+              "text": "“Mình bảo Minh im lặng vì sợ ảnh hưởng đến câu lạc bộ và bản thân. Lúc đó mình chẳng nghĩ đến những gì An phải chịu.”",
+              "backgroundIndex": -1
             },
             {
               "speaker": "Thịnh",
-              "text": "Mình cần hỏi lại những người còn sống về An. Chưa thể kết luận chỉ dựa vào cuốn nhật ký này.",
-              "backgroundIndex": -1,
-              "speakerCharacterId": "THINH"
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Giang",
+              "text": "Giang từng là người An trông cậy để được minh oan. Chị ấy biết sự thật nhưng lại giữ kín, khiến An tiếp tục bị nghi ngờ.",
+              "backgroundIndex": -1
             }
           ],
-          "caseNumber": 2
+          "caseNumber": 2,
+          "previewImageId": "StoryPreview_Giang_special",
+          "summary": "Giang từng là chủ nhiệm câu lạc bộ. Chị biết sự thật về khoản tiền quỹ bị thiếu nhưng lại ép Minh im lặng, khiến An không được minh oan."
         },
         {
           "storyId": "C1_CASE2_BR01_NORMAL",
-          "title": "Vụ án 2 - Story thường",
+          "title": "Vụ 2 – Sự cố không đơn thuần là mất điện",
           "storyType": "normal",
           "requiredEvidenceId": "",
           "requiredEvidenceCount": 3,
@@ -131,60 +269,159 @@
           "dialogues": [
             {
               "speaker": "Thịnh",
-              "text": "Những dấu vết trong nhà kho có điểm bất thường. Mình không nghĩ sự cố mất điện đơn thuần là do mưa bão.",
-              "backgroundIndex": 0,
               "speakerCharacterId": "THINH",
-              "backgroundId": "BG_Explore_Giang"
+              "backgroundId": "BG_Explore_Giang",
+              "text": "Nhà nghỉ mất điện, chị Giang xuống kho kiểm tra rồi không trở lại. Có dấu hiệu chị ấy bị điện giật.",
+              "backgroundIndex": -1
             },
             {
               "speaker": "Thịnh",
-              "text": "Có khả năng việc mất điện đã được sắp đặt từ trước. Nếu vậy, chứng cứ ngoại phạm lúc mất điện chưa chắc đã đáng tin.",
-              "backgroundIndex": -1,
-              "speakerCharacterId": "THINH"
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Giang",
+              "text": "Mình thử hình dung lại chuyện đã xảy ra. Vẫn chưa biết ai đứng sau sự cố này.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Giang",
+              "speakerCharacterId": "GIANG",
+              "backgroundId": "BG_Blackout",
+              "text": "Lại mất điện rồi. Mọi người cứ ở đây, chị xuống kiểm tra một lát.",
+              "backgroundIndex": -1
             },
             {
               "speaker": "Thịnh",
-              "text": "Mình cần xem xét những vật chứng còn lại và đối chiếu với lời khai của từng người.",
-              "backgroundIndex": -1,
-              "speakerCharacterId": "THINH"
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Blackout",
+              "text": "Chị đợi tôi đi cùng.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Giang",
+              "speakerCharacterId": "GIANG",
+              "backgroundId": "BG_Blackout",
+              "text": "Không sao đâu, chị quen chỗ đó rồi.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Giang",
+              "speakerCharacterId": "GIANG",
+              "backgroundId": "BG_Recon_Giang",
+              "text": "Sao hôm nay lại xảy ra chuyện thế này nhỉ?",
+              "backgroundIndex": -1
             },
             {
               "speaker": "Thịnh",
-              "text": "Trước khi có thêm bằng chứng, mình chưa thể xác định ai đã thực hiện việc này.",
-              "backgroundIndex": -1,
-              "speakerCharacterId": "THINH"
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Recon_Fade",
+              "text": "Có lẽ đây không phải một sự cố mất điện bình thường. Chị Giang có dấu hiệu bị điện giật, nhưng không ai tận mắt chứng kiến toàn bộ chuyện xảy ra.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Giang",
+              "text": "Có điện trở lại mà chị ấy vẫn chưa lên. Khi mọi người xuống kho thì đã quá muộn.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Giang",
+              "text": "Mình phải tìm xem ai có liên quan đến những dấu vết trong kho. Chỉ biết người đó quen nhà kho thì chưa thể buộc tội được.",
+              "backgroundIndex": -1
             }
           ],
-          "caseNumber": 2
+          "caseNumber": 2,
+          "previewImageId": "StoryPreview_Giang_normal",
+          "summary": "Khi mất điện, Giang xuống nhà kho kiểm tra. Những dấu vết tại hiện trường cho thấy vụ điện giật có thể không phải tai nạn, nhưng chưa rõ ai đứng sau."
         },
         {
           "storyId": "C1_CASE3_BR01_SPECIAL",
-          "title": "Vụ án 3 - Story đặc biệt",
+          "title": "Vụ 3 – Một lời đồn, nhiều người tin",
           "storyType": "special",
           "requiredEvidenceId": "C006",
           "requiredEvidenceCount": 1,
           "candidateEvidenceIds": [],
-          "statementUpdates": [
-            {
-              "characterId": "BAO",
-              "question": "[TEST] Thông tin bổ sung về Hải?",
-              "answer": "[TEST] Lời khai bổ sung sau Story."
-            }
-          ],
+          "statementUpdates": [],
           "dialogues": [
             {
               "speaker": "Thịnh",
               "speakerCharacterId": "THINH",
-              "text": "[TEST] Story special của Hải – vụ 3. Nội dung chính thức sẽ bổ sung ở mục 3.7.",
-              "backgroundIndex": 0,
-              "backgroundId": "BG_Explore_Hai"
+              "backgroundId": "BG_Explore_Hai",
+              "text": "Đây là bản in tin nhắn cũ của các thành viên câu lạc bộ. Họ đang nhắc đến An và chuyện mất tiền quỹ.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Past_Chat",
+              "text": "Hải (tin nhắn): “Nghe nói quỹ thiếu tiền. Dạo này An đang cần tiền lắm. Chắc nó lấy để trả nợ đấy.”",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Past_Chat",
+              "text": "Bảo (tin nhắn): “Mày có chắc không?”",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Past_Chat",
+              "text": "Hải (tin nhắn): “Tao đoán thế thôi, nhưng nghe cũng có lý mà.”",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Past_Chat",
+              "text": "Chi (tin nhắn): “Nếu thật thì An phải tự giải thích đi.”",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "An",
+              "speakerCharacterId": "AN",
+              "backgroundId": "BG_Past_SchoolHall",
+              "text": "Hải, cậu nói với mọi người là tôi lấy tiền à? Cậu có bằng chứng gì không?",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Hải",
+              "speakerCharacterId": "HAI",
+              "backgroundId": "BG_Past_SchoolHall",
+              "text": "Tôi chỉ nói là có thể thôi. Ai ngờ mọi người lại tin như thế.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "An",
+              "speakerCharacterId": "AN",
+              "backgroundId": "BG_Past_SchoolHall",
+              "text": "Cậu nói thế nên giờ ai cũng coi tôi là kẻ ăn cắp. Cậu giải thích lại với họ giúp tôi đi.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Hải",
+              "speakerCharacterId": "HAI",
+              "backgroundId": "BG_Past_SchoolHall",
+              "text": "Thôi, nếu cậu không lấy thì tự giải thích đi. Tôi không muốn rắc rối nữa.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Hai",
+              "text": "Hải chỉ suy đoán mà đã đem chuyện kể cho cả nhóm. Đến khi mọi người hiểu lầm An, cậu ấy cũng chẳng lên tiếng giải thích. Có lẽ cả nhóm không muốn nhắc lại chuyện này.",
+              "backgroundIndex": -1
             }
           ],
-          "caseNumber": 3
+          "caseNumber": 3,
+          "previewImageId": "StoryPreview_Hai_special",
+          "summary": "Hải từng lan truyền lời đồn An lấy tiền quỹ dù không có bằng chứng. Lời đồn làm An bị xa lánh."
         },
         {
           "storyId": "C1_CASE3_BR01_NORMAL",
-          "title": "Vụ án 3 - Story thường",
+          "title": "Vụ 3 – Cuộc hẹn giữa trời mưa",
           "storyType": "normal",
           "requiredEvidenceId": "",
           "requiredEvidenceCount": 3,
@@ -201,12 +438,63 @@
             {
               "speaker": "Thịnh",
               "speakerCharacterId": "THINH",
-              "text": "[TEST] Story normal của Hải – vụ 3. Nội dung chính thức sẽ bổ sung ở mục 3.7.",
-              "backgroundIndex": 0,
-              "backgroundId": "BG_Explore_Hai"
+              "backgroundId": "BG_Explore_Hai",
+              "text": "Hải được phát hiện ngoài sân. Vết thương ở lưng cho thấy có thể cậu ấy không chỉ bị ngã.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Hai",
+              "text": "Tại sao Hải lại ra ngoài giữa lúc mưa to thế này? Có lẽ ai đó đã hẹn cậu ấy ra nói chuyện về quá khứ.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Hải",
+              "speakerCharacterId": "HAI",
+              "backgroundId": "BG_Recon_Hai",
+              "text": "Trời mưa thế này mà còn hẹn gặp... Có chuyện gì nói nhanh đi.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Bóng đen",
+              "speakerCharacterId": "SHADOW",
+              "backgroundId": "BG_Recon_Hai",
+              "text": "Cậu còn nhớ những chuyện về An không?",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Hải",
+              "speakerCharacterId": "HAI",
+              "backgroundId": "BG_Recon_Hai",
+              "text": "Sao tự nhiên lại lôi chuyện đó ra? Chuyện đã qua lâu rồi mà.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Recon_Fade",
+              "text": "Nếu giả thuyết này đúng, Hải đã bị tấn công bất ngờ và tử vong. Mình vẫn chưa biết người gặp Hải là ai.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Hai",
+              "text": "Trời mưa lớn khiến nhiều dấu vết khó nhận ra. Mình phải đối chiếu những gì còn sót lại với lời khai của mọi người.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Hai",
+              "text": "Mình cần biết ai có thể khiến Hải đồng ý ra gặp. Chưa thể coi một mâu thuẫn trong quá khứ là đủ để buộc tội.",
+              "backgroundIndex": -1
             }
           ],
-          "caseNumber": 3
+          "caseNumber": 3,
+          "previewImageId": "StoryPreview_Hai_normal",
+          "summary": "Hải tử vong ngoài sân giữa trời mưa. Những dấu vết cho thấy cậu ấy có thể đã bị tấn công. Thịnh nghi Hải ra ngoài gặp ai đó, nhưng chưa biết là ai."
         }
       ]
     },
@@ -215,45 +503,91 @@
       "stories": [
         {
           "storyId": "C1_CASE1_BR02_SPECIAL",
-          "title": "Vụ án 1 - Story đặc biệt",
+          "title": "Vụ 1 – Lá thư chưa gửi",
           "storyType": "special",
           "requiredEvidenceId": "A006",
           "requiredEvidenceCount": 1,
           "candidateEvidenceIds": [],
-          "statementUpdates": [
-            {
-              "characterId": "HAI",
-              "question": "Anh có từng nhìn thấy chiếc đồng hồ này trước đây không?",
-              "answer": "[TEST] Tôi từng thấy chiếc đồng hồ này trong một buổi gặp mặt. Người đeo nó có vẻ rất vội vàng khi rời đi."
-            }
-          ],
+          "statementUpdates": [],
           "dialogues": [
             {
               "speaker": "Thịnh",
-              "text": "Mọi người đã trở về nhà nghỉ và đang chuẩn bị cho buổi tối. Mình nên để ý những chuyện xảy ra lúc đó.",
-              "backgroundIndex": 0,
-              "backgroundId": "BG_Story1",
-              "speakerCharacterId": "THINH"
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Minh",
+              "text": "Một lá thư viết dở của Minh. Người nhận là An. Có lẽ những dòng này sẽ giúp mình hiểu chuyện năm trước.",
+              "backgroundIndex": -1
             },
             {
-              "speaker": "Bảo",
-              "text": "Mọi người cứ nghỉ ngơi đi. Tôi sẽ kiểm tra lại đồ đạc.",
-              "backgroundIndex": -1,
-              "speakerCharacterId": "BAO"
+              "speaker": "An",
+              "speakerCharacterId": "AN",
+              "backgroundId": "BG_Past_CLB",
+              "text": "Minh, cậu xem lại sổ quỹ giúp tôi được không? Tôi không lấy số tiền đó.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Minh",
+              "speakerCharacterId": "MINH",
+              "backgroundId": "BG_Past_CLB",
+              "text": "Tôi biết. Tôi đã xem lại giấy tờ rồi.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "An",
+              "speakerCharacterId": "AN",
+              "backgroundId": "BG_Past_CLB",
+              "text": "Vậy cậu nói giúp tôi với mọi người được không? Giờ ai cũng nghĩ tôi là kẻ ăn cắp.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Minh",
+              "speakerCharacterId": "MINH",
+              "backgroundId": "BG_Past_CLB",
+              "text": "An, cho tôi thêm chút thời gian. Giờ tôi mà nói ra thì mọi chuyện sẽ rối hơn mất.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "An",
+              "speakerCharacterId": "AN",
+              "backgroundId": "BG_Past_CLB",
+              "text": "Tôi chỉ muốn mọi người biết sự thật thôi, Minh ạ.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Minh",
+              "speakerCharacterId": "MINH",
+              "backgroundId": "BG_Past_CLB",
+              "text": "... Tôi xin lỗi. Giờ tôi chưa giúp cậu được.",
+              "backgroundIndex": -1
             },
             {
               "speaker": "Thịnh",
-              "text": "Có điều gì đó không ổn. Mình cần quan sát kỹ hơn.",
-              "backgroundIndex": 1,
-              "backgroundId": "BG_Story2",
-              "speakerCharacterId": "THINH"
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Minh",
+              "text": "Trong thư, Minh viết: “An, chuyện tiền quỹ năm ấy không phải do cậu làm. Tôi biết, nhưng lúc đó tôi không dám nói. Tôi đã để mọi người hiểu lầm cậu.”",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Minh",
+              "text": "“Tôi cứ nghĩ rồi mọi chuyện sẽ qua. Giờ nghĩ lại, tôi vẫn thấy có lỗi.”",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Minh",
+              "text": "Minh là bạn của An và biết An bị oan. Nhưng khi An cần người lên tiếng, Minh đã im lặng. Mình phải tìm hiểu vì sao.",
+              "backgroundIndex": -1
             }
           ],
-          "caseNumber": 1
+          "caseNumber": 1,
+          "previewImageId": "StoryPreview_Minh_special",
+          "summary": "Minh biết An không lấy tiền quỹ, nhưng vẫn im lặng khi mọi người nghi ngờ An. Lá thư viết dở cho thấy Minh rất day dứt về chuyện đó."
         },
         {
           "storyId": "C1_CASE1_BR02_NORMAL",
-          "title": "Vụ án 1 - Story thường",
+          "title": "Vụ 1 – Cuộc gặp cuối của Minh",
           "storyType": "normal",
           "requiredEvidenceId": "",
           "requiredEvidenceCount": 3,
@@ -271,41 +605,151 @@
             {
               "speaker": "Thịnh",
               "speakerCharacterId": "THINH",
-              "text": "[TEST] Những vật chứng thu được cho thấy cái chết của Minh có nhiều điểm bất thường. Mình cần đối chiếu với lời khai của mọi người. Nội dung Story chính thức sẽ bổ sung ở mục 3.7.",
-              "backgroundIndex": 0,
-              "backgroundId": "BG_Explore_Minh"
+              "backgroundId": "BG_Explore_Minh",
+              "text": "Dựa vào những gì tìm được ở hiện trường, mình thử hình dung chuyện đã xảy ra với Minh.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Minh",
+              "text": "Có lẽ Minh đang sắp xếp đồ đạc trong phòng thì nghe thấy tiếng gõ cửa.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Minh",
+              "speakerCharacterId": "MINH",
+              "backgroundId": "BG_Recon_Minh",
+              "text": "Ai đấy? Chờ tôi một chút, tôi ra ngay.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Recon_Minh",
+              "text": "Minh mở cửa. Có thể cậu ấy đã bị tấn công bất ngờ và không kịp phản ứng.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Recon_Fade",
+              "text": "Cũng có khả năng Minh đã bị làm cho bất tỉnh.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Recon_Fade",
+              "text": "Vết kim ở cổ khiến mình nghi Minh đã bị đầu độc. Nhưng chỉ nhìn vết thương thì chưa thể biết được đó là chất gì.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Minh",
+              "text": "Khi Chi phát hiện Minh, hung thủ đã rời đi. Tại hiện trường còn một phong thư chứa mật mã.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Minh",
+              "text": "Nếu giả thuyết này đúng, Minh đã không có cơ hội chống trả. Mình vẫn cần thêm manh mối để xác định hung thủ.",
+              "backgroundIndex": -1
             }
           ],
-          "caseNumber": 1
+          "caseNumber": 1,
+          "previewImageId": "StoryPreview_Minh_normal",
+          "summary": "Minh có thể đang ở trong phòng thì có người đến. Vết thương ở cổ và các dấu vết tại hiện trường cho thấy cậu ấy có thể đã bị tấn công bất ngờ. Chưa đủ căn cứ để xác định hung thủ hay loại chất độc."
         },
         {
           "storyId": "C1_CASE2_BR02_SPECIAL",
-          "title": "Vụ án 2 - Story đặc biệt",
+          "title": "Vụ 2 – Lời cầu cứu bị bỏ lại",
           "storyType": "special",
           "requiredEvidenceId": "B006",
           "requiredEvidenceCount": 1,
           "candidateEvidenceIds": [],
-          "statementUpdates": [
-            {
-              "characterId": "CHI",
-              "question": "[TEST] Thông tin bổ sung về Bảo?",
-              "answer": "[TEST] Lời khai bổ sung sau Story."
-            }
-          ],
+          "statementUpdates": [],
           "dialogues": [
             {
               "speaker": "Thịnh",
               "speakerCharacterId": "THINH",
-              "text": "[TEST] Story special của Bảo – vụ 2. Nội dung chính thức sẽ bổ sung ở mục 3.7.",
-              "backgroundIndex": 0,
-              "backgroundId": "BG_Explore_Bao"
+              "backgroundId": "BG_Explore_Bao",
+              "text": "Bản tường trình của Bảo nhắc đến An. Cậu ấy từng là bạn thân của An từ cấp ba.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "An",
+              "speakerCharacterId": "AN",
+              "backgroundId": "BG_Past_SchoolYard",
+              "text": "Bảo, đi cùng tao một lát được không? Tao có chuyện muốn kể với mày.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Bảo",
+              "speakerCharacterId": "BAO",
+              "backgroundId": "BG_Past_SchoolYard",
+              "text": "Lại chuyện tiền quỹ à? Dạo này ai cũng nói về chuyện đó.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "An",
+              "speakerCharacterId": "AN",
+              "backgroundId": "BG_Past_SchoolYard",
+              "text": "Tao không lấy tiền. Tao đang gặp rắc rối thật, nhưng tao không làm chuyện đó. Mày nghe tao giải thích được không?",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Bảo",
+              "speakerCharacterId": "BAO",
+              "backgroundId": "BG_Past_SchoolYard",
+              "text": "An, tao cũng mệt lắm rồi. Nếu mày không làm gì sai thì tự giải thích với mọi người đi.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "An",
+              "speakerCharacterId": "AN",
+              "backgroundId": "BG_Past_SchoolYard",
+              "text": "Ngay cả mày cũng không tin tao à?",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Bảo",
+              "speakerCharacterId": "BAO",
+              "backgroundId": "BG_Past_SchoolYard",
+              "text": "Tao không muốn dính vào chuyện này nữa.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Bao",
+              "text": "Trong bản tường trình, Bảo viết: “Đó là lần cuối chúng tôi nói chuyện. Tôi đã tin lời đồn và không chịu nghe An giải thích.”",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Bao",
+              "text": "“Sau khi An mất, tôi còn thấy mọi người gây sức ép với Dũng. Tôi biết chuyện đó, nhưng lại làm như không thấy.”",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Bao",
+              "text": "Bảo đã quay lưng khi người bạn thân nhất cần cậu giúp đỡ. Sau này, biết Dũng bị gây sức ép, Bảo cũng làm ngơ. Có lẽ vẫn còn người biết rõ chuyện này.",
+              "backgroundIndex": -1
             }
           ],
-          "caseNumber": 2
+          "caseNumber": 2,
+          "previewImageId": "StoryPreview_Bao_special",
+          "summary": "Bảo từng là bạn thân của An. Khi An tìm đến nhờ giúp đỡ, Bảo không chịu nghe và bỏ mặc An. Sau khi An mất, Bảo biết Dũng bị gây sức ép nhưng vẫn làm ngơ."
         },
         {
           "storyId": "C1_CASE2_BR02_NORMAL",
-          "title": "Vụ án 2 - Story thường",
+          "title": "Vụ 2 – Buổi tối dang dở",
           "storyType": "normal",
           "requiredEvidenceId": "",
           "requiredEvidenceCount": 3,
@@ -323,59 +767,151 @@
             {
               "speaker": "Thịnh",
               "speakerCharacterId": "THINH",
-              "text": "[TEST] Story normal của Bảo – vụ 2. Nội dung chính thức sẽ bổ sung ở mục 3.7.",
-              "backgroundIndex": 0,
-              "backgroundId": "BG_Explore_Bao"
+              "backgroundId": "BG_Explore_Bao",
+              "text": "Bảo được tìm thấy trong nhà vệ sinh. Tại hiện trường không thấy dấu hiệu rõ ràng của một cuộc ẩu đả.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Bao",
+              "text": "Nếu đây là một vụ ngộ độc, hung thủ không nhất thiết phải có mặt lúc Bảo gặp nạn. Mình thử tái dựng khả năng đó.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Bảo",
+              "speakerCharacterId": "BAO",
+              "backgroundId": "BG_Recon_Bao",
+              "text": "Muộn thế này rồi... Mình phải quay lại với mọi người thôi.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Bảo",
+              "speakerCharacterId": "BAO",
+              "backgroundId": "BG_Recon_Bao",
+              "text": "Sao tự nhiên mình thấy khó chịu thế này...",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Recon_Fade",
+              "text": "Bảo đột ngột gặp chuyện trong nhà vệ sinh. Có thể cậu ấy bị ngộ độc, nhưng mình chưa biết nguyên nhân cụ thể hay ai đứng sau.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Giang",
+              "speakerCharacterId": "GIANG",
+              "backgroundId": "BG_Hallway",
+              "text": "Bảo? Bảo! Thịnh, mau lại đây!",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Bao",
+              "text": "Khi chị Giang phát hiện Bảo thì cậu ấy đã không còn dấu hiệu sống.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Bao",
+              "text": "Mình phải tìm hiểu những đồ vật đáng ngờ và xem Bảo từng mâu thuẫn với ai. Không thể kết tội một người chỉ vì họ tìm thấy thi thể.",
+              "backgroundIndex": -1
             }
           ],
-          "caseNumber": 2
+          "caseNumber": 2,
+          "previewImageId": "StoryPreview_Bao_normal",
+          "summary": "Bảo được phát hiện trong nhà vệ sinh. Hiện trường không có dấu hiệu ẩu đả rõ ràng. Thịnh nghi Bảo bị ngộ độc, nhưng vẫn cần thêm căn cứ."
         },
         {
           "storyId": "C1_CASE3_BR02_SPECIAL",
-          "title": "Vụ án 3 - Story đặc biệt",
+          "title": "Vụ 3 – Sự im lặng của người chủ nhiệm",
           "storyType": "special",
           "requiredEvidenceId": "C006",
           "requiredEvidenceCount": 1,
           "candidateEvidenceIds": [],
-          "statementUpdates": [
-            {
-              "characterId": "CHI",
-              "question": "[TEST] Thông tin bổ sung về Giang?",
-              "answer": "[TEST] Lời khai bổ sung sau Story."
-            }
-          ],
+          "statementUpdates": [],
           "dialogues": [
             {
               "speaker": "Thịnh",
-              "text": "Đây là nhật ký của Giang. Có lẽ bên trong còn những chuyện mà cô ấy chưa từng kể với mọi người.",
-              "backgroundIndex": 0,
               "speakerCharacterId": "THINH",
-              "backgroundId": "BG_Explore_Giang"
+              "backgroundId": "BG_Explore_Giang",
+              "text": "Đây là nhật ký của chị Giang, có đoạn viết về thời còn làm chủ nhiệm câu lạc bộ.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "An",
+              "speakerCharacterId": "AN",
+              "backgroundId": "BG_Past_CLB",
+              "text": "Chị Giang, em nghe mọi người nói em lấy tiền quỹ. Chị có thể kiểm tra lại giúp em không?",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Giang",
+              "speakerCharacterId": "GIANG",
+              "backgroundId": "BG_Past_CLB",
+              "text": "Chị đang xem lại. Em cứ để chị giải quyết, đừng nói thêm với mọi người lúc này.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "An",
+              "speakerCharacterId": "AN",
+              "backgroundId": "BG_Past_CLB",
+              "text": "Nhưng họ không chịu nghe em. Chỉ cần chị nói rõ là em không lấy tiền thôi mà.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Giang",
+              "speakerCharacterId": "GIANG",
+              "backgroundId": "BG_Past_CLB",
+              "text": "Chị chưa thể nói gì ngay được. Em về trước đi.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Minh",
+              "speakerCharacterId": "MINH",
+              "backgroundId": "BG_Past_CLB",
+              "text": "Chị Giang, em xem sổ rồi. Chuyện thiếu quỹ không phải do An.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Giang",
+              "speakerCharacterId": "GIANG",
+              "backgroundId": "BG_Past_CLB",
+              "text": "Chị biết. Nhưng em đừng làm lớn chuyện. Chị sẽ tự giải quyết.",
+              "backgroundIndex": -1
             },
             {
               "speaker": "Thịnh",
-              "text": "Những ghi chép về An cho thấy chuyện xảy ra năm đó vẫn khiến Giang bận lòng.",
-              "backgroundIndex": -1,
-              "speakerCharacterId": "THINH"
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Giang",
+              "text": "Trong nhật ký, Giang viết: “Quỹ thiếu tiền là do mình quản lý không tốt. An không lấy tiền. Minh đã biết chuyện và muốn nói ra.”",
+              "backgroundIndex": -1
             },
             {
               "speaker": "Thịnh",
-              "text": "Liệu những chuyện trong quá khứ có liên quan đến cái chết của Minh và Giang không?",
-              "backgroundIndex": -1,
-              "speakerCharacterId": "THINH"
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Giang",
+              "text": "“Mình bảo Minh im lặng vì sợ ảnh hưởng đến câu lạc bộ và bản thân. Lúc đó mình chẳng nghĩ đến những gì An phải chịu.”",
+              "backgroundIndex": -1
             },
             {
               "speaker": "Thịnh",
-              "text": "Mình cần hỏi lại những người còn sống về An. Chưa thể kết luận chỉ dựa vào cuốn nhật ký này.",
-              "backgroundIndex": -1,
-              "speakerCharacterId": "THINH"
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Giang",
+              "text": "Giang từng là người An trông cậy để được minh oan. Chị ấy biết sự thật nhưng lại giữ kín, khiến An tiếp tục bị nghi ngờ.",
+              "backgroundIndex": -1
             }
           ],
-          "caseNumber": 3
+          "caseNumber": 3,
+          "previewImageId": "StoryPreview_Giang_special",
+          "summary": "Giang từng là chủ nhiệm câu lạc bộ. Chị biết sự thật về khoản tiền quỹ bị thiếu nhưng lại ép Minh im lặng, khiến An không được minh oan."
         },
         {
           "storyId": "C1_CASE3_BR02_NORMAL",
-          "title": "Vụ án 3 - Story thường",
+          "title": "Vụ 3 – Sự cố không đơn thuần là mất điện",
           "storyType": "normal",
           "requiredEvidenceId": "",
           "requiredEvidenceCount": 3,
@@ -391,31 +927,71 @@
           "dialogues": [
             {
               "speaker": "Thịnh",
-              "text": "Những dấu vết trong nhà kho có điểm bất thường. Mình không nghĩ sự cố mất điện đơn thuần là do mưa bão.",
-              "backgroundIndex": 0,
               "speakerCharacterId": "THINH",
-              "backgroundId": "BG_Explore_Giang"
+              "backgroundId": "BG_Explore_Giang",
+              "text": "Nhà nghỉ mất điện, chị Giang xuống kho kiểm tra rồi không trở lại. Có dấu hiệu chị ấy bị điện giật.",
+              "backgroundIndex": -1
             },
             {
               "speaker": "Thịnh",
-              "text": "Có khả năng việc mất điện đã được sắp đặt từ trước. Nếu vậy, chứng cứ ngoại phạm lúc mất điện chưa chắc đã đáng tin.",
-              "backgroundIndex": -1,
-              "speakerCharacterId": "THINH"
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Giang",
+              "text": "Mình thử hình dung lại chuyện đã xảy ra. Vẫn chưa biết ai đứng sau sự cố này.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Giang",
+              "speakerCharacterId": "GIANG",
+              "backgroundId": "BG_Blackout",
+              "text": "Lại mất điện rồi. Mọi người cứ ở đây, chị xuống kiểm tra một lát.",
+              "backgroundIndex": -1
             },
             {
               "speaker": "Thịnh",
-              "text": "Mình cần xem xét những vật chứng còn lại và đối chiếu với lời khai của từng người.",
-              "backgroundIndex": -1,
-              "speakerCharacterId": "THINH"
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Blackout",
+              "text": "Chị đợi tôi đi cùng.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Giang",
+              "speakerCharacterId": "GIANG",
+              "backgroundId": "BG_Blackout",
+              "text": "Không sao đâu, chị quen chỗ đó rồi.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Giang",
+              "speakerCharacterId": "GIANG",
+              "backgroundId": "BG_Recon_Giang",
+              "text": "Sao hôm nay lại xảy ra chuyện thế này nhỉ?",
+              "backgroundIndex": -1
             },
             {
               "speaker": "Thịnh",
-              "text": "Trước khi có thêm bằng chứng, mình chưa thể xác định ai đã thực hiện việc này.",
-              "backgroundIndex": -1,
-              "speakerCharacterId": "THINH"
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Recon_Fade",
+              "text": "Có lẽ đây không phải một sự cố mất điện bình thường. Chị Giang có dấu hiệu bị điện giật, nhưng không ai tận mắt chứng kiến toàn bộ chuyện xảy ra.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Giang",
+              "text": "Có điện trở lại mà chị ấy vẫn chưa lên. Khi mọi người xuống kho thì đã quá muộn.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Giang",
+              "text": "Mình phải tìm xem ai có liên quan đến những dấu vết trong kho. Chỉ biết người đó quen nhà kho thì chưa thể buộc tội được.",
+              "backgroundIndex": -1
             }
           ],
-          "caseNumber": 3
+          "caseNumber": 3,
+          "previewImageId": "StoryPreview_Giang_normal",
+          "summary": "Khi mất điện, Giang xuống nhà kho kiểm tra. Những dấu vết tại hiện trường cho thấy vụ điện giật có thể không phải tai nạn, nhưng chưa rõ ai đứng sau."
         }
       ]
     },
@@ -424,45 +1000,91 @@
       "stories": [
         {
           "storyId": "C1_CASE1_BR03_SPECIAL",
-          "title": "Vụ án 1 - Story đặc biệt",
+          "title": "Vụ 1 – Lá thư chưa gửi",
           "storyType": "special",
           "requiredEvidenceId": "A006",
           "requiredEvidenceCount": 1,
           "candidateEvidenceIds": [],
-          "statementUpdates": [
-            {
-              "characterId": "GIANG",
-              "question": "Cô có biết ai đã đọc cuốn tạp chí này không?",
-              "answer": "[TEST] Tôi thấy cuốn tạp chí trên bàn vào buổi tối. Có một trang được gấp lại, dường như ai đó muốn đánh dấu một thông tin."
-            }
-          ],
+          "statementUpdates": [],
           "dialogues": [
             {
               "speaker": "Thịnh",
-              "text": "Mọi người đã trở về nhà nghỉ và đang chuẩn bị cho buổi tối. Mình nên để ý những chuyện xảy ra lúc đó.",
-              "backgroundIndex": 0,
-              "backgroundId": "BG_Story1",
-              "speakerCharacterId": "THINH"
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Minh",
+              "text": "Một lá thư viết dở của Minh. Người nhận là An. Có lẽ những dòng này sẽ giúp mình hiểu chuyện năm trước.",
+              "backgroundIndex": -1
             },
             {
-              "speaker": "Bảo",
-              "text": "Mọi người cứ nghỉ ngơi đi. Tôi sẽ kiểm tra lại đồ đạc.",
-              "backgroundIndex": -1,
-              "speakerCharacterId": "BAO"
+              "speaker": "An",
+              "speakerCharacterId": "AN",
+              "backgroundId": "BG_Past_CLB",
+              "text": "Minh, cậu xem lại sổ quỹ giúp tôi được không? Tôi không lấy số tiền đó.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Minh",
+              "speakerCharacterId": "MINH",
+              "backgroundId": "BG_Past_CLB",
+              "text": "Tôi biết. Tôi đã xem lại giấy tờ rồi.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "An",
+              "speakerCharacterId": "AN",
+              "backgroundId": "BG_Past_CLB",
+              "text": "Vậy cậu nói giúp tôi với mọi người được không? Giờ ai cũng nghĩ tôi là kẻ ăn cắp.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Minh",
+              "speakerCharacterId": "MINH",
+              "backgroundId": "BG_Past_CLB",
+              "text": "An, cho tôi thêm chút thời gian. Giờ tôi mà nói ra thì mọi chuyện sẽ rối hơn mất.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "An",
+              "speakerCharacterId": "AN",
+              "backgroundId": "BG_Past_CLB",
+              "text": "Tôi chỉ muốn mọi người biết sự thật thôi, Minh ạ.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Minh",
+              "speakerCharacterId": "MINH",
+              "backgroundId": "BG_Past_CLB",
+              "text": "... Tôi xin lỗi. Giờ tôi chưa giúp cậu được.",
+              "backgroundIndex": -1
             },
             {
               "speaker": "Thịnh",
-              "text": "Có điều gì đó không ổn. Mình cần quan sát kỹ hơn.",
-              "backgroundIndex": 1,
-              "backgroundId": "BG_Story2",
-              "speakerCharacterId": "THINH"
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Minh",
+              "text": "Trong thư, Minh viết: “An, chuyện tiền quỹ năm ấy không phải do cậu làm. Tôi biết, nhưng lúc đó tôi không dám nói. Tôi đã để mọi người hiểu lầm cậu.”",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Minh",
+              "text": "“Tôi cứ nghĩ rồi mọi chuyện sẽ qua. Giờ nghĩ lại, tôi vẫn thấy có lỗi.”",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Minh",
+              "text": "Minh là bạn của An và biết An bị oan. Nhưng khi An cần người lên tiếng, Minh đã im lặng. Mình phải tìm hiểu vì sao.",
+              "backgroundIndex": -1
             }
           ],
-          "caseNumber": 1
+          "caseNumber": 1,
+          "previewImageId": "StoryPreview_Minh_special",
+          "summary": "Minh biết An không lấy tiền quỹ, nhưng vẫn im lặng khi mọi người nghi ngờ An. Lá thư viết dở cho thấy Minh rất day dứt về chuyện đó."
         },
         {
           "storyId": "C1_CASE1_BR03_NORMAL",
-          "title": "Vụ án 1 - Story thường",
+          "title": "Vụ 1 – Cuộc gặp cuối của Minh",
           "storyType": "normal",
           "requiredEvidenceId": "",
           "requiredEvidenceCount": 3,
@@ -480,41 +1102,151 @@
             {
               "speaker": "Thịnh",
               "speakerCharacterId": "THINH",
-              "text": "[TEST] Những vật chứng thu được cho thấy cái chết của Minh có nhiều điểm bất thường. Mình cần đối chiếu với lời khai của mọi người. Nội dung Story chính thức sẽ bổ sung ở mục 3.7.",
-              "backgroundIndex": 0,
-              "backgroundId": "BG_Explore_Minh"
+              "backgroundId": "BG_Explore_Minh",
+              "text": "Dựa vào những gì tìm được ở hiện trường, mình thử hình dung chuyện đã xảy ra với Minh.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Minh",
+              "text": "Có lẽ Minh đang sắp xếp đồ đạc trong phòng thì nghe thấy tiếng gõ cửa.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Minh",
+              "speakerCharacterId": "MINH",
+              "backgroundId": "BG_Recon_Minh",
+              "text": "Ai đấy? Chờ tôi một chút, tôi ra ngay.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Recon_Minh",
+              "text": "Minh mở cửa. Có thể cậu ấy đã bị tấn công bất ngờ và không kịp phản ứng.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Recon_Fade",
+              "text": "Cũng có khả năng Minh đã bị làm cho bất tỉnh.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Recon_Fade",
+              "text": "Vết kim ở cổ khiến mình nghi Minh đã bị đầu độc. Nhưng chỉ nhìn vết thương thì chưa thể biết được đó là chất gì.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Minh",
+              "text": "Khi Chi phát hiện Minh, hung thủ đã rời đi. Tại hiện trường còn một phong thư chứa mật mã.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Minh",
+              "text": "Nếu giả thuyết này đúng, Minh đã không có cơ hội chống trả. Mình vẫn cần thêm manh mối để xác định hung thủ.",
+              "backgroundIndex": -1
             }
           ],
-          "caseNumber": 1
+          "caseNumber": 1,
+          "previewImageId": "StoryPreview_Minh_normal",
+          "summary": "Minh có thể đang ở trong phòng thì có người đến. Vết thương ở cổ và các dấu vết tại hiện trường cho thấy cậu ấy có thể đã bị tấn công bất ngờ. Chưa đủ căn cứ để xác định hung thủ hay loại chất độc."
         },
         {
           "storyId": "C1_CASE2_BR03_SPECIAL",
-          "title": "Vụ án 2 - Story đặc biệt",
+          "title": "Vụ 2 – Lời cầu cứu bị bỏ lại",
           "storyType": "special",
           "requiredEvidenceId": "B006",
           "requiredEvidenceCount": 1,
           "candidateEvidenceIds": [],
-          "statementUpdates": [
-            {
-              "characterId": "CHI",
-              "question": "[TEST] Thông tin bổ sung về Bảo?",
-              "answer": "[TEST] Lời khai bổ sung sau Story."
-            }
-          ],
+          "statementUpdates": [],
           "dialogues": [
             {
               "speaker": "Thịnh",
               "speakerCharacterId": "THINH",
-              "text": "[TEST] Story special của Bảo – vụ 2. Nội dung chính thức sẽ bổ sung ở mục 3.7.",
-              "backgroundIndex": 0,
-              "backgroundId": "BG_Explore_Bao"
+              "backgroundId": "BG_Explore_Bao",
+              "text": "Bản tường trình của Bảo nhắc đến An. Cậu ấy từng là bạn thân của An từ cấp ba.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "An",
+              "speakerCharacterId": "AN",
+              "backgroundId": "BG_Past_SchoolYard",
+              "text": "Bảo, đi cùng tao một lát được không? Tao có chuyện muốn kể với mày.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Bảo",
+              "speakerCharacterId": "BAO",
+              "backgroundId": "BG_Past_SchoolYard",
+              "text": "Lại chuyện tiền quỹ à? Dạo này ai cũng nói về chuyện đó.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "An",
+              "speakerCharacterId": "AN",
+              "backgroundId": "BG_Past_SchoolYard",
+              "text": "Tao không lấy tiền. Tao đang gặp rắc rối thật, nhưng tao không làm chuyện đó. Mày nghe tao giải thích được không?",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Bảo",
+              "speakerCharacterId": "BAO",
+              "backgroundId": "BG_Past_SchoolYard",
+              "text": "An, tao cũng mệt lắm rồi. Nếu mày không làm gì sai thì tự giải thích với mọi người đi.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "An",
+              "speakerCharacterId": "AN",
+              "backgroundId": "BG_Past_SchoolYard",
+              "text": "Ngay cả mày cũng không tin tao à?",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Bảo",
+              "speakerCharacterId": "BAO",
+              "backgroundId": "BG_Past_SchoolYard",
+              "text": "Tao không muốn dính vào chuyện này nữa.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Bao",
+              "text": "Trong bản tường trình, Bảo viết: “Đó là lần cuối chúng tôi nói chuyện. Tôi đã tin lời đồn và không chịu nghe An giải thích.”",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Bao",
+              "text": "“Sau khi An mất, tôi còn thấy mọi người gây sức ép với Dũng. Tôi biết chuyện đó, nhưng lại làm như không thấy.”",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Bao",
+              "text": "Bảo đã quay lưng khi người bạn thân nhất cần cậu giúp đỡ. Sau này, biết Dũng bị gây sức ép, Bảo cũng làm ngơ. Có lẽ vẫn còn người biết rõ chuyện này.",
+              "backgroundIndex": -1
             }
           ],
-          "caseNumber": 2
+          "caseNumber": 2,
+          "previewImageId": "StoryPreview_Bao_special",
+          "summary": "Bảo từng là bạn thân của An. Khi An tìm đến nhờ giúp đỡ, Bảo không chịu nghe và bỏ mặc An. Sau khi An mất, Bảo biết Dũng bị gây sức ép nhưng vẫn làm ngơ."
         },
         {
           "storyId": "C1_CASE2_BR03_NORMAL",
-          "title": "Vụ án 2 - Story thường",
+          "title": "Vụ 2 – Buổi tối dang dở",
           "storyType": "normal",
           "requiredEvidenceId": "",
           "requiredEvidenceCount": 3,
@@ -532,41 +1264,151 @@
             {
               "speaker": "Thịnh",
               "speakerCharacterId": "THINH",
-              "text": "[TEST] Story normal của Bảo – vụ 2. Nội dung chính thức sẽ bổ sung ở mục 3.7.",
-              "backgroundIndex": 0,
-              "backgroundId": "BG_Explore_Bao"
+              "backgroundId": "BG_Explore_Bao",
+              "text": "Bảo được tìm thấy trong nhà vệ sinh. Tại hiện trường không thấy dấu hiệu rõ ràng của một cuộc ẩu đả.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Bao",
+              "text": "Nếu đây là một vụ ngộ độc, hung thủ không nhất thiết phải có mặt lúc Bảo gặp nạn. Mình thử tái dựng khả năng đó.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Bảo",
+              "speakerCharacterId": "BAO",
+              "backgroundId": "BG_Recon_Bao",
+              "text": "Muộn thế này rồi... Mình phải quay lại với mọi người thôi.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Bảo",
+              "speakerCharacterId": "BAO",
+              "backgroundId": "BG_Recon_Bao",
+              "text": "Sao tự nhiên mình thấy khó chịu thế này...",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Recon_Fade",
+              "text": "Bảo đột ngột gặp chuyện trong nhà vệ sinh. Có thể cậu ấy bị ngộ độc, nhưng mình chưa biết nguyên nhân cụ thể hay ai đứng sau.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Giang",
+              "speakerCharacterId": "GIANG",
+              "backgroundId": "BG_Hallway",
+              "text": "Bảo? Bảo! Thịnh, mau lại đây!",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Bao",
+              "text": "Khi chị Giang phát hiện Bảo thì cậu ấy đã không còn dấu hiệu sống.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Bao",
+              "text": "Mình phải tìm hiểu những đồ vật đáng ngờ và xem Bảo từng mâu thuẫn với ai. Không thể kết tội một người chỉ vì họ tìm thấy thi thể.",
+              "backgroundIndex": -1
             }
           ],
-          "caseNumber": 2
+          "caseNumber": 2,
+          "previewImageId": "StoryPreview_Bao_normal",
+          "summary": "Bảo được phát hiện trong nhà vệ sinh. Hiện trường không có dấu hiệu ẩu đả rõ ràng. Thịnh nghi Bảo bị ngộ độc, nhưng vẫn cần thêm căn cứ."
         },
         {
           "storyId": "C1_CASE3_BR03_SPECIAL",
-          "title": "Vụ án 3 - Story đặc biệt",
+          "title": "Vụ 3 – Một lời đồn, nhiều người tin",
           "storyType": "special",
           "requiredEvidenceId": "C006",
           "requiredEvidenceCount": 1,
           "candidateEvidenceIds": [],
-          "statementUpdates": [
-            {
-              "characterId": "CHI",
-              "question": "[TEST] Thông tin bổ sung về Hải?",
-              "answer": "[TEST] Lời khai bổ sung sau Story."
-            }
-          ],
+          "statementUpdates": [],
           "dialogues": [
             {
               "speaker": "Thịnh",
               "speakerCharacterId": "THINH",
-              "text": "[TEST] Story special của Hải – vụ 3. Nội dung chính thức sẽ bổ sung ở mục 3.7.",
-              "backgroundIndex": 0,
-              "backgroundId": "BG_Explore_Hai"
+              "backgroundId": "BG_Explore_Hai",
+              "text": "Đây là bản in tin nhắn cũ của các thành viên câu lạc bộ. Họ đang nhắc đến An và chuyện mất tiền quỹ.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Past_Chat",
+              "text": "Hải (tin nhắn): “Nghe nói quỹ thiếu tiền. Dạo này An đang cần tiền lắm. Chắc nó lấy để trả nợ đấy.”",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Past_Chat",
+              "text": "Bảo (tin nhắn): “Mày có chắc không?”",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Past_Chat",
+              "text": "Hải (tin nhắn): “Tao đoán thế thôi, nhưng nghe cũng có lý mà.”",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Past_Chat",
+              "text": "Chi (tin nhắn): “Nếu thật thì An phải tự giải thích đi.”",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "An",
+              "speakerCharacterId": "AN",
+              "backgroundId": "BG_Past_SchoolHall",
+              "text": "Hải, cậu nói với mọi người là tôi lấy tiền à? Cậu có bằng chứng gì không?",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Hải",
+              "speakerCharacterId": "HAI",
+              "backgroundId": "BG_Past_SchoolHall",
+              "text": "Tôi chỉ nói là có thể thôi. Ai ngờ mọi người lại tin như thế.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "An",
+              "speakerCharacterId": "AN",
+              "backgroundId": "BG_Past_SchoolHall",
+              "text": "Cậu nói thế nên giờ ai cũng coi tôi là kẻ ăn cắp. Cậu giải thích lại với họ giúp tôi đi.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Hải",
+              "speakerCharacterId": "HAI",
+              "backgroundId": "BG_Past_SchoolHall",
+              "text": "Thôi, nếu cậu không lấy thì tự giải thích đi. Tôi không muốn rắc rối nữa.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Hai",
+              "text": "Hải chỉ suy đoán mà đã đem chuyện kể cho cả nhóm. Đến khi mọi người hiểu lầm An, cậu ấy cũng chẳng lên tiếng giải thích. Có lẽ cả nhóm không muốn nhắc lại chuyện này.",
+              "backgroundIndex": -1
             }
           ],
-          "caseNumber": 3
+          "caseNumber": 3,
+          "previewImageId": "StoryPreview_Hai_special",
+          "summary": "Hải từng lan truyền lời đồn An lấy tiền quỹ dù không có bằng chứng. Lời đồn làm An bị xa lánh."
         },
         {
           "storyId": "C1_CASE3_BR03_NORMAL",
-          "title": "Vụ án 3 - Story thường",
+          "title": "Vụ 3 – Cuộc hẹn giữa trời mưa",
           "storyType": "normal",
           "requiredEvidenceId": "",
           "requiredEvidenceCount": 3,
@@ -583,12 +1425,63 @@
             {
               "speaker": "Thịnh",
               "speakerCharacterId": "THINH",
-              "text": "[TEST] Story normal của Hải – vụ 3. Nội dung chính thức sẽ bổ sung ở mục 3.7.",
-              "backgroundIndex": 0,
-              "backgroundId": "BG_Explore_Hai"
+              "backgroundId": "BG_Explore_Hai",
+              "text": "Hải được phát hiện ngoài sân. Vết thương ở lưng cho thấy có thể cậu ấy không chỉ bị ngã.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Hai",
+              "text": "Tại sao Hải lại ra ngoài giữa lúc mưa to thế này? Có lẽ ai đó đã hẹn cậu ấy ra nói chuyện về quá khứ.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Hải",
+              "speakerCharacterId": "HAI",
+              "backgroundId": "BG_Recon_Hai",
+              "text": "Trời mưa thế này mà còn hẹn gặp... Có chuyện gì nói nhanh đi.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Bóng đen",
+              "speakerCharacterId": "SHADOW",
+              "backgroundId": "BG_Recon_Hai",
+              "text": "Cậu còn nhớ những chuyện về An không?",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Hải",
+              "speakerCharacterId": "HAI",
+              "backgroundId": "BG_Recon_Hai",
+              "text": "Sao tự nhiên lại lôi chuyện đó ra? Chuyện đã qua lâu rồi mà.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Recon_Fade",
+              "text": "Nếu giả thuyết này đúng, Hải đã bị tấn công bất ngờ và tử vong. Mình vẫn chưa biết người gặp Hải là ai.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Hai",
+              "text": "Trời mưa lớn khiến nhiều dấu vết khó nhận ra. Mình phải đối chiếu những gì còn sót lại với lời khai của mọi người.",
+              "backgroundIndex": -1
+            },
+            {
+              "speaker": "Thịnh",
+              "speakerCharacterId": "THINH",
+              "backgroundId": "BG_Explore_Hai",
+              "text": "Mình cần biết ai có thể khiến Hải đồng ý ra gặp. Chưa thể coi một mâu thuẫn trong quá khứ là đủ để buộc tội.",
+              "backgroundIndex": -1
             }
           ],
-          "caseNumber": 3
+          "caseNumber": 3,
+          "previewImageId": "StoryPreview_Hai_normal",
+          "summary": "Hải tử vong ngoài sân giữa trời mưa. Những dấu vết cho thấy cậu ấy có thể đã bị tấn công. Thịnh nghi Hải ra ngoài gặp ai đó, nhưng chưa biết là ai."
         }
       ]
     }

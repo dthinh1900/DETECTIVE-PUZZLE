@@ -24,14 +24,29 @@
           "description": "Không chấp nhận những bất công từng xảy ra với An."
         },
         {
+          "optionId": "MOTIVE_CONCEAL",
+          "title": "Che giấu sai phạm tài chính trong quá khứ.",
+          "description": "Một giả thuyết về việc che giấu sai phạm."
+        },
+        {
           "optionId": "MOTIVE_PRESSURE",
           "title": "Căm hận những người đã đe dọa và gây áp lực lên mình.",
           "description": "Hành động vì sự căm hận tích tụ sau những lần bị đe dọa."
         },
         {
+          "optionId": "MOTIVE_DEBT",
+          "title": "Trốn tránh trách nhiệm đối với khoản nợ cũ.",
+          "description": "Một giả thuyết về khoản nợ chưa giải quyết."
+        },
+        {
           "optionId": "MOTIVE_REGRET",
           "title": "Ân hận vì những hành động trong quá khứ đối với An.",
           "description": "Bị chi phối bởi sự day dứt về những hành động trong quá khứ."
+        },
+        {
+          "optionId": "MOTIVE_CONFLICT",
+          "title": "Trả đũa vì mâu thuẫn cá nhân trong nhóm.",
+          "description": "Một giả thuyết về mâu thuẫn riêng."
         }
       ],
       "correctMotiveIds": [
@@ -61,14 +76,29 @@
           "description": "Không chấp nhận những bất công từng xảy ra với An."
         },
         {
+          "optionId": "MOTIVE_CONCEAL",
+          "title": "Che giấu sai phạm tài chính trong quá khứ.",
+          "description": "Một giả thuyết về việc che giấu sai phạm."
+        },
+        {
           "optionId": "MOTIVE_PRESSURE",
           "title": "Căm hận những người đã đe dọa và gây áp lực lên mình.",
           "description": "Hành động vì sự căm hận tích tụ sau những lần bị đe dọa."
         },
         {
+          "optionId": "MOTIVE_DEBT",
+          "title": "Trốn tránh trách nhiệm đối với khoản nợ cũ.",
+          "description": "Một giả thuyết về khoản nợ chưa giải quyết."
+        },
+        {
           "optionId": "MOTIVE_REGRET",
           "title": "Ân hận vì những hành động trong quá khứ đối với An.",
           "description": "Bị chi phối bởi sự day dứt về những hành động trong quá khứ."
+        },
+        {
+          "optionId": "MOTIVE_CONFLICT",
+          "title": "Trả đũa vì mâu thuẫn cá nhân trong nhóm.",
+          "description": "Một giả thuyết về mâu thuẫn riêng."
         }
       ],
       "correctMotiveIds": [
@@ -98,14 +128,29 @@
           "description": "Không chấp nhận những bất công từng xảy ra với An."
         },
         {
+          "optionId": "MOTIVE_CONCEAL",
+          "title": "Che giấu sai phạm tài chính trong quá khứ.",
+          "description": "Một giả thuyết về việc che giấu sai phạm."
+        },
+        {
           "optionId": "MOTIVE_PRESSURE",
           "title": "Căm hận những người đã đe dọa và gây áp lực lên mình.",
           "description": "Hành động vì sự căm hận tích tụ sau những lần bị đe dọa."
         },
         {
+          "optionId": "MOTIVE_DEBT",
+          "title": "Trốn tránh trách nhiệm đối với khoản nợ cũ.",
+          "description": "Một giả thuyết về khoản nợ chưa giải quyết."
+        },
+        {
           "optionId": "MOTIVE_REGRET",
           "title": "Ân hận vì những hành động trong quá khứ đối với An.",
           "description": "Bị chi phối bởi sự day dứt về những hành động trong quá khứ."
+        },
+        {
+          "optionId": "MOTIVE_CONFLICT",
+          "title": "Trả đũa vì mâu thuẫn cá nhân trong nhóm.",
+          "description": "Một giả thuyết về mâu thuẫn riêng."
         }
       ],
       "correctMotiveIds": [
