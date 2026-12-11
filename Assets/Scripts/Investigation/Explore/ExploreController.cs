@@ -43,6 +43,13 @@ public class ExploreController : MonoBehaviour
     [Header("Trạng thái tương thích")]
     public int currentLocationIndex;
 
+    [Header("Thông báo hết lượt")]
+    [SerializeField] private GameObject limitNoticePanel;
+    [SerializeField] private TMP_Text limitNoticeDescription;
+    [SerializeField] private Button limitNoticeCloseButton;
+
+    private bool IsLimitNoticeOpen => limitNoticePanel != null && limitNoticePanel.activeSelf;
+
     private EvidenceItemData currentEvidence;
     private int currentCaseIndex;
     private ChapterDataLoader chapterDataLoader;
@@ -87,6 +94,7 @@ public class ExploreController : MonoBehaviour
             return;
         }
 
+        InitializeLimitNotice();
         SetupButtons();
 
         if (locationListPanel != null)
@@ -360,7 +368,8 @@ public class ExploreController : MonoBehaviour
     {
         int caseNumber = CaseSessionData.ViewingCaseNumber;
 
-        if (evidence == null || evidenceDetailPanel == null ||
+        if (IsLimitNoticeOpen || SceneTransitionManager.IsBusy ||
+            evidence == null || evidenceDetailPanel == null ||
             evidence.isCollected ||
             GameSessionData.IsEvidenceCollected(caseNumber, evidence.evidenceId))
             return;
@@ -382,9 +391,10 @@ public class ExploreController : MonoBehaviour
 
         if (collectButton != null)
         {
-            bool canCollect = GetCollectedEvidenceCount() < GetMaxEvidencePerCase();
-            collectButton.gameObject.SetActive(canCollect);
-            collectButton.interactable = canCollect;
+            // Vẫn cho bấm để nhận thông báo khi đã hết lượt.
+            // Việc thu thập thực sự được kiểm tra trong CollectCurrentEvidence.
+            collectButton.gameObject.SetActive(true);
+            collectButton.interactable = true;
         }
     }
 
@@ -396,15 +406,16 @@ public class ExploreController : MonoBehaviour
 
     public void CollectCurrentEvidence()
     {
-        if (currentEvidence == null)
+        if (IsLimitNoticeOpen || SceneTransitionManager.IsBusy || currentEvidence == null)
             return;
 
         int caseNumber = CaseSessionData.ViewingCaseNumber;
-        if (GetCollectedEvidenceCount() >= GetMaxEvidencePerCase())
+        int maxEvidence = GetMaxEvidencePerCase();
+        if (GetCollectedEvidenceCount() >= maxEvidence)
         {
-            Debug.LogWarning("[EXPLORE] Đã đạt giới hạn vật chứng của Case này theo ChapterConfig.");
             UpdateEvidenceCount();
-            CloseEvidenceDetail();
+            ShowLimitNotice("Bạn đã hết lượt thu thập vật chứng tại hiện trường này.\n" +
+                "Mỗi hiện trường chỉ được thu thập tối đa " + maxEvidence + " vật chứng.");
             return;
         }
 
@@ -462,5 +473,43 @@ public class ExploreController : MonoBehaviour
     {
         GameManager.Instance?.SaveGame();
         SceneTransitionManager.Load("Investigation");
+    }
+
+    private void InitializeLimitNotice()
+    {
+        if (limitNoticePanel != null) limitNoticePanel.SetActive(false);
+        if (limitNoticeCloseButton != null)
+        {
+            limitNoticeCloseButton.onClick.RemoveListener(CloseLimitNotice);
+            limitNoticeCloseButton.onClick.AddListener(CloseLimitNotice);
+        }
+    }
+
+    private void ShowLimitNotice(string message)
+    {
+        if (limitNoticePanel == null || limitNoticeDescription == null || limitNoticeCloseButton == null)
+        {
+            Debug.LogError("[LIMIT NOTICE] Chưa gán Panel thông báo hoặc các thành phần trong Inspector.");
+            return;
+        }
+
+        limitNoticeDescription.text = message;
+        limitNoticePanel.transform.SetAsLastSibling();
+        limitNoticePanel.SetActive(true);
+        if (UnityEngine.EventSystems.EventSystem.current != null)
+            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(limitNoticeCloseButton.gameObject);
+    }
+
+    private void CloseLimitNotice()
+    {
+        if (limitNoticePanel != null) limitNoticePanel.SetActive(false);
+        if (UnityEngine.EventSystems.EventSystem.current != null)
+            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(null);
+    }
+
+    private void OnDestroy()
+    {
+        if (limitNoticeCloseButton != null)
+            limitNoticeCloseButton.onClick.RemoveListener(CloseLimitNotice);
     }
 }

@@ -6,7 +6,7 @@
       "stories": [
         {
           "storyId": "C2_CASE1_BR01_SPECIAL",
-          "title": "Story đặc biệt 1",
+          "title": "Hội thoại đặc biệt 1",
           "storyType": "special",
           "requiredEvidenceId": "A006",
           "requiredEvidenceCount": 1,
@@ -55,7 +55,7 @@
         },
         {
           "storyId": "C2_CASE1_BR01_NORMAL",
-          "title": "Story 1",
+          "title": "Hội thoại 1",
           "storyType": "normal",
           "requiredEvidenceId": "",
           "requiredEvidenceCount": 3,
@@ -119,7 +119,7 @@
         },
         {
           "storyId": "C2_CASE2_BR01_SPECIAL",
-          "title": "Story đặc biệt 2",
+          "title": "Hội thoại đặc biệt 2",
           "storyType": "special",
           "requiredEvidenceId": "B006",
           "requiredEvidenceCount": 1,
@@ -168,7 +168,7 @@
         },
         {
           "storyId": "C2_CASE2_BR01_NORMAL",
-          "title": "Story 2",
+          "title": "Hội thoại 2",
           "storyType": "normal",
           "requiredEvidenceId": "",
           "requiredEvidenceCount": 3,
@@ -232,7 +232,7 @@
         },
         {
           "storyId": "C2_CASE3_BR01_SPECIAL",
-          "title": "Story đặc biệt 3",
+          "title": "Hội thoại đặc biệt 3",
           "storyType": "special",
           "requiredEvidenceId": "C006",
           "requiredEvidenceCount": 1,
@@ -281,7 +281,7 @@
         },
         {
           "storyId": "C2_CASE3_BR01_NORMAL",
-          "title": "Story 3",
+          "title": "Hội thoại 3",
           "storyType": "normal",
           "requiredEvidenceId": "",
           "requiredEvidenceCount": 3,
@@ -349,7 +349,7 @@
       "stories": [
         {
           "storyId": "C2_CASE1_BR02_SPECIAL",
-          "title": "Story đặc biệt 1",
+          "title": "Hội thoại đặc biệt 1",
           "storyType": "special",
           "requiredEvidenceId": "A006",
           "requiredEvidenceCount": 1,
@@ -398,7 +398,7 @@
         },
         {
           "storyId": "C2_CASE1_BR02_NORMAL",
-          "title": "Story 1",
+          "title": "Hội thoại 1",
           "storyType": "normal",
           "requiredEvidenceId": "",
           "requiredEvidenceCount": 3,
@@ -462,7 +462,7 @@
         },
         {
           "storyId": "C2_CASE2_BR02_SPECIAL",
-          "title": "Story đặc biệt 2",
+          "title": "Hội thoại đặc biệt 2",
           "storyType": "special",
           "requiredEvidenceId": "B006",
           "requiredEvidenceCount": 1,
@@ -511,7 +511,7 @@
         },
         {
           "storyId": "C2_CASE2_BR02_NORMAL",
-          "title": "Story 2",
+          "title": "Hội thoại 2",
           "storyType": "normal",
           "requiredEvidenceId": "",
           "requiredEvidenceCount": 3,
@@ -575,7 +575,7 @@
         },
         {
           "storyId": "C2_CASE3_BR02_SPECIAL",
-          "title": "Story đặc biệt 3",
+          "title": "Hội thoại đặc biệt 3",
           "storyType": "special",
           "requiredEvidenceId": "C006",
           "requiredEvidenceCount": 1,
@@ -624,7 +624,7 @@
         },
         {
           "storyId": "C2_CASE3_BR02_NORMAL",
-          "title": "Story 3",
+          "title": "Hội thoại 3",
           "storyType": "normal",
           "requiredEvidenceId": "",
           "requiredEvidenceCount": 3,
@@ -692,7 +692,7 @@
       "stories": [
         {
           "storyId": "C2_CASE1_BR03_SPECIAL",
-          "title": "Story đặc biệt 1",
+          "title": "Hội thoại đặc biệt 1",
           "storyType": "special",
           "requiredEvidenceId": "A006",
           "requiredEvidenceCount": 1,
@@ -741,7 +741,7 @@
         },
         {
           "storyId": "C2_CASE1_BR03_NORMAL",
-          "title": "Story 1",
+          "title": "Hội thoại 1",
           "storyType": "normal",
           "requiredEvidenceId": "",
           "requiredEvidenceCount": 3,
@@ -805,7 +805,7 @@
         },
         {
           "storyId": "C2_CASE2_BR03_SPECIAL",
-          "title": "Story đặc biệt 2",
+          "title": "Hội thoại đặc biệt 2",
           "storyType": "special",
           "requiredEvidenceId": "B006",
           "requiredEvidenceCount": 1,
@@ -854,7 +854,7 @@
         },
         {
           "storyId": "C2_CASE2_BR03_NORMAL",
-          "title": "Story 2",
+          "title": "Hội thoại 2",
           "storyType": "normal",
           "requiredEvidenceId": "",
           "requiredEvidenceCount": 3,
@@ -918,7 +918,7 @@
         },
         {
           "storyId": "C2_CASE3_BR03_SPECIAL",
-          "title": "Story đặc biệt 3",
+          "title": "Hội thoại đặc biệt 3",
           "storyType": "special",
           "requiredEvidenceId": "C006",
           "requiredEvidenceCount": 1,
@@ -967,7 +967,7 @@
         },
         {
           "storyId": "C2_CASE3_BR03_NORMAL",
-          "title": "Story 3",
+          "title": "Hội thoại 3",
           "storyType": "normal",
           "requiredEvidenceId": "",
           "requiredEvidenceCount": 3,

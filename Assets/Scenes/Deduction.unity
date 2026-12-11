@@ -7179,7 +7179,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Suy lu\u1EADn ch\u01B0a ch\xEDnh x\xE1c.\nM\u1ED1c th\u1EDDi gian: 02:30.\n\xC1p d\u1EE5ng \u0111\u1EBFn h\u1EBFt ch\u01B0\u01A1ng."
+  m_text: "Suy lu\u1EADn ch\u01B0a ch\xEDnh x\xE1c.\nM\u1ED1c th\u1EDDi gian: 02:30.\n\xC1p
+    d\u1EE5ng \u0111\u1EBFn h\u1EBFt ch\u01B0\u01A1ng."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 970e274a584d1924f90cc80285351570, type: 2}
   m_sharedMaterial: {fileID: 3627504893707844518, guid: 970e274a584d1924f90cc80285351570, type: 2}

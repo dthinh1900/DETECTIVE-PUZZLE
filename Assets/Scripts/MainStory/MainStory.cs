@@ -481,9 +481,21 @@ public class MainStory : MonoBehaviour
         if (winPanel == null) return;
         Button next = FindButton(winPanel, "BTN_Next");
         if (next == null) return;
-        int nextChapterId = (GameManager.Instance != null ? GameManager.Instance.SelectedChapter : 1) + 1;
+        next.interactable = GetNextPlayableChapter() != null;
+    }
+
+    // Chương kế tiếp là tùy chọn, không phải dữ liệu bắt buộc của kết thúc.
+    private static ChapterDefinition GetNextPlayableChapter()
+    {
+        GameManager gm = GameManager.Instance;
+        if (gm == null || !gm.IsEndingWin) return null;
+
+        int nextChapterId = gm.SelectedChapter + 1;
+        if (GameResourceCache.Load<TextAsset>("ChapterConfig/Chapter" + nextChapterId) == null)
+            return null;
+
         ChapterDefinition nextConfig = ChapterDefinition.Load(nextChapterId);
-        next.interactable = nextConfig != null && nextConfig.isPlayable;
+        return nextConfig != null && nextConfig.isPlayable ? nextConfig : null;
     }
 
     private static Button FindButton(GameObject panel, string buttonName)
@@ -502,7 +514,16 @@ public class MainStory : MonoBehaviour
 
     public void BackToMainMenu()
     {
-        SceneTransitionManager.Load("MainMenu");
+        if (SceneTransitionManager.IsBusy) return;
+        ConfirmationDialog.Show(transform,
+            "VỀ MENU",
+            "Bạn có muốn trở về màn hình bắt đầu không?",
+            () =>
+            {
+                if (!SceneTransitionManager.IsBusy &&
+                    (GameManager.Instance == null || !GameManager.Instance.IsMandatoryDeduction))
+                    SceneTransitionManager.Load("MainMenu");
+            });
     }
 
     // Giữ nguyên OnClick đã gán trong Scene.
@@ -523,8 +544,9 @@ public class MainStory : MonoBehaviour
 
     public void StartNextChapter()
     {
-        if (GameManager.Instance == null) return;
-        GameManager.Instance.StartChapterDirect(GameManager.Instance.SelectedChapter + 1);
+        ChapterDefinition nextConfig = GetNextPlayableChapter();
+        if (nextConfig == null) return;
+        GameManager.Instance.StartChapterDirect(nextConfig.chapterId);
     }
 
     private void FinishMainStory()

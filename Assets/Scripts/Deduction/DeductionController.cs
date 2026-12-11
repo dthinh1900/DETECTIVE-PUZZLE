@@ -267,7 +267,16 @@ public class DeductionController : MonoBehaviour
     public void BackToMainMenu()
     {
         if (IsMandatory) return;
-        SceneTransitionManager.Load("MainMenu");
+        if (SceneTransitionManager.IsBusy) return;
+        ConfirmationDialog.Show(transform,
+            "VỀ MENU",
+            "Bạn có muốn trở về màn hình bắt đầu không?",
+            () =>
+            {
+                if (!SceneTransitionManager.IsBusy &&
+                    (GameManager.Instance == null || !GameManager.Instance.IsMandatoryDeduction))
+                    SceneTransitionManager.Load("MainMenu");
+            });
     }
 
     public void StartChapter2()

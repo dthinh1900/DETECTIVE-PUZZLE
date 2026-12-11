@@ -116,12 +116,12 @@ TextureImporter:
       name: Logo_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 19
-        width: 2155
-        height: 685
+        x: 560
+        y: 384
+        width: 1054
+        height: 341
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -134,11 +134,33 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Logo_1
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 0
+        width: 1044
+        height: 383
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0114f567a6e9b3847bca5e23ed6b33f6
+      internalID: -1276494241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 8f2b2504606efd14ebc2f7c4d8c31e37
     internalID: 0
     vertices: []
     indices: 
@@ -149,6 +171,7 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       Logo_0: 1404028623067837608
+      Logo_1: -1276494241
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

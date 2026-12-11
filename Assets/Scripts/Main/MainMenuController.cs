@@ -181,7 +181,19 @@ public class MainMenuController : MonoBehaviour
 
     public void OnExit()
     {
+        if (SceneTransitionManager.IsBusy) return;
+        ConfirmationDialog.Show(noSavePanel != null ? noSavePanel.transform : transform,
+            "THOÁT TRÒ CHƠI",
+            "Bạn có chắc chắn muốn thoát trò chơi không?",
+            ConfirmExit);
+    }
+
+    private void ConfirmExit()
+    {
+        if (SceneTransitionManager.IsBusy) return;
         GameManager.Instance?.SaveGame();
+        GameSaveManager.FlushPending();
+        AudioManager.FlushIfExists();
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else

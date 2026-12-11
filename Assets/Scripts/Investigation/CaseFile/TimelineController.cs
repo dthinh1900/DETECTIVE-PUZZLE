@@ -253,7 +253,7 @@ public class TimelineController : MonoBehaviour
             var story = Array.Find(branch.stories, v => v != null && v.caseNumber == caseNumber &&
                 string.Equals(v.storyType, kind, StringComparison.OrdinalIgnoreCase));
             if (story == null) continue;
-            string heading = (kind == "special" ? "STORY ĐẶC BIỆT " : "STORY ") + caseNumber;
+            string heading = (kind == "special" ? "HỘI THOẠI ĐẶC BIỆT " : "HỘI THOẠI ") + caseNumber;
             string key = config.chapterId + "|" + branch.branchId + "|" + story.storyId;
             if (viewed.Contains(key))
                 CreateInfoSection(parent, heading, story.summary, "BG_CaseSummary");

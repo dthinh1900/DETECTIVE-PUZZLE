@@ -145,7 +145,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 90507780}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 1
@@ -154,8 +154,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 24.00002, y: -150}
-  m_SizeDelta: {x: -643.037, y: -858}
+  m_AnchoredPosition: {x: -0.50455, y: -150}
+  m_SizeDelta: {x: -456.55, y: -858}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &90507782
 MonoBehaviour:
@@ -233,9 +233,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 6919615252960677494, guid: 8887e33f152b04746b5f9edccf49ce8d, type: 3}
+  m_Sprite: {fileID: -2094834716427142592, guid: cdbf98f6115b23b4c93b99a2c0747fd5, type: 3}
   m_Type: 0
-  m_PreserveAspect: 1
+  m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -498,7 +498,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 445070941}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 1
@@ -507,8 +507,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 24, y: 203}
-  m_SizeDelta: {x: -643.037, y: -858}
+  m_AnchoredPosition: {x: 0.0047035, y: 203}
+  m_SizeDelta: {x: -456.75, y: -858}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &445070943
 MonoBehaviour:
@@ -588,7 +588,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 5596703467246347568, guid: 8887e33f152b04746b5f9edccf49ce8d, type: 3}
   m_Type: 0
-  m_PreserveAspect: 1
+  m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -789,8 +789,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -472, y: -96.20001}
-  m_SizeDelta: {x: -1146.298, y: -192.4}
+  m_AnchoredPosition: {x: -447.98236, y: -96.20001}
+  m_SizeDelta: {x: -1349.0558, y: -192.4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1023634454
 CanvasRenderer:
@@ -1134,7 +1134,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1862855620}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 1
@@ -1143,8 +1143,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 24.00002, y: -326}
-  m_SizeDelta: {x: -643.037, y: -858}
+  m_AnchoredPosition: {x: 0.0047035, y: -326}
+  m_SizeDelta: {x: -456.75, y: -858}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1862855622
 MonoBehaviour:
@@ -1224,7 +1224,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: -488243232328801655, guid: 8887e33f152b04746b5f9edccf49ce8d, type: 3}
   m_Type: 0
-  m_PreserveAspect: 1
+  m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -1266,7 +1266,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2012074192}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 1
@@ -1275,8 +1275,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 24.00002, y: 27.00003}
-  m_SizeDelta: {x: -643.037, y: -858}
+  m_AnchoredPosition: {x: -0.017608643, y: 27.000061}
+  m_SizeDelta: {x: -440.27917, y: -858}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2012074194
 MonoBehaviour:

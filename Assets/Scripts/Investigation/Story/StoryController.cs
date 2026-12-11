@@ -181,7 +181,7 @@ public class StoryController : MonoBehaviour
             if (GameManager.Instance != null)
             {
                 bool special = string.Equals(story.storyType, "special", StringComparison.OrdinalIgnoreCase);
-                title = (special ? "Story đặc biệt " : "Story ") + story.caseNumber;
+                title = (special ? "Hội thoại đặc biệt " : "Hội thoại ") + story.caseNumber;
                 if (unlocked)
                 {
                     string imageId = story.previewImageId;

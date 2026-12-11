@@ -65,6 +65,13 @@ public class PanelQues : MonoBehaviour
     [Header("Cài đặt")]
     [SerializeField] private int questionLimit = 3;
 
+    [Header("Thông báo hết lượt")]
+    [SerializeField] private GameObject limitNoticePanel;
+    [SerializeField] private TMP_Text limitNoticeDescription;
+    [SerializeField] private Button limitNoticeCloseButton;
+
+    private bool IsLimitNoticeOpen => limitNoticePanel != null && limitNoticePanel.activeSelf;
+
     private readonly ReusableUIList questionPool = new ReusableUIList();
     private InterrogateData questionData;
     // Giữ nguyên nguồn JSON để các câu chưa mở có thể xuất hiện sau lời khai.
@@ -90,6 +97,7 @@ public class PanelQues : MonoBehaviour
     // Khởi tạo dữ liệu câu hỏi
     public void Initialize()
     {
+        InitializeLimitNotice();
         LoadQuestionData();
     }
 
@@ -442,7 +450,9 @@ public class PanelQues : MonoBehaviour
                 (!selectedCharacterIsDead &&
                  askedCounts[characterIndex] < questionLimit);
 
-            button.interactable = canAsk;
+            // Hết lượt: nút vẫn có thể bấm để hiện thông báo nhưng giữ màu xám.
+            // Nhân vật đã tử vong vẫn khóa câu hỏi mới như trước.
+            button.interactable = question.asked || !selectedCharacterIsDead;
 
             if (!canAsk)
             {
@@ -472,7 +482,8 @@ public class PanelQues : MonoBehaviour
         int characterIndex,
         int questionIndex)
     {
-        if (!questionSelectionEnabled || questionData == null ||
+        if (IsLimitNoticeOpen || SceneTransitionManager.IsBusy ||
+            !questionSelectionEnabled || questionData == null ||
             characterIndex < 0 ||
             characterIndex >= questionData.characters.Length || characterIndex != selectedCharacterIndex)
             return;
@@ -504,7 +515,11 @@ public class PanelQues : MonoBehaviour
 
         // Đã hết lượt hỏi mới
         if (askedCounts[characterIndex] >= questionLimit)
+        {
+            ShowLimitNotice("Bạn đã hết lượt thẩm vấn nhân vật này trong vụ án hiện tại.\n" +
+                "Mỗi nghi phạm chỉ được hỏi tối đa " + questionLimit + " câu hỏi mới.");
             return;
+        }
 
         if (GameManager.Instance == null)
         {
@@ -561,5 +576,43 @@ public class PanelQues : MonoBehaviour
             askedCounts[selectedCharacterIndex] +
             "/" +
             questionLimit;
+    }
+
+    private void InitializeLimitNotice()
+    {
+        if (limitNoticePanel != null) limitNoticePanel.SetActive(false);
+        if (limitNoticeCloseButton != null)
+        {
+            limitNoticeCloseButton.onClick.RemoveListener(CloseLimitNotice);
+            limitNoticeCloseButton.onClick.AddListener(CloseLimitNotice);
+        }
+    }
+
+    private void ShowLimitNotice(string message)
+    {
+        if (limitNoticePanel == null || limitNoticeDescription == null || limitNoticeCloseButton == null)
+        {
+            Debug.LogError("[LIMIT NOTICE] Chưa gán Panel thông báo hoặc các thành phần trong Inspector.");
+            return;
+        }
+
+        limitNoticeDescription.text = message;
+        limitNoticePanel.transform.SetAsLastSibling();
+        limitNoticePanel.SetActive(true);
+        if (UnityEngine.EventSystems.EventSystem.current != null)
+            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(limitNoticeCloseButton.gameObject);
+    }
+
+    private void CloseLimitNotice()
+    {
+        if (limitNoticePanel != null) limitNoticePanel.SetActive(false);
+        if (UnityEngine.EventSystems.EventSystem.current != null)
+            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(null);
+    }
+
+    private void OnDestroy()
+    {
+        if (limitNoticeCloseButton != null)
+            limitNoticeCloseButton.onClick.RemoveListener(CloseLimitNotice);
     }
 }

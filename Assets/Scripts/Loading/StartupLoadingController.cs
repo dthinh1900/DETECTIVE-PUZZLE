@@ -94,11 +94,11 @@ public sealed class StartupLoadingController : MonoBehaviour
         status = Art("Status", detailRect, 800, 615, 780, 62);
         Art("Ornament", detailRect, 360, 615, 102, 12);
         Art("Ornament", detailRect, 1240, 615, 102, 12);
-        Art("BarFrame", detailRect, 760, 685, 760, 34);
-        fill = Art("BarFill", detailRect, 760, 685, 744, 18);
+        Art("BarFrame", detailRect, 800, 685, 760, 34);
+        fill = Art("BarFill", detailRect, 800, 685, 744, 18);
         fill.rectTransform.pivot = new Vector2(0f, .5f);
-        fill.rectTransform.anchoredPosition = new Vector2(388f - 800f, 450f - 685f);
-        var pr = Rect("Percentage", detailRect, 1200, 685, 112, 56);
+        fill.rectTransform.anchoredPosition = new Vector2(428f - 800f, 450f - 685f);
+        var pr = Rect("Percentage", detailRect, 1240, 685, 112, 56);
         percent = pr.gameObject.AddComponent<Text>();
         percent.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         percent.fontSize = 31; percent.fontStyle = FontStyle.Bold;
